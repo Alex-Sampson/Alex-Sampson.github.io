@@ -14,6 +14,10 @@
   url: "/teaching/"
   section: "teaching"
 
+- title: "Talks"
+  url: "https://alex-sampson-talk-library.beneficialring1.chatgpt.site/"
+  section: "talks"
+
 - title: "CV"
   url: "/cv/"
   section: "cv"
