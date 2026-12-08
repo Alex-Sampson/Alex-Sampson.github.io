@@ -2,7 +2,7 @@
    motion.js — quiet motion layer for alex-sampson.github.io
    Adds: sliding menu underline, page arrival, section labels
    that draw in, watercolour bleed on Explore rows, a living 3D
-   shape in the Research section, and (homepage only) a slow
+   shape in the Research section, and (every page) a slow
    peaked-mesh background in FSU Gold. The shape is drawn as a wireframe.
    Respects prefers-reduced-motion: everything stands still.
    ============================================================ */
@@ -12,7 +12,7 @@
   root.classList.add('motion');
   const ok = (v, al) => `oklch(${v[0]} ${v[1]} ${v[2]}${al != null ? ' / ' + al : ''})`;
   const acc = { a: [.72, .13, 82] };              // gold: the shape figure
-  const bgc = { a: [.74, .07, 85], k: 1.15 };      // FSU Gold: the background mesh
+  const bgc = { a: [.74, .07, 85], k: 1.4 };      // FSU Gold: the background mesh
 
   // Shared SVG filter for the watercolour edge
   const defs = document.createElement('div');
@@ -208,7 +208,7 @@
     }
   }
 
-  // ---------- Peaked-mesh background (pages that opt in) ----------
+  // ---------- Peaked-mesh background (every page; set on <body>) ----------
   if (document.body.dataset.motionBg === 'mesh') {
     document.body.classList.add('has-motion-bg');
     const bg = document.createElement('canvas'); bg.id = 'motion-bg'; bg.setAttribute('aria-hidden', 'true');
