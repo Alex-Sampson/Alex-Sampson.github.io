@@ -123,18 +123,18 @@ html:not(.motion) .hub-list a:hover { background: var(--blue-dry); }
 .meta-side .portrait:hover img { transform: scale(1.04); }
 .meta-side .portrait figcaption { position: relative; background: var(--paper); }
 
-/* ---------- "Currently reading": gold label + pulsing dot ---------- */
-.callout .label { color: var(--gold-ink); display: flex; align-items: center; gap: .55rem; }
+/* ---------- "Currently reading": burgundy label + pulsing dot ---------- */
+.callout .label { color: var(--accent-ink); display: flex; align-items: center; gap: .55rem; }
 .callout .label::before {
   content: "";
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   flex: none;
 }
 html.motion .callout .label::before { animation: m-pulse 2.4s ease-out infinite; }
 @keyframes m-pulse {
-  from { box-shadow: 0 0 0 0 color-mix(in oklch, var(--gold) 60%, transparent); }
-  to   { box-shadow: 0 0 0 9px color-mix(in oklch, var(--gold) 0%, transparent); }
+  from { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent); }
+  to   { box-shadow: 0 0 0 9px color-mix(in oklch, var(--accent) 0%, transparent); }
 }
 html.motion .metric-eq:not(.in) { opacity: 0; transform: translateY(8px); }
 html.motion .metric-eq.in { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
@@ -142,6 +142,16 @@ html.motion .metric-eq.in { transition: opacity .8s var(--ease-out), transform .
 /* ---------- Background mesh (homepage) ---------- */
 #motion-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 body.has-motion-bg .page, body.has-motion-bg .foot { position: relative; z-index: 1; }
+/* Text sits on solid paper; the mesh only shows in the gaps between blocks */
+body.has-motion-bg .page-head,
+body.has-motion-bg .article > section,
+body.has-motion-bg .foot,
+body.has-motion-bg .meta-side > section,
+body.has-motion-bg .meta-side .portrait figcaption {
+  background: var(--paper);
+  box-shadow: 0 0 0 1.25rem var(--paper);
+}
+body.has-motion-bg .surface-fig { background: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }

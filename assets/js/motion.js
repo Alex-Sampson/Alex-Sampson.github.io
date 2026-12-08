@@ -3,7 +3,7 @@
    Adds: sliding menu underline, page arrival, section labels
    that draw in, watercolour bleed on Explore rows, a living 3D
    shape in the Research section, and (homepage only) a slow
-   peaked-mesh background in FSU Gold.
+   peaked-mesh background in FSU Gold. The shape is drawn as a wireframe.
    Respects prefers-reduced-motion: everything stands still.
    ============================================================ */
 (function () {
@@ -110,7 +110,7 @@
 
   // ---------- Living 3D shape in the Research figure ----------
   const fig = document.querySelector('.surface-fig');
-  let shapeMode = 'solid', bW = 0, bH = 0, blobDirty = true, cx2 = null, cv = null;
+  let shapeMode = 'wire', bW = 0, bH = 0, blobDirty = true, cx2 = null, cv = null;
   if (fig) {
     cv = document.createElement('canvas'); cv.className = 'shape-canvas'; cv.setAttribute('aria-hidden', 'true');
     fig.prepend(cv); fig.classList.add('alive'); cx2 = cv.getContext('2d');
