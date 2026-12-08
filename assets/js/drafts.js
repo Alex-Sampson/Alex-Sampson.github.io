@@ -8,6 +8,9 @@
   var STORE = 'talks-drafts-key';
   var DAYS = 7;
   var enc = new TextEncoder();
+  // site root, worked out from this script's own address (assets/js/drafts.js)
+  var ROOT = new URL('../../', document.currentScript.src);
+  function at(path) { return new URL(path, ROOT).href; }
 
   function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function tob64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
@@ -31,9 +34,9 @@
     } catch (e) { return null; }
   }
   function store(raw) {
-    localStorage.setItem(STORE, JSON.stringify({ k: tob64(raw), exp: Date.now() + DAYS * 864e5, salt: C.salt }));
+    try { localStorage.setItem(STORE, JSON.stringify({ k: tob64(raw), exp: Date.now() + DAYS * 864e5, salt: C.salt })); } catch (e) {}
   }
-  function lock() { localStorage.removeItem(STORE); }
+  function lock() { try { localStorage.removeItem(STORE); } catch (e) {} }
   async function currentKey() { var raw = storedRaw(); return raw ? importKey(raw) : null; }
   async function unlock(pin) {
     var raw = await derive(pin);
@@ -62,7 +65,7 @@
     '<path d="M28 76c30 18 50 23 77 22 34-2 37-49 70-49 13 0 25 6 34 13" stroke="var(--blue)" stroke-width="2"/></svg>';
 
   function card(item) {
-    var href = '/talks/drafts/' + item.id + '/';
+    var href = at('talks/drafts/' + item.id + '/');
     var preview = item.preview
       ? '<iframe title="" tabindex="-1" sandbox srcdoc="' + esc(item.preview) + '"></iframe>'
       : '<span class="talk-illustration">' + APPLET_SVG + '</span>';
@@ -104,9 +107,9 @@
       unlocked.forEach(function (el) { el.hidden = !isUnlocked; });
     }
     async function open(key) {
-      if (next) { location.replace('/talks/drafts/' + next + '/'); return; }
+      if (next) { location.replace(at('talks/drafts/' + next + '/')); return; }
       try {
-        render(JSON.parse(await fetchPlain('/talks/drafts/catalog.bin', key)), root);
+        render(JSON.parse(await fetchPlain(at('talks/drafts/catalog.bin'), key)), root);
         show(true);
       } catch (e) {
         lock(); show(false);
@@ -142,16 +145,16 @@
 
   async function openDeck() {
     var status = document.getElementById('draft-status');
-    var slug = location.pathname.split('/').filter(Boolean).pop();
+    var slug = location.pathname.split('/').filter(function (s) { return s && s !== 'index.html'; }).pop();
     var key = await currentKey();
-    if (!key) { location.replace('/talks/drafts/?next=' + encodeURIComponent(slug)); return; }
+    if (!key) { location.replace(at('talks/drafts/') + '?next=' + encodeURIComponent(slug)); return; }
     try {
-      var html = await fetchPlain('/talks/drafts/' + slug + '/deck.bin', key);
+      var html = await fetchPlain(at('talks/drafts/' + slug + '/deck.bin'), key);
       document.open();
       document.write(html);
       document.close();
     } catch (e) {
-      status.innerHTML = 'Could not open this draft. <a href="/talks/drafts/">Back to Drafts</a>';
+      status.innerHTML = 'Could not open this draft. <a href="' + at('talks/drafts/') + '">Back to Drafts</a>';
     }
   }
 

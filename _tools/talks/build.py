@@ -98,7 +98,7 @@ def main():
         out = TALKS / slug
         out.mkdir(parents=True, exist_ok=True)
         deck = src.read_text()
-        (out / 'index.html').write_text(inject_controls(deck, '/talks/', 'Back to Talks'))
+        (out / 'index.html').write_text(inject_controls(deck, '../', 'Back to Talks'))
         custom = src.with_name(slug + '.preview.html')
         preview = custom.read_text() if custom.exists() else title_preview(deck)
         if preview:
@@ -125,7 +125,7 @@ def main():
         keep.add(slug)
         doc = (ddir / f'{slug}.html').read_text()
         if item.get('kind', 'deck') == 'deck':
-            doc = inject_controls(doc, '/talks/drafts/', 'Back to Drafts')
+            doc = inject_controls(doc, '../', 'Back to Drafts')
         out = out_root / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / 'deck.bin').write_bytes(encrypt(key, doc.encode()))
