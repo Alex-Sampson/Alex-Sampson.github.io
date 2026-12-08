@@ -159,10 +159,19 @@ body.has-motion-bg .meta-side::before {
   border-radius: 2px;
   pointer-events: none;
 }
+/* main column: lighter frost so more of the mesh comes through */
+body.has-motion-bg .page-head::before,
+body.has-motion-bg .article::before {
+  background: color-mix(in oklch, var(--paper) 56%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body.has-motion-bg .page-head::before,
   body.has-motion-bg .article::before,
   body.has-motion-bg .meta-side::before { background: color-mix(in oklch, var(--paper) 86%, transparent); }
+  body.has-motion-bg .page-head::before,
+  body.has-motion-bg .article::before { background: color-mix(in oklch, var(--paper) 78%, transparent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
