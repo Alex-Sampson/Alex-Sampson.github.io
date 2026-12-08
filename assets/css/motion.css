@@ -180,3 +180,10 @@ body.has-motion-bg .article::before {
 @media print {
   #motion-bg, .hub-list .bleed, .topnav .ind { display: none !important; }
 }
+
+/* Inline code chips in Legacy Blue (was burgundy wash) */
+code, kbd, samp {
+  background: color-mix(in oklch, var(--blue) 13%, var(--paper));
+  color: var(--blue);
+}
+.paper .auth code { background: none; color: var(--ink-faint); }
