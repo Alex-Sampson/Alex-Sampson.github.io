@@ -181,9 +181,12 @@ body.has-motion-bg .article::before {
   #motion-bg, .hub-list .bleed, .topnav .ind { display: none !important; }
 }
 
-/* Inline code chips in Legacy Blue (was burgundy wash) */
+/* Highlights in Legacy Blue: a light tint of #425563, nudged bluer so it reads as blue */
+:root { --blue-hl: oklch(0.885 0.045 238); }
 code, kbd, samp {
-  background: color-mix(in oklch, var(--blue) 13%, var(--paper));
+  background: var(--blue-hl);
   color: var(--blue);
 }
+/* Text selected with the cursor uses the same blue highlight */
+::selection { background: var(--blue-hl); color: var(--blue); }
 .paper .auth code { background: none; color: var(--ink-faint); }
