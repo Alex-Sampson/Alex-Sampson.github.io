@@ -74,6 +74,15 @@
   line-height: 1.55;
   margin: 0 0 var(--s-3) 0;
 }
+.talk-note {
+  font-size: var(--step-0);
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0 0 var(--s-3) 0;
+  padding: var(--s-1) 0 var(--s-1) var(--s-3);
+  border-left: 2px solid var(--accent);
+}
 .talk-refs-label {
   font-family: var(--sans);
   font-size: .74rem;
