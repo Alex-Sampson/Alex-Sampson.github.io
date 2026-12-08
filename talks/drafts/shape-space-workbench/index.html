@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Draft · Alex Sampson</title>
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f7f3ee; color: #3a302a;
+         font: 15px/1.5 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<p id="draft-status" role="status">Unlocking draft…</p>
+<script>window.TALKS_CRYPTO = {{ site.data.talks_crypto | jsonify }};</script>
+<script src="/assets/js/drafts.js"></script>
+<script>TalkDrafts.openDeck();</script>
+</body>
+</html>

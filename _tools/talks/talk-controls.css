@@ -1,0 +1,99 @@
+#talk-controls {
+  position: fixed;
+  z-index: 2147483647;
+  top: calc(env(safe-area-inset-top, 0px) + 4px);
+  right: calc(env(safe-area-inset-right, 0px) + 4px);
+  display: flex;
+  color: #30343d;
+}
+
+/* Keep the controls below the browser's top-edge toolbar in fullscreen. */
+#talk-controls[data-fullscreen] {
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+}
+
+#talk-controls [hidden] {
+  display: none;
+}
+
+#talk-controls :is(button, a) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#talk-controls .talk-control-icon {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #faf8f6;
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+#talk-controls :is(button, a):is(:hover, :focus-visible) .talk-control-icon {
+  opacity: 1;
+}
+
+#talk-controls :is(button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+  border-radius: 9px;
+}
+
+#talk-controls .talk-fullscreen-glyph {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-content: space-between;
+  justify-items: start;
+  width: 16px;
+  height: 16px;
+}
+
+#talk-controls .talk-fullscreen-glyph > span {
+  box-sizing: border-box;
+  width: 5px;
+  height: 5px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+
+#talk-controls .talk-fullscreen-glyph > :nth-child(even) {
+  justify-self: end;
+}
+
+#talk-controls .talk-fullscreen-glyph > :nth-child(2) { rotate: 90deg; }
+#talk-controls .talk-fullscreen-glyph > :nth-child(3) { rotate: -90deg; }
+#talk-controls .talk-fullscreen-glyph > :nth-child(4) { rotate: 180deg; }
+
+#talk-controls[data-fullscreen] .talk-fullscreen-glyph > span {
+  transform: rotate(180deg);
+}
+
+#talk-controls .talk-back-glyph {
+  font: 400 24px/1 system-ui, sans-serif;
+}
+
+#talk-controls .talk-control-status:not(:empty) {
+  position: absolute;
+  top: 100%;
+  right: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #faf8f6;
+  font: 500 14px/1.3 system-ui, sans-serif;
+}

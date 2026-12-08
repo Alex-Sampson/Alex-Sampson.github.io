@@ -1,0 +1,186 @@
+/* ============================================================
+   talks.css — Talk library + drafts (loaded on /talks/ pages)
+   Uses the tokens from site.css + motion.css.
+   ============================================================ */
+
+.talk-list { list-style: none; padding: 0; margin: 0; }
+.talk-list > .talk {
+  display: grid;
+  grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+  gap: var(--s-5) var(--s-6);
+  align-items: start;
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.talk-list > .talk:first-child { padding-top: var(--s-3); }
+.talk-list > .talk:last-child { border-bottom: 0; }
+
+/* Title-slide preview: a small live render of the deck's first slide */
+.talk-preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  background-image: none;
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--ink) 6%, transparent);
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s ease;
+}
+.talk-preview { container-type: inline-size; }
+/* previews are laid out at 1920×1080 and scaled down to the card */
+.talk-preview iframe {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  transform: scale(calc(100cqw / 1920px));
+  transform-origin: top left;
+  border: 0;
+  pointer-events: none;
+  background: transparent;
+}
+/* a Legacy Blue wash slides up from the bottom edge on hover */
+.talk-preview::after {
+  content: "Open ↗";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: .45rem .7rem;
+  font: 500 .78rem/1 var(--sans);
+  letter-spacing: .04em;
+  color: var(--blue-on);
+  background: color-mix(in oklch, var(--blue) 92%, transparent);
+  transform: translateY(101%);
+  transition: transform .35s var(--ease-out);
+}
+.talk:hover .talk-preview,
+.talk-preview:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: 0 10px 24px -14px color-mix(in oklch, var(--blue) 70%, transparent);
+}
+.talk:hover .talk-preview::after { transform: none; }
+
+.talk-title {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 var(--s-2) 0;
+  text-wrap: balance;
+}
+.talk-title a { color: var(--ink); }
+.talk-desc {
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin: 0 0 var(--s-3) 0;
+}
+.talk-refs-label {
+  font-family: var(--sans);
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: var(--s-4) 0 var(--s-2) 0;
+}
+.talk-refs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-4) 0;
+  font-family: var(--sans);
+  font-size: .86rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.talk-refs li { padding-left: 1rem; position: relative; }
+.talk-refs li::before {
+  content: "";
+  position: absolute; left: .1rem; top: .62em;
+  width: 5px; height: 5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.talk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) 0;
+  font-family: var(--sans);
+  font-size: .82rem;
+  color: var(--ink-faint);
+}
+.talk-meta > span + span::before { content: "·"; color: var(--rule); padding: 0 .55em; }
+.talk-meta > .talk-event { flex-basis: 100%; margin-top: .2rem; }
+.talk-meta > .talk-event::before { content: none; }
+.talk-meta strong { font-weight: 500; color: var(--ink-soft); }
+.talk-tobe { color: var(--accent-ink); }
+
+/* Applets with no title slide get a drawn illustration */
+.talk-illustration svg { width: 100%; height: 100%; display: block; }
+
+@media (max-width: 50em) {
+  .talk-list > .talk { grid-template-columns: 1fr; gap: var(--s-4); }
+  .talk-preview { max-width: 28rem; }
+}
+
+/* Cards rise in on arrival, one after another */
+html.motion .talk-list > .talk { animation: m-rise .8s var(--ease-out) both; }
+html.motion .talk-list > .talk:nth-child(2) { animation-delay: .12s; }
+html.motion .talk-list > .talk:nth-child(3) { animation-delay: .24s; }
+html.motion .talk-list > .talk:nth-child(4) { animation-delay: .36s; }
+
+/* ---------- Drafts ---------- */
+.drafts-lock {
+  max-width: 22rem;
+  display: grid;
+  gap: var(--s-3);
+  font-family: var(--sans);
+}
+.drafts-lock label {
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.drafts-lock .row { display: flex; gap: var(--s-2); }
+.drafts-lock input {
+  flex: 1;
+  min-width: 0;
+  font: 500 1.1rem/1 var(--mono);
+  letter-spacing: .5em;
+  padding: .6rem .8rem;
+  border: 1px solid var(--rule);
+  background: color-mix(in oklch, var(--paper) 85%, transparent);
+  color: var(--ink);
+  border-radius: 0;
+}
+.drafts-lock input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.drafts-lock .btn:active, .drafts-toolbar .btn:active { background: var(--blue); border-color: var(--blue); color: var(--blue-on); }
+.drafts-lock .msg { min-height: 1.3em; font-size: .86rem; color: var(--accent-ink); margin: 0; }
+.drafts-lock.shake { animation: d-shake .4s ease; }
+@keyframes d-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+.drafts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-6);
+  font-family: var(--sans);
+  font-size: .9rem;
+}
+.drafts-note {
+  font-family: var(--sans);
+  font-size: .86rem;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+.draft-badge {
+  display: inline-block;
+  font: 500 .68rem/1 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  border: 1px solid currentColor;
+  padding: .25rem .4rem;
+  margin-left: .5rem;
+  vertical-align: .2em;
+}

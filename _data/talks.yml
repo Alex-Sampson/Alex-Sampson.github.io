@@ -1,0 +1,24 @@
+# Public Talk Library — drives /talks/.
+# Each deck lives at /talks/<id>/ (built by _tools/talks/build.py).
+# event_date: if it is in the future the card reads "(To be) Presented at ...".
+decks:
+  - id: signature-varifold-kernels
+    title: "Signature & Varifold Kernels for Shapes"
+    description: "Combining signatures and varifold kernels to compare geometric shapes and movies of shapes. MAP 5932 final presentation."
+    references:
+      - "D. Lee and H. Oberhauser"
+      - "C. Salvi, T. Cass, J. Foster, T. Lyons, and W. Yang"
+      - "B. K. Sriperumbudur, K. Fukumizu, and G. R. G. Lanckriet"
+      - "H.-W. Hsieh and N. Charon"
+      - "M. Bauer, M. Bruveris, N. Charon, and J. Møller-Andersen"
+    slides: 33
+    updated: 2026-12-02
+    event_place: "Florida State University"
+    event_date: 2026-12-02
+
+  - id: signature-varifold-world
+    title: "Signature & Varifold Kernels for Shapes — HTML Showcase"
+    description: "An interactive version of the talk that showcases what HTML presentations can do, with animated 3D illustrations, progressive reveals, and a map of the talk."
+    slides: 39
+    updated: 2026-11-29
+    event_tbd: true

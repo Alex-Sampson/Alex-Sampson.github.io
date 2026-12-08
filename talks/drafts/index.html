@@ -1,0 +1,64 @@
+---
+layout: default
+section: talks
+permalink: /talks/drafts/
+title: "Drafts"
+description: "Draft talks."
+noindex: true
+sitemap: false
+mark_href: /talks/
+mark_label: "Back to Talks"
+extra_css: /assets/css/talks.css
+---
+
+<main class="page" data-screen-label="Drafts">
+
+  <div class="content">
+
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Talk library · Drafts</div>
+        <h1>Drafts.</h1>
+        <p class="lede" data-locked>Work in progress. Enter the PIN to unlock drafts in this browser for seven days.</p>
+        <p class="lede" data-unlocked hidden>Work in progress: decks and applets that aren’t in the public library yet.</p>
+      </div>
+    </header>
+
+    <article class="article wide">
+
+      <section data-locked>
+        <form class="drafts-lock" autocomplete="off">
+          <label for="drafts-pin">PIN</label>
+          <div class="row">
+            <input id="drafts-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" required autofocus>
+            <button class="btn" type="submit">Unlock</button>
+          </div>
+          <p class="msg" role="status"></p>
+        </form>
+      </section>
+
+      <div data-unlocked hidden>
+        <div class="drafts-toolbar">
+          <a href="{{ '/talks/' | relative_url }}">← Back to the library</a>
+          <button class="btn ghost" type="button" data-lock>Lock drafts</button>
+        </div>
+        <div data-catalog></div>
+        <p class="drafts-note">
+          Publishing: a draft moves to the public library through a reviewed change to the site,
+          not from this page.
+        </p>
+      </div>
+
+      <footer class="foot">
+        <span>Talks · Drafts</span>
+        <span><a href="{{ '/talks/' | relative_url }}">← Talks</a></span>
+      </footer>
+
+    </article>
+  </div>
+
+</main>
+
+<script>window.TALKS_CRYPTO = {{ site.data.talks_crypto | jsonify }};</script>
+<script src="{{ '/assets/js/drafts.js' | relative_url }}"></script>
+<script>TalkDrafts.page();</script>

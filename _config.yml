@@ -19,6 +19,9 @@ defaults:
     values:
       layout: post
       section: notes        # keeps the Notes nav item active on post pages
+  - scope: { path: "talks/*/preview.html" }
+    values:
+      sitemap: false        # deck title-slide previews (shown in the Talks cards)
 
 # =====================================================================
 # Analytics

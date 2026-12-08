@@ -1,0 +1,91 @@
+---
+layout: default
+section: talks
+permalink: /talks/
+title: "Talks"
+description: "Slides and interactive demos from Alex Sampson's math talks, graduate coursework, and research."
+mark_href: /talks/drafts/
+mark_label: "Alex Sampson — drafts"
+extra_css: /assets/css/talks.css
+---
+
+<main class="page" data-screen-label="Talks">
+
+  <div class="content">
+
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Talk library</div>
+        <h1>Presentations.</h1>
+        <p class="lede">
+          This is where I share slides and interactive demos from my math talks, grad school
+          work, and research. Now and then I’ll also share something else I’ve made that I
+          think you might enjoy.
+        </p>
+      </div>
+    </header>
+
+    <article class="article wide">
+
+      <section>
+        <h3 class="section-label">Slide decks</h3>
+        <ul class="talk-list">
+          {% for d in site.data.talks.decks %}
+          {% assign href = '/talks/' | append: d.id | append: '/' %}
+          <li class="talk">
+            <a class="talk-preview plain" href="{{ href | relative_url }}" tabindex="-1" aria-hidden="true">
+              <iframe src="{{ href | append: 'preview.html' | relative_url }}" title="" tabindex="-1" loading="lazy" sandbox></iframe>
+            </a>
+            <div class="talk-body">
+              <h4 class="talk-title"><a href="{{ href | relative_url }}">{{ d.title }}</a></h4>
+              <p class="talk-desc">{{ d.description }}</p>
+              {% if d.references %}
+              <p class="talk-refs-label">Based on the works of</p>
+              <ul class="talk-refs">
+                {% for r in d.references %}<li>{{ r }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+              <div class="talk-meta">
+                <span>{{ d.slides }} slides</span>
+                <span>Updated <time datetime="{{ d.updated | date: '%Y-%m-%d' }}">{{ d.updated | date: '%b %-d, %Y' }}</time></span>
+                {% if d.event_place %}
+                <span class="talk-event" data-date="{{ d.event_date | date: '%Y-%m-%d' }}">Presented at <strong>{{ d.event_place }}</strong> on <time datetime="{{ d.event_date | date: '%Y-%m-%d' }}">{{ d.event_date | date: '%B %-d, %Y' }}</time></span>
+                {% elsif d.event_tbd %}
+                <span>Presentation date <strong>TBD</strong></span>
+                {% endif %}
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <span>Talks</span>
+        <span><a href="{{ '/teaching/' | relative_url }}">← Teaching</a> · <a href="{{ '/cv/' | relative_url }}">CV →</a></span>
+      </footer>
+
+    </article>
+  </div>
+
+  <aside class="meta-side">
+    <section>
+      <h4>Viewing a deck</h4>
+      <ul>
+        <li>Click a title or preview to open it.<span class="date">Arrow keys or space move between slides</span></li>
+        <li>Corner buttons<span class="date">Fullscreen, and back to this page</span></li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<script>
+  // Talks dated in the future read "(To be) Presented at ..."
+  (function () {
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    document.querySelectorAll('.talk-event[data-date]').forEach(function (el) {
+      if (today < el.dataset.date) el.insertAdjacentHTML('afterbegin', '<span class="talk-tobe">(To be)</span> ');
+    });
+  })();
+</script>
