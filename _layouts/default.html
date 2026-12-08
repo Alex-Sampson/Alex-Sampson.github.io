@@ -3,13 +3,14 @@
 <head>
   {%- include head.html -%}
 </head>
-<body>
+<body{% if page.url == '/' %} data-motion-bg="mesh"{% endif %}>
 
 {%- include topbar.html -%}
 
 {{ content }}
 
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/motion.js' | relative_url }}"></script>
 {%- if page.katex -%}
   {%- include katex.html -%}
 {%- endif -%}
