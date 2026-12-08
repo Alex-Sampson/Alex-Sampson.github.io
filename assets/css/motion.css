@@ -182,7 +182,7 @@ body.has-motion-bg .article::before {
 }
 
 /* Highlights in Legacy Blue: a light tint of #425563, nudged bluer so it reads as blue */
-:root { --blue-hl: oklch(0.885 0.045 238); }
+:root { --blue-hl: oklch(0.9 0.027 238); }
 code, kbd, samp {
   background: var(--blue-hl);
   color: var(--blue);
