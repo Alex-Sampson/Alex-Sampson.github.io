@@ -8,12 +8,12 @@ groups:
     items:
       - when: "Fall 2026"
         title: "Calculus I (MAC2311)"
-        role: "Graduate Assistant"
+        role: "Instructor of Record"
         body: >
-          Lead recurring class meetings and recitation activities for first-semester
-          calculus, with an emphasis on conceptual interpretation, collaborative problem
-          solving, and clear mathematical communication. Course materials will be added
-          here as they are developed and refined.
+          Sole instructor for first-semester calculus, responsible for classroom instruction,
+          authoring daily attendance worksheets and exam review packets, writing exams and
+          accessible (PDF/UA-2) solution keys with grading rubrics, and managing Canvas
+          course materials.
         materials:
           - label: "Derivative Jeopardy — interactive review"
             url: "/assets/teaching-materials/mac2311/derivative-jeopardy/"
