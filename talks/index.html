@@ -39,6 +39,7 @@ extra_css: /assets/css/talks.css
             <div class="talk-body">
               <h4 class="talk-title"><a href="{{ href | relative_url }}">{{ d.title }}</a></h4>
               <p class="talk-desc">{{ d.description }}</p>
+              {% if d.note %}<p class="talk-note">{{ d.note }}</p>{% endif %}
               {% if d.references %}
               <p class="talk-refs-label">Based on the works of</p>
               <ul class="talk-refs">
