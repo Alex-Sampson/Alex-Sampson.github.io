@@ -162,9 +162,9 @@ body.has-motion-bg .meta-side::before {
 /* main column: lighter frost so more of the mesh comes through */
 body.has-motion-bg .page-head::before,
 body.has-motion-bg .article::before {
-  background: color-mix(in oklch, var(--paper) 56%, transparent);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: color-mix(in oklch, var(--paper) 36%, transparent);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body.has-motion-bg .page-head::before,
