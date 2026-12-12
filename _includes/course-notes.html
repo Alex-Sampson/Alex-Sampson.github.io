@@ -1,0 +1,46 @@
+{% assign c = site.data.notes[include.id] %}
+<main class="page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · {{ c.number }} · {{ c.role }}</div>
+        <h1>{{ c.title }}</h1>
+        <p class="lede">
+          Notes from my time at the University of Nevada, Las Vegas, posted as written.
+          They are rough in places and may contain errors. Revised versions will replace them over time.
+        </p>
+      </div>
+    </header>
+
+    <article class="article wide">
+      {% if c.errata.size > 0 %}
+      <section>
+        <h3 class="section-label">Known errors</h3>
+        <ul>
+          {% for e in c.errata %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% for s in c.sections %}
+      <section>
+        <h3 class="section-label">{{ s.name }}</h3>
+        <ul>
+          {% for f in s.files %}
+          <li>
+            <a href="{{ '/assets/teaching-materials/' | append: include.id | append: '/' | append: f.file | relative_url }}"
+               data-umami-event="Open teaching material"
+               data-umami-event-material="{{ f.label | escape }}">{{ f.label }}</a> (PDF)
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+
+      <footer class="foot">
+        <span>Teaching · {{ c.number }}</span>
+        <span><a href="{{ '/teaching/' | relative_url }}">← All courses</a></span>
+      </footer>
+    </article>
+  </div>
+</main>

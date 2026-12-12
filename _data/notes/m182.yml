@@ -1,0 +1,43 @@
+title: "Calculus II"
+number: "MATH 182"
+role: "Teaching Assistant"
+errata: []
+sections:
+  - name: "Techniques of integration"
+    files:
+      - label: "Integration by parts and trigonometric integrals"
+        file: "m182-01-integration-by-parts-trig-integrals.pdf"
+      - label: "Trigonometric substitution and partial fractions"
+        file: "m182-02-trig-substitution-partial-fractions.pdf"
+      - label: "Partial fractions and the midpoint rule"
+        file: "m182-03-partial-fractions-midpoint-rule.pdf"
+      - label: "Improper integrals and areas between curves"
+        file: "m182-04-improper-integrals-areas.pdf"
+  - name: "Applications of integration"
+    files:
+      - label: "Volumes of revolution"
+        file: "m182-05-volumes-of-revolution.pdf"
+      - label: "Arc length and surface area"
+        file: "m182-06-arc-length-surface-area.pdf"
+  - name: "Sequences and series"
+    files:
+      - label: "Surface area, sequences, and introduction to series"
+        file: "m182-07-sequences-intro-to-series.pdf"
+      - label: "Overview of sequences, series, and convergence tests"
+        file: "m182-08-convergence-tests-overview.pdf"
+      - label: "Series and convergence tests"
+        file: "m182-09-series-convergence-tests.pdf"
+      - label: "Power series and Taylor series"
+        file: "m182-10-power-taylor-series.pdf"
+  - name: "Parametric and polar curves"
+    files:
+      - label: "Parametric curves (typeset, with worked examples)"
+        file: "m182-11-parametric-curves.pdf"
+      - label: "Parametric equations and polar coordinates"
+        file: "m182-12-parametric-equations-polar-coordinates.pdf"
+      - label: "Areas and lengths in polar coordinates"
+        file: "m182-13-polar-areas-lengths.pdf"
+  - name: "Reference"
+    files:
+      - label: "Trigonometric values table"
+        file: "m182-trig-table.pdf"

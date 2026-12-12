@@ -1,0 +1,9 @@
+title: "Calculus I"
+number: "MATH 181"
+role: "Teaching Assistant"
+errata: []
+sections:
+  - name: "Supplements"
+    files:
+      - label: "Hyperbolic functions and differentiation rules"
+        file: "m181-hyperbolic-functions-differentiation.pdf"

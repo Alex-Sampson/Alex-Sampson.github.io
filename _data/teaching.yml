@@ -62,7 +62,8 @@ groups:
           second-order equations, linear and nonlinear systems, topics from linear
           algebra, and Laplace transforms.
         materials:
-          - label: "Notes & materials — coming soon"
+          - label: "Notes"
+            url: "/teaching/m431/"
 
       - when: "UNLV · TA"
         title: "Introduction to Proofs"
@@ -71,7 +72,8 @@ groups:
           A transition course introducing students to formal mathematical reasoning:
           logic, set theory, induction, and proof techniques.
         materials:
-          - label: "Notes & materials — coming soon"
+          - label: "Notes"
+            url: "/teaching/m251/"
 
       - when: "UNLV · TA"
         title: "Calculus III"
@@ -80,7 +82,8 @@ groups:
           Multivariable calculus: partial derivatives, multiple integrals, vector fields,
           and the theorems of Green, Stokes, and Gauss.
         materials:
-          - label: "Notes & materials — coming soon"
+          - label: "Notes"
+            url: "/teaching/m283/"
 
       - when: "UNLV · TA"
         title: "Calculus II"
@@ -89,7 +92,8 @@ groups:
           Integral calculus and applications: techniques of integration, sequences and
           series, and an introduction to differential equations.
         materials:
-          - label: "Notes & materials — coming soon"
+          - label: "Notes"
+            url: "/teaching/m182/"
 
       - when: "UNLV · TA"
         title: "Calculus I"
@@ -98,4 +102,5 @@ groups:
           Differential calculus: limits, continuity, derivatives, and applications
           including optimization and related rates.
         materials:
-          - label: "Notes & materials — coming soon"
+          - label: "Notes"
+            url: "/teaching/m181/"
