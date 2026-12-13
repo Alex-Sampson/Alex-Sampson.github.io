@@ -33,10 +33,25 @@ def lecture_tree(course, here):
     return f'<section class="lecture-tree"><h4>{number} lectures</h4><ol>{"".join(items)}</ol></section>'
 
 
+def lecture_errata(course, here):
+    """Stands in for _includes/lecture-errata.html."""
+    head = (ROOT / "_data/notes" / f"{course}.yml").read_text().split("sections:\n", 1)[0]
+    items = [re.search(r"'(.*)'", e)[1].replace("''", "'") for e in head.split("  - text: ")[1:] if f"lecture: {here}\n" in e]
+    if not items:
+        return ""
+    js = (ROOT / "_includes/errata-open.js").read_text()
+    lis = "".join(f"<li>{i}</li>" for i in items)
+    return (f'<details class="errata" id="errata"><summary><span class="errata-title">Errata</span>'
+            f'<span class="count">{len(items)} correction{"" if len(items) == 1 else "s"} to the PDF</span><span class="toggle"></span></summary>'
+            f'<p>The original PDF of this lecture has these errors. This page already uses the corrected versions.</p>'
+            f'<ul>{lis}</ul><p><a href="/teaching/{course}/#errata">Errata for the whole course</a></p></details><script>{js}</script>')
+
+
 def build(page=PAGE):
     _, front, body = page.read_text().split("---\n", 2)
     body = re.sub(r"\{\{ '([^']*)' \| relative_url \}\}", r"\1", body)
     body = re.sub(r'\{% include lecture-tree\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_tree(m[1], int(m[2])), body)
+    body = re.sub(r'\{% include lecture-errata\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_errata(m[1], int(m[2])), body)
     body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
     if "{%" in body:
         return "<pre>This previewer does not understand other Liquid tags.</pre>"

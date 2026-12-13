@@ -8,6 +8,7 @@
 body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 .lesson-page .article { max-width: 100%; }
 .lesson > section > :is(p, ul, ol, details, .caution) { max-width: 54rem; }
+.lesson .erratum > p { font-size: 1.05rem; line-height: 1.7; }
 .lesson > section > p, .lesson > section li { font-size: 1.15rem; line-height: 1.75; }
 .lesson > section { margin-bottom: var(--s-8); scroll-margin-top: 5.5rem; }
 .lesson .section-label { margin-top: 0; }

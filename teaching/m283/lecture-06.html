@@ -52,7 +52,7 @@ extra_css: /assets/css/course.css
 </div>
 <p><strong>Solve.</strong> So \(x = z = 2y\), and \(xyz = 2y\cdot y\cdot 2y = 4y^3 = 4\) gives \(y = 1\). The critical point is \((2, 1, 2)\), with \(A = 4 + 4 + 4 = 12\).</p>
 <p><strong>Type.</strong> The constraint surface is unbounded: for example, \(x = t\), \(y = 1/t\), \(z = 4/(xy) = 4/1 = 4\) gives \(A = 2 + 8/t + 4t \to \infty\) as \(t \to \infty\). So there is no maximum. The point \((2,1,2)\) is the minimum surface area.</p>
-<p><strong>Note.</strong> The handwritten notes call this point a maximum (see <a href="/teaching/m283/#errata">errata</a>).</p>
+<details class="erratum"><summary>Error in the PDF here</summary><p>The handwritten notes call this point a maximum (see <a href="#errata">errata</a>).</p></details>
           </div>
           <div class="final">The only critical point is \((x,y,z) = (2, 1, 2)\), with \(A = 12\). Since \(A\) has no upper bound on this constraint, the critical point is a minimum, not a maximum.</div>
         </div>
@@ -74,7 +74,7 @@ extra_css: /assets/css/course.css
 </div>
 <p><strong>Solve.</strong> \(\mu = \pm\sqrt{7/2} = \pm\tfrac{\sqrt{14}}{2}\). With \(\mu = \tfrac{\sqrt{14}}{2}\) we get \(\big(\tfrac{6}{\sqrt{14}}, -\tfrac{2}{\sqrt{14}}, \tfrac{4}{\sqrt{14}}\big)\), and with \(\mu = -\tfrac{\sqrt{14}}{2}\) we get the negative of that point.</p>
 <p><strong>Compare.</strong> The first point is at distance \(\sqrt{14} - 2 \approx 1.742\) from \(P\), and the second is at distance \(\sqrt{14} + 2 \approx 5.742\). So the closest point is \(Q\). A quick check: the closest point on a sphere lies on the line from the centre through \(P\), at distance \(2\) from the centre, which gives \(2P/\|P\| = (6,-2,4)/\sqrt{14}\).</p>
-<p><strong>Note.</strong> The handwritten notes get \(\lambda = 1 \pm \tfrac{\sqrt{13}}{2}\) from the sum \(9 + 1 + 4 = 13\). The sum is \(14\), and the point \((1.664, -0.555, 1.109)\) they report is wrong (see <a href="/teaching/m283/#errata">errata</a>).</p>
+<details class="erratum"><summary>Error in the PDF here</summary><p>The handwritten notes get \(\lambda = 1 \pm \tfrac{\sqrt{13}}{2}\) from the sum \(9 + 1 + 4 = 13\). The sum is \(14\), and the point \((1.664, -0.555, 1.109)\) they report is wrong (see <a href="#errata">errata</a>).</p></details>
           </div>
           <div class="final">\[ Q = \Big(\tfrac{6}{\sqrt{14}},\ -\tfrac{2}{\sqrt{14}},\ \tfrac{4}{\sqrt{14}}\Big) \approx (1.604,\ -0.535,\ 1.069), \qquad d(Q,P) = \sqrt{14} - 2 \approx 1.742. \]</div>
         </div>
@@ -209,6 +209,9 @@ extra_css: /assets/css/course.css
 
       </section>
 
+{% endraw %}
+{% include lecture-errata.html id="m283" n="6" %}
+{% raw %}
       <footer class="foot">
         <span>Teaching · MATH 283 · Lecture 6</span>
         <span><a href="/teaching/m283/lecture-05/">← Lecture 5</a> · <a href="/teaching/m283/lecture-07/">Lecture 7 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>

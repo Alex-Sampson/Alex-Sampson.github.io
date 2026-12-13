@@ -2,53 +2,76 @@ title: "Calculus III"
 number: "MATH 283"
 role: "Teaching Assistant"
 errata:
-  - text: "Lines and planes, plane through (1,1,1) containing a line: the normal should be ⟨−7, −6, −16⟩, not ⟨−7, −6, 4⟩."
+  - text: 'Planes, plane through \((1,1,1)\) containing a line: the normal is \(\langle -7, -6, -16\rangle\), not \(\langle -7, -6, 4\rangle\).'
     web: fixed
-  - text: "Lines and planes, plane containing a line and parallel to 4x + 3y − z = 9: the line given is not parallel to that plane, so no such plane exists."
+    lecture: 3
+  - text: 'Planes, plane containing a line and parallel to \(4x + 3y - z = 9\): the line is not parallel to that plane, so no such plane exists.'
     web: fixed
-  - text: "Lines and planes, plane perpendicular to 3x − y + 4z = 7: the normal must also be perpendicular to the line; (−27, −25, 14) works."
+    lecture: 3
+  - text: 'Planes, plane perpendicular to \(3x - y + 4z = 7\): the normal must also be perpendicular to the line; \(\langle -27, -25, 14\rangle\) works.'
     web: fixed
-  - text: "Vector functions, first limit example: the limit is taken as t → 1, not t → 2."
+    lecture: 3
+  - text: 'Vector functions, first limit example: the limit is taken as \(t \to 1\), not \(t \to 2\).'
     web: fixed
-  - text: "Arc length, first example: a square root is missing. The length is ln(1 + √2), not 1."
+    lecture: 3
+  - text: 'Arc length, first example: a square root is missing. The length is \(\ln(1 + \sqrt2)\), not \(1\).'
     web: fixed
-  - text: "Midterm 1 practice exam, problem 5: the limit is −1, not −2, so a = −1."
-  - text: "Coordinates and vectors, Example 4: the centre is (−2, 3, 5), not (2, 3, 5). The solution already uses −2."
+    lecture: 3
+  - text: 'Midterm 1 practice exam, problem 5: the limit is \(-1\), not \(-2\), so \(a = -1\).'
+  - text: 'Coordinates, Example 4: the centre is \((-2, 3, 5)\), not \((2, 3, 5)\). The solution already uses \(-2\).'
     web: fixed
-  - text: "Vectors, Example 8: 3a − (−2)b = ⟨4, 15, 23⟩ is correct, but in the review example 3a − 2b = ⟨8, 9, 11⟩, not ⟨4, 9, 11⟩."
+    lecture: 1
+  - text: 'Vectors, review example: \(3\vec a - 2\vec b = \langle 8, 9, 11\rangle\), not \(\langle 4, 9, 11\rangle\).'
     web: fixed
-  - text: "Dot product, angle example: keep the factor √6 from ‖v‖. The equation gives x = 1 ± √6/2. The values x = −1 and x = −7 are wrong."
+    lecture: 2
+  - text: 'Dot product, angle example: keep the factor \(\sqrt6\) from \(\|\vec v\|\). The equation gives \(x = 1 \pm \tfrac{\sqrt6}{2}\); the values \(x = -1\) and \(x = -7\) are wrong.'
     web: fixed
-  - text: "Cross product, first example: a × b = ⟨−1, 30, 12⟩, not ⟨−11, −30, 12⟩."
+    lecture: 2
+  - text: 'Cross product, first example: \(\vec a \times \vec b = \langle -1, 30, 12\rangle\), not \(\langle -11, -30, 12\rangle\).'
     web: fixed
-  - text: "Cross product, plane through P, Q, R: the normal is ⟨−4, −6, −3⟩, not ⟨−4, 6, −3⟩. The area ½√61 is correct."
+    lecture: 2
+  - text: 'Cross product, plane through \(P, Q, R\): the normal is \(\langle -4, -6, -3\rangle\), not \(\langle -4, 6, -3\rangle\). The area \(\tfrac12\sqrt{61}\) is correct.'
     web: fixed
-  - text: "Components of a vector, decomposition example: the components are ⟨3√2/4, 3√6/4, 3√2/2⟩. The handwritten notes swap the first and last components."
+    lecture: 2
+  - text: 'Components, decomposition example: the components are \(\big\langle \tfrac{3\sqrt2}{4}, \tfrac{3\sqrt6}{4}, \tfrac{3\sqrt2}{2}\big\rangle\). The handwritten notes swap the first and last.'
     web: fixed
-  - text: "Lines, two-point example through (0,1,7) and (−3,4,5): y = 1 + 3t, not 1 + 5t, and the symmetric form is x/(−3) = (y−1)/3 = (z−7)/(−2)."
+    lecture: 2
+  - text: 'Lines through \((0,1,7)\) and \((-3,4,5)\): \(y = 1 + 3t\), not \(1 + 5t\), and the symmetric form is \(\frac{x}{-3} = \frac{y-1}{3} = \frac{z-7}{-2}\).'
     web: fixed
-  - text: "Lines, parallel line through (1,−1,1): the symmetric form is x − 1 = (y + 1)/2 = z − 1, with y + 1, not y − 1."
+    lecture: 3
+  - text: 'Lines, parallel line through \((1,-1,1)\): the symmetric form is \(x - 1 = \frac{y + 1}{2} = z - 1\), with \(y + 1\), not \(y - 1\).'
     web: fixed
-  - text: "Functions of several variables, path example: along y = mx the limit is m/(1 + m²), not m/(m + 1). Along y = 2x the value is 2/5, not 2/3."
+    lecture: 3
+  - text: 'Limits, path example: along \(y = mx\) the limit is \(\frac{m}{1 + m^2}\), not \(\frac{m}{m + 1}\). Along \(y = 2x\) the value is \(\tfrac25\), not \(\tfrac23\).'
     web: fixed
-  - text: "Functions of several variables, Example 7: along y = x the value of 3xy/(x² + y²) is 3/2, not 0. The limit does not exist."
+    lecture: 4
+  - text: 'Limits, Example 7: along \(y = x\) the value of \(\frac{3xy}{x^2 + y^2}\) is \(\tfrac32\), not \(0\). The limit does not exist.'
     web: fixed
-  - text: "Gradients, Example 1: ∂f/∂x at (0,1,−1) is −1, not +1, so D_u f = 5/13, not 11/13."
+    lecture: 4
+  - text: 'Gradients, Example 1: \(f_x(0,1,-1) = -1\), not \(+1\), so \(D_{\hat u} f = \tfrac{5}{13}\), not \(\tfrac{11}{13}\).'
     web: fixed
-  - text: "Extrema, Example 3: the Hessian is [[−2, 2], [2, −4]], so f_xy = 2. The determinant is 4 and the point is a local maximum with value 65."
+    lecture: 5
+  - text: 'Extrema, Example 3: the Hessian is \(\left[\begin{smallmatrix} -2 & 2 \\ 2 & -4 \end{smallmatrix}\right]\), so \(f_{xy} = 2\). The determinant is \(4\) and the point is a local maximum with value \(65\).'
     web: fixed
-  - text: "Extrema, plate example: at θ = −π/6 and −5π/6 the temperature is 21/4 = 5.25 °C, the hottest point. The handwritten value 4.25 is wrong."
+    lecture: 5
+  - text: 'Extrema, plate example: at \(\theta = -\tfrac{\pi}{6}\) and \(-\tfrac{5\pi}{6}\) the temperature is \(\tfrac{21}{4} = 5.25\), the hottest point. The handwritten value \(4.25\) is wrong.'
     web: fixed
-  - text: "Lagrange multipliers, Example 1: the point (2, 1, 2) with area 12 is a minimum, not a maximum; the area has no upper bound on this constraint."
+    lecture: 5
+  - text: 'Lagrange multipliers, Example 1: the point \((2, 1, 2)\) with area \(12\) is a minimum, not a maximum; the area has no upper bound on this constraint.'
     web: fixed
-  - text: "Lagrange multipliers, distance example: the sum 9 + 1 + 4 = 14, so μ² = 7/2 and the closest point is (6, −2, 4)/√14 at distance √14 − 2. The handwritten point is wrong."
+    lecture: 6
+  - text: 'Lagrange multipliers, distance example: \(9 + 1 + 4 = 14\), so \(\mu^2 = \tfrac72\) and the closest point is \(\tfrac{1}{\sqrt{14}}(6, -2, 4)\), at distance \(\sqrt{14} - 2\). The handwritten point is wrong.'
     web: fixed
-  - text: "Triple integrals, tetrahedron example: the total is 7/40 (= 1/6 + 1/120), not 70/4."
+    lecture: 6
+  - text: 'Triple integrals, tetrahedron example: the total is \(\tfrac{7}{40}\), not \(\tfrac{70}{4}\).'
     web: fixed
-  - text: "Stokes' theorem, hemisphere example: both sides equal +4π for the downward orientation. The handwritten parametrization gives the upward normal, and the line integral's arithmetic has a sign error."
+    lecture: 7
+  - text: 'Stokes'' theorem, hemisphere example: both sides equal \(+4\pi\) for the downward orientation. The handwritten parametrization gives the upward normal, and the line integral has a sign error.'
     web: fixed
-  - text: "Divergence theorem, cylinder example: the upper bound in cylindrical coordinates is 2 − 3r cos θ (with r), and the total is −2π, not −6π."
+    lecture: 9
+  - text: 'Divergence theorem, cylinder example: the upper bound in cylindrical coordinates is \(2 - 3r\cos\theta\) (with the \(r\)), and the total is \(-2\pi\), not \(-6\pi\).'
     web: fixed
+    lecture: 9
 sections:
   - name: "Lecture notes"
     files:

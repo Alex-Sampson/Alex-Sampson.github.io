@@ -1,0 +1,14 @@
+{% assign c = site.data.notes[include.id] %}
+{% assign here = include.n | plus: 0 %}
+{% assign count = 0 %}{% for e in c.errata %}{% if e.lecture == here %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+{% if count > 0 %}
+      <details class="errata" id="errata">
+        <summary><span class="errata-title">Errata</span><span class="count">{{ count }} {% if count == 1 %}correction{% else %}corrections{% endif %} to the PDF</span><span class="toggle"></span></summary>
+        <p>The original PDF of this lecture has these errors. This page already uses the corrected versions.</p>
+        <ul>
+          {% for e in c.errata %}{% if e.lecture == here %}<li>{{ e.text }}</li>{% endif %}{% endfor %}
+        </ul>
+        <p><a href="{{ '/teaching/' | append: include.id | append: '/#errata' | relative_url }}">Errata for the whole course</a></p>
+      </details>
+      <script>{% include errata-open.js %}</script>
+{% endif %}

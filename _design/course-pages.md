@@ -216,7 +216,10 @@ old-style vector field applets dated.
 - Do not copy errors forward. Fix them, tell Alex exactly what changed, and list
   errors in still-posted PDFs under `errata` in `_data/notes/<course>.yml`.
   Each entry is `text:` plus `web:` (`fixed`, `open` if the page has it too,
-  `only` if just the page does; leave it out when there is no web version).
+  `only` if just the page does; leave it out when there is no web version), and
+  `lecture:` (the number). Each lecture page lists its own above the footer with
+  `{% include lecture-errata.html id="m283" n="2" %}` (outside `{% raw %}`).
+  In the text, a note that the PDF is wrong goes in `<details class="erratum">`.
 - Each lecture's sidebar starts with `{% include lecture-tree.html id="m283" n="2" %}`;
   its names come from `short:` in the same file.
 
