@@ -69,16 +69,6 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \iiint_W (1 + xy)\,dV = \frac{7}{40}. \]</div>
         </div>
 
-        <figure class="demo" id="demo-tet">
-          <div class="demo-head">
-            <span class="demo-title">Slicing the tetrahedron</span>
-            <div class="pills"></div>
-          </div>
-          <div class="demo-controls"><label>x <input id="tt-x" type="range" min="0" max="1" step="0.01" value="0.3"><output id="tt-x-out"></output></label></div>
-          <canvas id="demo-tet-canvas" role="img" aria-label="A rotatable view of the tetrahedron x plus y plus z at most 1, with a triangular slice at x and one vertical line in it"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">slice at x</span><span class="key" style="--k:var(--rise)">innermost line, in z</span><span class="key" style="--k:var(--ink)">slanted face x + y + z = 1</span></span><span id="tt-note"></span></figcaption>
-        </figure>
-
         <div class="example">
           <h4>Example 3</h4>
           <p>Set up, but do not evaluate, the integral of \(f\) over the tetrahedron of Example 2 in the orders \(dx\,dy\,dz\) and \(dy\,dz\,dx\).</p>
@@ -88,6 +78,18 @@ extra_css: /assets/css/course.css
           </div>
           <div class="final">\[ dx\,dy\,dz:\quad \int_0^1\!\!\int_0^{1-z}\!\!\int_0^{1-y-z} f\,dx\,dy\,dz, \qquad dy\,dz\,dx:\quad \int_0^1\!\!\int_0^{1-x}\!\!\int_0^{1-x-z} f\,dy\,dz\,dx. \]</div>
         </div>
+
+        <figure class="demo" id="demo-order">
+          <div class="demo-head">
+            <span class="demo-title">Changing the order of integration</span>
+            <div class="pills"><button type="button" data-solid="tet" aria-pressed="true">tetrahedron</button><button type="button" data-solid="par">curved solid</button><span style="flex-basis:100%"></span><button type="button" data-order="zyx" aria-pressed="true">dz dy dx</button><button type="button" data-order="yzx">dy dz dx</button><button type="button" data-order="zxy">dz dx dy</button><button type="button" data-order="xzy">dx dz dy</button><button type="button" data-order="yxz">dy dx dz</button><button type="button" data-order="xyz">dx dy dz</button></div>
+          </div>
+          <div class="demo-controls"><label>outer variable <input id="or-s" type="range" min="0" max="1" step="0.005" value="0.45"><output id="or-s-out"></output></label><label>middle variable <input id="or-m" type="range" min="0" max="1" step="0.01" value="0.5"><output id="or-m-out"></output></label></div>
+          <canvas id="demo-order-canvas" role="img" aria-label="An animated view of a solid cut into slices for the outer variable, with one line segment for the innermost integral, for each order of integration"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">current slice (middle and inner)</span><span class="key" style="--k:var(--rise)">slices already swept (outer)</span><span class="key" style="--k:var(--ink)">one innermost line</span></span><span id="or-note"></span></figcaption>
+        </figure>
+
+        <p>The curved solid is bounded by \(z = 1 - x^2\), \(z = 0\), \(y = 0\) and \(y + z = 2\). Press play, then change the order: the solid stays the same, but the slices and the limits change. Some orders need only one iterated integral, while others force a split.</p>
 
       </section>
 

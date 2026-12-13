@@ -35,25 +35,92 @@
     g.note(`at (x, y) = (${n2(r * Math.cos(t))}, ${n2(r * Math.sin(t))}), z runs from x² + y² = ${n2(r * r)} to 4 − x² − y² = ${n2(4 - r * r)}`);
   });
 
-  // ---- Figure 2: the tetrahedron x + y + z ≤ 1, sliced at x ----
-  const L = 3;
-  S.stage("demo-tet", { inputs: ["tt-x"], note: "tt-note", extent: 2.6, center: [0.7, 0.9, 1], el: 22, az: 34 }, (g, [x]) => {
-    const p = (a, b, c) => [L * a, L * b, L * c];
-    g.axes({ length: 4, ticks: false, negative: false });
-    ["x", "y", "z"].forEach((_, k) => g.label([0, 1, 2].map(i => (i === k ? L : 0)), "1", { small: true, color: "ink-soft", dx: 7, dy: -3 }));
-    g.poly([p(0, 0, 0), p(1, 0, 0), p(0, 1, 0)], { color: "ink", alpha: 0.12 });
-    g.poly([p(0, 0, 0), p(1, 0, 0), p(0, 0, 1)], { color: "rise", alpha: 0.12 });
-    g.poly([p(0, 0, 0), p(0, 1, 0), p(0, 0, 1)], { color: "rise", alpha: 0.18 });
-    g.surface((a, s) => p(a, s * (1 - a), (1 - a) * (1 - s)), [0, 1], [0, 1], { color: "accent", alpha: 0.22, nu: 12, nv: 12, mesh: [4, 4] });
-    g.curve([p(1, 0, 0), p(0, 1, 0), p(0, 0, 1), p(1, 0, 0)], { color: "ink", width: 1.8 });
-    const face = [p(x, 0, 0), p(x, 1 - x, 0), p(x, 0, 1 - x)];
-    g.poly(face, { color: "accent", alpha: 0.8, lift: 0.02 });
-    g.curve([...face, face[0]], { color: "ink", width: 2.4, lift: 0.08 });
-    const y = (1 - x) * 0.45;
-    g.line(p(x, y, 0), p(x, y, 1 - x - y), { color: "rise", width: 4, lift: 0.3 });
-    g.label(p(x, y, 1 - x - y), "z from 0 to 1 − x − y", { color: "rise", dy: -10 });
-    g.label(p(x, 1 - x, 0), "y up to 1 − x", { dy: 18 });
-    g.note(`slice at x = ${n2(x)}: a triangle with legs ${n2(1 - x)}, area ${n2((1 - x) ** 2 / 2)}`);
+  // ---- Figure 2: one solid, six orders of integration ----
+  const root = v => Math.sqrt(Math.max(0, v));
+  const solids = {
+    tet: {
+      scale: [3, 3, 3], center: [0.8, 0.9, 1.1], extent: 2.5,
+      outer: () => [0, 1],
+      middle: (o, m, a) => [0, 1 - a],
+      inner: (v, p) => [0, Math.max(0, 1 - p.x - p.y - p.z)],   // the unused variable is 0 in p
+      limits: (i, m, o) => [`${o}: 0 → 1`, `${m}: 0 → 1 − ${o}`, `${i}: 0 → 1 − ${o} − ${m}`],
+      split: {},
+      ticks: { x: [1], y: [1], z: [1] }
+    },
+    par: {
+      scale: [1.6, 1.4, 1.8], center: [0, 1.3, 0.8], extent: 2.7,
+      outer: o => ({ x: [-1, 1], y: [0, 2], z: [0, 1] })[o],
+      middle: (o, m, a) => ({
+        xy: [0, 2], xz: [0, 1 - a * a], yx: [-1, 1], yz: [0, Math.min(1, 2 - a)], zx: [-root(1 - a), root(1 - a)], zy: [0, 2 - a]
+      })[o + m],
+      inner: (v, p) => v === "x" ? [-root(1 - p.z), root(1 - p.z)] : v === "y" ? [0, 2 - p.z] : [0, Math.max(0, Math.min(1 - p.x * p.x, 2 - p.y))],
+      limits: (i, m, o) => ({
+        zyx: ["x: −1 → 1", "y: 0 → 2", "z: 0 → min(1 − x², 2 − y)"],
+        yzx: ["x: −1 → 1", "z: 0 → 1 − x²", "y: 0 → 2 − z"],
+        zxy: ["y: 0 → 2", "x: −1 → 1", "z: 0 → min(1 − x², 2 − y)"],
+        xzy: ["y: 0 → 2", "z: 0 → min(1, 2 − y)", "x: −√(1 − z) → √(1 − z)"],
+        yxz: ["z: 0 → 1", "x: −√(1 − z) → √(1 − z)", "y: 0 → 2 − z"],
+        xyz: ["z: 0 → 1", "y: 0 → 2 − z", "x: −√(1 − z) → √(1 − z)"]
+      })[i + m + o],
+      split: {
+        zyx: "the min means two integrals, split along y = 1 + x²",
+        zxy: "the min means two integrals once y > 1",
+        xzy: "the middle limit changes at y = 1, so this order needs two integrals"
+      },
+      ticks: { x: [1], y: [1, 2], z: [1] }
+    }
+  };
+  let solid = solids.tet, order = "zyx";          // inner, middle, outer
+  S.stage("demo-order", {
+    inputs: ["or-s", "or-m"], note: "or-note", el: 22, az: 34, extent: () => solid.extent, center: () => solid.center,
+    play: { sweep: "or-s", seconds: 7, hold: 1.6 },
+    pill: b => { if (b.dataset.solid) solid = solids[b.dataset.solid]; if (b.dataset.order) order = b.dataset.order; }
+  }, (g, [s, mid]) => {
+    const [i, m, o] = order, K = solid.scale;
+    const P = p => [K[0] * p.x, K[1] * p.y, K[2] * p.z];
+    const point = (a, b, c) => P({ x: 0, y: 0, z: 0, [o]: a, [m]: b, [i]: c });
+    const inner = (a, b) => solid.inner(i, { x: 0, y: 0, z: 0, [o]: a, [m]: b });
+    g.axes({ length: solid === solids.tet ? 4.2 : 3.6, zLength: solid === solids.tet ? 4.2 : 2.9, ticks: false, negative: false });
+    Object.entries(solid.ticks).forEach(([axis, list]) => list.forEach(v => g.label(P({ x: 0, y: 0, z: 0, [axis]: v }), String(v), { small: true, color: "ink-soft", dx: 6, dy: -4 })));
+    // the solid, faintly
+    if (solid === solids.tet) {
+      const c = (x, y, z) => P({ x, y, z });
+      const faces = [[c(0, 0, 0), c(1, 0, 0), c(0, 1, 0)], [c(0, 0, 0), c(1, 0, 0), c(0, 0, 1)], [c(0, 0, 0), c(0, 1, 0), c(0, 0, 1)], [c(1, 0, 0), c(0, 1, 0), c(0, 0, 1)]];
+      faces.forEach(f => g.poly(f, { color: "ink", alpha: 0.05 }));
+      [[c(0, 0, 0), c(1, 0, 0)], [c(0, 0, 0), c(0, 1, 0)], [c(0, 0, 0), c(0, 0, 1)], [c(1, 0, 0), c(0, 1, 0)], [c(1, 0, 0), c(0, 0, 1)], [c(0, 1, 0), c(0, 0, 1)]]
+        .forEach(e => g.line(...e, { color: "ink-soft", width: 1.2 }));
+    } else {
+      const top = x => 1 - x * x, ghost = { color: "ink", alpha: 0.07, nu: 20, nv: 6, mesh: [0, 0] };
+      g.surface((x, t) => P({ x, y: t * (2 - top(x)), z: top(x) }), [-1, 1], [0, 1], ghost);
+      g.surface((x, t) => P({ x, y: 2 - t * top(x), z: t * top(x) }), [-1, 1], [0, 1], ghost);
+      const xs = range(40, -1, 1);
+      for (const curve of [x => ({ x, y: 0, z: top(x) }), x => ({ x, y: 2 - top(x), z: top(x) }), x => ({ x, y: 0, z: 0 }), x => ({ x, y: 2, z: 0 })])
+        g.curve(xs.map(x => P(curve(x))), { color: "ink-soft", width: 1.2 });
+      g.line(P({ x: -1, y: 0, z: 0 }), P({ x: -1, y: 2, z: 0 }), { color: "ink-soft", width: 1.2 });
+      g.line(P({ x: 1, y: 0, z: 0 }), P({ x: 1, y: 2, z: 0 }), { color: "ink-soft", width: 1.2 });
+    }
+    // the slice where the outer variable equals a
+    const [o0, o1] = solid.outer(o);
+    const slice = a => {
+      const [b0, b1] = solid.middle(o, m, a), bs = range(30, b0, b1);
+      return [...bs.map(b => point(a, b, inner(a, b)[0])), ...bs.reverse().map(b => point(a, b, inner(a, b)[1]))];
+    };
+    const now = o0 + s * (o1 - o0);
+    for (let k = 1; k <= 14; k++) {
+      const a = o0 + (o1 - o0) * k / 15;
+      if (a >= now - (o1 - o0) / 40) break;
+      const pts = slice(a);
+      g.poly(pts, { color: "rise", alpha: 0.2 });
+      g.curve([...pts, pts[0]], { color: "rise", width: 1, alpha: 0.7 });
+    }
+    const pts = slice(now);
+    g.poly(pts, { color: "accent", alpha: 0.6, lift: 0.02 });
+    g.curve([...pts, pts[0]], { color: "accent", width: 2.4, lift: 0.08 });
+    const [b0, b1] = solid.middle(o, m, now), b = b0 + mid * (b1 - b0), [c0, c1] = inner(now, b);
+    g.line(point(now, b, c0), point(now, b, c1), { color: "ink", width: 4.5, lift: 0.3 });
+    g.dot(point(now, b, c0), { color: "ink", r: 4 }); g.dot(point(now, b, c1), { color: "ink", r: 4 });
+    const [outer, middle, innermost] = solid.limits(i, m, o);
+    g.note(`d${i} d${m} d${o} · outer ${outer} · middle ${middle} · inner ${innermost}` + (solid.split[order] ? ` · ${solid.split[order]}` : ""));
   });
 
   // ---- Figure 3: cylindrical coordinates, as three surfaces meeting at a point ----
@@ -94,7 +161,7 @@
 
   // ---- Figure 5: the region of the spherical example, filled by sweeping θ ----
   const S2 = Math.SQRT2, K = 1.8;
-  S.stage("demo-sphreg", { inputs: ["sr-t"], note: "sr-note", extent: 2.6, center: [0.6, 0.6, 1.2], el: 22, az: 36 }, (g, [t]) => {
+  S.stage("demo-sphreg", { play: { sweep: "sr-t", seconds: 6, hold: 1.6 }, inputs: ["sr-t"], note: "sr-note", extent: 2.6, center: [0.6, 0.6, 1.2], el: 22, az: 36 }, (g, [t]) => {
     const p = (rho, a, f) => sphp(K * rho, a, f);
     g.floor(0, 3, { alpha: 0.18 });
     g.axes({ length: 3.3, ticks: false, negative: false });

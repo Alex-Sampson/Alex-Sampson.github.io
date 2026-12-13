@@ -101,6 +101,16 @@ extra_css: /assets/css/course.css
         \[ \iint_S \vec F\cdot d\vec S = \iint_S \vec F\cdot\vec n\,dS = \iint_D \vec F(\vec r(u,v))\cdot(\vec r_u\times\vec r_v)\,du\,dv. \]
         Reversing the orientation changes the sign of the flux. For a graph \(z = g(x,y)\) with upward orientation, \(\vec r_x\times\vec r_y = \langle -g_x, -g_y, 1\rangle\).</p>
 
+        <figure class="demo" id="demo-flux">
+          <div class="demo-head">
+            <span class="demo-title">Flux: how much crosses per second</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>angle of n <input id="fx-a" type="range" min="0" max="180" step="1" value="35"><output id="fx-a-out"></output></label><label>|F| <input id="fx-v" type="range" min="0.4" max="1.8" step="0.1" value="1.2"><output id="fx-v-out"></output></label></div>
+          <canvas id="demo-flux-canvas" role="img" aria-label="An animated view of particles flowing through a tilted square, with the slanted prism of fluid that crossed it in one second"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the patch and its normal n</span><span class="key" style="--k:var(--rise)">fluid that crossed in one second</span><span class="key" style="--k:var(--ink-soft)">fluid not yet across</span></span><span id="fx-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 4</h4>
           <p>Let \(\vec F = \langle -x, -y, z^3\rangle\), and let \(S\) be the cone \(z = \sqrt{x^2+y^2}\) with \(1 \le z \le 3\), oriented downward. Compute \(\iint_S \vec F\cdot d\vec S\).</p>
@@ -161,6 +171,16 @@ extra_css: /assets/css/course.css
         <p><dfn>Stokes' theorem</dfn> says that for an oriented piecewise smooth surface \(S\) with boundary curve \(\partial S\), oriented positively, and a vector field \(\vec F\) that is smooth on an open set containing \(S\),
         \[ \oint_{\partial S}\vec F\cdot d\vec r = \iint_S (\nabla\times\vec F)\cdot d\vec S, \qquad \nabla\times\vec F = \begin{vmatrix}\hat\imath & \hat\jmath & \hat k\\ \partial_x & \partial_y & \partial_z \\ F_1 & F_2 & F_3\end{vmatrix}. \]
         The theorem lets us compute a hard surface integral by a line integral, or the reverse. In particular, two surfaces with the same boundary give the same value.</p>
+
+        <figure class="demo" id="demo-curl">
+          <div class="demo-head">
+            <span class="demo-title">Curl: a paddle wheel in the flow</span>
+            <div class="pills"><button type="button" data-field="shear" aria-pressed="true">shear</button><button type="button" data-field="spin">rotation</button><button type="button" data-field="vortex">free vortex</button><button type="button" data-field="radial">radial</button><button type="button" data-field="six">Example 6</button></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="cu-x" type="range" min="-1.6" max="1.6" step="0.1" value="0.4"><output id="cu-x-out"></output></label><label>y <input id="cu-y" type="range" min="-1.6" max="1.6" step="0.1" value="0.8"><output id="cu-y-out"></output></label><label>tilt of n <input id="cu-t" type="range" min="0" max="180" step="1" value="0"><output id="cu-t-out"></output></label><label>turn of n <input id="cu-a" type="range" min="0" max="360" step="1" value="0"><output id="cu-a-out"></output></label></div>
+          <canvas id="demo-curl-canvas" role="img" aria-label="An animated vector field with a paddle wheel held at a point; the wheel turns at a rate given by the component of the curl along its axis"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">F</span><span class="key" style="--k:var(--ink)">wheel and its axis n</span><span class="key" style="--k:var(--rise)">curl F</span><span class="key" style="--k:var(--accent)">marked paddle</span></span><span id="cu-note"></span></figcaption>
+        </figure>
 
         <div class="example">
           <h4>Example 6</h4>

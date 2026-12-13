@@ -6,7 +6,7 @@
   const TAU = 2 * Math.PI, O = [0, 0, 0];
 
   // ---- Figure 1: the lower hemisphere, its downward normal, and the clockwise boundary ----
-  S.stage("demo-hemi", { inputs: ["hm-th"], note: "hm-note", extent: 3.1, center: [0, 0, -0.5], el: 27 }, (g, [th]) => {
+  S.stage("demo-hemi", { play: { sweep: "hm-th", seconds: 10, hold: 0 }, inputs: ["hm-th"], note: "hm-note", extent: 3.1, center: [0, 0, -0.5], el: 27 }, (g, [th]) => {
     g.axes({ length: 3.3, zLength: 2.2, zMin: -3.2, ticks: false });
     const p = (a, f) => [2 * Math.sin(f) * Math.cos(a), 2 * Math.sin(f) * Math.sin(a), 2 * Math.cos(f)];
     g.surface(p, [0, TAU], [Math.PI / 2, Math.PI - 0.001], { color: "rise", alpha: 0.5, nu: 48, nv: 14, mesh: [12, 4] });
@@ -66,5 +66,40 @@
     g.line(p(t, 0), p(t, height(t)), { color: "ink", width: 4, lift: 0.3 });
     g.dot(p(t, height(t)), { color: height(t) >= 0 ? "accent" : "rise", r: 6 });
     g.note(`on the wall at angle ${n2(t)}: x = ${n2(Math.cos(t))} and the plane is at z = 2 − 3x = ${n2(height(t))}` + (height(t) < 0 ? ", below the xy-plane" : ""));
+  });
+
+  // ---- Divergence: carry a small ball along with the flow and watch its volume ----
+  const fields = {
+    source: { F: p => p, div: () => 3, name: "F = ⟨x, y, z⟩" },
+    sink: { F: p => V.scale(-1, p), div: () => -3, name: "F = ⟨−x, −y, −z⟩" },
+    spin: { F: ([x, y]) => [-y, x, 0], div: () => 0, name: "F = ⟨−y, x, 0⟩" },
+    shear: { F: ([, y]) => [y, 0, 0], div: () => 0, name: "F = ⟨y, 0, 0⟩" },
+    two: { F: ([x, y, z]) => [z, y, x], div: () => 1, name: "F = ⟨z, y, x⟩" },
+    vary: { F: ([x]) => [x * x / 2, 0, 0], div: ([x]) => x, name: "F = ⟨x²/2, 0, 0⟩" }
+  };
+  let field = fields.source;
+  S.stage("demo-div", { inputs: ["dv-x", "dv-r"], note: "dv-note", extent: 2.6, el: 24, az: 56, play: {},
+    pill: b => { if (b.dataset.field) field = fields[b.dataset.field]; } }, (g, [cx, r]) => {
+    const { F, div } = field, centre = [cx, 0, 0];
+    g.floor(-1.8, 2.2, { alpha: 0.16 });
+    g.axes({ length: 2.6, ticks: false });
+    const ball = (a, f) => [cx + r * Math.sin(f) * Math.cos(a), r * Math.sin(f) * Math.sin(a), r * Math.cos(f)];
+    const time = (g.clock * 0.22 % 1) * 0.7;          // the ball is carried for 0.7 time units, then released again
+    const d = div(centre);
+    g.surface((a, f) => S.flow(F, ball(a, f), time, 6), [0, TAU], [0.001, Math.PI - 0.001],
+      { color: Math.abs(d) < 0.02 ? "flat" : d > 0 ? "accent" : "rise", alpha: 0.42, nu: 30, nv: 16, mesh: [10, 5], meshAlpha: 0.4 });
+    for (const f of [Math.PI / 2]) g.curve(range(60, 0, TAU).map(a => ball(a, f)), { color: "ink", width: 1.4, dash: [3, 3], lift: 0.3 });
+    g.curve(range(60, 0, TAU).map(f => ball(0.0001, f)), { color: "ink", width: 1.4, dash: [3, 3], lift: 0.3 });
+    // F · n on the starting sphere: out where positive, in where negative
+    for (const [a, f] of [[0, 1.57], [1.57, 1.57], [3.14, 1.57], [4.71, 1.57], [0.8, 0.75], [3.9, 0.75], [2.35, 2.4], [5.5, 2.4], [0, 0.001]]) {
+      const p = ball(a, f), n = V.unit(V.sub(p, centre)), through = V.dot(F(p), n);
+      if (Math.abs(through) < 0.02) continue;
+      const len = Math.min(0.85, 0.38 * Math.abs(through));
+      const [from, to] = through > 0 ? [p, V.add(p, V.scale(len, n))] : [V.add(p, V.scale(len, n)), p];
+      g.arrow(from, to, { color: through > 0 ? "accent" : "rise", width: 2.6, lift: 0.32 });
+    }
+    const vol = 4 / 3 * Math.PI * r ** 3;
+    g.note(`${field.name} · div F at the centre = ${n2(d)} · flux out of the ball = div F × volume = ${n2(d * vol)} · ` +
+      (Math.abs(d) < 0.02 ? "the shape may change but the volume does not" : d > 0 ? "the ball swells" : "the ball shrinks"));
   });
 })();

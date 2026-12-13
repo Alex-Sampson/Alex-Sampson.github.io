@@ -66,6 +66,16 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
         \[ \iint_{\partial W}\vec F\cdot d\vec S = \iiint_W \operatorname{div}\vec F\,dV, \qquad \operatorname{div}\vec F = \nabla\cdot\vec F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}. \]
         It is useful when the divergence is simple and the boundary is awkward. Remember that the normal must point <em>outward</em>, and that the solid is the region inside the boundary, not the surface itself.</p>
 
+        <figure class="demo" id="demo-div">
+          <div class="demo-head">
+            <span class="demo-title">Divergence: does a small ball grow or shrink?</span>
+            <div class="pills"><button type="button" data-field="source" aria-pressed="true">source</button><button type="button" data-field="sink">sink</button><button type="button" data-field="spin">rotation</button><button type="button" data-field="shear">shear</button><button type="button" data-field="two">⟨z, y, x⟩</button><button type="button" data-field="vary">⟨x²/2, 0, 0⟩</button></div>
+          </div>
+          <div class="demo-controls"><label>centre x <input id="dv-x" type="range" min="-1.4" max="1.4" step="0.1" value="0.5"><output id="dv-x-out"></output></label><label>radius <input id="dv-r" type="range" min="0.3" max="1" step="0.05" value="0.7"><output id="dv-r-out"></output></label></div>
+          <canvas id="demo-div-canvas" role="img" aria-label="An animated ball carried by a vector field, growing, shrinking or changing shape, with arrows showing flow out of and into the sphere"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">flow out, growing</span><span class="key" style="--k:var(--rise)">flow in, shrinking</span><span class="key" style="--k:var(--flat)">volume unchanged</span><span class="key" style="--k:var(--ink)">starting ball</span></span><span id="dv-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 2</h4>
           <p>Find the flux of \(\vec F = \langle z, y, x\rangle\) through the unit sphere.</p>

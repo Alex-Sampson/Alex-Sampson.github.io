@@ -178,6 +178,13 @@ use `surface` (shaded, parametrized), `curve`, `arrow`, `dot`, `label`, `poly`,
 slider ids, and a pill button may carry `data-set="v1,v2,…"` (slider values in
 that order) or `data-view="azimuth,elevation"`.
 
+Animation: `options.play = { sweep: sliderId, seconds, hold }` adds a Play/Pause
+button that runs the slider and advances `g.clock` (for moving particles).
+Nothing starts on its own, dragging the slider pauses, and the figure idles when
+off screen. Animate only where motion is the idea: a solid being swept out, a
+point travelling a path, fluid crossing a surface (flux), a ball carried by a
+field (divergence), a paddle wheel turning (curl).
+
 What makes a 3D figure good here: a shaded surface rather than a wireframe; one
 thing the slider changes, visible as geometry (a slice, a swept solid, a moving
 vector); the same colour for the same object in the picture, the legend and the

@@ -56,7 +56,7 @@
 
   // ---- Figure 3: r(t) = <t², 3t, t³ − t>, its shadows, and the tangent line ----
   const r = t => [t * t, 3 * t, t ** 3 - t], rp = t => [2 * t, 3, 3 * t * t - 1];
-  S.stage("demo-curve", { inputs: ["cv-t"], note: "cv-note", extent: 10.5, center: [2, 0, 2.5], el: 18, az: 28 }, (g, [t]) => {
+  S.stage("demo-curve", { play: { sweep: "cv-t", seconds: 9 }, inputs: ["cv-t"], note: "cv-note", extent: 10.5, center: [2, 0, 2.5], el: 18, az: 28 }, (g, [t]) => {
     g.floor(-7, 8, { alpha: 0.22 });
     g.axes({ length: 8, zLength: 12, zMin: -7 });
     const pts = S.range(120, -2, 2.5).map(r);

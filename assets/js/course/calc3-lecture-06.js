@@ -46,7 +46,7 @@
   const at = (x, y, z) => [X * x, y, Z * z];
   const inner = x => x * x * (hi(x) ** 2 - lo(x) ** 2) / 2;
   const swept = x => 8 * x ** 3 / 3 - 4 * x ** 5 / 5 - 4 * x ** 7 / 7;
-  S.stage("demo-slice", { inputs: ["sl-x"], note: "sl-note", extent: 2.8, center: [1.3, 2, 1.2], el: 27, az: 40 }, (g, [x0]) => {
+  S.stage("demo-slice", { play: { sweep: "sl-x", seconds: 7, hold: 1.6 }, inputs: ["sl-x"], note: "sl-note", extent: 2.8, center: [1.3, 2, 1.2], el: 27, az: 40 }, (g, [x0]) => {
     g.axes({ length: 4.6, zLength: 4.6, negative: false, ticks: false });
     [1, 2, 3, 4].forEach(v => g.label([0, v, 0], String(v), { small: true, color: "ink-faint", dx: -3, dy: 14 }));
     g.label(at(1, 0, 0), "1", { small: true, color: "ink-faint", dx: -4, dy: 14 });

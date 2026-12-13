@@ -54,6 +54,8 @@ window.Space = (() => {
     hint.textContent = "Drag to rotate · double-click to reset";
     canvas.after(hint);
 
+    let clock = 0;                       // seconds of animation played so far
+
     const render = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -89,7 +91,7 @@ window.Space = (() => {
       };
 
       const g = {
-        E, az, el, P, rgba,
+        E, az, el, P, rgba, clock,
         overlay(fn) { overlays.push(fn); },   // flat drawing on top, in canvas pixels
         note(text) { const n = $(opts.note); if (n) n.textContent = text; },
 
@@ -137,6 +139,11 @@ window.Space = (() => {
             c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fillStyle = rgba(o.color || "accent"); c.fill();
             c.lineWidth = 2; c.strokeStyle = rgba("card"); c.stroke();
           });
+        },
+
+        particle(p, o = {}) {
+          const q = P(p), r = o.r || 2.6, fill = rgba(o.color || "ink", o.alpha ?? 1);
+          push(q[2] + 0.04 * E, () => { c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fillStyle = fill; c.fill(); });
         },
 
         label(p, text, o = {}) {
@@ -248,12 +255,55 @@ window.Space = (() => {
     }));
     const buttons = [...document.querySelectorAll(`#${fid} .pills button`)];
     buttons.forEach(b => b.addEventListener("click", () => {
-      buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+      const kind = Object.keys(b.dataset)[0];
+      buttons.filter(x => Object.keys(x.dataset)[0] === kind).forEach(x => x.setAttribute("aria-pressed", x === b));
       if (b.dataset.set) b.dataset.set.split(",").forEach((v, i) => ($(inputs[i]).value = v));
       if (b.dataset.view) [az, el] = b.dataset.view.split(",").map(Number);
       if (opts.pill) opts.pill(b);
       invalidate();
     }));
+
+    // Play / pause: options.play = { sweep: sliderId, seconds: time for one pass, hold: pause at the end }.
+    // The figure also gets g.clock, which only advances while playing. Nothing starts on its own.
+    if (opts.play) {
+      const { sweep, seconds = 8, hold = 1 } = opts.play;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "play";
+      const controls = document.querySelector(`#${fid} .demo-controls`);
+      if (controls) controls.prepend(button); else canvas.before(button);
+      const slider = sweep && $(sweep);
+      let playing = false, seen = true, previous = 0, pos = 0, waited = 0;
+      const show = () => { button.textContent = playing ? "❚❚ Pause" : "▶ Play"; button.setAttribute("aria-pressed", playing); };
+      const frame = now => {
+        if (!playing) return;
+        const dt = Math.min(0.05, (now - previous) / 1000);
+        previous = now;
+        if (seen) {
+          clock += dt;
+          if (slider) {
+            const lo = +slider.min, hi = +slider.max;
+            if (pos >= hi) { waited += dt; if (waited >= hold) { pos = lo; waited = 0; } }
+            else pos = Math.min(hi, pos + dt * (hi - lo) / seconds);
+            slider.value = pos;
+          }
+          invalidate();
+        }
+        requestAnimationFrame(frame);
+      };
+      const stop = () => { playing = false; show(); };
+      button.addEventListener("click", () => {
+        playing = !playing;
+        show();
+        if (!playing) return;
+        if (slider) { pos = +slider.value; if (pos >= +slider.max - 1e-6) pos = +slider.min; waited = 0; }
+        previous = performance.now();
+        requestAnimationFrame(frame);
+      });
+      if (slider) slider.addEventListener("input", stop);
+      new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; }).observe(canvas);
+      show();
+    }
 
     // Rotate by dragging or with the arrow keys
     let last = null;
@@ -277,5 +327,15 @@ window.Space = (() => {
 
   const range = (n, a, b) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 
-  return { stage, V, fmt, vec, mix, heat, range };
+  // Follow the field F for time s from the point p (midpoint rule); used to move particles
+  const flow = (F, p, s, n = 8) => {
+    let q = p;
+    for (let i = 0; i < n; i++) {
+      const h = s / n, m = V.add(q, V.scale(h / 2, F(q)));
+      q = V.add(q, V.scale(h, F(m)));
+    }
+    return q;
+  };
+
+  return { stage, V, fmt, vec, mix, heat, range, flow };
 })();
