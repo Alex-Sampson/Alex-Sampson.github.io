@@ -2,58 +2,90 @@ title: "Calculus III"
 number: "MATH 283"
 role: "Teaching Assistant"
 errata:
-  - "Lines and planes, plane through (1,1,1) containing a line: the normal should be ⟨−7, −6, −16⟩, not ⟨−7, −6, 4⟩."
-  - "Lines and planes, plane containing a line and parallel to 4x + 3y − z = 9: the line given is not parallel to that plane, so no such plane exists."
-  - "Lines and planes, plane perpendicular to 3x − y + 4z = 7: the normal must also be perpendicular to the line; (−27, −25, 14) works."
-  - "Vector functions, first limit example: the limit is taken as t → 1, not t → 2."
-  - "Arc length, first example: a square root is missing. The length is ln(1 + √2), not 1."
-  - "Midterm 1 practice exam, problem 5: the limit is −1, not −2, so a = −1."
-  - "Coordinates and vectors, Example 4: the centre is (−2, 3, 5), not (2, 3, 5). The solution already uses −2."
-  - "Vectors, Example 8: 3a − (−2)b = ⟨4, 15, 23⟩ is correct, but in the review example 3a − 2b = ⟨8, 9, 11⟩, not ⟨4, 9, 11⟩."
-  - "Dot product, angle example: keep the factor √6 from ‖v‖. The equation gives x = 1 ± √6/2. The values x = −1 and x = −7 are wrong."
-  - "Cross product, first example: a × b = ⟨−1, 30, 12⟩, not ⟨−11, −30, 12⟩."
-  - "Cross product, plane through P, Q, R: the normal is ⟨−4, −6, −3⟩, not ⟨−4, 6, −3⟩. The area ½√61 is correct."
-  - "Components of a vector, decomposition example: the components are ⟨3√2/4, 3√6/4, 3√2/2⟩. The handwritten notes swap the first and last components."
-  - "Lines, two-point example through (0,1,7) and (−3,4,5): y = 1 + 3t, not 1 + 5t, and the symmetric form is x/(−3) = (y−1)/3 = (z−7)/(−2)."
-  - "Lines, parallel line through (1,−1,1): the symmetric form is x − 1 = (y + 1)/2 = z − 1, with y + 1, not y − 1."
-  - "Functions of several variables, path example: along y = mx the limit is m/(1 + m²), not m/(m + 1). Along y = 2x the value is 2/5, not 2/3."
-  - "Functions of several variables, Example 7: along y = x the value of 3xy/(x² + y²) is 3/2, not 0. The limit does not exist."
-  - "Gradients, Example 1: ∂f/∂x at (0,1,−1) is −1, not +1, so D_u f = 5/13, not 11/13."
-  - "Extrema, Example 3: the Hessian is [[−2, 2], [2, −4]], so f_xy = 2. The determinant is 4 and the point is a local maximum with value 65."
-  - "Extrema, plate example: at θ = −π/6 and −5π/6 the temperature is 21/4 = 5.25 °C, the hottest point. The handwritten value 4.25 is wrong."
-  - "Lagrange multipliers, Example 1: the point (2, 1, 2) with area 12 is a minimum, not a maximum; the area has no upper bound on this constraint."
-  - "Lagrange multipliers, distance example: the sum 9 + 1 + 4 = 14, so μ² = 7/2 and the closest point is (6, −2, 4)/√14 at distance √14 − 2. The handwritten point is wrong."
-  - "Triple integrals, tetrahedron example: the total is 7/40 (= 1/6 + 1/120), not 70/4."
-  - "Stokes' theorem, hemisphere example: both sides equal +4π for the downward orientation. The handwritten parametrization gives the upward normal, and the line integral's arithmetic has a sign error."
-  - "Divergence theorem, cylinder example: the upper bound in cylindrical coordinates is 2 − 3r cos θ (with r), and the total is −2π, not −6π."
+  - text: "Lines and planes, plane through (1,1,1) containing a line: the normal should be ⟨−7, −6, −16⟩, not ⟨−7, −6, 4⟩."
+    web: fixed
+  - text: "Lines and planes, plane containing a line and parallel to 4x + 3y − z = 9: the line given is not parallel to that plane, so no such plane exists."
+    web: fixed
+  - text: "Lines and planes, plane perpendicular to 3x − y + 4z = 7: the normal must also be perpendicular to the line; (−27, −25, 14) works."
+    web: fixed
+  - text: "Vector functions, first limit example: the limit is taken as t → 1, not t → 2."
+    web: fixed
+  - text: "Arc length, first example: a square root is missing. The length is ln(1 + √2), not 1."
+    web: fixed
+  - text: "Midterm 1 practice exam, problem 5: the limit is −1, not −2, so a = −1."
+  - text: "Coordinates and vectors, Example 4: the centre is (−2, 3, 5), not (2, 3, 5). The solution already uses −2."
+    web: fixed
+  - text: "Vectors, Example 8: 3a − (−2)b = ⟨4, 15, 23⟩ is correct, but in the review example 3a − 2b = ⟨8, 9, 11⟩, not ⟨4, 9, 11⟩."
+    web: fixed
+  - text: "Dot product, angle example: keep the factor √6 from ‖v‖. The equation gives x = 1 ± √6/2. The values x = −1 and x = −7 are wrong."
+    web: fixed
+  - text: "Cross product, first example: a × b = ⟨−1, 30, 12⟩, not ⟨−11, −30, 12⟩."
+    web: fixed
+  - text: "Cross product, plane through P, Q, R: the normal is ⟨−4, −6, −3⟩, not ⟨−4, 6, −3⟩. The area ½√61 is correct."
+    web: fixed
+  - text: "Components of a vector, decomposition example: the components are ⟨3√2/4, 3√6/4, 3√2/2⟩. The handwritten notes swap the first and last components."
+    web: fixed
+  - text: "Lines, two-point example through (0,1,7) and (−3,4,5): y = 1 + 3t, not 1 + 5t, and the symmetric form is x/(−3) = (y−1)/3 = (z−7)/(−2)."
+    web: fixed
+  - text: "Lines, parallel line through (1,−1,1): the symmetric form is x − 1 = (y + 1)/2 = z − 1, with y + 1, not y − 1."
+    web: fixed
+  - text: "Functions of several variables, path example: along y = mx the limit is m/(1 + m²), not m/(m + 1). Along y = 2x the value is 2/5, not 2/3."
+    web: fixed
+  - text: "Functions of several variables, Example 7: along y = x the value of 3xy/(x² + y²) is 3/2, not 0. The limit does not exist."
+    web: fixed
+  - text: "Gradients, Example 1: ∂f/∂x at (0,1,−1) is −1, not +1, so D_u f = 5/13, not 11/13."
+    web: fixed
+  - text: "Extrema, Example 3: the Hessian is [[−2, 2], [2, −4]], so f_xy = 2. The determinant is 4 and the point is a local maximum with value 65."
+    web: fixed
+  - text: "Extrema, plate example: at θ = −π/6 and −5π/6 the temperature is 21/4 = 5.25 °C, the hottest point. The handwritten value 4.25 is wrong."
+    web: fixed
+  - text: "Lagrange multipliers, Example 1: the point (2, 1, 2) with area 12 is a minimum, not a maximum; the area has no upper bound on this constraint."
+    web: fixed
+  - text: "Lagrange multipliers, distance example: the sum 9 + 1 + 4 = 14, so μ² = 7/2 and the closest point is (6, −2, 4)/√14 at distance √14 − 2. The handwritten point is wrong."
+    web: fixed
+  - text: "Triple integrals, tetrahedron example: the total is 7/40 (= 1/6 + 1/120), not 70/4."
+    web: fixed
+  - text: "Stokes' theorem, hemisphere example: both sides equal +4π for the downward orientation. The handwritten parametrization gives the upward normal, and the line integral's arithmetic has a sign error."
+    web: fixed
+  - text: "Divergence theorem, cylinder example: the upper bound in cylindrical coordinates is 2 − 3r cos θ (with r), and the total is −2π, not −6π."
+    web: fixed
 sections:
   - name: "Lecture notes"
     files:
       - label: "3D coordinates and vectors"
+        short: "Coordinates and vectors"
         file: "m283-01-coordinates-and-vectors.pdf"
         web: "/teaching/m283/lecture-01/"
       - label: "Dot product, cross product, lines"
+        short: "Dot and cross products"
         file: "m283-02-dot-cross-products-lines.pdf"
         web: "/teaching/m283/lecture-02/"
       - label: "Lines, planes, vector functions, arc length"
+        short: "Lines, planes, curves"
         file: "m283-03-lines-planes-vector-functions-arc-length.pdf"
         web: "/teaching/m283/lecture-03/"
       - label: "Functions of several variables, limits, continuity"
+        short: "Several variables"
         file: "m283-04-several-variables-limits-continuity.pdf"
         web: "/teaching/m283/lecture-04/"
       - label: "Gradient, directional derivatives, maxima and minima"
+        short: "Gradients and extrema"
         file: "m283-05-gradient-directional-derivatives-extrema.pdf"
         web: "/teaching/m283/lecture-05/"
       - label: "Lagrange multipliers and double integrals"
+        short: "Lagrange, double integrals"
         file: "m283-06-lagrange-multipliers-double-integrals.pdf"
         web: "/teaching/m283/lecture-06/"
       - label: "Triple integrals: Cartesian, cylindrical, spherical"
+        short: "Triple integrals"
         file: "m283-07-triple-integrals.pdf"
         web: "/teaching/m283/lecture-07/"
       - label: "Parametric surfaces, surface integrals, Stokes' theorem"
+        short: "Surface integrals"
         file: "m283-08-surface-integrals-stokes.pdf"
         web: "/teaching/m283/lecture-08/"
       - label: "Stokes' and divergence theorems"
+        short: "Stokes and divergence"
         file: "m283-09-stokes-divergence-theorems.pdf"
         web: "/teaching/m283/lecture-09/"
   - name: "Review and supplements"

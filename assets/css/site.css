@@ -996,3 +996,14 @@ figure.math-fig figcaption {
   a { color: black; background: none; }
   .cv-entry, .section-label, .article > section { page-break-inside: avoid; }
 }
+
+/* ===== Errata (course pages) ===== */
+.errata { margin-top: var(--s-7); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--s-3) 0; scroll-margin-top: 5.5rem; }
+.errata > summary { display: flex; align-items: baseline; gap: var(--s-3); cursor: pointer; list-style: none; }
+.errata > summary::-webkit-details-marker { display: none; }
+.errata > summary::after { content: "Show"; margin-left: auto; font: 500 0.8rem var(--sans); color: var(--accent-ink); border-bottom: 2px solid var(--accent); }
+.errata[open] > summary::after { content: "Hide"; }
+.errata > summary .section-label { margin: 0; }
+.errata .count { font: 0.72rem var(--mono); color: var(--ink-faint); }
+.errata li { margin-bottom: var(--s-3); }
+.errata .where { display: inline-block; margin-right: 0.4rem; font: 0.68rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }

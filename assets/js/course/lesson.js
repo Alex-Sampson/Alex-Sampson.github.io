@@ -13,6 +13,9 @@ window.Lesson = (() => {
   const css = name => getComputedStyle(root).getPropertyValue(name).trim();
   const C = {};
   for (const k of ["rise", "fall", "flat", "card", "grid", "ink", "ink-soft", "ink-faint", "accent"]) C[k] = css("--" + k);
+  // The page's own section list hangs under the current lecture in the course tree
+  const current = document.querySelector(".lecture-tree li.here"), toc = document.querySelector(".lesson-toc");
+  if (current && toc) { const old = toc.closest("section"); current.append(toc); old.remove(); }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Figure captions that change as the reader plays: re-render the math only when the text changes

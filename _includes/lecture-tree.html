@@ -1,0 +1,13 @@
+{% assign c = site.data.notes[include.id] %}
+{% assign here = include.n | plus: 0 %}
+<section class="lecture-tree">
+  <h4>{{ c.number }} lectures</h4>
+  <ol>
+    {% for f in c.sections[0].files %}
+    <li class="{% if forloop.index == here %}here{% elsif forloop.index < here %}past{% endif %}">
+      {% if f.web %}<a class="plain" href="{{ f.web | relative_url }}"{% if forloop.index == here %} aria-current="page"{% endif %}>{{ f.short }}</a>
+      {% else %}<a class="plain" href="{{ '/assets/teaching-materials/' | append: include.id | append: '/' | append: f.file | relative_url }}">{{ f.short }} <span class="pdf-tag">PDF</span></a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

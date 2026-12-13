@@ -4,7 +4,7 @@
   --rise: #2b6592; --fall: #a33f38; --flat: #8d877f;
   --card: var(--paper); --grid: var(--rule-soft);
 }
-.page.lesson-page { max-width: 92rem; grid-template-columns: minmax(0, 1fr) 12rem; }
+.page.lesson-page { max-width: 92rem; grid-template-columns: minmax(0, 1fr) 14rem; }
 body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 .lesson-page .article { max-width: 100%; }
 .lesson > section > :is(p, ul, ol, details, .caution) { max-width: 54rem; }
@@ -16,6 +16,24 @@ body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 .lesson .katex-display { margin: 1.5em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .lesson-side a[aria-current="true"] { color: var(--accent-ink); font-weight: 600; }
 .lesson-side .lesson-toc li { margin-bottom: var(--s-2); }
+
+/* Course tree: lectures in order along a line, the current one open to its sections */
+.lecture-tree ol { list-style: none; margin: 0; padding: 0; counter-reset: lecture; }
+.lecture-tree ol > li { position: relative; margin: 0; padding: 0 0 var(--s-2) 1.9rem; counter-increment: lecture; line-height: 1.4; }
+.lecture-tree ol > li::before { content: counter(lecture); position: absolute; left: 0; top: 0; z-index: 1; width: 1.25rem; height: 1.25rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); font: 0.62rem/1.25rem var(--mono); text-align: center; color: var(--ink-faint); }
+.lecture-tree ol > li:not(:last-child)::after { content: ""; position: absolute; left: 0.625rem; top: 1.25rem; bottom: 0; border-left: 1px solid var(--rule); }
+.lecture-tree ol > li.past::before { border-color: var(--ink-soft); color: var(--ink-soft); }
+.lecture-tree ol > li.past::after { border-color: var(--ink-soft); }
+.lecture-tree ol > li.here::before { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.lecture-tree ol > li.here > a { font-weight: 600; }
+.lecture-tree .lesson-toc { list-style: none; margin: var(--s-2) 0 var(--s-1); padding: 0 0 0 var(--s-3); border-left: 2px solid var(--rule-soft); }
+.lecture-tree .lesson-toc li { margin: 0 0 var(--s-1); }
+.pdf-tag { font: 0.6rem var(--mono); color: var(--ink-faint); border: 1px solid var(--rule); border-radius: 2px; padding: 0 0.25em; }
+.lesson-side { max-height: calc(100vh - 6rem); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 60em) { .lesson-side { max-height: none; overflow: visible; } }
+/* The rail scrolls, so its frosted panel is the box itself rather than the usual overhanging one */
+body.has-motion-bg .lesson-side { padding: var(--s-3); background: color-mix(in oklch, var(--paper) 74%, transparent); -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); }
+body.has-motion-bg .lesson-side::before { display: none; }
 
 /* Figures sit on the page between two rules, like a timeline entry */
 .demo { margin: var(--s-6) 0; border-top: 1px solid var(--ink-soft); border-bottom: 1px solid var(--rule); background: color-mix(in oklch, var(--paper) 82%, transparent); }

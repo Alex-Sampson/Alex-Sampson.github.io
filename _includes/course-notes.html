@@ -13,15 +13,6 @@
     </header>
 
     <article class="article wide">
-      {% if c.errata.size > 0 %}
-      <section>
-        <h3 class="section-label">Known errors</h3>
-        <ul>
-          {% for e in c.errata %}<li>{{ e }}</li>{% endfor %}
-        </ul>
-      </section>
-      {% endif %}
-
       {% for s in c.sections %}
       <section>
         <h3 class="section-label">{{ s.name }}</h3>
@@ -37,6 +28,23 @@
         </ul>
       </section>
       {% endfor %}
+
+      {% if c.errata.size > 0 %}
+      <details class="errata" id="errata">
+        <summary><span class="section-label">Errata</span> <span class="count">{{ c.errata.size }} corrections</span></summary>
+        <p>Each correction says where the error is. “PDF, fixed online” means the posted PDF has the error
+          and the interactive version does not.</p>
+        <ul>
+          {% for e in c.errata %}
+          <li>
+            <span class="where">{% if e.web == "fixed" %}PDF, fixed online{% elsif e.web == "open" %}PDF and web page{% elsif e.web == "only" %}Web page{% else %}PDF only{% endif %}</span>
+            {{ e.text }}
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      <script>if (location.hash === "#errata") document.getElementById("errata").open = true;</script>
+      {% endif %}
 
       <footer class="foot">
         <span>Teaching · {{ c.number }}</span>

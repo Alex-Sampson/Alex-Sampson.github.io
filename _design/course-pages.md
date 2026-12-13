@@ -215,6 +215,10 @@ old-style vector field applets dated.
 - Verify every closed-form solution numerically (or with Wolfram), and every table.
 - Do not copy errors forward. Fix them, tell Alex exactly what changed, and list
   errors in still-posted PDFs under `errata` in `_data/notes/<course>.yml`.
+  Each entry is `text:` plus `web:` (`fixed`, `open` if the page has it too,
+  `only` if just the page does; leave it out when there is no web version).
+- Each lecture's sidebar starts with `{% include lecture-tree.html id="m283" n="2" %}`;
+  its names come from `short:` in the same file.
 
 ## 9. Check the page
 

@@ -17,9 +17,26 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..6
          "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap")
 
 
+def lecture_tree(course, here):
+    """Stands in for _includes/lecture-tree.html."""
+    data = (ROOT / "_data/notes" / f"{course}.yml").read_text()
+    number = re.search(r'^number: "(.*)"', data, re.M)[1]
+    first = data.split("sections:\n", 1)[1].split('\n  - name:')[0]  # the lecture notes section
+    items = []
+    for n, entry in enumerate(first.split("      - label:")[1:], 1):
+        field = dict(re.findall(r'^        (\w+): "(.*)"', entry, re.M))
+        state = "here" if n == here else "past" if n < here else ""
+        url = field.get("web") or f"/assets/teaching-materials/{course}/{field['file']}"
+        tag = "" if "web" in field else ' <span class="pdf-tag">PDF</span>'
+        mark = ' aria-current="page"' if n == here else ""
+        items.append(f'<li class="{state}"><a class="plain" href="{url}"{mark}>{field["short"]}{tag}</a></li>')
+    return f'<section class="lecture-tree"><h4>{number} lectures</h4><ol>{"".join(items)}</ol></section>'
+
+
 def build(page=PAGE):
     _, front, body = page.read_text().split("---\n", 2)
     body = re.sub(r"\{\{ '([^']*)' \| relative_url \}\}", r"\1", body)
+    body = re.sub(r'\{% include lecture-tree\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_tree(m[1], int(m[2])), body)
     body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
     if "{%" in body:
         return "<pre>This previewer does not understand other Liquid tags.</pre>"

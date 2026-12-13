@@ -52,7 +52,7 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
 <p>Counterclockwise from above is the positive orientation for an upward normal. The downward hemisphere needs the boundary to run clockwise from above, so that the surface lies to the right of the direction of travel as seen from below.</p>
 <button type="button">Flip back</button></div>
 </div>
-<p><strong>Note.</strong> The handwritten notes get \(-4\pi\) on both sides. Their parametrization of the sphere has \(\vec r_\theta\times\vec r_\varphi = -2\sin\varphi\,\vec r\), which points inward (upward on the bottom half), not downward. Flipping that sign gives \(+4\pi\). Their line integral also evaluates to \(+4\pi\) with the integrand they wrote, so the arithmetic sign is wrong there too (see errata).</p>
+<p><strong>Note.</strong> The handwritten notes get \(-4\pi\) on both sides. Their parametrization of the sphere has \(\vec r_\theta\times\vec r_\varphi = -2\sin\varphi\,\vec r\), which points inward (upward on the bottom half), not downward. Flipping that sign gives \(+4\pi\). Their line integral also evaluates to \(+4\pi\) with the integrand they wrote, so the arithmetic sign is wrong there too (see <a href="/teaching/m283/#errata">errata</a>).</p>
           </div>
           <div class="final">Both sides equal \(4\pi\).</div>
         </div>
@@ -134,7 +134,7 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
 <button type="button">Flip back</button></div>
 </div>
 <p><strong>Integrals.</strong> \(\iint x^4\,dA = \dfrac{\pi}{8}\) and \(\iint x^2y^2\,dA = \dfrac{\pi}{24}\) (since \(\int_0^{2\pi}\cos^2\theta\sin^2\theta\,d\theta = \tfrac{\pi}{4}\)). So the total is \(-12\cdot\tfrac{\pi}{8} - 12\cdot\tfrac{\pi}{24} = -\tfrac{3\pi}{2} - \tfrac{\pi}{2} = -2\pi\).</p>
-<p><strong>Note.</strong> The handwritten solution has the right divergence but uses the upper limit \(2 - 3\cos\theta\) in cylindrical coordinates, with no factor of \(r\), and gets \(-6\pi\). The correct limit is \(2 - 3r\cos\theta\), and the result is \(-2\pi\) (see errata).</p>
+<p><strong>Note.</strong> The handwritten solution has the right divergence but uses the upper limit \(2 - 3\cos\theta\) in cylindrical coordinates, with no factor of \(r\), and gets \(-6\pi\). The correct limit is \(2 - 3r\cos\theta\), and the result is \(-2\pi\) (see <a href="/teaching/m283/#errata">errata</a>).</p>
 <p><strong>Caveat about the statement.</strong> The plane \(z = 2 - 3x\) drops below the \(xy\)-plane when \(x > \tfrac23\), so the three surfaces actually bound two separate pieces. The signed integral above counts the piece below the floor negatively, so \(-2\pi\) is the value of that iterated integral, not the outward flux from the two pieces together (numerically about \(-5.48\)). A plane that stays above the floor on the disk, such as \(z = 2 - x\), avoids the problem.</p>
           </div>
           <div class="final">\[ \iint_{\partial W}\vec F\cdot d\vec S = \iiint_W (4x^3 + 4xy^2)\,dV = -2\pi. \]</div>
@@ -255,6 +255,7 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
   </div>
 
   <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m283" n="9" %}
     <section>
       <h4>On this page</h4>
       <ul class="lesson-toc">
