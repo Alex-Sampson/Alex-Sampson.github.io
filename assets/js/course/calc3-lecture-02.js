@@ -1,93 +1,72 @@
-// Lecture 2 (MATH 283): dot product, cross product, and lines in space
+// Lecture 2 (MATH 283): the angle between vectors, the cross product, and a line in space
 (() => {
-  const { $, C, fit, view } = window.Lesson;
   const S = window.Space;
-  const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2));
-  const dot = (p, q) => p.reduce((s, x, i) => s + x * q[i], 0);
-  const len = p => Math.hypot(...p);
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const { V, fmt, vec } = S;
+  const O = [0, 0, 0];
+  const deg = (a, b) => Math.acos(Math.max(-1, Math.min(1, V.dot(a, b) / (V.len(a) * V.len(b))))) * 180 / Math.PI;
 
-  // ---- Figure 1: the angle between v = <2, 1, -1> and u = <1, x, 0> ----
-  {
-    const canvas = $("demo-dot-canvas"), input = $("dot-x");
-    const v = [2, 1, -1];
-    const draw = () => {
-      const x = +input.value;
-      $("dot-x-out").textContent = x.toFixed(3);
-      const u = [1, x, 0];
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const E = 4;
-      const sc = S.scene(w, h, E);
-      S.axes(c, sc, C["ink-faint"]);
-      S.arrow(c, sc, [0, 0, 0], v, C.ink, "v");
-      S.arrow(c, sc, [0, 0, 0], u, C.accent, "u");
-      const cos = dot(u, v) / (len(u) * len(v));
-      const deg = Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
-      $("dot-note").textContent = `u · v = ${fmt(dot(u, v))} · ‖u‖‖v‖ = ${(len(u) * len(v)).toFixed(3)} · θ = ${deg.toFixed(1)}°`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-    document.querySelectorAll("#demo-dot [data-x]").forEach(b => b.addEventListener("click", () => {
-      input.value = b.dataset.x; invalidate();
-    }));
-  }
+  // ---- Figure 1: the angle between v = <2, 1, -1> and u = <1, x, 0>, with u projected onto v ----
+  S.stage("demo-dot", { inputs: ["dot-x"], note: "dot-note", extent: 3.4, center: [0, 0.4, 0], el: 26, az: 68 }, (g, [x]) => {
+    const v = [2, 1, -1], u = [1, x, 0];
+    g.floor(0, 3, { alpha: 0.25 });
+    g.axes({ length: 3.1 });
+    const proj = V.scale(V.dot(u, v) / V.dot(v, v), v);
+    g.line(V.scale(-1.2, v), V.scale(1.4, v), { color: "ink-faint", width: 1, dash: [3, 4] });
+    g.line(O, proj, { color: "rise", width: 6 });
+    g.line(u, proj, { color: "ink-soft", width: 1.4, dash: [4, 3] });
+    if (V.len(proj) > 0.25 && V.len(V.sub(u, proj)) > 0.25) g.rightAngle(proj, V.scale(-1, proj), V.sub(u, proj));
+    g.arrow(O, v, { color: "ink", width: 3.2, label: "v" });
+    g.arrow(O, u, { color: "accent", width: 3.2, label: "u" });
+    const th = deg(u, v);
+    g.angle(O, v, u, { label: `θ = ${th.toFixed(1)}°`, r: 0.8 });
+    g.line(u, [1, 0, 0], { color: "accent", width: 1, dash: [2, 4] });
+    g.note(`u · v = ${fmt(V.dot(u, v))} · ‖u‖‖v‖ = ${(V.len(u) * V.len(v)).toFixed(3)} · θ = ${th.toFixed(1)}° · projection of u on v (blue) has length ${V.len(proj).toFixed(2)}`);
+  });
 
-  // ---- Figure 2: the cross product, drawn at unit length for its direction ----
-  {
-    const canvas = $("demo-cross-canvas"), ids = ["cr-a1", "cr-a2", "cr-a3", "cr-b1", "cr-b2", "cr-b3"];
-    const draw = () => {
-      const v = ids.map(i => +$(i).value);
-      ids.forEach(i => ($(i + "-out").textContent = fmt(+$(i).value)));
-      const a = v.slice(0, 3), b = v.slice(3), n = cross(a, b), size = len(n);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const E = Math.max(4, ...a.map(Math.abs), ...b.map(Math.abs)) + 1;
-      const sc = S.scene(w, h, E);
-      S.axes(c, sc, C["ink-faint"]);
-      const O = [0, 0, 0], s = a.map((x, k) => x + b[k]);
-      c.beginPath();
-      [O, a, s, b].forEach((p, i) => { const [X, Y] = sc.P(...p); if (i) c.lineTo(X, Y); else c.moveTo(X, Y); });
-      c.closePath(); c.fillStyle = "rgba(127, 29, 45, 0.08)"; c.fill();
-      S.arrow(c, sc, O, a, C.accent, "a");
-      S.arrow(c, sc, O, b, C.rise, "b");
-      if (size > 1e-9) {
-        const unit = n.map(x => (2.5 * x) / size);
-        S.arrow(c, sc, O, unit, C.ink, "a × b");
-      }
-      const angle = len(a) && len(b) ? Math.acos(Math.max(-1, Math.min(1, dot(a, b) / (len(a) * len(b))))) * 180 / Math.PI : NaN;
-      $("cr-note").textContent = `a × b = ⟨${n.map(fmt).join(", ")}⟩ · area of parallelogram ‖a × b‖ = ${size.toFixed(2)}` +
-        (isNaN(angle) ? "" : ` · angle ${angle.toFixed(1)}°`);
-    };
-    const invalidate = view(canvas, draw);
-    ids.forEach(i => $(i).addEventListener("input", invalidate));
-    document.querySelectorAll("#demo-cross [data-cr]").forEach(b => b.addEventListener("click", () => {
-      b.dataset.cr.split(",").forEach((x, i) => ($(ids[i]).value = x));
-      invalidate();
-    }));
-  }
+  // ---- Figure 2: a × b stands perpendicular to the parallelogram whose area is its length ----
+  const ids = ["cr-a1", "cr-a2", "cr-a3", "cr-b1", "cr-b2", "cr-b3"];
+  const extent = v => Math.max(3, V.len(v.slice(0, 3)), V.len(v.slice(3))) * 1.05;
+  S.stage("demo-cross", { inputs: ids, note: "cr-note", extent, el: 22, az: 26 }, (g, v) => {
+    const a = v.slice(0, 3), b = v.slice(3), n = V.cross(a, b), size = V.len(n), E = g.E;
+    g.floor(0, E, { alpha: 0.2 });
+    g.axes({ length: E });
+    const s = V.add(a, b);
+    g.surface((p, q) => V.add(V.scale(p, a), V.scale(q, b)), [0, 1], [0, 1], { color: "accent", alpha: 0.42, nu: 10, nv: 10, mesh: [4, 4], meshColor: "accent", meshAlpha: 0.35 });
+    g.curve([a, s, b], { color: "ink-soft", width: 1.4, dash: [4, 3] });
+    g.arrow(O, a, { color: "accent", width: 3.2, label: "a" });
+    g.arrow(O, b, { color: "rise", width: 3.2, label: "b" });
+    if (size > 1e-9) {
+      const show = V.scale(Math.min(size, E * 0.95), V.unit(n));
+      g.arrow(O, show, { color: "ink", width: 3.6, label: "a × b" });
+      g.arrow(O, V.scale(-0.55, show), { color: "ink-faint", width: 1.6, dash: [5, 4], label: "b × a" });
+      g.rightAngle(O, show, a); g.rightAngle(O, show, b);
+      g.angle(O, a, b, { label: "θ", r: Math.min(V.len(a), V.len(b)) * 0.32 });
+    }
+    const th = V.len(a) && V.len(b) ? deg(a, b) : NaN;
+    g.note(`a × b = ${vec(n)} · area = ‖a × b‖ = ${size.toFixed(2)}` + (isNaN(th) ? "" : ` · θ = ${th.toFixed(1)}°`) +
+      (size > E * 0.95 ? " · arrow shortened to fit" : ""));
+  });
 
-  // ---- Figure 3: a line through P0 with direction d, and the point at parameter t ----
-  {
-    const canvas = $("demo-line-canvas"), ids = ["ln-x", "ln-y", "ln-z", "ln-a", "ln-b", "ln-c", "ln-t"];
-    const draw = () => {
-      const v = ids.map(i => +$(i).value);
-      ids.forEach(i => ($(i + "-out").textContent = fmt(+$(i).value)));
-      const [x0, y0, z0, a, b, c0, t] = v;
-      const P0 = [x0, y0, z0], d = [a, b, c0];
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const sc = S.scene(w, h, 6);
-      S.axes(c, sc, C["ink-faint"]);
-      const pts = Array.from({ length: 81 }, (_, i) => { const s = -3 + 6 * i / 80; return P0.map((p, k) => p + s * d[k]); });
-      if (len(d) > 0) {
-        S.polyline(c, sc, pts, C.ink, 2);
-        const pt = P0.map((p, k) => p + t * d[k]);
-        S.dot(c, sc, pt, 6, C.accent);
-        $("ln-note").textContent = `x = ${fmt(x0)} ${a < 0 ? "−" : "+"} ${fmt(Math.abs(a))}t · y = ${fmt(y0)} ${b < 0 ? "−" : "+"} ${fmt(Math.abs(b))}t · z = ${fmt(z0)} ${c0 < 0 ? "−" : "+"} ${fmt(Math.abs(c0))}t`;
-      } else {
-        $("ln-note").textContent = "the direction vector must not be zero";
-      }
-      S.dot(c, sc, P0, 4.5, C.flat);
-    };
-    const invalidate = view(canvas, draw);
-    ids.forEach(i => $(i).addEventListener("input", invalidate));
-  }
+  // ---- Figure 3: a point travelling along r(t) = P0 + t d ----
+  const line = ["ln-x", "ln-y", "ln-z", "ln-a", "ln-b", "ln-c", "ln-t"];
+  S.stage("demo-line", { inputs: line, note: "ln-note", extent: 5.2, center: [0, 0, 0.3], el: 22 }, (g, v) => {
+    const [x0, y0, z0, a, b, c, t] = v, P0 = [x0, y0, z0], d = [a, b, c];
+    g.floor(-3, 5, { alpha: 0.24 });
+    g.axes({ length: 5.4, zMin: -3 });
+    if (V.len(d) === 0) { g.note("the direction vector must not be zero"); return; }
+    const at = s => V.add(P0, V.scale(s, d)), floor = p => [p[0], p[1], -3];
+    const pts = S.range(48, -3, 3).map(at).map(p => (Math.max(...p.map(Math.abs)) <= 6.5 ? p : null));
+    g.curve(pts, { color: "ink", width: 2.8 });
+    g.curve(pts.map(p => p && floor(p)), { color: "ink-faint", width: 2, dash: [5, 4] });
+    const p = at(t);
+    g.line(p, floor(p), { color: "accent", width: 1.2, dash: [3, 3] });
+    g.dot(floor(p), { color: "flat", r: 3.5 });
+    g.arrow(P0, at(1), { color: "rise", width: 3.6, label: "d" });
+    g.dot(P0, { color: "flat", r: 5 });
+    g.label(P0, "P₀", { dx: -10, dy: -10, align: "right" });
+    g.dot(p, { color: "accent", r: 7 });
+    g.label(p, `t = ${fmt(t)}`, { dy: 18 });
+    const term = (s, k) => `${s < 0 ? "−" : "+"} ${Math.abs(s) === 1 ? "" : fmt(Math.abs(s))}${k}`;
+    g.note(`r(t) = P₀ + t d · x = ${fmt(x0)} ${term(a, "t")} · y = ${fmt(y0)} ${term(b, "t")} · z = ${fmt(z0)} ${term(c, "t")}`);
+  });
 })();

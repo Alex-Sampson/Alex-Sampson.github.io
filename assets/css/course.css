@@ -33,6 +33,9 @@ body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 .demo canvas { display: block; width: 100%; height: clamp(27rem, 62vh, 40rem); touch-action: manipulation; }
 .demo canvas.short { height: clamp(21rem, 48vh, 30rem); }
 #field-canvas { cursor: crosshair; }
+.demo canvas.stage { cursor: grab; touch-action: pan-y; }
+.demo canvas.stage.dragging { cursor: grabbing; }
+.stage-hint { text-align: right; font: 0.68rem var(--mono); color: var(--ink-faint); }
 .exact-point[open] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
 .demo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); padding: var(--s-2) 0 var(--s-3); font: 0.75rem var(--mono); color: var(--ink-faint); }
 .key::before { content: ""; display: inline-block; width: 1.1rem; height: 2px; margin-right: 0.4rem; vertical-align: middle; background: var(--k); }

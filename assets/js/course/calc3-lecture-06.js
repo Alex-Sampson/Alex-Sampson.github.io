@@ -1,82 +1,77 @@
-// Lecture 6 (MATH 283): Lagrange multipliers on a circle, and a double-integral slice
+// Lecture 6 (MATH 283): a Lagrange multiplier problem seen in space, and a double integral built from slices
 (() => {
-  const { $, C, fit, view } = window.Lesson;
-  const R = 2.2;
+  const { $ } = window.Lesson;
+  const S = window.Space;
+  const { V, range } = S;
+  const n2 = v => v.toFixed(2).replace("-", "−");
 
-  // Map plane coordinates to canvas pixels, centred, with equal scales
-  function plane(c, w, h) {
-    const s = Math.min(w, h) / (2 * R);
-    const P = (x, y) => [w / 2 + s * x, h / 2 - s * y];
-    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.1;
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.stroke();
-    return { P, s };
-  }
-  function trace(c, P, pts, style, width, dash = []) {
-    c.beginPath();
-    let started = false;
-    pts.forEach(p => {
-      if (!p) { started = false; return; }
-      const [X, Y] = P(...p);
-      if (started) c.lineTo(X, Y); else { c.moveTo(X, Y); started = true; }
-    });
-    c.strokeStyle = style; c.lineWidth = width; c.setLineDash(dash); c.stroke(); c.setLineDash([]);
-  }
+  // ---- Figure 1: maximize x + 2y on the unit circle = the highest point of an ellipse ----
+  const K = 0.62, BASE = -2;                 // heights are drawn at 0.62 scale
+  const up = (x, y) => [x, y, K * (x + 2 * y)];
+  S.stage("demo-lagr", {
+    inputs: ["lg-th"], note: "lg-note", extent: 2.65, center: [0, 0, -0.45], el: 24, az: 14,
+    pill: b => { if (b.dataset.th) $("lg-th").value = b.dataset.th; }
+  }, (g, [th]) => {
+    g.axes({ length: 2.1, zLength: 1.9, zMin: BASE, ticks: false });
+    const R = 1.45;
+    g.surface(up, [-R, R], [-R, R], { color: p => S.heat(p[2] / (K * 4.6) + 0.5), alpha: 0.42, nu: 14, nv: 14, mesh: [6, 6] });
+    // the constraint cylinder, from the floor up to the plane
+    g.surface((t, s) => [Math.cos(t), Math.sin(t), BASE + s * (K * (Math.cos(t) + 2 * Math.sin(t)) - BASE)], [0, 2 * Math.PI], [0, 1],
+      { color: "ink", alpha: 0.09, nu: 48, nv: 6, mesh: [0, 0] });
+    const circle = range(120, 0, 2 * Math.PI);
+    g.curve(circle.map(t => up(Math.cos(t), Math.sin(t))), { color: "ink", width: 2.8, lift: 0.06 });
+    g.curve(circle.map(t => [Math.cos(t), Math.sin(t), BASE]), { color: "ink", width: 2.4 });
+    // level lines x + 2y = c on the floor
+    const s5 = Math.sqrt(5), d = [2 / s5, -1 / s5, 0];
+    const line = c => { const b = [c / 5, 2 * c / 5, BASE]; return [V.sub(b, V.scale(1.5, d)), V.add(b, V.scale(1.5, d))]; };
+    [-s5, -1, 0, 1, s5].forEach(c => g.line(...line(c), { color: S.heat(c / 4.6 + 0.5), width: 1.2 }));
+    const x = Math.cos(th), y = Math.sin(th), val = x + 2 * y;
+    g.line(...line(val), { color: "accent", width: 2.6, dash: [6, 4] });
+    const P0 = [x, y, BASE], P = up(x, y);
+    g.line(P0, P, { color: "accent", width: 1.8, dash: [4, 3] });
+    g.arrow(P0, [x + 0.34, y + 0.68, BASE], { color: "rise", width: 3, label: "∇f" });
+    g.arrow(P0, [x * 1.55, y * 1.55, BASE], { color: "ink", width: 3, label: "∇g" });
+    g.dot(P0, { color: "flat", r: 4.5 });
+    g.dot(P, { color: "accent", r: 7 });
+    g.label(P, `x + 2y = ${n2(val)}`, { color: "accent", dy: -12 });
+    const top = [1 / s5, 2 / s5];
+    g.dot(up(...top), { color: "rise", r: 4 }); g.dot(up(-top[0], -top[1]), { color: "rise", r: 4 });
+    const parallel = Math.abs(x * 2 - y) < 0.02;
+    g.note(`at (${n2(x)}, ${n2(y)}): x + 2y = ${n2(val)} · ` + (parallel ? "∇f and ∇g are parallel: this is an extreme value" : "∇f and ∇g are not parallel, so you can still go higher or lower"));
+  });
 
-  // ---- Figure 1: maximize x + 2y on x² + y² = 1 ----
-  {
-    const canvas = $("demo-lagr-canvas"), input = $("lg-th");
-    const draw = () => {
-      const th = +input.value;
-      $("lg-th-out").textContent = th.toFixed(2);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const { P } = plane(c, w, h);
-      // The constraint circle
-      trace(c, P, Array.from({ length: 201 }, (_, i) => { const t = 2 * Math.PI * i / 200; return [Math.cos(t), Math.sin(t)]; }), C.ink, 2);
-      // The level line x + 2y = value at the chosen point, drawn across the plot
-      const x = Math.cos(th), y = Math.sin(th), val = x + 2 * y;
-      const n = [1 / Math.sqrt(5), 2 / Math.sqrt(5)], d = [2 / Math.sqrt(5), -1 / Math.sqrt(5)];
-      const base = n.map(v => v * val);
-      trace(c, P, Array.from({ length: 41 }, (_, i) => { const s = -R + 2 * R * i / 40; return [base[0] + s * d[0], base[1] + s * d[1]]; }), C.accent, 1.8, [6, 4]);
-      const [X, Y] = P(x, y);
-      c.beginPath(); c.arc(X, Y, 6, 0, 7); c.fillStyle = C.flat; c.fill();
-      $("lg-note").textContent = `at (${x.toFixed(2)}, ${y.toFixed(2)}): x + 2y = ${val.toFixed(2)} · the largest value is √5 ≈ 2.24`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-    document.querySelectorAll("#demo-lagr [data-th]").forEach(b => b.addEventListener("click", () => {
-      input.value = b.dataset.th; invalidate();
-    }));
-  }
-
-  // ---- Figure 2: the region between y = 3x² and y = 4 − x², with a vertical slice at x ----
-  {
-    const canvas = $("demo-slice-canvas"), input = $("sl-x");
-    const draw = () => {
-      const x0 = +input.value;
-      $("sl-x-out").textContent = x0.toFixed(2);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const R2 = 2.2;
-      const s = Math.min(w, h) / (2 * R2);
-      const P = (x, y) => [w / 2 + s * x - 0.6 * s, h / 2 - s * y + 0.4 * s];
-      c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.1;
-      const [ax0, ay] = P(-1.2, 0), [ax1] = P(1.6, 0);
-      c.beginPath(); c.moveTo(ax0, ay); c.lineTo(ax1, ay); c.stroke();
-      const [ox, oy0] = P(0, -0.6), [, oy1] = P(0, 4.4);
-      c.beginPath(); c.moveTo(ox, oy0); c.lineTo(ox, oy1); c.stroke();
-      // Shade the region between the two curves on [0, 1]
-      c.beginPath();
-      for (let i = 0; i <= 100; i++) { const x = i / 100; const [X, Y] = P(x, 3 * x * x); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
-      for (let i = 100; i >= 0; i--) { const x = i / 100; const [X, Y] = P(x, 4 - x * x); c.lineTo(X, Y); }
-      c.closePath(); c.fillStyle = "rgba(127, 29, 45, 0.12)"; c.fill();
-      // Boundary curves
-      trace(c, P, Array.from({ length: 101 }, (_, i) => { const x = i / 100; return [x, 3 * x * x]; }), C.ink, 1.6);
-      trace(c, P, Array.from({ length: 101 }, (_, i) => { const x = i / 100; return [x, 4 - x * x]; }), C.ink, 1.6);
-      // The vertical slice at x0, from 3 x0² up to 4 − x0²
-      trace(c, P, [[x0, 3 * x0 * x0], [x0, 4 - x0 * x0]], C.accent, 3);
-      const inner = x0 * x0 * ((4 - x0 * x0) ** 2 - 9 * x0 ** 4) / 2;
-      $("sl-note").textContent = `∫ x²y dy from 3x² to 4 − x² = ${inner.toFixed(3)} · total over D = 136/105 ≈ 1.295`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-  }
+  // ---- Figure 2: the solid under z = x²y over D, swept out by vertical slices ----
+  const X = 2.6, Z = 1.4;                             // x is drawn stretched, since 0 ≤ x ≤ 1
+  const lo = x => 3 * x * x, hi = x => 4 - x * x;
+  const at = (x, y, z) => [X * x, y, Z * z];
+  const inner = x => x * x * (hi(x) ** 2 - lo(x) ** 2) / 2;
+  const swept = x => 8 * x ** 3 / 3 - 4 * x ** 5 / 5 - 4 * x ** 7 / 7;
+  S.stage("demo-slice", { inputs: ["sl-x"], note: "sl-note", extent: 2.8, center: [1.3, 2, 1.2], el: 27, az: 40 }, (g, [x0]) => {
+    g.axes({ length: 4.6, zLength: 4.6, negative: false, ticks: false });
+    [1, 2, 3, 4].forEach(v => g.label([0, v, 0], String(v), { small: true, color: "ink-faint", dx: -3, dy: 14 }));
+    g.label(at(1, 0, 0), "1", { small: true, color: "ink-faint", dx: -4, dy: 14 });
+    const us = range(60, 0, 1);
+    // the region D on the floor
+    g.surface((x, v) => at(x, lo(x) + v * (hi(x) - lo(x)), 0), [0, 1], [0, 1], { color: "ink", alpha: 0.1, nu: 20, nv: 4, mesh: [0, 0] });
+    g.curve(us.map(x => at(x, lo(x), 0)), { color: "ink", width: 2 });
+    g.curve(us.map(x => at(x, hi(x), 0)), { color: "ink", width: 2 });
+    g.label(at(0.75, lo(0.75), 0), "y = 3x²", { dx: 6, dy: 16 });
+    g.label(at(0.3, hi(0.3), 0), "y = 4 − x²", { dx: 8, dy: 4 });
+    const top = (x, v) => { const y = lo(x) + v * (hi(x) - lo(x)); return at(x, y, x * x * y); };
+    // swept part of the solid: top and two side walls
+    if (x0 > 0.01) {
+      g.surface(top, [0, x0], [0, 1], { color: p => S.heat(p[2] / (3 * Z)), alpha: 0.6, nu: Math.ceil(24 * x0) + 2, nv: 14, mesh: [4, 6] });
+      for (const edge of [lo, hi]) g.surface((x, s) => at(x, edge(x), s * x * x * edge(x)), [0, x0], [0, 1], { color: "rise", alpha: 0.32, nu: 20, nv: 3, mesh: [0, 0] });
+    }
+    // the part still to come, as an outline
+    g.curve(us.map(x => top(x, 0)), { color: "ink-faint", width: 1.2, dash: [4, 3] });
+    g.curve(us.map(x => top(x, 1)), { color: "ink-faint", width: 1.2, dash: [4, 3] });
+    g.curve(range(20, 0, 1).map(v => top(1, v)), { color: "ink-faint", width: 1.2, dash: [4, 3] });
+    // the slice at x0: a trapezoid, since x²y is linear in y
+    const a = lo(x0), b = hi(x0);
+    const face = [at(x0, a, 0), at(x0, b, 0), at(x0, b, x0 * x0 * b), at(x0, a, x0 * x0 * a)];
+    g.poly(face, { color: "accent", alpha: 0.85, lift: 0.02 });
+    g.curve([...face, face[0]], { color: "ink", width: 2, lift: 0.08 });
+    g.note(`slice area ∫ x²y dy = ${inner(x0).toFixed(3)} · volume swept so far = ${swept(x0).toFixed(3)} of 136/105 ≈ 1.295`);
+  });
 })();

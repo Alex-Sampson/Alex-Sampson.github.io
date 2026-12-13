@@ -170,9 +170,19 @@ holds only that page's figures (`const { … } = window.Lesson;`). Use
 that animates.
 
 For three-dimensional figures (Calculus III), load `assets/js/course/space.js`
-after `lesson.js`. It draws space with a fixed oblique projection, so the x axis
-points to the lower left, and provides `scene`, `arrow`, `axes`, `circle` and
-`polyline`. Figures stay in this one projection, with no drag-to-rotate.
+after `lesson.js`. `Space.stage(figureId, options, draw)` gives an orthographic
+camera the reader can drag to rotate (double-click resets; arrow keys work),
+with x pointing lower left, y right and z up at the starting view. Inside `draw`
+use `surface` (shaded, parametrized), `curve`, `arrow`, `dot`, `label`, `poly`,
+`axes`, `floor`, `angle`; everything is depth-sorted. `options.inputs` lists the
+slider ids, and a pill button may carry `data-set="v1,v2,…"` (slider values in
+that order) or `data-view="azimuth,elevation"`.
+
+What makes a 3D figure good here: a shaded surface rather than a wireframe; one
+thing the slider changes, visible as geometry (a slice, a swept solid, a moving
+vector); the same colour for the same object in the picture, the legend and the
+note; and a shadow or contour map on the floor when depth is hard to judge. If a
+height is rescaled, keep tick labels in true units or leave the ticks off.
 
 ## 7. Figures and animation
 

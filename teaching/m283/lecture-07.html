@@ -37,6 +37,16 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \operatorname{Vol}(W) = \int_{-\sqrt2}^{\sqrt2}\int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}}\int_{x^2+y^2}^{4-x^2-y^2} dz\,dy\,dx. \]</div>
         </div>
 
+        <figure class="demo" id="demo-region">
+          <div class="demo-head">
+            <span class="demo-title">One vertical line through the region</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>r <input id="rg-r" type="range" min="0" max="1.414" step="0.01" value="0.8"><output id="rg-r-out"></output></label><label>θ <input id="rg-t" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="rg-t-out"></output></label></div>
+          <canvas id="demo-region-canvas" role="img" aria-label="A rotatable view of the solid between the two paraboloids, its shadow disk, and a vertical segment through it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">top z = 4 − x² − y²</span><span class="key" style="--k:var(--rise)">bottom z = x² + y²</span><span class="key" style="--k:var(--ink)">innermost integral</span></span><span id="rg-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 2</h4>
           <p>Evaluate \(\iiint_W (1 + xy)\,dV\), where \(W\) is the solid bounded by the plane \(x + y + z = 1\) and the coordinate planes.</p>
@@ -58,6 +68,16 @@ extra_css: /assets/css/course.css
           </div>
           <div class="final">\[ \iiint_W (1 + xy)\,dV = \frac{7}{40}. \]</div>
         </div>
+
+        <figure class="demo" id="demo-tet">
+          <div class="demo-head">
+            <span class="demo-title">Slicing the tetrahedron</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="tt-x" type="range" min="0" max="1" step="0.01" value="0.3"><output id="tt-x-out"></output></label></div>
+          <canvas id="demo-tet-canvas" role="img" aria-label="A rotatable view of the tetrahedron x plus y plus z at most 1, with a triangular slice at x and one vertical line in it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">slice at x</span><span class="key" style="--k:var(--rise)">innermost line, in z</span><span class="key" style="--k:var(--ink)">slanted face x + y + z = 1</span></span><span id="tt-note"></span></figcaption>
+        </figure>
 
         <div class="example">
           <h4>Example 3</h4>
@@ -81,9 +101,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">A point in cylindrical coordinates</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>r <input id="cy-r" type="range" min="0" max="2" step="0.01" value="1.2"><output id="cy-r-out"></output></label><label>θ <input id="cy-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="cy-th-out"></output></label><label>z <input id="cy-z" type="range" min="0" max="3" step="0.01" value="1.4"><output id="cy-z-out"></output></label></div>
-          <canvas id="demo-cyl-canvas" role="img" aria-label="A point at radius r, angle theta and height z, with its cylindrical coordinate curves"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">point (r, θ, z)</span><span class="key" style="--k:var(--ink)">radius r and height z</span><span class="key" style="--k:var(--flat)">angle θ</span></span><span id="cy-note"></span></figcaption>
+          <div class="demo-controls"><label>r <input id="cy-r" type="range" min="0.2" max="2" step="0.01" value="1.2"><output id="cy-r-out"></output></label><label>θ <input id="cy-th" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="cy-th-out"></output></label><label>z <input id="cy-z" type="range" min="0" max="2.5" step="0.01" value="1.4"><output id="cy-z-out"></output></label></div>
+          <canvas id="demo-cyl-canvas" role="img" aria-label="A rotatable view of the cylinder, half-plane and height that meet at the point, with a small volume element"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">cylinder r = const</span><span class="key" style="--k:var(--flat)">half-plane θ = const</span><span class="key" style="--k:var(--accent)">point, r, and volume element</span></span><span id="cy-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -128,9 +148,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">A point in spherical coordinates</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>ρ <input id="sp-rho" type="range" min="0" max="2" step="0.01" value="1.4"><output id="sp-rho-out"></output></label><label>θ <input id="sp-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="sp-th-out"></output></label><label>φ <input id="sp-ph" type="range" min="0" max="3.1416" step="0.01" value="0.8"><output id="sp-ph-out"></output></label></div>
-          <canvas id="demo-sph-canvas" role="img" aria-label="A point at distance rho from the origin, with angle phi from the z axis and angle theta in the xy plane"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">point (ρ, θ, φ)</span><span class="key" style="--k:var(--ink)">ρ from the origin</span><span class="key" style="--k:var(--flat)">the cone φ</span></span><span id="sp-note"></span></figcaption>
+          <div class="demo-controls"><label>ρ <input id="sp-rho" type="range" min="0.3" max="2" step="0.01" value="1.6"><output id="sp-rho-out"></output></label><label>θ <input id="sp-th" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="sp-th-out"></output></label><label>φ <input id="sp-ph" type="range" min="0.05" max="3.09" step="0.01" value="0.8"><output id="sp-ph-out"></output></label></div>
+          <canvas id="demo-sph-canvas" role="img" aria-label="A rotatable view of the sphere, cone and half-plane that meet at the point, with a small volume element"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">sphere ρ = const</span><span class="key" style="--k:var(--flat)">cone φ = const</span><span class="key" style="--k:var(--accent)">point, ρ, φ, and volume element</span></span><span id="sp-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -143,6 +163,16 @@ extra_css: /assets/css/course.css
           </div>
           <div class="final">\[ \frac{4\sqrt2 - 5}{15} \approx 0.0438. \]</div>
         </div>
+
+        <figure class="demo" id="demo-sphreg">
+          <div class="demo-head">
+            <span class="demo-title">The region in spherical coordinates</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>θ up to <input id="sr-t" type="range" min="0" max="1.5708" step="0.01" value="1.05"><output id="sr-t-out"></output></label></div>
+          <canvas id="demo-sphreg-canvas" role="img" aria-label="A rotatable view of the first-octant region between the cone and the sphere, filled as theta increases"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">sphere ρ = √2</span><span class="key" style="--k:var(--rise)">cone φ = π/4</span><span class="key" style="--k:var(--flat)">flat faces at θ = const</span></span><span id="sr-note"></span></figcaption>
+        </figure>
 
         <div class="example">
           <h4>Example 7</h4>

@@ -30,8 +30,8 @@ extra_css: /assets/css/course.css
             <div class="pills"></div>
           </div>
           <div class="demo-controls"><label>θ <input id="hm-th" type="range" min="0" max="6.2832" step="0.01" value="0.6"><output id="hm-th-out"></output></label></div>
-          <canvas id="demo-hemi-canvas" role="img" aria-label="The lower hemisphere of radius 2, with its boundary circle, a point moving on the circle, and the tangent direction there"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">boundary, clockwise from above</span><span class="key" style="--k:var(--ink-faint)">hemisphere (downward normal)</span><span class="key" style="--k:var(--flat)">point r(θ)</span></span><span id="hm-note"></span></figcaption>
+          <canvas id="demo-hemi-canvas" role="img" aria-label="A rotatable view of the lower hemisphere with downward normals, its boundary circle traversed clockwise, and F at a point on it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">boundary, clockwise from above</span><span class="key" style="--k:var(--rise)">hemisphere</span><span class="key" style="--k:var(--ink)">downward normals</span></span><span id="hm-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -97,12 +97,22 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
           <div class="final">\[ \iint_{\partial W}\vec F\cdot d\vec S = \frac{184}{35} \approx 5.257. \]</div>
         </div>
 
+        <figure class="demo" id="demo-solid">
+          <div class="demo-head">
+            <span class="demo-title">The four faces of W</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>pull apart <input id="so-e" type="range" min="0" max="1" step="0.01" value="0.6"><output id="so-e-out"></output></label></div>
+          <canvas id="demo-solid-canvas" role="img" aria-label="A rotatable view of the solid bounded by the parabolic cylinder and three planes, with its faces pulled apart and their outward normals"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">curved top</span><span class="key" style="--k:var(--rise)">bottom and slanted face</span><span class="key" style="--k:var(--flat)">wall y = 0</span><span class="key" style="--k:var(--ink)">outward normals</span></span><span id="so-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 4</h4>
           <p>Let \(W\) be the solid inside the cylinder \(x^2 + y^2 = 1\) between the plane \(z = 2 - 3x\) and the \(xy\)-plane. Let \(\vec F = \langle x^4,\ -x^3z^2,\ 4xy^2z\rangle\). Compute \(\iint_{\partial W}\vec F\cdot d\vec S\).</p>
           <div class="work">
 <p><strong>Divergence.</strong> \(\operatorname{div}\vec F = 4x^3 + 0 + 4xy^2\).</p>
-<p><strong>Bounds.</strong> The solid lies between \(z = 0\) and \(z = 2 - 3x\), over the unit disk. The plane \(z = 2 - 3x\) dips below the \(xy\)-plane when \(x > \tfrac23\), so the solid is not always above \(z = 0\). Use the signed bounds \(\int_0^{2-3x}dz\), which account for both cases. The volume element is \(dV = dz\,dA\), so
+<p><strong>Bounds.</strong> The solid lies between \(z = 0\) and \(z = 2 - 3x\), over the unit disk. Integrate with the signed bounds \(\int_0^{2-3x}dz\). The volume element is \(dV = dz\,dA\), so
 \[ \iiint_W \operatorname{div}\vec F\,dV = \iint_{x^2+y^2\le 1}(4x^3 + 4xy^2)(2 - 3x)\,dA. \]</p>
 <p><strong>Odd terms.</strong> The terms \(4x^3\cdot 2\) and \(4xy^2\cdot 2\) are odd in \(x\), so they integrate to \(0\) over the disk. What remains is \(-3x\,(4x^3 + 4xy^2) = -12x^4 - 12x^2y^2\).</p>
 <div class="flip">
@@ -115,9 +125,20 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
 </div>
 <p><strong>Integrals.</strong> \(\iint x^4\,dA = \dfrac{\pi}{8}\) and \(\iint x^2y^2\,dA = \dfrac{\pi}{24}\) (since \(\int_0^{2\pi}\cos^2\theta\sin^2\theta\,d\theta = \tfrac{\pi}{4}\)). So the total is \(-12\cdot\tfrac{\pi}{8} - 12\cdot\tfrac{\pi}{24} = -\tfrac{3\pi}{2} - \tfrac{\pi}{2} = -2\pi\).</p>
 <p><strong>Note.</strong> The handwritten solution has the right divergence but uses the upper limit \(2 - 3\cos\theta\) in cylindrical coordinates, with no factor of \(r\), and gets \(-6\pi\). The correct limit is \(2 - 3r\cos\theta\), and the result is \(-2\pi\) (see errata).</p>
+<p><strong>Caveat about the statement.</strong> The plane \(z = 2 - 3x\) drops below the \(xy\)-plane when \(x > \tfrac23\), so the three surfaces actually bound two separate pieces. The signed integral above counts the piece below the floor negatively, so \(-2\pi\) is the value of that iterated integral, not the outward flux from the two pieces together (numerically about \(-5.48\)). A plane that stays above the floor on the disk, such as \(z = 2 - x\), avoids the problem.</p>
           </div>
           <div class="final">\[ \iint_{\partial W}\vec F\cdot d\vec S = \iiint_W (4x^3 + 4xy^2)\,dV = -2\pi. \]</div>
         </div>
+
+        <figure class="demo" id="demo-tilt">
+          <div class="demo-head">
+            <span class="demo-title">Where the plane meets the floor</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>angle <input id="tl-t" type="range" min="0" max="6.2832" step="0.01" value="2.4"><output id="tl-t-out"></output></label></div>
+          <canvas id="demo-tilt-canvas" role="img" aria-label="A rotatable view of the cylinder wall between the xy-plane and the plane z equals 2 minus 3 x, which lies below the xy-plane where x exceeds two thirds"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">wall where z ≥ 0</span><span class="key" style="--k:var(--rise)">wall where z < 0</span><span class="key" style="--k:var(--flat)">plane z = 2 − 3x</span></span><span id="tl-note"></span></figcaption>
+        </figure>
 
       </section>
 

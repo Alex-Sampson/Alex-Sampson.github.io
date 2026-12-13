@@ -26,12 +26,12 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-torus">
           <div class="demo-head">
-            <span class="demo-title">A torus, built from circles</span>
+            <span class="demo-title">A torus and its tangent plane</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>θ <input id="to-th" type="range" min="0" max="6.2832" step="0.01" value="0.5"><output id="to-th-out"></output></label><label>a <input id="to-a" type="range" min="1" max="3" step="0.1" value="2"><output id="to-a-out"></output></label><label>b <input id="to-b" type="range" min="0.2" max="1.5" step="0.05" value="0.7"><output id="to-b-out"></output></label></div>
-          <canvas id="demo-torus-canvas" role="img" aria-label="A torus with the circle at parameter theta drawn in the cross-section, with the surface wireframe"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">circle at θ</span><span class="key" style="--k:var(--ink-faint)">torus wireframe</span></span><span id="to-note"></span></figcaption>
+          <div class="demo-controls"><label>θ <input id="to-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="to-th-out"></output></label><label>φ <input id="to-ph" type="range" min="0" max="6.2832" step="0.01" value="0.7"><output id="to-ph-out"></output></label><label>a <input id="to-a" type="range" min="1.5" max="3" step="0.1" value="2.2"><output id="to-a-out"></output></label><label>b <input id="to-b" type="range" min="0.3" max="1.3" step="0.05" value="0.9"><output id="to-b-out"></output></label></div>
+          <canvas id="demo-torus-canvas" role="img" aria-label="A rotatable shaded torus with the two coordinate circles through a point, its tangent vectors, tangent plane and normal"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">circle θ = const, and r_φ</span><span class="key" style="--k:var(--ink)">circle φ = const, and r_θ</span><span class="key" style="--k:var(--rise)">normal n</span></span><span id="to-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -122,6 +122,16 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \iint_S \vec F\cdot d\vec S = -\frac{1712\pi}{15} \approx -358.56. \]</div>
         </div>
 
+        <figure class="demo" id="demo-cone">
+          <div class="demo-head">
+            <span class="demo-title">The field crossing the cone</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>z <input id="cn-z" type="range" min="1" max="3" step="0.01" value="2"><output id="cn-z-out"></output></label></div>
+          <canvas id="demo-cone-canvas" role="img" aria-label="A rotatable view of the cone between heights 1 and 3, with downward normals and field directions on a ring"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the cone</span><span class="key" style="--k:var(--ink)">downward normal</span><span class="key" style="--k:var(--rise)">direction of F</span></span><span id="cn-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 5</h4>
           <p>Let \(\vec r(s,t) = \langle s\cos t,\ s\sin t,\ t\rangle\) with \(0 \le s \le 1\), \(0 \le t \le 2\pi\), and \(\vec F = \langle x, y, z - 2y\rangle\). Compute \(\iint_S \vec F\cdot d\vec S\).</p>
@@ -132,6 +142,16 @@ extra_css: /assets/css/course.css
           </div>
           <div class="final">\[ \iint_S \vec F\cdot d\vec S = \pi^2. \]</div>
         </div>
+
+        <figure class="demo" id="demo-helic">
+          <div class="demo-head">
+            <span class="demo-title">Sweeping out the helicoid</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>t <input id="hl-t" type="range" min="0" max="6.2832" step="0.01" value="4.4"><output id="hl-t-out"></output></label></div>
+          <canvas id="demo-helic-canvas" role="img" aria-label="A rotatable view of the helicoid swept out as t increases, with its upward normal"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">outer edge and ruling</span><span class="key" style="--k:var(--accent)">normal n</span></span><span id="hl-note"></span></figcaption>
+        </figure>
 
       </section>
 
@@ -160,6 +180,16 @@ extra_css: /assets/css/course.css
           </div>
           <div class="final">Both sides equal \(18\pi\).</div>
         </div>
+
+        <figure class="demo" id="demo-para">
+          <div class="demo-head">
+            <span class="demo-title">Both sides of Stokes' theorem</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>t <input id="pb-t" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="pb-t-out"></output></label></div>
+          <canvas id="demo-para-canvas" role="img" aria-label="A rotatable view of the paraboloid, its boundary circle, the curl of F on the surface, and F along the boundary"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--flat)">curl F</span><span class="key" style="--k:var(--ink)">boundary, counterclockwise</span><span class="key" style="--k:var(--accent)">r′</span><span class="key" style="--k:var(--rise)">F on the boundary</span></span><span id="pb-note"></span></figcaption>
+        </figure>
 
         <div class="example">
           <h4>Example 7</h4>

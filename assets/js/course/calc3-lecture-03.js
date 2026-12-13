@@ -1,125 +1,94 @@
 // Lecture 3 (MATH 283): lines, planes, vector-valued functions, and arc length
 (() => {
-  const { $, C, fit, view } = window.Lesson;
   const S = window.Space;
-  const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2));
-  const dot = (p, q) => p.reduce((s, x, i) => s + x * q[i], 0);
-  const len = p => Math.hypot(...p);
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const scl = (k, p) => p.map(x => k * x);
-  const add = (p, q) => p.map((x, i) => x + q[i]);
-  const vec = p => `⟨${p.map(fmt).join(", ")}⟩`;
-  const sign = v => (v < 0 ? "−" : "+");
+  const { V, fmt, vec } = S;
+  const O = [0, 0, 0];
 
-  // ---- Figure 1: the segment from r0 to r1, with the point at parameter t ----
-  {
-    const ids = ["sg-x0", "sg-y0", "sg-z0", "sg-x1", "sg-y1", "sg-z1", "sg-t"];
-    const canvas = $("demo-seg-canvas");
-    const draw = () => {
-      const v = ids.map(i => +$(i).value);
-      ids.forEach(i => ($(i + "-out").textContent = fmt(+$(i).value)));
-      const r0 = v.slice(0, 3), r1 = v.slice(3, 6), t = v[6];
-      const d = r1.map((x, k) => x - r0[k]);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const sc = S.scene(w, h, 9);
-      S.axes(c, sc, C["ink-faint"]);
-      const at = s => r0.map((p, k) => p + s * d[k]);
-      S.polyline(c, sc, Array.from({ length: 81 }, (_, i) => at(-1 + 3 * i / 80)), C["ink-faint"], 1.2, [5, 4]);
-      S.polyline(c, sc, Array.from({ length: 41 }, (_, i) => at(i / 40)), C.ink, 2.2);
-      S.dot(c, sc, at(t), 6, C.accent);
-      S.dot(c, sc, r0, 4.5, C.flat);
-      S.dot(c, sc, r1, 4.5, C.flat);
-      $("sg-note").textContent = `r(t) = ${vec(r0)} + t${vec(d)} · r(${fmt(t)}) = ${vec(at(t))}`;
-    };
-    const invalidate = view(canvas, draw);
-    ids.forEach(i => $(i).addEventListener("input", invalidate));
-  }
+  // ---- Figure 1: the line through two points, solid between them ----
+  S.stage("demo-seg", { inputs: ["sg-x0", "sg-y0", "sg-z0", "sg-x1", "sg-y1", "sg-z1", "sg-t"], note: "sg-note", extent: 6.6, center: [0, 0, 2.5], el: 20 }, (g, v) => {
+    const r0 = v.slice(0, 3), r1 = v.slice(3, 6), t = v[6], d = V.sub(r1, r0);
+    const at = s => V.add(r0, V.scale(s, d)), floor = p => [p[0], p[1], 0];
+    g.floor(0, 5, { alpha: 0.24 });
+    g.axes({ length: 5.4, zLength: 8 });
+    g.curve(S.range(30, -1, 2).map(at), { color: "ink-faint", width: 1.6, dash: [6, 4] });
+    g.curve([r0, r1], { color: "ink", width: 3.6 });
+    g.curve([floor(r0), floor(r1)], { color: "ink-faint", width: 3, dash: [3, 3] });
+    [r0, r1].forEach((p, i) => {
+      g.line(p, floor(p), { color: "ink-faint", width: 1, dash: [3, 3] });
+      g.dot(p, { color: "flat", r: 5 });
+      g.label(p, `r${i ? "₁" : "₀"}`, { dy: -10 });
+    });
+    g.arrow(O, r0, { color: "ink-soft", width: 1.4, label: "r₀" });
+    g.arrow(r0, at(0.4), { color: "rise", width: 3.6, label: "v" });
+    const p = at(t);
+    g.arrow(O, p, { color: "accent", width: 2, label: "r(t)" });
+    g.dot(p, { color: "accent", r: 7 });
+    g.note(`r(t) = ${vec(r0)} + t ${vec(d)} · r(${fmt(t)}) = ${vec(p)}`);
+  });
 
-  // ---- Figure 2: a plane from its normal and a point, drawn as a patch ----
-  {
-    const ids = ["pl-a", "pl-b", "pl-c", "pl-x0", "pl-y0", "pl-z0"];
-    const canvas = $("demo-plane-canvas");
-    const draw = () => {
-      const v = ids.map(i => +$(i).value);
-      ids.forEach(i => ($(i + "-out").textContent = fmt(+$(i).value)));
-      const n = v.slice(0, 3), p0 = v.slice(3);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const sc = S.scene(w, h, 6);
-      S.axes(c, sc, C["ink-faint"]);
-      const nl = len(n);
-      if (nl < 1e-9) { $("pl-note").textContent = "the normal vector must not be zero"; return; }
-      const nh = scl(1 / nl, n);
-      const helper = Math.abs(nh[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
-      const u = scl(1 / len(cross(nh, helper)), cross(nh, helper));
-      const u2 = cross(nh, u);
-      const R = 3;
-      const corner = (s, t) => add(p0, add(scl(s * R, u), scl(t * R, u2)));
-      const quad = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
-      c.beginPath();
-      quad.forEach((p, i) => { const [X, Y] = sc.P(...p); if (i) c.lineTo(X, Y); else c.moveTo(X, Y); });
-      c.closePath();
-      c.fillStyle = "rgba(127, 29, 45, 0.12)"; c.fill();
-      c.strokeStyle = C.accent; c.lineWidth = 1.4; c.stroke();
-      S.arrow(c, sc, p0, add(p0, scl(2, nh)), C.ink, "n");
-      S.dot(c, sc, p0, 4.5, C.flat);
-      $("pl-note").textContent = `n · (r − r₀) = 0 with n = ${vec(n)}, r₀ = ${vec(p0)} · ` +
-        `${fmt(n[0])}x ${sign(n[1])} ${fmt(Math.abs(n[1]))}y ${sign(n[2])} ${fmt(Math.abs(n[2]))}z = ${fmt(dot(n, p0))}`;
-    };
-    const invalidate = view(canvas, draw);
-    ids.forEach(i => $(i).addEventListener("input", invalidate));
-  }
+  // ---- Figure 2: a plane, its normal, and the trace it leaves on the floor ----
+  S.stage("demo-plane", { inputs: ["pl-a", "pl-b", "pl-c", "pl-x0", "pl-y0", "pl-z0"], note: "pl-note", extent: 4.6, el: 22 }, (g, v) => {
+    const n = v.slice(0, 3), p0 = v.slice(3);
+    g.floor(0, 4, { alpha: 0.22 });
+    g.axes({ length: 4.4 });
+    if (V.len(n) < 1e-9) { g.note("the normal vector must not be zero"); return; }
+    const nh = V.unit(n);
+    const u = V.unit(V.cross(nh, Math.abs(nh[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0])), w = V.cross(nh, u);
+    const at = (s, t) => V.add(p0, V.add(V.scale(s, u), V.scale(t, w)));
+    g.surface(at, [-3.2, 3.2], [-3.2, 3.2], { color: "accent", alpha: 0.38, nu: 16, nv: 16, mesh: [8, 8], meshColor: "accent", meshAlpha: 0.45 });
+    g.curve([at(-3.2, -3.2), at(3.2, -3.2), at(3.2, 3.2), at(-3.2, 3.2), at(-3.2, -3.2)], { color: "accent", width: 1.6 });
+    // where the patch meets the floor z = 0
+    if (Math.abs(w[2]) > 1e-6) {
+      const pts = S.range(40, -3.2, 3.2).map(s => { const t = -(p0[2] + s * u[2]) / w[2]; return Math.abs(t) <= 3.2 ? at(s, t) : null; });
+      g.curve(pts, { color: "ink", width: 2, dash: [2, 4] });
+    }
+    g.arrow(p0, V.add(p0, V.scale(2.2, nh)), { color: "ink", width: 3.4, label: "n" });
+    const r = at(1.8, 1.1);
+    g.arrow(p0, r, { color: "rise", width: 2.6, label: "r − r₀" });
+    g.rightAngle(p0, nh, V.sub(r, p0), 0.45);
+    g.dot(p0, { color: "flat", r: 5.5 });
+    g.label(p0, "r₀", { dx: -9, dy: 16, align: "right" });
+    g.dot(r, { color: "rise", r: 4.5 });
+    const coef = q => (q === 1 ? "" : q === -1 ? "−" : fmt(q));
+    const d = V.dot(n, p0), sign = q => (q < 0 ? "−" : "+");
+    g.note(`n · (r − r₀) = 0 · ${coef(n[0])}x ${sign(n[1])} ${coef(Math.abs(n[1]))}y ${sign(n[2])} ${coef(Math.abs(n[2]))}z = ${fmt(d)} · dotted line: trace in the xy-plane`);
+  });
 
-  // ---- Figure 3: a curve r(t) = <t², 3t, t³ − t> with the tangent line at t ----
-  {
-    const canvas = $("demo-curve-canvas"), input = $("cv-t");
-    const r = t => [t * t, 3 * t, t ** 3 - t];
-    const rp = t => [2 * t, 3, 3 * t * t - 1];
-    const draw = () => {
-      const t = +input.value;
-      $("cv-t-out").textContent = t.toFixed(2);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const sc = S.scene(w, h, 8);
-      S.axes(c, sc, C["ink-faint"]);
-      const pts = Array.from({ length: 241 }, (_, i) => r(-2 + 4.5 * i / 240));
-      S.polyline(c, sc, pts, C.ink, 2);
-      const p = r(t), d = rp(t), L = len(d);
-      const u = scl(3 / L, d);
-      S.polyline(c, sc, [add(p, scl(-1, u)), add(p, u)], C.accent, 2);
-      S.dot(c, sc, p, 6, C.flat);
-      $("cv-note").textContent = `r(${t.toFixed(2)}) = ${vec(p)} · r′(${t.toFixed(2)}) = ${vec(d)}`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-    document.querySelectorAll("#demo-curve [data-t]").forEach(b => b.addEventListener("click", () => {
-      input.value = b.dataset.t; invalidate();
-    }));
-  }
+  // ---- Figure 3: r(t) = <t², 3t, t³ − t>, its shadows, and the tangent line ----
+  const r = t => [t * t, 3 * t, t ** 3 - t], rp = t => [2 * t, 3, 3 * t * t - 1];
+  S.stage("demo-curve", { inputs: ["cv-t"], note: "cv-note", extent: 10.5, center: [2, 0, 2.5], el: 18, az: 28 }, (g, [t]) => {
+    g.floor(-7, 8, { alpha: 0.22 });
+    g.axes({ length: 8, zLength: 12, zMin: -7 });
+    const pts = S.range(120, -2, 2.5).map(r);
+    g.curve(pts.map(p => [p[0], p[1], -7]), { color: "ink-faint", width: 1.8, dash: [5, 4] });
+    g.curve(pts.map(p => [0, p[1], p[2]]), { color: "rise", width: 1.4, dash: [3, 4], alpha: 0.7 });
+    g.curve(pts, { color: "ink", width: 3 });
+    const p = r(t), d = rp(t), u = V.scale(4.5 / V.len(d), d);
+    g.line(V.sub(p, u), V.add(p, u), { color: "accent", width: 2.4 });
+    g.line(p, [p[0], p[1], -7], { color: "ink-faint", width: 1, dash: [3, 3] });
+    g.arrow(p, V.add(p, V.scale(0.4, d)), { color: "accent", width: 4, label: "r′(t)" });
+    g.arrow(O, p, { color: "ink-soft", width: 1.4, label: "r(t)" });
+    g.dot(p, { color: "flat", r: 6.5 });
+    g.note(`r(${fmt(t)}) = ${vec(p)} · r′(${fmt(t)}) = ${vec(d)} · speed ${V.len(d).toFixed(2)}`);
+  });
 
   // ---- Figure 4: arc length along r(t) = <e^{2t} cos 2t, 2, e^{2t} sin 2t> ----
-  {
-    const canvas = $("demo-arc-canvas"), input = $("ar-t");
-    const r = t => [Math.exp(2 * t) * Math.cos(2 * t), 2, Math.exp(2 * t) * Math.sin(2 * t)];
-    // Speed by Simpson's rule, to compare with the closed form √2 (e^{2t} − 1)
-    const speed = t => 2 * Math.SQRT2 * Math.exp(2 * t);
-    const numeric = t => {
-      if (t <= 0) return 0;
-      const n = 200, hh = t / n; let s = speed(0) + speed(t);
-      for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * speed(i * hh);
-      return s * hh / 3;
-    };
-    const draw = () => {
-      const t = +input.value;
-      $("ar-t-out").textContent = t.toFixed(2);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const sc = S.scene(w, h, 8);
-      S.axes(c, sc, C["ink-faint"]);
-      S.polyline(c, sc, Array.from({ length: 201 }, (_, i) => r(i / 200)), C.ink, 2);
-      S.dot(c, sc, r(0), 4.5, C.flat);
-      S.dot(c, sc, r(t), 6, C.accent);
-      const closed = Math.SQRT2 * (Math.exp(2 * t) - 1);
-      $("ar-note").textContent = `s(t) = √2(e^{2t} − 1) = ${closed.toFixed(3)} · numerical ∫‖r′‖ = ${numeric(t).toFixed(3)}`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-  }
+  const spiral = t => [Math.exp(2 * t) * Math.cos(2 * t), 2, Math.exp(2 * t) * Math.sin(2 * t)];
+  const length = t => Math.SQRT2 * (Math.exp(2 * t) - 1);
+  S.stage("demo-arc", { inputs: ["ar-t"], note: "ar-note", extent: 5.6, center: [-0.5, 1, 3], el: 16, az: 70 }, (g, [t]) => {
+    g.floor(0, 4, { alpha: 0.22 });
+    g.axes({ length: 4.6, zLength: 8 });
+    g.poly([[-4, 2, 0], [3, 2, 0], [3, 2, 7.5], [-4, 2, 7.5]], { color: "flat", alpha: 0.12, edge: "ink-faint" });
+    g.label([-4, 2, 7.5], "plane y = 2", { color: "ink-faint", dx: 0, dy: -4, align: "center" });
+    g.curve(S.range(90, 0, 1).map(spiral), { color: "ink-faint", width: 1.6, dash: [5, 4] });
+    // the part already travelled, coloured from blue to scarlet by how far it has gone
+    const n = 60;
+    for (let i = 0; i < n; i++) g.curve([spiral(t * i / n), spiral(t * (i + 1) / n)], { color: S.heat(i / n * t), width: 5.5, lift: 0.04 });
+    g.curve(S.range(60, 0, 1).map(spiral).map(p => [p[0], 0, p[2]]), { color: "ink-faint", width: 1, alpha: 0.5 });
+    g.dot(spiral(0), { color: "flat", r: 5 });
+    g.label(spiral(0), "t = 0", { dy: 18 });
+    g.dot(spiral(t), { color: "accent", r: 7 });
+    g.label(spiral(t), `s = ${length(t).toFixed(2)}`, { dy: -12 });
+    g.note(`arc length s(t) = √2(e^{2t} − 1) = ${length(t).toFixed(3)} · speed ‖r′(t)‖ = ${(2 * Math.SQRT2 * Math.exp(2 * t)).toFixed(2)}`);
+  });
 })();

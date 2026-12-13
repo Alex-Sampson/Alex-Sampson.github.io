@@ -49,8 +49,8 @@ extra_css: /assets/css/course.css
             <div class="pills"></div>
           </div>
           <div class="demo-controls"><label>x <input id="pt-x" type="range" min="-4" max="4" step="0.5" value="2"><output id="pt-x-out"></output></label><label>y <input id="pt-y" type="range" min="-4" max="4" step="0.5" value="3"><output id="pt-y-out"></output></label><label>z <input id="pt-z" type="range" min="-4" max="4" step="0.5" value="-1"><output id="pt-z-out"></output></label></div>
-          <canvas id="demo-point-canvas" role="img" aria-label="A point in space with dashed lines dropped to the three coordinate planes"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the point</span><span class="key" style="--k:var(--flat)">distances to the planes</span></span><span id="pt-note"></span></figcaption>
+          <canvas id="demo-point-canvas" role="img" aria-label="A rotatable view of a point in space, the box joining it to the origin, and the perpendiculars to the three coordinate planes"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">|x|, to the yz-plane</span><span class="key" style="--k:var(--rise)">faces of the box</span><span class="key" style="--k:var(--ink)">|z|, to the xy-plane</span></span><span id="pt-note"></span></figcaption>
         </figure>
 
         <p>Drag the sliders and watch which coordinate sets the distance to each plane. The three distances are always \(|z|\), \(|x|\) and \(|y|\).</p>
@@ -113,12 +113,12 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-sphere">
           <div class="demo-head">
-            <span class="demo-title">A sphere and its centre</span>
-            <div class="pills"></div>
+            <span class="demo-title">A sphere and the planes around it</span>
+            <div class="pills"><button type="button" data-set="-2,3,5,2">Example 4</button><button type="button" data-set="-2,3,5,3">too big</button><button type="button" data-set="-2,3,5,1">room to spare</button></div>
           </div>
-          <div class="demo-controls"><label>a <input id="sp-a" type="range" min="-3" max="3" step="0.5" value="-1"><output id="sp-a-out"></output></label><label>b <input id="sp-b" type="range" min="-3" max="3" step="0.5" value="3"><output id="sp-b-out"></output></label><label>c <input id="sp-c" type="range" min="-3" max="3" step="0.5" value="5"><output id="sp-c-out"></output></label><label>r <input id="sp-r" type="range" min="0.5" max="4" step="0.5" value="2"><output id="sp-r-out"></output></label></div>
-          <canvas id="demo-sphere-canvas" role="img" aria-label="A wireframe sphere drawn from three circles, centred at the chosen point"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">centre</span><span class="key" style="--k:var(--ink)">sphere</span></span><span id="sp-note"></span></figcaption>
+          <div class="demo-controls"><label>a <input id="sp-a" type="range" min="-4" max="4" step="0.5" value="-2"><output id="sp-a-out"></output></label><label>b <input id="sp-b" type="range" min="-4" max="4" step="0.5" value="3"><output id="sp-b-out"></output></label><label>c <input id="sp-c" type="range" min="-5" max="5" step="0.5" value="5"><output id="sp-c-out"></output></label><label>r <input id="sp-r" type="range" min="0.5" max="4" step="0.5" value="2"><output id="sp-r-out"></output></label></div>
+          <canvas id="demo-sphere-canvas" role="img" aria-label="A rotatable shaded sphere with its centre, the nearest coordinate plane, and the radius pointing to it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">sphere</span><span class="key" style="--k:var(--rise)">nearest coordinate plane</span><span class="key" style="--k:var(--ink)">radius</span></span><span id="sp-note"></span></figcaption>
         </figure>
 
         <p>Example 4 asks for the largest sphere that fits, so the figure's radius should be the distance from the centre to the nearest plane. Try \(a = -2\), \(b = 3\), \(c = 5\), \(r = 2\).</p>
@@ -169,9 +169,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">Adding vectors tip to tail</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>a₁ <input id="vs-a1" type="range" min="-3" max="3" step="0.5" value="0"><output id="vs-a1-out"></output></label><label>a₂ <input id="vs-a2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-a2-out"></output></label><label>a₃ <input id="vs-a3" type="range" min="-3" max="3" step="0.5" value="5"><output id="vs-a3-out"></output></label><label>b₁ <input id="vs-b1" type="range" min="-3" max="3" step="0.5" value="2"><output id="vs-b1-out"></output></label><label>b₂ <input id="vs-b2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-b2-out"></output></label><label>b₃ <input id="vs-b3" type="range" min="-3" max="3" step="0.5" value="4"><output id="vs-b3-out"></output></label></div>
-          <canvas id="demo-sum-canvas" role="img" aria-label="Vectors a and b drawn from the origin, with b placed at the tip of a and a plus b drawn from the origin"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">a</span><span class="key" style="--k:var(--rise)">b, from the tip of a</span><span class="key" style="--k:var(--ink)">a + b</span></span><span id="vs-note"></span></figcaption>
+          <div class="demo-controls"><label>a₁ <input id="vs-a1" type="range" min="-3" max="3" step="0.5" value="0"><output id="vs-a1-out"></output></label><label>a₂ <input id="vs-a2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-a2-out"></output></label><label>a₃ <input id="vs-a3" type="range" min="-3" max="3" step="0.5" value="5"><output id="vs-a3-out"></output></label><label>b₁ <input id="vs-b1" type="range" min="-3" max="3" step="0.5" value="2"><output id="vs-b1-out"></output></label><label>b₂ <input id="vs-b2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-b2-out"></output></label><label>b₃ <input id="vs-b3" type="range" min="-3" max="3" step="0.5" value="-1"><output id="vs-b3-out"></output></label></div>
+          <canvas id="demo-sum-canvas" role="img" aria-label="A rotatable view of vectors a and b, b carried to the tip of a, and the parallelogram whose diagonal is a plus b"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">a</span><span class="key" style="--k:var(--rise)">b</span><span class="key" style="--k:var(--ink)">a + b</span></span><span id="vs-note"></span></figcaption>
         </figure>
 
         <p>Placing \(\vec b\) at the tip of \(\vec a\) gives \(\vec a + \vec b\) as the diagonal of a parallelogram. This is the geometric meaning of the componentwise rule.</p>

@@ -29,11 +29,11 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-lagr">
           <div class="demo-head">
             <span class="demo-title">Maximizing x + 2y on the unit circle</span>
-            <div class="pills"><button type="button" data-th="1.1071">maximum at (1, 2)/√5</button><button type="button" data-th="4.2487">minimum</button></div>
+            <div class="pills"><button type="button" data-th="1.1071">maximum at (1, 2)/√5</button><button type="button" data-th="4.2487">minimum</button><button type="button" data-view="0,88">view from above</button></div>
           </div>
           <div class="demo-controls"><label>angle θ <input id="lg-th" type="range" min="0" max="6.2832" step="0.01" value="0.5"><output id="lg-th-out"></output></label></div>
-          <canvas id="demo-lagr-canvas" role="img" aria-label="The unit circle with a point at angle theta, and the level line of x plus 2 y through that point"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">level line x + 2y = c</span><span class="key" style="--k:var(--ink)">constraint x² + y² = 1</span><span class="key" style="--k:var(--flat)">point on circle</span></span><span id="lg-note"></span></figcaption>
+          <canvas id="demo-lagr-canvas" role="img" aria-label="A rotatable view of the plane z equals x plus 2 y cut by the cylinder over the unit circle, with level lines and both gradients on the floor"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">level line x + 2y = c</span><span class="key" style="--k:var(--ink)">circle, and ∇g</span><span class="key" style="--k:var(--rise)">∇f, and the extreme points</span></span><span id="lg-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -119,12 +119,12 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-slice">
           <div class="demo-head">
-            <span class="demo-title">The region D and a vertical slice</span>
+            <span class="demo-title">Building the integral from slices</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>x <input id="sl-x" type="range" min="0" max="1" step="0.01" value="0.5"><output id="sl-x-out"></output></label></div>
-          <canvas id="demo-slice-canvas" role="img" aria-label="The region between y equals 3 x squared and y equals 4 minus x squared, with a vertical slice at x"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">vertical slice at x</span><span class="key" style="--k:var(--ink)">boundary curves</span></span><span id="sl-note"></span></figcaption>
+          <div class="demo-controls"><label>x <input id="sl-x" type="range" min="0" max="1" step="0.01" value="0.6"><output id="sl-x-out"></output></label></div>
+          <canvas id="demo-slice-canvas" role="img" aria-label="A rotatable view of the solid under z equals x squared y over the region D, filled up to a vertical slice at x"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">slice at x</span><span class="key" style="--k:var(--rise)">volume swept so far</span><span class="key" style="--k:var(--ink)">region D</span></span><span id="sl-note"></span></figcaption>
         </figure>
 
       </section>

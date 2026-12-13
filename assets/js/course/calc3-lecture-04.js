@@ -1,89 +1,65 @@
-// Lecture 4 (MATH 283): level sets and limits along paths, in the plane
+// Lecture 4 (MATH 283): a saddle and its level curves, and a surface with no limit at the origin
 (() => {
-  const { $, C, fit, view } = window.Lesson;
-  const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2));
-  const R = 4.5; // the plane shown is [-R, R] by [-R, R]
+  const S = window.Space;
+  const { V, fmt, range } = S;
 
-  // Map plane coordinates to canvas pixels, centred and with equal scales
-  function plane(c, w, h) {
-    const s = Math.min(w, h) / (2 * R);
-    const P = (x, y) => [w / 2 + s * x, h / 2 - s * y];
-    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.1;
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.stroke();
-    c.font = "italic 14px 'IBM Plex Sans', sans-serif"; c.fillStyle = C["ink-faint"];
-    c.fillText("x", w - 14, h / 2 - 6); c.fillText("y", w / 2 + 6, 14);
-    return P;
-  }
-
-  // Trace a curve given by points in the plane, as a polyline on the canvas
-  function trace(c, P, pts, style, width, dash = []) {
-    c.beginPath();
-    let started = false;
-    pts.forEach(p => {
-      if (!p) { started = false; return; }
-      const [X, Y] = P(...p);
-      if (started) c.lineTo(X, Y); else { c.moveTo(X, Y); started = true; }
-    });
-    c.strokeStyle = style; c.lineWidth = width; c.setLineDash(dash); c.stroke(); c.setLineDash([]);
-  }
-
-  // ---- Figure 1: level sets x² − y² = k, drawn as y = ±√(x² − k) over the visible x range ----
-  {
-    const canvas = $("demo-level-canvas"), input = $("lv-k");
-    const levelPts = k => {
-      const pts = [];
-      for (const sg of [1, -1]) {
-        for (let i = 0; i <= 500; i++) {
-          const x = -R + 2 * R * i / 500, q = x * x - k;
-          if (q < 0 || Math.abs(Math.sqrt(q)) > R) { pts.push(null); continue; }
-          pts.push([x, sg * Math.sqrt(q)]);
-        }
-        pts.push(null);
-      }
-      return pts;
-    };
-    const draw = () => {
-      const k = +input.value;
-      $("lv-k-out").textContent = k.toFixed(1);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const P = plane(c, w, h);
-      for (let j = -3; j <= 3; j++) if (j !== Math.round(k)) trace(c, P, levelPts(j), C["ink-faint"], 1);
-      trace(c, P, levelPts(k), C.accent, 2.6);
-      const shape = k === 0 ? "two crossing lines y = ±x" : k > 0 ? "hyperbolas opening left and right" : "hyperbolas opening up and down";
-      $("lv-note").textContent = `x² − y² = ${k.toFixed(1)}: ${shape}`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-    document.querySelectorAll("#demo-level [data-k]").forEach(b => b.addEventListener("click", () => {
-      input.value = b.dataset.k; invalidate();
+  // ---- Figure 1: z = x² − y², the plane z = k, and the level curve on the surface and below it ----
+  const R = 2.2, K = 0.5, FLOOR = -3.2;     // heights are drawn at half scale
+  // points of x² − y² = k inside the square, one list per branch
+  const level = k => {
+    if (Math.abs(k) < 1e-9) return [range(2, -R, R).map(x => [x, x]), range(2, -R, R).map(x => [x, -x])];
+    const a = Math.sqrt(Math.abs(k)), T = Math.asinh(Math.sqrt(Math.max(0, R * R - Math.abs(k))) / a);
+    if (a >= R) return [];
+    return [1, -1].map(sg => range(60, -T, T).map(t => {
+      const big = sg * a * Math.cosh(t), small = a * Math.sinh(t);
+      return k > 0 ? [big, small] : [small, big];
     }));
-  }
+  };
+  S.stage("demo-level", { inputs: ["lv-k"], note: "lv-note", extent: 4.1, center: [0, 0, -0.5], el: 24, az: 36 }, (g, [k]) => {
+    g.axes({ length: 3, zLength: 3, zMin: FLOOR, zUnit: 2 });
+    g.surface((x, y) => [x, y, K * (x * x - y * y)], [-R, R], [-R, R],
+      { color: p => S.heat((p[2] / K + 4.8) / 9.6), alpha: 0.82, nu: 34, nv: 34, mesh: [8, 8] });
+    // contour map on the floor
+    g.poly([[-R, -R, FLOOR], [R, -R, FLOOR], [R, R, FLOOR], [-R, R, FLOOR]], { color: "ink", alpha: 0.04, edge: "ink-faint" });
+    for (let j = -4; j <= 4; j++) level(j).forEach(br =>
+      g.curve(br.map(([x, y]) => [x, y, FLOOR]), { color: S.heat((j + 4.8) / 9.6), width: 1.3 }));
+    const z = K * k;
+    if (Math.abs(z) <= 2.45) {
+      g.poly([[-R, -R, z], [R, -R, z], [R, R, z], [-R, R, z]], { color: "ink", alpha: 0.1, edge: "ink-soft", width: 0.9 });
+      level(k).forEach(br => {
+        g.curve(br.map(([x, y]) => [x, y, z]), { color: "ink", width: 3.6, lift: 0.06 });
+        g.curve(br.map(([x, y]) => [x, y, FLOOR]), { color: "ink", width: 3.2 });
+      });
+      g.label([R, -R, z], `z = ${k.toFixed(1)}`, { dx: -4, align: "right" });
+    }
+    const shape = Math.abs(k) < 1e-9 ? "two crossing lines y = ±x" : k > 0 ? "hyperbolas opening along the x-axis" : "hyperbolas opening along the y-axis";
+    g.note(`x² − y² = ${k.toFixed(1)}: ${shape}`);
+  });
 
-  // ---- Figure 2: the line y = mx and the value of xy/(x² + y²) along it ----
-  {
-    const canvas = $("demo-path-canvas"), input = $("pa-m");
-    const draw = () => {
-      const m = +input.value;
-      $("pa-m-out").textContent = m.toFixed(2);
-      const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-      const P = plane(c, w, h);
-      const pts = [];
-      for (let i = 0; i <= 200; i++) {
-        const x = -R + 2 * R * i / 200, y = m * x;
-        pts.push(Math.abs(y) > R ? null : [x, y]);
-      }
-      trace(c, P, pts, C.accent, 2.4);
-      const [ox, oy] = P(0, 0);
-      c.beginPath(); c.arc(ox, oy, 4.5, 0, 7); c.fillStyle = C.flat; c.fill();
-      // Mark a point on the line, at x = 2, if it fits the plot
-      if (Math.abs(2 * m) <= R) {
-        const [X, Y] = P(2, 2 * m);
-        c.beginPath(); c.arc(X, Y, 5, 0, 7); c.fillStyle = C.accent; c.fill();
-      }
-      const value = m / (1 + m * m);
-      $("pa-note").textContent = `along y = ${fmt(m)}x: f = ${fmt(m)}/(1 + ${fmt(m * m)}) = ${value.toFixed(3)}`;
-    };
-    const invalidate = view(canvas, draw);
-    input.addEventListener("input", invalidate);
-  }
+  // ---- Figure 2: z = xy/(x² + y²) takes the value m/(1 + m²) all along the line y = mx ----
+  const Rd = 2.4, H = 2.4, BASE = -2.6;      // heights are drawn 2.4 times taller
+  S.stage("demo-path", { inputs: ["pa-m"], note: "pa-note", extent: 3.2, center: [0, 0, -0.5], el: 26, az: 38 }, (g, [m]) => {
+    g.axes({ length: 3, zLength: 2.2, zMin: BASE, ticks: false });
+    g.surface((r, t) => [r * Math.cos(t), r * Math.sin(t), H * Math.cos(t) * Math.sin(t)], [0.02, Rd], [0, 2 * Math.PI],
+      { color: p => S.heat(p[2] / H + 0.5), alpha: 0.8, nu: 12, nv: 72, mesh: [4, 24] });
+    const rim = z => range(90, 0, 2 * Math.PI).map(t => [Rd * Math.cos(t), Rd * Math.sin(t), z]);
+    g.curve(rim(BASE), { color: "ink-faint", width: 1.2 });
+    const mx = m === 1 ? "x" : m === -1 ? "−x" : `${fmt(m)}x`;
+    const a = Math.atan(m), dir = [Math.cos(a), Math.sin(a)], f = m / (1 + m * m);
+    const ends = z => [[-Rd * dir[0], -Rd * dir[1], z], [Rd * dir[0], Rd * dir[1], z]];
+    g.line(...ends(BASE), { color: "accent", width: 3 });
+    g.label(ends(BASE)[1], `y = ${mx}`, { color: "accent", dy: 16 });
+    g.line(...ends(H * f), { color: "ink", width: 3.8, lift: 0.08 });
+    // the heights that lines can approach: every value from −1/2 to 1/2
+    g.line([0, 0, -H / 2], [0, 0, H / 2], { color: "rise", width: 5, lift: 0.1 });
+    g.label([0, 0, H / 2], "½", { dx: -8, align: "right" });
+    g.label([0, 0, -H / 2], "−½", { dx: -8, dy: 10, align: "right" });
+    g.dot([0, 0, H * f], { color: "accent", r: 7 });
+    for (const sg of [1, -1]) {
+      const p = [sg * 1.5 * dir[0], sg * 1.5 * dir[1], H * f];
+      g.arrow(p, [p[0] * 0.55, p[1] * 0.55, p[2]], { color: "accent", width: 3 });
+      g.line(p, [p[0], p[1], BASE], { color: "ink-faint", width: 1, dash: [3, 3] });
+    }
+    g.note(`along y = ${mx}: f = ${fmt(m)}/(1 + ${fmt(m * m)}) = ${f.toFixed(3)} all the way in, so that is the limit along this line`);
+  });
 })();

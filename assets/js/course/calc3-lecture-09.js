@@ -1,40 +1,70 @@
-// Lecture 9 (MATH 283): the lower hemisphere of radius 2 and its boundary circle
+// Lecture 9 (MATH 283): Stokes' theorem on a hemisphere, and two divergence-theorem solids
 (() => {
-  const { $, C, fit, view } = window.Lesson;
   const S = window.Space;
+  const { V, fmt, range } = S;
+  const n2 = v => v.toFixed(2).replace("-", "−");
+  const TAU = 2 * Math.PI, O = [0, 0, 0];
 
-  const canvas = $("demo-hemi-canvas"), input = $("hm-th");
-  const a = 2;
-  const draw = () => {
-    const th = +input.value;
-    $("hm-th-out").textContent = th.toFixed(2);
-    const { c, w, h } = fit(canvas); c.clearRect(0, 0, w, h);
-    const sc = S.scene(w, h, 2.8);
-    S.axes(c, sc, C["ink-faint"]);
-    // Latitude circles on the lower hemisphere, and meridians
-    for (let k = 1; k <= 4; k++) {
-      const ph = Math.PI / 2 + k * (Math.PI / 2) / 5;
-      S.polyline(c, sc, S.circle([0, 0, a * Math.cos(ph)], a * Math.sin(ph), [1, 0, 0], [0, 1, 0], 120), C["ink-faint"], 0.9);
+  // ---- Figure 1: the lower hemisphere, its downward normal, and the clockwise boundary ----
+  S.stage("demo-hemi", { inputs: ["hm-th"], note: "hm-note", extent: 3.1, center: [0, 0, -0.5], el: 27 }, (g, [th]) => {
+    g.axes({ length: 3.3, zLength: 2.2, zMin: -3.2, ticks: false });
+    const p = (a, f) => [2 * Math.sin(f) * Math.cos(a), 2 * Math.sin(f) * Math.sin(a), 2 * Math.cos(f)];
+    g.surface(p, [0, TAU], [Math.PI / 2, Math.PI - 0.001], { color: "rise", alpha: 0.5, nu: 48, nv: 14, mesh: [12, 4] });
+    for (const [a, f] of [[0.3, 2.2], [1.7, 2.2], [3.1, 2.2], [4.5, 2.2], [0, Math.PI]]) {
+      const q = p(a, f);
+      g.arrow(q, V.scale(1.45, q), { color: "ink", width: 2.2, lift: 0.1, label: f === Math.PI ? "n" : "" });
     }
-    for (let k = 0; k < 8; k++) {
-      const t = 2 * Math.PI * k / 8;
-      S.polyline(c, sc, Array.from({ length: 41 }, (_, i) => {
-        const ph = Math.PI / 2 + Math.PI / 2 * i / 40;
-        return [a * Math.sin(ph) * Math.cos(t), a * Math.sin(ph) * Math.sin(t), a * Math.cos(ph)];
-      }), C["ink-faint"], 0.9);
-    }
-    // Boundary circle, traversed clockwise when viewed from above
-    const bd = Array.from({ length: 161 }, (_, i) => { const t = 2 * Math.PI * i / 160; return [a * Math.cos(t), -a * Math.sin(t), 0]; });
-    S.polyline(c, sc, bd, C.accent, 2.4);
-    // The point r(θ) and the direction of travel there
-    const p = [a * Math.cos(th), -a * Math.sin(th), 0];
-    const d = [-Math.sin(th), -Math.cos(th), 0];
-    S.arrow(c, sc, p, [p[0] + 0.9 * d[0], p[1] + 0.9 * d[1], 0], C.accent, "");
-    S.dot(c, sc, p, 6, C.flat);
-    // The downward normal at the top of the hemisphere (0, 0, -2)
-    S.arrow(c, sc, [0, 0, 0], [0, 0, -2.6], C.ink, "n (down)", 1.6);
-    $("hm-note").textContent = `r(θ) = ⟨${(a * Math.cos(th)).toFixed(2)}, ${(-a * Math.sin(th)).toFixed(2)}, 0⟩ · clockwise from above`;
-  };
-  const invalidate = view(canvas, draw);
-  input.addEventListener("input", invalidate);
+    const r = a => [2 * Math.cos(a), -2 * Math.sin(a), 0];
+    g.curve(range(140, 0, TAU).map(r), { color: "accent", width: 3.2, lift: 0.05 });
+    for (let k = 0; k < 4; k++) g.arrow(r(TAU * k / 4 + 0.8), r(TAU * k / 4 + 1.05), { color: "accent", width: 2, head: 13, lift: 0.1 });
+    const q = r(th), d = [-2 * Math.sin(th), -2 * Math.cos(th), 0];
+    const F = [2 * q[1], q[0] + q[1] * q[1], 4 * q[1] - 3 * q[0]];
+    g.arrow(q, V.add(q, V.scale(0.65, d)), { color: "accent", width: 3.4, lift: 0.2, label: "r′" });
+    g.arrow(q, V.add(q, V.scale(1.8 / Math.max(5, V.len(F)), F)), { color: "ink-soft", width: 3, lift: 0.2, label: "F" });
+    g.dot(q, { color: "flat", r: 6 });
+    g.note(`r(θ) = ⟨${n2(q[0])}, ${n2(q[1])}, 0⟩, clockwise seen from above · F · r′ = ${n2(V.dot(F, d))} · its integral over 0 to 2π is 4π`);
+  });
+
+  // ---- Figure 2: the solid under z = 1 − x², between y = 0 and y + z = 2, taken apart ----
+  S.stage("demo-solid", { inputs: ["so-e"], note: "so-note", extent: 2.5, center: [0, 1.4, 0.6], el: 24, az: 30 }, (g, [e]) => {
+    const K = 1.4;                           // x and z are drawn stretched
+    const P = (x, y, z, m = O) => [K * x + m[0], y + m[1], K * z + m[2]];
+    g.floor(0, 3, { alpha: 0.18 });
+    g.axes({ length: 3.6, zLength: 3, ticks: false, negative: false });
+    const top = x => 1 - x * x;
+    const faces = [
+      { name: "curved top", color: "accent", n: [0, 0, 1], at: [0, 0.6, 1], f: (x, s, m) => P(x, s * (2 - top(x)), top(x), m) },
+      { name: "bottom z = 0", color: "rise", n: [0, 0, -1], at: [0, 1.2, 0], f: (x, s, m) => P(x, 2 * s, 0, m) },
+      { name: "wall y = 0", color: "flat", n: [0, -1, 0], at: [0, 0, 0.5], f: (x, s, m) => P(x, 0, s * top(x), m) },
+      { name: "slanted y + z = 2", color: "rise", n: [0, 1, 0], at: [0, 1.5, 0.5], f: (x, s, m) => P(x, 2 - s * top(x), s * top(x), m) }
+    ];
+    faces.forEach(face => {
+      const m = V.scale(e * 1.1, face.n);
+      g.surface((x, s) => face.f(x, s, m), [-1, 1], [0, 1], { color: face.color, alpha: 0.55, nu: 20, nv: 8, mesh: [4, 4] });
+      const c = V.add(P(...face.at), m);
+      const dir = face.name.startsWith("slanted") ? [0, Math.SQRT1_2, Math.SQRT1_2] : face.n;
+      g.arrow(c, V.add(c, V.scale(0.75, dir)), { color: "ink", width: 2.4, lift: 0.3 });
+      if (e > 0.35) g.label(V.add(c, V.scale(0.95, dir)), face.name, { align: "center", color: "ink-soft" });
+    });
+    g.note(`four faces, four surface integrals — or one triple integral of div F = 3y over the inside: 184/35`);
+  });
+
+  // ---- Figure 3: the cylinder cut by the plane z = 2 − 3x, which dips below the xy-plane ----
+  S.stage("demo-tilt", { inputs: ["tl-t"], note: "tl-note", extent: 3.3, center: [0, 0, 1.6], el: 14, az: 62 }, (g, [t]) => {
+    const R = 1.8, K = 0.75;                 // radius stretched, height drawn at 0.75 scale
+    const p = (a, z) => [R * Math.cos(a), R * Math.sin(a), K * z];
+    const height = a => 2 - 3 * Math.cos(a);
+    g.floor(0, 3, { alpha: 0.18 });
+    g.axes({ length: 3, zLength: 4.8, ticks: false });
+    g.surface((a, s) => p(a, s * height(a)), [0, TAU], [0, 1], { color: q => (q[2] >= 0 ? "accent" : "rise"), alpha: 0.42, nu: 64, nv: 6, mesh: [16, 0] });
+    g.surface((r, a) => [R * r * Math.cos(a), R * r * Math.sin(a), K * (2 - 3 * r * Math.cos(a))], [0.001, 1], [0, TAU], { color: "flat", alpha: 0.35, nu: 8, nv: 40, mesh: [2, 8] });
+    g.curve(range(100, 0, TAU).map(a => p(a, height(a))), { color: "ink", width: 2.6, lift: 0.05 });
+    g.curve(range(100, 0, TAU).map(a => p(a, 0)), { color: "ink", width: 1.6 });
+    const cut = Math.acos(2 / 3);
+    g.line(p(cut, 0), p(-cut, 0), { color: "ink", width: 2.6, lift: 0.1 });
+    g.label(p(cut, 0), "x = 2/3", { dy: 18 });
+    g.line(p(t, 0), p(t, height(t)), { color: "ink", width: 4, lift: 0.3 });
+    g.dot(p(t, height(t)), { color: height(t) >= 0 ? "accent" : "rise", r: 6 });
+    g.note(`on the wall at angle ${n2(t)}: x = ${n2(Math.cos(t))} and the plane is at z = 2 − 3x = ${n2(height(t))}` + (height(t) < 0 ? ", below the xy-plane" : ""));
+  });
 })();
