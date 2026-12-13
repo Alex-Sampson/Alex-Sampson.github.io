@@ -1,6 +1,6 @@
 // Lecture 2: level curves of an exact equation, and the Bernoulli substitution
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register, view } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register, view } = window.Lesson;
   function arrow(c, x, y, dx, dy, color) {
     const a = Math.atan2(dy, dx), x1 = x + dx, y1 = y + dy;
     c.strokeStyle = color; c.lineWidth = 2.5; line(c, x, y, x1, y1);
@@ -42,7 +42,7 @@
       if (fwd.closed) pts = fwd;
       else { const back = trace(x, y, -1, level).slice(1).reverse(); start = back.length; pts = back.concat(fwd); }
       s = start;
-      $("levels-note").textContent = `ψ = ${level.toFixed(2)} along this curve`;
+      rich($("levels-note"), `${tex(`\\psi = ${level.toFixed(2)}`)} along this curve`);
     }
     // background family by marching squares
     function contour(c, level) {
@@ -125,7 +125,7 @@
         dot(c, v.X(0), v.Y(fn(0)(y0)), 5, C.accent);
       });
       $("bern-y0-out").textContent = y0.toFixed(2);
-      $("bern-note").textContent = `u(x) = 1 + (${(y0 * y0 - 1).toFixed(2)}) e^(−x²)`;
+      rich($("bern-note"), tex(`u(x) = 1 + (${(y0 * y0 - 1).toFixed(2)})\\,e^{-x^2}`));
     });
     input.addEventListener("input", redraw);
   })();

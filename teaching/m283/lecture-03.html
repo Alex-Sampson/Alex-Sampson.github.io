@@ -35,9 +35,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">The line through two points</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>x₀ <input id="sg-x0" type="range" min="-4" max="4" step="0.1" value="0"><output id="sg-x0-out"></output></label><label>y₀ <input id="sg-y0" type="range" min="-4" max="4" step="0.1" value="1"><output id="sg-y0-out"></output></label><label>z₀ <input id="sg-z0" type="range" min="-4" max="8" step="0.1" value="7"><output id="sg-z0-out"></output></label><label>x₁ <input id="sg-x1" type="range" min="-4" max="4" step="0.1" value="-3"><output id="sg-x1-out"></output></label><label>y₁ <input id="sg-y1" type="range" min="-4" max="4" step="0.1" value="4"><output id="sg-y1-out"></output></label><label>z₁ <input id="sg-z1" type="range" min="-4" max="8" step="0.1" value="5"><output id="sg-z1-out"></output></label><label>t <input id="sg-t" type="range" min="-1" max="2" step="0.01" value="0.5"><output id="sg-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(x_0\) <input id="sg-x0" type="range" min="-4" max="4" step="0.1" value="0"><output id="sg-x0-out"></output></label><label>\(y_0\) <input id="sg-y0" type="range" min="-4" max="4" step="0.1" value="1"><output id="sg-y0-out"></output></label><label>\(z_0\) <input id="sg-z0" type="range" min="-4" max="8" step="0.1" value="7"><output id="sg-z0-out"></output></label><label>\(x_1\) <input id="sg-x1" type="range" min="-4" max="4" step="0.1" value="-3"><output id="sg-x1-out"></output></label><label>\(y_1\) <input id="sg-y1" type="range" min="-4" max="4" step="0.1" value="4"><output id="sg-y1-out"></output></label><label>\(z_1\) <input id="sg-z1" type="range" min="-4" max="8" step="0.1" value="5"><output id="sg-z1-out"></output></label><label>\(t\) <input id="sg-t" type="range" min="-1" max="2" step="0.01" value="0.5"><output id="sg-t-out"></output></label></div>
           <canvas id="demo-seg-canvas" role="img" aria-label="A rotatable view of a line through two points, the direction vector, and the position vector at parameter t"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">0 ≤ t ≤ 1</span><span class="key" style="--k:var(--ink-faint)">rest of the line</span><span class="key" style="--k:var(--rise)">direction v</span><span class="key" style="--k:var(--accent)">r(t)</span></span><span id="sg-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(0 \le t \le 1\)</span><span class="key" style="--k:var(--ink-faint)">rest of the line</span><span class="key" style="--k:var(--rise)">direction \(\vec v\)</span><span class="key" style="--k:var(--accent)">\(\vec r(t)\)</span></span><span id="sg-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -112,9 +112,9 @@ The symmetric form is \(y = 3\) together with \(\dfrac{x-6}{2} = \dfrac{z+2}{3}\
             <span class="demo-title">A plane from its normal and a point</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>a <input id="pl-a" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-a-out"></output></label><label>b <input id="pl-b" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-b-out"></output></label><label>c <input id="pl-c" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-c-out"></output></label><label>x₀ <input id="pl-x0" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-x0-out"></output></label><label>y₀ <input id="pl-y0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-y0-out"></output></label><label>z₀ <input id="pl-z0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-z0-out"></output></label></div>
+          <div class="demo-controls"><label>\(a\) <input id="pl-a" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-a-out"></output></label><label>\(b\) <input id="pl-b" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-b-out"></output></label><label>\(c\) <input id="pl-c" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-c-out"></output></label><label>\(x_0\) <input id="pl-x0" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-x0-out"></output></label><label>\(y_0\) <input id="pl-y0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-y0-out"></output></label><label>\(z_0\) <input id="pl-z0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-z0-out"></output></label></div>
           <canvas id="demo-plane-canvas" role="img" aria-label="A rotatable view of a plane, its normal vector, a vector lying in it, and the trace in the xy-plane"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the plane</span><span class="key" style="--k:var(--ink)">normal n</span><span class="key" style="--k:var(--rise)">a vector in the plane</span></span><span id="pl-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the plane</span><span class="key" style="--k:var(--ink)">normal \(\vec n\)</span><span class="key" style="--k:var(--rise)">a vector in the plane</span></span><span id="pl-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -175,11 +175,11 @@ The symmetric form is \(y = 3\) together with \(\dfrac{x-6}{2} = \dfrac{z+2}{3}\
         <figure class="demo" id="demo-curve">
           <div class="demo-head">
             <span class="demo-title">A curve and its tangent line</span>
-            <div class="pills"><button type="button" data-set="2">t = 2</button><button type="button" data-set="0">t = 0</button><button type="button" data-set="-1">t = −1</button></div>
+            <div class="pills"><button type="button" data-set="2">\(t = 2\)</button><button type="button" data-set="0">\(t = 0\)</button><button type="button" data-set="-1">\(t = -1\)</button></div>
           </div>
-          <div class="demo-controls"><label>t <input id="cv-t" type="range" min="-2" max="2.5" step="0.01" value="2"><output id="cv-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(t\) <input id="cv-t" type="range" min="-2" max="2.5" step="0.01" value="2"><output id="cv-t-out"></output></label></div>
           <canvas id="demo-curve-canvas" role="img" aria-label="A rotatable view of the curve r(t) = ⟨t², 3t, t³ − t⟩, its shadows, the velocity vector and the tangent line"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve r(t)</span><span class="key" style="--k:var(--accent)">tangent line and r′(t)</span><span class="key" style="--k:var(--rise)">shadow on a wall</span><span class="key" style="--k:var(--ink-faint)">shadow below</span></span><span id="cv-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve \(\vec r(t)\)</span><span class="key" style="--k:var(--accent)">tangent line and \(\vec r\,{}'(t)\)</span><span class="key" style="--k:var(--rise)">shadow on a wall</span><span class="key" style="--k:var(--ink-faint)">shadow below</span></span><span id="cv-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -227,7 +227,7 @@ The symmetric form is \(y = 3\) together with \(\dfrac{x-6}{2} = \dfrac{z+2}{3}\
             <span class="demo-title">Arc length along a curve</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>t <input id="ar-t" type="range" min="0" max="1" step="0.01" value="0.7"><output id="ar-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(t\) <input id="ar-t" type="range" min="0" max="1" step="0.01" value="0.7"><output id="ar-t-out"></output></label></div>
           <canvas id="demo-arc-canvas" role="img" aria-label="A rotatable view of a spiral in the plane y equals 2, coloured up to the point at parameter t by the distance travelled"></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">start of the arc</span><span class="key" style="--k:var(--accent)">further along</span><span class="key" style="--k:var(--ink-faint)">rest of the curve</span></span><span id="ar-note"></span></figcaption>
         </figure>

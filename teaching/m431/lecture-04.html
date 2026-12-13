@@ -52,11 +52,11 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-ce">
           <div class="demo-head">
             <span class="demo-title">The same solution, two ways of measuring x</span>
-            <div class="pills"><button type="button" data-axis="x" aria-pressed="true">against x</button><button type="button" data-axis="t" aria-pressed="false">against t = ln x</button><button type="button" data-preset="1,-4,-1,0">A</button><button type="button" data-preset="-3,4,1,0">B</button><button type="button" data-preset="-1,10,1,0">C</button></div>
+            <div class="pills"><button type="button" data-axis="x" aria-pressed="true">against \(x\)</button><button type="button" data-axis="t" aria-pressed="false">against \(t = \ln x\)</button><button type="button" data-preset="1,-4,-1,0">A</button><button type="button" data-preset="-3,4,1,0">B</button><button type="button" data-preset="-1,10,1,0">C</button></div>
           </div>
-          <div class="demo-controls"><label>b <input id="ce-b" type="range" min="-3" max="7" step="0.25" value="-1"><output id="ce-b-out"></output></label><label>c <input id="ce-c" type="range" min="-5" max="16" step="0.25" value="10"><output id="ce-c-out"></output></label><label>y(1) <input id="ce-y0" type="range" min="-2" max="2" step="0.25" value="1"><output id="ce-y0-out"></output></label><label>y′(1) <input id="ce-v0" type="range" min="-3" max="3" step="0.25" value="0"><output id="ce-v0-out"></output></label></div>
+          <div class="demo-controls"><label>\(b\) <input id="ce-b" type="range" min="-3" max="7" step="0.25" value="-1"><output id="ce-b-out"></output></label><label>\(c\) <input id="ce-c" type="range" min="-5" max="16" step="0.25" value="10"><output id="ce-c-out"></output></label><label>\(y(1)\) <input id="ce-y0" type="range" min="-2" max="2" step="0.25" value="1"><output id="ce-y0-out"></output></label><label>\(y'(1)\) <input id="ce-v0" type="range" min="-3" max="3" step="0.25" value="0"><output id="ce-v0-out"></output></label></div>
           <canvas id="demo-ce-canvas" role="img" aria-label="The solution of x squared y double prime plus b x y prime plus c y equals zero, against x or against ln x"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">solution</span><span class="key" style="--k:var(--accent)">x = 1, where the conditions are set</span></span><span id="ce-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">solution</span><span class="key" style="--k:var(--accent)">\(x = 1\), where the conditions are set</span></span><span id="ce-note"></span></figcaption>
         </figure>
 
       </section>

@@ -15,6 +15,15 @@ window.Lesson = (() => {
   for (const k of ["rise", "fall", "flat", "card", "grid", "ink", "ink-soft", "ink-faint", "accent"]) C[k] = css("--" + k);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Figure captions that change as the reader plays: re-render the math only when the text changes
+  const tex = s => `\\(${s}\\)`;
+  function rich(el, text) {
+    if (!el || el.dataset.src === text) return;
+    el.dataset.src = text;
+    el.textContent = text;
+    if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });
+  }
+
   // "Show me how" unrolls the working, and each step fades in as the page opens past it.
   if (!reduced) document.querySelectorAll(".how").forEach(how => {
     const work = how.querySelector(".work");
@@ -113,5 +122,5 @@ window.Lesson = (() => {
 
   spy();
   requestAnimationFrame(loop);
-  return { $, C, reduced, fit, axes, line, dot, path, tone, register, view };
+  return { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, view };
 })();

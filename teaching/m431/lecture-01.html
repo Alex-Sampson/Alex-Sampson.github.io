@@ -51,10 +51,10 @@ extra_css: /assets/css/course.css
           <div class="demo-head">
             <span class="demo-title">Direction field</span>
             <div class="pills" role="group" aria-label="Equation" id="field-eq">
-              <button type="button" data-eq="logistic" aria-pressed="true">y′ = 2y − y²</button>
-              <button type="button" data-eq="gompertz" aria-pressed="false">y′ = −y ln y</button>
-              <button type="button" data-eq="shift" aria-pressed="false">y′ = (x + y − 2)²</button>
-              <button type="button" data-eq="cubic" aria-pressed="false">y′ = y(y − 1)(3 − y)</button>
+              <button type="button" data-eq="logistic" aria-pressed="true">\(y' = 2y - y^2\)</button>
+              <button type="button" data-eq="gompertz" aria-pressed="false">\(y' = -y\ln y\)</button>
+              <button type="button" data-eq="shift" aria-pressed="false">\(y' = (x + y - 2)^2\)</button>
+              <button type="button" data-eq="cubic" aria-pressed="false">\(y' = y(y - 1)(3 - y)\)</button>
             </div>
           </div>
           <div class="demo-controls">
@@ -63,8 +63,8 @@ extra_css: /assets/css/course.css
             <button type="button" id="field-clear">Clear</button>
             <button type="button" id="field-flow" aria-pressed="true">Flow</button>
             <details class="exact-point"><summary>Exact starting point</summary>
-            <label>x₀ <input id="field-x0" type="number" step="0.5" value="0" style="width:4.5rem"></label>
-            <label>y₀ <input id="field-y0" type="number" step="0.5" value="1" style="width:4.5rem"></label>
+            <label>\(x_0\) <input id="field-x0" type="number" step="0.5" value="0" style="width:4.5rem"></label>
+            <label>\(y_0\) <input id="field-y0" type="number" step="0.5" value="1" style="width:4.5rem"></label>
             <button type="button" id="field-draw">Draw from point</button>
             </details>
           </div>
@@ -151,8 +151,8 @@ y = 4: &\quad (4)(3)(-1) = -12 < 0
             <div class="pills"><button type="button" class="primary" id="euler-play">▶ Play</button><button type="button" id="euler-step">One step</button><button type="button" id="euler-back">Back</button><button type="button" id="euler-reset">Start over</button><button type="button" id="euler-all">Show all</button></div>
           </div>
           <div class="demo-controls">
-            <label>Step size h <input id="euler-h" type="range" min="0.05" max="1.25" step="0.05" value="0.5"><output id="euler-h-out"></output></label>
-            <label>y(0) <input id="euler-y0" type="range" min="0.1" max="3" step="0.1" value="0.5"><output id="euler-y0-out"></output></label>
+            <label>Step size \(h\) <input id="euler-h" type="range" min="0.05" max="1.25" step="0.05" value="0.5"><output id="euler-h-out"></output></label>
+            <label>\(y(0)\) <input id="euler-y0" type="range" min="0.1" max="3" step="0.1" value="0.5"><output id="euler-y0-out"></output></label>
           </div>
           <canvas class="short" id="euler-canvas" role="img" aria-label="Euler approximation compared with the exact solution of the logistic equation"></canvas>
           <ol class="stages">
@@ -302,9 +302,9 @@ y = 4: &\quad (4)(3)(-1) = -12 < 0
             <div class="pills"><button type="button" class="primary" id="gomp-play">▶ Play</button></div>
           </div>
           <div class="demo-controls">
-            <label>y(0) <input id="gomp-y0" type="range" min="0.05" max="2.5" step="0.05" value="0.1"><output id="gomp-y0-out"></output></label>
-            <label>A <input id="gomp-a" type="range" min="0.3" max="2" step="0.1" value="0.8"><output id="gomp-a-out"></output></label>
-            <label>time t <input id="gomp-t" type="range" min="0" max="8" step="0.05" value="8"><output id="gomp-t-out"></output></label>
+            <label>\(y(0)\) <input id="gomp-y0" type="range" min="0.05" max="2.5" step="0.05" value="0.1"><output id="gomp-y0-out"></output></label>
+            <label>\(A\) <input id="gomp-a" type="range" min="0.3" max="2" step="0.1" value="0.8"><output id="gomp-a-out"></output></label>
+            <label>time \(t\) <input id="gomp-t" type="range" min="0" max="8" step="0.05" value="8"><output id="gomp-t-out"></output></label>
           </div>
           <canvas class="short" id="gomp-canvas" role="img" aria-label="A disk whose area is the tumor mass, beside the graph of the mass over time"></canvas>
           <figcaption><span>Disk area is proportional to mass. Dashed circle: the limiting mass 1.</span><span id="gomp-note"></span></figcaption>

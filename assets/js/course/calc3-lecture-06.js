@@ -1,6 +1,6 @@
 // Lecture 6 (MATH 283): a Lagrange multiplier problem seen in space, and a double integral built from slices
 (() => {
-  const { $ } = window.Lesson;
+  const { $, tex } = window.Lesson;
   const S = window.Space;
   const { V, range } = S;
   const n2 = v => v.toFixed(2).replace("-", "−");
@@ -29,15 +29,15 @@
     g.line(...line(val), { color: "accent", width: 2.6, dash: [6, 4] });
     const P0 = [x, y, BASE], P = up(x, y);
     g.line(P0, P, { color: "accent", width: 1.8, dash: [4, 3] });
-    g.arrow(P0, [x + 0.34, y + 0.68, BASE], { color: "rise", width: 3, label: "∇f" });
-    g.arrow(P0, [x * 1.55, y * 1.55, BASE], { color: "ink", width: 3, label: "∇g" });
+    g.arrow(P0, [x + 0.34, y + 0.68, BASE], { color: "rise", width: 3, label: "\\nabla f" });
+    g.arrow(P0, [x * 1.55, y * 1.55, BASE], { color: "ink", width: 3, label: "\\nabla g" });
     g.dot(P0, { color: "flat", r: 4.5 });
     g.dot(P, { color: "accent", r: 7 });
     g.label(P, `x + 2y = ${n2(val)}`, { color: "accent", dy: -12 });
     const top = [1 / s5, 2 / s5];
     g.dot(up(...top), { color: "rise", r: 4 }); g.dot(up(-top[0], -top[1]), { color: "rise", r: 4 });
     const parallel = Math.abs(x * 2 - y) < 0.02;
-    g.note(`at (${n2(x)}, ${n2(y)}): x + 2y = ${n2(val)} · ` + (parallel ? "∇f and ∇g are parallel: this is an extreme value" : "∇f and ∇g are not parallel, so you can still go higher or lower"));
+    g.note(`at ${tex(`(${n2(x)},\\,${n2(y)})`)}: ${tex(`x + 2y = ${n2(val)}`)} · ${tex("\\nabla f")} and ${tex("\\nabla g")} ` + (parallel ? "are parallel: this is an extreme value" : "are not parallel, so you can still go higher or lower"));
   });
 
   // ---- Figure 2: the solid under z = x²y over D, swept out by vertical slices ----
@@ -55,8 +55,8 @@
     g.surface((x, v) => at(x, lo(x) + v * (hi(x) - lo(x)), 0), [0, 1], [0, 1], { color: "ink", alpha: 0.1, nu: 20, nv: 4, mesh: [0, 0] });
     g.curve(us.map(x => at(x, lo(x), 0)), { color: "ink", width: 2 });
     g.curve(us.map(x => at(x, hi(x), 0)), { color: "ink", width: 2 });
-    g.label(at(0.75, lo(0.75), 0), "y = 3x²", { dx: 6, dy: 16 });
-    g.label(at(0.3, hi(0.3), 0), "y = 4 − x²", { dx: 8, dy: 4 });
+    g.label(at(0.75, lo(0.75), 0), "y = 3x^2", { dx: 6, dy: 16 });
+    g.label(at(0.3, hi(0.3), 0), "y = 4 - x^2", { dx: 8, dy: 4 });
     const top = (x, v) => { const y = lo(x) + v * (hi(x) - lo(x)); return at(x, y, x * x * y); };
     // swept part of the solid: top and two side walls
     if (x0 > 0.01) {
@@ -72,6 +72,6 @@
     const face = [at(x0, a, 0), at(x0, b, 0), at(x0, b, x0 * x0 * b), at(x0, a, x0 * x0 * a)];
     g.poly(face, { color: "accent", alpha: 0.85, lift: 0.02 });
     g.curve([...face, face[0]], { color: "ink", width: 2, lift: 0.08 });
-    g.note(`slice area ∫ x²y dy = ${inner(x0).toFixed(3)} · volume swept so far = ${swept(x0).toFixed(3)} of 136/105 ≈ 1.295`);
+    g.note(`slice area ${tex(`\\int x^2 y\\,dy = ${inner(x0).toFixed(3)}`)} · volume swept so far ${tex(`= ${swept(x0).toFixed(3)}`)} of ${tex("\\tfrac{136}{105} \\approx 1.295")}`);
   });
 })();

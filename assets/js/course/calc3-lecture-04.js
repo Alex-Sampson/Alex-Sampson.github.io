@@ -1,5 +1,6 @@
 // Lecture 4 (MATH 283): a saddle and its level curves, and a surface with no limit at the origin
 (() => {
+  const { tex } = window.Lesson;
   const S = window.Space;
   const { V, fmt, range } = S;
 
@@ -32,8 +33,8 @@
       });
       g.label([R, -R, z], `z = ${k.toFixed(1)}`, { dx: -4, align: "right" });
     }
-    const shape = Math.abs(k) < 1e-9 ? "two crossing lines y = ±x" : k > 0 ? "hyperbolas opening along the x-axis" : "hyperbolas opening along the y-axis";
-    g.note(`x² − y² = ${k.toFixed(1)}: ${shape}`);
+    const shape = Math.abs(k) < 1e-9 ? "two crossing lines \\(y = \\pm x\\)" : k > 0 ? "hyperbolas opening along the \\(x\\)-axis" : "hyperbolas opening along the \\(y\\)-axis";
+    g.note(`${tex(`x^2 - y^2 = ${k.toFixed(1)}`)}: ${shape}`);
   });
 
   // ---- Figure 2: z = xy/(x² + y²) takes the value m/(1 + m²) all along the line y = mx ----
@@ -52,14 +53,14 @@
     g.line(...ends(H * f), { color: "ink", width: 3.8, lift: 0.08 });
     // the heights that lines can approach: every value from −1/2 to 1/2
     g.line([0, 0, -H / 2], [0, 0, H / 2], { color: "rise", width: 5, lift: 0.1 });
-    g.label([0, 0, H / 2], "½", { dx: -8, align: "right" });
-    g.label([0, 0, -H / 2], "−½", { dx: -8, dy: 10, align: "right" });
+    g.label([0, 0, H / 2], "\\tfrac12", { dx: -8, align: "right" });
+    g.label([0, 0, -H / 2], "-\\tfrac12", { dx: -8, dy: 10, align: "right" });
     g.dot([0, 0, H * f], { color: "accent", r: 7 });
     for (const sg of [1, -1]) {
       const p = [sg * 1.5 * dir[0], sg * 1.5 * dir[1], H * f];
       g.arrow(p, [p[0] * 0.55, p[1] * 0.55, p[2]], { color: "accent", width: 3 });
       g.line(p, [p[0], p[1], BASE], { color: "ink-faint", width: 1, dash: [3, 3] });
     }
-    g.note(`along y = ${mx}: f = ${fmt(m)}/(1 + ${fmt(m * m)}) = ${f.toFixed(3)} all the way in, so that is the limit along this line`);
+    g.note(`along ${tex(`y = ${mx}`)}: ${tex(`f = \\frac{${fmt(m)}}{1 + ${fmt(m * m)}} = ${f.toFixed(3)}`)} all the way in, so that is the limit along this line`);
   });
 })();

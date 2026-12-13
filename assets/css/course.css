@@ -35,6 +35,12 @@ body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 #field-canvas { cursor: crosshair; }
 .demo canvas.stage { cursor: grab; touch-action: pan-y; }
 .demo canvas.stage.dragging { cursor: grabbing; }
+.stage-wrap { position: relative; }
+.stage-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stage-labels > span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 0.82rem; line-height: 1.2;
+  text-shadow: 0 0 3px var(--card), 0 0 3px var(--card), 0 0 4px var(--card); }
+.stage-labels > span[hidden] { display: none; }
+.demo .katex { font-size: 1.08em; }
 .demo-controls button.play { justify-self: start; align-self: center; min-width: 6.4rem; padding: 0.3rem 0.7rem; font: 0.75rem var(--mono); color: var(--paper); background: var(--accent); border: 1px solid var(--accent); border-radius: 3px; cursor: pointer; }
 .stage-hint { text-align: right; font: 0.68rem var(--mono); color: var(--ink-faint); }
 .exact-point[open] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }

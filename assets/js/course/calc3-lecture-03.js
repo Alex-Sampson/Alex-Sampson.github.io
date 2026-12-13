@@ -1,5 +1,6 @@
 // Lecture 3 (MATH 283): lines, planes, vector-valued functions, and arc length
 (() => {
+  const { tex } = window.Lesson;
   const S = window.Space;
   const { V, fmt, vec } = S;
   const O = [0, 0, 0];
@@ -16,14 +17,14 @@
     [r0, r1].forEach((p, i) => {
       g.line(p, floor(p), { color: "ink-faint", width: 1, dash: [3, 3] });
       g.dot(p, { color: "flat", r: 5 });
-      g.label(p, `r${i ? "₁" : "₀"}`, { dy: -10 });
+      g.label(p, `\\vec r_${i ? 1 : 0}`, { dy: -10 });
     });
-    g.arrow(O, r0, { color: "ink-soft", width: 1.4, label: "r₀" });
-    g.arrow(r0, at(0.4), { color: "rise", width: 3.6, label: "v" });
+    g.arrow(O, r0, { color: "ink-soft", width: 1.4, label: "\\vec r_0" });
+    g.arrow(r0, at(0.4), { color: "rise", width: 3.6, label: "\\vec v" });
     const p = at(t);
-    g.arrow(O, p, { color: "accent", width: 2, label: "r(t)" });
+    g.arrow(O, p, { color: "accent", width: 2, label: "\\vec r(t)" });
     g.dot(p, { color: "accent", r: 7 });
-    g.note(`r(t) = ${vec(r0)} + t ${vec(d)} · r(${fmt(t)}) = ${vec(p)}`);
+    g.note(`${tex(`\\vec r(t) = ${vec(r0)} + t\\,${vec(d)}`)} · ${tex(`\\vec r(${fmt(t)}) = ${vec(p)}`)}`);
   });
 
   // ---- Figure 2: a plane, its normal, and the trace it leaves on the floor ----
@@ -42,16 +43,16 @@
       const pts = S.range(40, -3.2, 3.2).map(s => { const t = -(p0[2] + s * u[2]) / w[2]; return Math.abs(t) <= 3.2 ? at(s, t) : null; });
       g.curve(pts, { color: "ink", width: 2, dash: [2, 4] });
     }
-    g.arrow(p0, V.add(p0, V.scale(2.2, nh)), { color: "ink", width: 3.4, label: "n" });
+    g.arrow(p0, V.add(p0, V.scale(2.2, nh)), { color: "ink", width: 3.4, label: "\\vec n" });
     const r = at(1.8, 1.1);
-    g.arrow(p0, r, { color: "rise", width: 2.6, label: "r − r₀" });
+    g.arrow(p0, r, { color: "rise", width: 2.6, label: "\\vec r - \\vec r_0" });
     g.rightAngle(p0, nh, V.sub(r, p0), 0.45);
     g.dot(p0, { color: "flat", r: 5.5 });
-    g.label(p0, "r₀", { dx: -9, dy: 16, align: "right" });
+    g.label(p0, "\\vec r_0", { dx: -9, dy: 16, align: "right" });
     g.dot(r, { color: "rise", r: 4.5 });
     const coef = q => (q === 1 ? "" : q === -1 ? "−" : fmt(q));
     const d = V.dot(n, p0), sign = q => (q < 0 ? "−" : "+");
-    g.note(`n · (r − r₀) = 0 · ${coef(n[0])}x ${sign(n[1])} ${coef(Math.abs(n[1]))}y ${sign(n[2])} ${coef(Math.abs(n[2]))}z = ${fmt(d)} · dotted line: trace in the xy-plane`);
+    g.note(`${tex("\\vec n \\cdot (\\vec r - \\vec r_0) = 0")} · ${tex(`${coef(n[0])}x ${sign(n[1])} ${coef(Math.abs(n[1]))}y ${sign(n[2])} ${coef(Math.abs(n[2]))}z = ${fmt(d)}`)} · dotted line: trace in the \\(xy\\)-plane`);
   });
 
   // ---- Figure 3: r(t) = <t², 3t, t³ − t>, its shadows, and the tangent line ----
@@ -66,10 +67,10 @@
     const p = r(t), d = rp(t), u = V.scale(4.5 / V.len(d), d);
     g.line(V.sub(p, u), V.add(p, u), { color: "accent", width: 2.4 });
     g.line(p, [p[0], p[1], -7], { color: "ink-faint", width: 1, dash: [3, 3] });
-    g.arrow(p, V.add(p, V.scale(0.4, d)), { color: "accent", width: 4, label: "r′(t)" });
-    g.arrow(O, p, { color: "ink-soft", width: 1.4, label: "r(t)" });
+    g.arrow(p, V.add(p, V.scale(0.4, d)), { color: "accent", width: 4, label: "\\vec r'(t)" });
+    g.arrow(O, p, { color: "ink-soft", width: 1.4, label: "\\vec r(t)" });
     g.dot(p, { color: "flat", r: 6.5 });
-    g.note(`r(${fmt(t)}) = ${vec(p)} · r′(${fmt(t)}) = ${vec(d)} · speed ${V.len(d).toFixed(2)}`);
+    g.note(`${tex(`\\vec r(${fmt(t)}) = ${vec(p)}`)} · ${tex(`\\vec r'(${fmt(t)}) = ${vec(d)}`)} · speed ${tex(V.len(d).toFixed(2))}`);
   });
 
   // ---- Figure 4: arc length along r(t) = <e^{2t} cos 2t, 2, e^{2t} sin 2t> ----
@@ -79,7 +80,7 @@
     g.floor(0, 4, { alpha: 0.22 });
     g.axes({ length: 4.6, zLength: 8 });
     g.poly([[-4, 2, 0], [3, 2, 0], [3, 2, 7.5], [-4, 2, 7.5]], { color: "flat", alpha: 0.12, edge: "ink-faint" });
-    g.label([-4, 2, 7.5], "plane y = 2", { color: "ink-faint", dx: 0, dy: -4, align: "center" });
+    g.label([-4, 2, 7.5], "\\text{plane } y = 2", { color: "ink-faint", dx: 0, dy: -4, align: "center" });
     g.curve(S.range(90, 0, 1).map(spiral), { color: "ink-faint", width: 1.6, dash: [5, 4] });
     // the part already travelled, coloured from blue to scarlet by how far it has gone
     const n = 60;
@@ -89,6 +90,6 @@
     g.label(spiral(0), "t = 0", { dy: 18 });
     g.dot(spiral(t), { color: "accent", r: 7 });
     g.label(spiral(t), `s = ${length(t).toFixed(2)}`, { dy: -12 });
-    g.note(`arc length s(t) = √2(e^{2t} − 1) = ${length(t).toFixed(3)} · speed ‖r′(t)‖ = ${(2 * Math.SQRT2 * Math.exp(2 * t)).toFixed(2)}`);
+    g.note(`arc length ${tex(`s(t) = \\sqrt2\\,(e^{2t} - 1) = ${length(t).toFixed(3)}`)} · speed ${tex(`\\|\\vec r'(t)\\| = ${(2 * Math.SQRT2 * Math.exp(2 * t)).toFixed(2)}`)}`);
   });
 })();

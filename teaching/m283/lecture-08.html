@@ -29,9 +29,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">A torus and its tangent plane</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>θ <input id="to-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="to-th-out"></output></label><label>φ <input id="to-ph" type="range" min="0" max="6.2832" step="0.01" value="0.7"><output id="to-ph-out"></output></label><label>a <input id="to-a" type="range" min="1.5" max="3" step="0.1" value="2.2"><output id="to-a-out"></output></label><label>b <input id="to-b" type="range" min="0.3" max="1.3" step="0.05" value="0.9"><output id="to-b-out"></output></label></div>
+          <div class="demo-controls"><label>\(\theta\) <input id="to-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="to-th-out"></output></label><label>\(\varphi\) <input id="to-ph" type="range" min="0" max="6.2832" step="0.01" value="0.7"><output id="to-ph-out"></output></label><label>\(a\) <input id="to-a" type="range" min="1.5" max="3" step="0.1" value="2.2"><output id="to-a-out"></output></label><label>\(b\) <input id="to-b" type="range" min="0.3" max="1.3" step="0.05" value="0.9"><output id="to-b-out"></output></label></div>
           <canvas id="demo-torus-canvas" role="img" aria-label="A rotatable shaded torus with the two coordinate circles through a point, its tangent vectors, tangent plane and normal"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">circle θ = const, and r_φ</span><span class="key" style="--k:var(--ink)">circle φ = const, and r_θ</span><span class="key" style="--k:var(--rise)">normal n</span></span><span id="to-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">circle \(\theta = \text{const}\), and \(\vec r_\varphi\)</span><span class="key" style="--k:var(--ink)">circle \(\varphi = \text{const}\), and \(\vec r_\theta\)</span><span class="key" style="--k:var(--rise)">normal \(\vec n\)</span></span><span id="to-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -106,9 +106,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">Flux: how much crosses per second</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>angle of n <input id="fx-a" type="range" min="0" max="180" step="1" value="35"><output id="fx-a-out"></output></label><label>|F| <input id="fx-v" type="range" min="0.4" max="1.8" step="0.1" value="1.2"><output id="fx-v-out"></output></label></div>
+          <div class="demo-controls"><label>angle of \(\vec n\) <input id="fx-a" type="range" min="0" max="180" step="1" value="35"><output id="fx-a-out"></output></label><label>\(\|\vec F\|\) <input id="fx-v" type="range" min="0.4" max="1.8" step="0.1" value="1.2"><output id="fx-v-out"></output></label></div>
           <canvas id="demo-flux-canvas" role="img" aria-label="An animated view of particles flowing through a tilted square, with the slanted prism of fluid that crossed it in one second"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the patch and its normal n</span><span class="key" style="--k:var(--rise)">fluid that crossed in one second</span><span class="key" style="--k:var(--ink-soft)">fluid not yet across</span></span><span id="fx-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">flow not yet through</span><span class="key" style="--k:var(--accent)">flow that has crossed</span><span class="key" style="--k:var(--ink)">patch and normal \(\vec n\)</span></span><span id="fx-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -137,9 +137,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">The field crossing the cone</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>z <input id="cn-z" type="range" min="1" max="3" step="0.01" value="2"><output id="cn-z-out"></output></label></div>
+          <div class="demo-controls"><label>\(z\) <input id="cn-z" type="range" min="1" max="3" step="0.01" value="2"><output id="cn-z-out"></output></label></div>
           <canvas id="demo-cone-canvas" role="img" aria-label="A rotatable view of the cone between heights 1 and 3, with downward normals and field directions on a ring"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the cone</span><span class="key" style="--k:var(--ink)">downward normal</span><span class="key" style="--k:var(--rise)">direction of F</span></span><span id="cn-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">flow outside the cone</span><span class="key" style="--k:var(--accent)">flow inside</span><span class="key" style="--k:var(--ink)">downward normal</span></span><span id="cn-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -158,9 +158,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">Sweeping out the helicoid</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>t <input id="hl-t" type="range" min="0" max="6.2832" step="0.01" value="4.4"><output id="hl-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(t\) <input id="hl-t" type="range" min="0" max="6.2832" step="0.01" value="4.4"><output id="hl-t-out"></output></label></div>
           <canvas id="demo-helic-canvas" role="img" aria-label="A rotatable view of the helicoid swept out as t increases, with its upward normal"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">outer edge and ruling</span><span class="key" style="--k:var(--accent)">normal n</span></span><span id="hl-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">outer edge and ruling</span><span class="key" style="--k:var(--accent)">normal \(\vec n\)</span></span><span id="hl-note"></span></figcaption>
         </figure>
 
       </section>
@@ -177,9 +177,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">Curl: a paddle wheel in the flow</span>
             <div class="pills"><button type="button" data-field="shear" aria-pressed="true">shear</button><button type="button" data-field="spin">rotation</button><button type="button" data-field="vortex">free vortex</button><button type="button" data-field="radial">radial</button><button type="button" data-field="six">Example 6</button></div>
           </div>
-          <div class="demo-controls"><label>x <input id="cu-x" type="range" min="-1.6" max="1.6" step="0.1" value="0.4"><output id="cu-x-out"></output></label><label>y <input id="cu-y" type="range" min="-1.6" max="1.6" step="0.1" value="0.8"><output id="cu-y-out"></output></label><label>tilt of n <input id="cu-t" type="range" min="0" max="180" step="1" value="0"><output id="cu-t-out"></output></label><label>turn of n <input id="cu-a" type="range" min="0" max="360" step="1" value="0"><output id="cu-a-out"></output></label></div>
+          <div class="demo-controls"><label>\(x\) <input id="cu-x" type="range" min="-1.6" max="1.6" step="0.1" value="0.4"><output id="cu-x-out"></output></label><label>\(y\) <input id="cu-y" type="range" min="-1.6" max="1.6" step="0.1" value="0.8"><output id="cu-y-out"></output></label><label>tilt of \(\vec n\) <input id="cu-t" type="range" min="0" max="180" step="1" value="0"><output id="cu-t-out"></output></label><label>turn of \(\vec n\) <input id="cu-a" type="range" min="0" max="360" step="1" value="0"><output id="cu-a-out"></output></label></div>
           <canvas id="demo-curl-canvas" role="img" aria-label="An animated vector field with a paddle wheel held at a point; the wheel turns at a rate given by the component of the curl along its axis"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">F</span><span class="key" style="--k:var(--ink)">wheel and its axis n</span><span class="key" style="--k:var(--rise)">curl F</span><span class="key" style="--k:var(--accent)">marked paddle</span></span><span id="cu-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">slow flow</span><span class="key" style="--k:var(--accent)">fast flow, marked paddle</span><span class="key" style="--k:var(--ink)">wheel and axis \(\vec n\)</span></span><span id="cu-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -206,9 +206,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">Both sides of Stokes' theorem</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>t <input id="pb-t" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="pb-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(t\) <input id="pb-t" type="range" min="0" max="6.2832" step="0.01" value="0.9"><output id="pb-t-out"></output></label></div>
           <canvas id="demo-para-canvas" role="img" aria-label="A rotatable view of the paraboloid, its boundary circle, the curl of F on the surface, and F along the boundary"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--flat)">curl F</span><span class="key" style="--k:var(--ink)">boundary, counterclockwise</span><span class="key" style="--k:var(--accent)">r′</span><span class="key" style="--k:var(--rise)">F on the boundary</span></span><span id="pb-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">the field \(\vec F\): blue slow, scarlet fast</span><span class="key" style="--k:var(--ink)">boundary</span><span class="key" style="--k:var(--accent)">\(\vec r\,{}'\)</span><span class="key" style="--k:var(--flat)">\(\operatorname{curl}\vec F\)</span></span><span id="pb-note"></span></figcaption>
         </figure>
 
         <div class="example">

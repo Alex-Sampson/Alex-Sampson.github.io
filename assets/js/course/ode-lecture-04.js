@@ -9,13 +9,13 @@
   // x^2 y'' + b x y' + c y = 0, y(1)=y0, y'(1)=v0, written in t = ln x
   function solve(b, c, y0, v0) {
     const p = b - 1, d = p * p - 4 * c, a = -p / 2;
-    if (Math.abs(d) < 1e-9) return { type: `r = ${+a.toFixed(2)} twice`, y: t => (y0 + (v0 - a * y0) * t) * Math.exp(a * t) };
+    if (Math.abs(d) < 1e-9) return { type: `\\(r = ${+a.toFixed(2)}\\) twice`, y: t => (y0 + (v0 - a * y0) * t) * Math.exp(a * t) };
     if (d > 0) {
       const r = a + Math.sqrt(d) / 2, q = a - Math.sqrt(d) / 2, k = (v0 - q * y0) / (r - q);
-      return { type: `r = ${+r.toFixed(2)}, ${+q.toFixed(2)}`, y: t => k * Math.exp(r * t) + (y0 - k) * Math.exp(q * t) };
+      return { type: `\\(r = ${+r.toFixed(2)},\\ ${+q.toFixed(2)}\\)`, y: t => k * Math.exp(r * t) + (y0 - k) * Math.exp(q * t) };
     }
     const beta = Math.sqrt(-d) / 2, s = (v0 - a * y0) / beta;
-    return { type: `r = ${+a.toFixed(2)} ± ${+beta.toFixed(2)}i`, y: t => Math.exp(a * t) * (y0 * Math.cos(beta * t) + s * Math.sin(beta * t)) };
+    return { type: `\\(r = ${+a.toFixed(2)} \\pm ${+beta.toFixed(2)}i\\)`, y: t => Math.exp(a * t) * (y0 * Math.cos(beta * t) + s * Math.sin(beta * t)) };
   }
 
   function draw() {
@@ -44,7 +44,7 @@
     c.stroke();
     dot(c, X(0), Y(vals[2]), 5, C.accent);
     c.restore();
-    $("ce-note").textContent = sol.type;
+    window.Lesson.rich($("ce-note"), sol.type);
   }
 
   register(canvas, dt => {

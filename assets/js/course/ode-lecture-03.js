@@ -1,6 +1,6 @@
 // Lecture 3: characteristic roots and the solutions they produce
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register } = window.Lesson;
   const canvas = $("demo-roots-canvas");
   const ids = ["roots-b", "roots-c", "roots-y0", "roots-v0"], inputs = ids.map($);
   const END = 6;
@@ -44,7 +44,7 @@
     dot(c, v.X(0), v.Y(vals[2]), 5, C.ink);
     c.restore();
     const [r1, r2] = sol.roots, n = x => +x.toFixed(2);
-    $("roots-note").textContent = `${sol.type}: λ = ` + (r1[1] ? `${n(r1[0])} ± ${n(r1[1])}i` : r1[0] === r2[0] ? `${n(r1[0])} (twice)` : `${n(r1[0])}, ${n(r2[0])}`);
+    rich($("roots-note"), `${sol.type}: ` + (r1[1] ? tex(`\\lambda = ${n(r1[0])} \\pm ${n(r1[1])}i`) : r1[0] === r2[0] ? `${tex(`\\lambda = ${n(r1[0])}`)} (twice)` : tex(`\\lambda = ${n(r1[0])},\\ ${n(r2[0])}`)));
   }
 
   register(canvas, dt => {

@@ -185,6 +185,12 @@ off screen. Animate only where motion is the idea: a solid being swept out, a
 point travelling a path, fluid crossing a surface (flux), a ball carried by a
 field (divergence), a paddle wheel turning (curl).
 
+Vector fields follow the direction field in the ODE notes: many short, tapering
+streaks that flow with the field (`Space.particles`), coloured by speed or by
+side of a surface, faint direction marks behind them, and click-to-drop
+streamlines (`options.click`, `Space.streamline`, `g.streams`). These start
+moving on their own unless the reader prefers reduced motion.
+
 What makes a 3D figure good here: a shaded surface rather than a wireframe; one
 thing the slider changes, visible as geometry (a slice, a swept solid, a moving
 vector); the same colour for the same object in the picture, the legend and the
@@ -238,3 +244,9 @@ viewing before redesigning anything.
 Student information of any kind, scanned student work, another instructor's or
 coordinator's course materials, or borrowed figures and problems without asking
 Alex. The repository (including this file) and the site are public.
+
+All math is typeset with KaTeX, including figure titles, buttons, legends,
+slider names, captions and the labels inside 3D figures. Captions that change use
+`Lesson.rich(element, text)` with `\( \)` around the math (`g.note` does this
+for 3D figures). `g.label` and arrow labels take bare TeX. Buttons contain KaTeX
+spans, so click handlers must use `event.target.closest("button")`.

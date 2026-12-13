@@ -19,7 +19,7 @@
       c.strokeStyle = C.ink; c.lineWidth = 2; c.setLineDash([7, 6]); path(c, v, sample(x => 2 * Math.sin(x), END)); c.setLineDash([]);
       $("guess-a-out").textContent = A.toFixed(2); $("guess-b-out").textContent = B.toFixed(2);
       const gap = Math.hypot(s - 2, k);
-      $("guess-note").textContent = gap < 0.02 ? "Matched: y_p solves the equation." : `left side = ${s.toFixed(2)} sin x + ${k.toFixed(2)} cos x · gap ${gap.toFixed(2)}`;
+      window.Lesson.rich($("guess-note"), gap < 0.02 ? "Matched: \\(y_p\\) solves the equation." : `left side \\(= ${s.toFixed(2)}\\sin x + ${k < 0 ? `(${k.toFixed(2)})` : k.toFixed(2)}\\cos x\\) · gap \\(${gap.toFixed(2)}\\)`);
     });
     [a, b].forEach(i => i.addEventListener("input", () => { anim = null; redraw(); }));
     $("guess-solve").addEventListener("click", () => { anim = { a: +a.value, b: +b.value, u: reduced ? 1 : 0 }; });
@@ -56,7 +56,7 @@
       dot(c, v.X(t), v.Y(main(t)), 5, C.ink);
       c.restore();
       $("steady-y0-out").textContent = y0.toFixed(1); $("steady-v0-out").textContent = v0.toFixed(2);
-      $("steady-note").textContent = `distance from steady state at x = ${t.toFixed(1)}: ${Math.abs(main(t) - yp(t)).toFixed(3)}`;
+      window.Lesson.rich($("steady-note"), `distance from steady state at \\(x = ${t.toFixed(1)}\\): \\(${Math.abs(main(t) - yp(t)).toFixed(3)}\\)`);
     });
     [y0In, v0In].forEach(i => i.addEventListener("input", redraw));
     play.addEventListener("click", () => { if (!playing && t >= END) t = reduced ? END : 0; set(!playing && t < END); redraw(); });

@@ -29,9 +29,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">The bottom hemisphere and its boundary circle</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>θ <input id="hm-th" type="range" min="0" max="6.2832" step="0.01" value="0.6"><output id="hm-th-out"></output></label></div>
+          <div class="demo-controls"><label>\(\theta\) <input id="hm-th" type="range" min="0" max="6.2832" step="0.01" value="0.6"><output id="hm-th-out"></output></label></div>
           <canvas id="demo-hemi-canvas" role="img" aria-label="A rotatable view of the lower hemisphere with downward normals, its boundary circle traversed clockwise, and F at a point on it"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">boundary, clockwise from above</span><span class="key" style="--k:var(--rise)">hemisphere</span><span class="key" style="--k:var(--ink)">downward normals</span></span><span id="hm-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">boundary, clockwise from above</span><span class="key" style="--k:var(--rise)">hemisphere</span><span class="key" style="--k:var(--ink)">downward normals</span><span class="key" style="--k:var(--flat)">streaks: \(\vec F\), blue slow, scarlet fast</span></span><span id="hm-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -69,11 +69,11 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
         <figure class="demo" id="demo-div">
           <div class="demo-head">
             <span class="demo-title">Divergence: does a small ball grow or shrink?</span>
-            <div class="pills"><button type="button" data-field="source" aria-pressed="true">source</button><button type="button" data-field="sink">sink</button><button type="button" data-field="spin">rotation</button><button type="button" data-field="shear">shear</button><button type="button" data-field="two">⟨z, y, x⟩</button><button type="button" data-field="vary">⟨x²/2, 0, 0⟩</button></div>
+            <div class="pills"><button type="button" data-field="source" aria-pressed="true">source</button><button type="button" data-field="sink">sink</button><button type="button" data-field="spin">rotation</button><button type="button" data-field="shear">shear</button><button type="button" data-field="two">\(\langle z, y, x\rangle\)</button><button type="button" data-field="vary">\(\langle x^2/2, 0, 0\rangle\)</button></div>
           </div>
-          <div class="demo-controls"><label>centre x <input id="dv-x" type="range" min="-1.4" max="1.4" step="0.1" value="0.5"><output id="dv-x-out"></output></label><label>radius <input id="dv-r" type="range" min="0.3" max="1" step="0.05" value="0.7"><output id="dv-r-out"></output></label></div>
+          <div class="demo-controls"><label>centre \(x\) <input id="dv-x" type="range" min="-1.4" max="1.4" step="0.1" value="0.5"><output id="dv-x-out"></output></label><label>radius <input id="dv-r" type="range" min="0.3" max="1" step="0.05" value="0.7"><output id="dv-r-out"></output></label></div>
           <canvas id="demo-div-canvas" role="img" aria-label="An animated ball carried by a vector field, growing, shrinking or changing shape, with arrows showing flow out of and into the sphere"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">flow out, growing</span><span class="key" style="--k:var(--rise)">flow in, shrinking</span><span class="key" style="--k:var(--flat)">volume unchanged</span><span class="key" style="--k:var(--ink)">starting ball</span></span><span id="dv-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">slow flow, shrinking ball</span><span class="key" style="--k:var(--accent)">fast flow, swelling ball</span><span class="key" style="--k:var(--ink)">starting ball and \(\vec F \cdot \vec n\)</span></span><span id="dv-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -114,7 +114,7 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
           </div>
           <div class="demo-controls"><label>pull apart <input id="so-e" type="range" min="0" max="1" step="0.01" value="0.6"><output id="so-e-out"></output></label></div>
           <canvas id="demo-solid-canvas" role="img" aria-label="A rotatable view of the solid bounded by the parabolic cylinder and three planes, with its faces pulled apart and their outward normals"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">curved top</span><span class="key" style="--k:var(--rise)">bottom and slanted face</span><span class="key" style="--k:var(--flat)">wall y = 0</span><span class="key" style="--k:var(--ink)">outward normals</span></span><span id="so-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">curved top</span><span class="key" style="--k:var(--rise)">bottom and slanted face</span><span class="key" style="--k:var(--flat)">wall \(y = 0\)</span><span class="key" style="--k:var(--ink)">outward normals</span></span><span id="so-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -147,7 +147,7 @@ The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_
           </div>
           <div class="demo-controls"><label>angle <input id="tl-t" type="range" min="0" max="6.2832" step="0.01" value="2.4"><output id="tl-t-out"></output></label></div>
           <canvas id="demo-tilt-canvas" role="img" aria-label="A rotatable view of the cylinder wall between the xy-plane and the plane z equals 2 minus 3 x, which lies below the xy-plane where x exceeds two thirds"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">wall where z ≥ 0</span><span class="key" style="--k:var(--rise)">wall where z < 0</span><span class="key" style="--k:var(--flat)">plane z = 2 − 3x</span></span><span id="tl-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">wall where \(z \ge 0\)</span><span class="key" style="--k:var(--rise)">wall where \(z < 0\)</span><span class="key" style="--k:var(--flat)">plane \(z = 2 - 3x\)</span></span><span id="tl-note"></span></figcaption>
         </figure>
 
       </section>

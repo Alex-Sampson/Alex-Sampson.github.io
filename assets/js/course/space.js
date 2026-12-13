@@ -2,7 +2,7 @@
 // drag to rotate, shaded surfaces, and lines, arrows, dots and labels sorted by depth.
 // At the starting view the x axis points to the lower left, y to the right, and z up.
 window.Space = (() => {
-  const { $, C, view } = window.Lesson;
+  const { $, C, view, reduced, rich } = window.Lesson;
   const rad = d => d * Math.PI / 180;
 
   // ---- vectors ----
@@ -17,7 +17,7 @@ window.Space = (() => {
     lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
   };
   const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v) || 0) : v.toFixed(2)).replace("-", "−");
-  const vec = p => `⟨${p.map(fmt).join(", ")}⟩`;
+  const vec = p => `\\langle ${p.map(fmt).join(",\\,")}\\rangle`;   // TeX
 
   // ---- colours: resolve the page's CSS colours to RGB so they can be shaded ----
   const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -52,8 +52,17 @@ window.Space = (() => {
     const hint = document.createElement("div");
     hint.className = "stage-hint";
     hint.textContent = "Drag to rotate · double-click to reset";
-    canvas.after(hint);
+    // labels are typeset with KaTeX in a layer lying over the canvas
+    const wrap = document.createElement("div"), layer = document.createElement("div");
+    wrap.className = "stage-wrap";
+    layer.className = "stage-labels";
+    layer.setAttribute("aria-hidden", "true");
+    canvas.before(wrap);
+    wrap.append(canvas, layer);
+    wrap.after(hint);
+    const tags = [];
 
+    let project = null;
     let clock = 0;                       // seconds of animation played so far
 
     const render = () => {
@@ -83,6 +92,7 @@ window.Space = (() => {
       const P = p => { const q = V.sub(p, centre); return [w / 2 + s * V.dot(q, R), cy - s * V.dot(q, U), V.dot(q, D)]; };
       const light = V.unit(V.add(V.add(D, V.scale(0.55, U)), V.scale(-0.45, R)));
 
+      project = P;
       const items = [], labels = [], overlays = [], piece = E / 14;
       const push = (depth, fn) => items.push({ depth, fn });
       const shade = (color, n) => {
@@ -93,7 +103,7 @@ window.Space = (() => {
       const g = {
         E, az, el, P, rgba, clock,
         overlay(fn) { overlays.push(fn); },   // flat drawing on top, in canvas pixels
-        note(text) { const n = $(opts.note); if (n) n.textContent = text; },
+        note(text) { rich($(opts.note), text); },
 
         // A polyline, cut into short pieces so it passes correctly in front of and behind surfaces
         curve(pts, o = {}) {
@@ -144,6 +154,35 @@ window.Space = (() => {
         particle(p, o = {}) {
           const q = P(p), r = o.r || 2.6, fill = rgba(o.color || "ink", o.alpha ?? 1);
           push(q[2] + 0.04 * E, () => { c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fillStyle = fill; c.fill(); });
+        },
+
+        trail(pts, color, alpha = 1, width = 1) {
+          const n = pts.length;
+          let a = n ? P(pts[0]) : null;
+          for (let i = 1; i < n; i++) {
+            const b = P(pts[i]), from = a, k = i / (n - 1);
+            const style = rgba(color, alpha * k), size = (0.8 + 2.4 * k) * width;
+            push((from[2] + b[2]) / 2 + 0.02 * E, () => {
+              c.beginPath(); c.moveTo(from[0], from[1]); c.lineTo(b[0], b[1]); c.strokeStyle = style; c.lineWidth = size; c.stroke();
+            });
+            a = b;
+          }
+        },
+
+        // Streamlines the reader has dropped, drawn on top with a pale halo
+        streams(list) {
+          overlays.push(() => {
+            for (const s of list) {
+              for (const part of s.parts) {
+                const shown = part.slice(0, Math.max(2, Math.ceil(part.length * s.grown)));
+                c.beginPath(); shown.forEach((p, i) => { const q = P(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); });
+                c.strokeStyle = rgba("card"); c.lineWidth = 5.5; c.stroke();
+                c.strokeStyle = rgba("ink"); c.lineWidth = 2.2; c.stroke();
+              }
+              const q = P(s.at);
+              c.beginPath(); c.arc(q[0], q[1], 4.5, 0, 7); c.fillStyle = rgba("accent"); c.fill(); c.lineWidth = 2; c.strokeStyle = rgba("card"); c.stroke();
+            }
+          });
         },
 
         label(p, text, o = {}) {
@@ -238,13 +277,32 @@ window.Space = (() => {
 
       draw(g, values);
       items.sort((x, y) => x.depth - y.depth).forEach(it => it.fn());
+      // tick numbers are drawn on the canvas; every other label is TeX
+      let used = 0;
       for (const l of labels) {
-        c.font = l.small ? "11px 'IBM Plex Mono', monospace" : "italic 14px 'IBM Plex Sans', sans-serif";
-        c.textAlign = l.align;
-        const x = Math.max(4, Math.min(w - 4, l.x)), y = Math.max(12, Math.min(h - 4, l.y));
-        c.lineWidth = 3.5; c.strokeStyle = rgba("card", 0.85); c.strokeText(l.text, x, y);
-        c.fillStyle = rgba(l.color); c.fillText(l.text, x, y);
+        if (l.small || !window.katex) {
+          c.font = "11px 'IBM Plex Mono', monospace";
+          c.textAlign = l.align;
+          const x = Math.max(4, Math.min(w - 4, l.x)), y = Math.max(12, Math.min(h - 4, l.y));
+          c.lineWidth = 3.5; c.strokeStyle = rgba("card", 0.85); c.strokeText(l.text, x, y);
+          c.fillStyle = rgba(l.color); c.fillText(l.text, x, y);
+          continue;
+        }
+        const tag = tags[used] || (tags[used] = layer.appendChild(document.createElement("span")));
+        used++;
+        if (tag.dataset.tex !== l.text) {
+          tag.dataset.tex = l.text;
+          tag.hidden = false;
+          katex.render(l.text, tag, { throwOnError: false });
+          tag.dataset.w = tag.offsetWidth;
+        }
+        tag.hidden = false;
+        const width = +tag.dataset.w || tag.offsetWidth;
+        const left = l.x - (l.align === "right" ? width : l.align === "center" ? width / 2 : 0);
+        tag.style.color = rgba(l.color);
+        tag.style.transform = `translate(${Math.max(2, Math.min(w - width - 2, left))}px, ${Math.max(14, Math.min(h - 6, l.y))}px) translateY(-72%)`;
       }
+      for (let i = used; i < tags.length; i++) tags[i].hidden = true;
       overlays.forEach(fn => fn(c, w, h));
     };
 
@@ -266,7 +324,7 @@ window.Space = (() => {
     // Play / pause: options.play = { sweep: sliderId, seconds: time for one pass, hold: pause at the end }.
     // The figure also gets g.clock, which only advances while playing. Nothing starts on its own.
     if (opts.play) {
-      const { sweep, seconds = 8, hold = 1 } = opts.play;
+      const { sweep, seconds = 8, hold = 1, auto = false } = opts.play;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "play";
@@ -301,8 +359,29 @@ window.Space = (() => {
         requestAnimationFrame(frame);
       });
       if (slider) slider.addEventListener("input", stop);
+      if (auto && !reduced) {                 // flowing fields start moving, unless the reader prefers reduced motion
+        playing = true;
+        previous = performance.now();
+        requestAnimationFrame(frame);
+      }
       new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; }).observe(canvas);
       show();
+    }
+
+    // options.click(point) receives the point of the plane z = 0 that the reader clicked (without dragging)
+    if (opts.click) {
+      let down = null;
+      canvas.addEventListener("pointerdown", e => (down = [e.clientX, e.clientY]));
+      canvas.addEventListener("pointerup", e => {
+        if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || !project) return;
+        const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+        const o = project([0, 0, 0]), a = project([1, 0, 0]), b = project([0, 1, 0]);
+        const m = [a[0] - o[0], b[0] - o[0], a[1] - o[1], b[1] - o[1]], det = m[0] * m[3] - m[1] * m[2];
+        if (Math.abs(det) < 1) return;
+        const px = x - o[0], py = y - o[1];
+        opts.click([(px * m[3] - py * m[1]) / det, (py * m[0] - px * m[2]) / det, 0]);
+        invalidate();
+      });
     }
 
     // Rotate by dragging or with the arrow keys
@@ -317,7 +396,7 @@ window.Space = (() => {
     const stop = () => { last = null; canvas.classList.remove("dragging"); };
     canvas.addEventListener("pointerup", stop);
     canvas.addEventListener("pointercancel", stop);
-    canvas.addEventListener("dblclick", () => { az = home.az; el = home.el; invalidate(); });
+    canvas.addEventListener("dblclick", () => { az = home.az; el = home.el; if (opts.reset) opts.reset(); invalidate(); });
     canvas.addEventListener("keydown", e => {
       const step = { ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
       if (step) { e.preventDefault(); turn(...step); }
@@ -337,5 +416,60 @@ window.Space = (() => {
     return q;
   };
 
-  return { stage, V, fmt, vec, mix, heat, range, flow };
+  // Particles that drift along F, each leaving a short streak. options:
+  //   F, seed() (a random starting point), n, inside(p), color(p, velocity), width
+  function particles({ F, seed, n = 120, inside = () => true, color = () => "ink", width = 1 }) {
+    const H = 1 / 40, LENGTH = 15;
+    let list = [], last = null, pending = 0;
+    const spawn = q => Object.assign(q, { p: seed(), age: 0, life: 1.6 + Math.random() * 2.6, trail: [] });
+    const step = () => {
+      for (const q of list) {
+        q.p = flow(F, q.p, H, 2);
+        q.age += H;
+        q.trail.push(q.p);
+        if (q.trail.length > LENGTH) q.trail.shift();
+        if (q.age > q.life || !inside(q.p) || !q.p.every(Number.isFinite)) spawn(q);
+      }
+    };
+    return {
+      reset() { list = []; },
+      draw(g) {
+        if (!list.length) {
+          list = Array.from({ length: n }, () => spawn({}));
+          for (let k = 0; k < 90; k++) step();       // start with the streaks already spread out
+          last = g.clock;
+        }
+        pending += Math.max(0, Math.min(0.1, g.clock - last));
+        last = g.clock;
+        for (let k = 0; pending >= H && k < 4; k++, pending -= H) step();
+        for (const q of list) {
+          const fade = Math.min(1, q.age * 3, (q.life - q.age) * 2);
+          g.trail(q.trail, color(q.p, F(q.p)), Math.max(0, fade), width);
+        }
+      }
+    };
+  }
+  // A streamline through p, traced both ways, as two lists of points
+  function streamline(F, p, inside, length = 9) {
+    const half = sign => {
+      const pts = [p];
+      let q = p;
+      for (let i = 0; i < 400 && i * 0.05 < length; i++) {
+        const f = F(q), size = V.len(f);
+        if (size < 1e-3) break;
+        q = flow(x => { const w = F(x); return V.scale(sign / (V.len(w) || 1), w); }, q, 0.05, 1);
+        if (!inside(q)) break;
+        pts.push(q);
+      }
+      return pts;
+    };
+    return { at: p, parts: [half(1), half(-1)], grown: 0, born: null };
+  }
+  const grow = (list, clock) => list.forEach(s => {
+    if (s.born === null) s.born = clock;
+    const t = Math.min(1, (clock - s.born) / 1.1);
+    s.grown = reduced || s.frozen ? 1 : 1 - (1 - t) ** 3;
+  });
+
+  return { stage, V, fmt, vec, mix, heat, range, flow, particles, streamline, grow };
 })();

@@ -63,11 +63,11 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-dot">
           <div class="demo-head">
             <span class="demo-title">The angle between two vectors</span>
-            <div class="pills"><button type="button" data-set="2.2247448714">x = 1 + √6/2</button><button type="button" data-set="-0.2247448714">x = 1 − √6/2</button><button type="button" data-set="-1">x = −1</button></div>
+            <div class="pills"><button type="button" data-set="2.2247448714">\(x = 1 + \sqrt6/2\)</button><button type="button" data-set="-0.2247448714">\(x = 1 - \sqrt6/2\)</button><button type="button" data-set="-1">\(x = -1\)</button></div>
           </div>
-          <div class="demo-controls"><label>x <input id="dot-x" type="range" min="-4" max="4" step="0.001" value="2.2247"><output id="dot-x-out"></output></label></div>
+          <div class="demo-controls"><label>\(x\) <input id="dot-x" type="range" min="-4" max="4" step="0.001" value="2.2247"><output id="dot-x-out"></output></label></div>
           <canvas id="demo-dot-canvas" role="img" aria-label="A rotatable view of v equals 2, 1, minus 1 and u equals 1, x, 0, the angle between them, and the projection of u onto v"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">v = ⟨2, 1, −1⟩</span><span class="key" style="--k:var(--accent)">u = ⟨1, x, 0⟩</span><span class="key" style="--k:var(--rise)">projection of u onto v</span></span><span id="dot-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(\vec v = \langle 2, 1, -1\rangle\)</span><span class="key" style="--k:var(--accent)">\(\vec u = \langle 1, x, 0\rangle\)</span><span class="key" style="--k:var(--rise)">projection of \(\vec u\) onto \(\vec v\)</span></span><span id="dot-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -119,11 +119,11 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-cross">
           <div class="demo-head">
             <span class="demo-title">The cross product is perpendicular to both</span>
-            <div class="pills"><button type="button" data-set="6,-1,3,0,2,-5">Example 5</button><button type="button" data-set="3,0,0,0,3,0">î × ĵ</button><button type="button" data-set="2,1,0,4,2,0">parallel</button></div>
+            <div class="pills"><button type="button" data-set="6,-1,3,0,2,-5">Example 5</button><button type="button" data-set="3,0,0,0,3,0">\(\hat\imath \times \hat\jmath\)</button><button type="button" data-set="2,1,0,4,2,0">parallel</button></div>
           </div>
-          <div class="demo-controls"><label>a₁ <input id="cr-a1" type="range" min="-6" max="6" step="1" value="6"><output id="cr-a1-out"></output></label><label>a₂ <input id="cr-a2" type="range" min="-6" max="6" step="1" value="-1"><output id="cr-a2-out"></output></label><label>a₃ <input id="cr-a3" type="range" min="-6" max="6" step="1" value="3"><output id="cr-a3-out"></output></label><label>b₁ <input id="cr-b1" type="range" min="-6" max="6" step="1" value="0"><output id="cr-b1-out"></output></label><label>b₂ <input id="cr-b2" type="range" min="-6" max="6" step="1" value="2"><output id="cr-b2-out"></output></label><label>b₃ <input id="cr-b3" type="range" min="-6" max="6" step="1" value="-5"><output id="cr-b3-out"></output></label></div>
+          <div class="demo-controls"><label>\(a_1\) <input id="cr-a1" type="range" min="-6" max="6" step="1" value="6"><output id="cr-a1-out"></output></label><label>\(a_2\) <input id="cr-a2" type="range" min="-6" max="6" step="1" value="-1"><output id="cr-a2-out"></output></label><label>\(a_3\) <input id="cr-a3" type="range" min="-6" max="6" step="1" value="3"><output id="cr-a3-out"></output></label><label>\(b_1\) <input id="cr-b1" type="range" min="-6" max="6" step="1" value="0"><output id="cr-b1-out"></output></label><label>\(b_2\) <input id="cr-b2" type="range" min="-6" max="6" step="1" value="2"><output id="cr-b2-out"></output></label><label>\(b_3\) <input id="cr-b3" type="range" min="-6" max="6" step="1" value="-5"><output id="cr-b3-out"></output></label></div>
           <canvas id="demo-cross-canvas" role="img" aria-label="A rotatable view of vectors a and b, the parallelogram they span, and their cross product standing perpendicular to it"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">a and the parallelogram</span><span class="key" style="--k:var(--rise)">b</span><span class="key" style="--k:var(--ink)">a × b</span></span><span id="cr-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">\(\vec a\) and the parallelogram</span><span class="key" style="--k:var(--rise)">\(\vec b\)</span><span class="key" style="--k:var(--ink)">\(\vec a \times \vec b\)</span></span><span id="cr-note"></span></figcaption>
         </figure>
 
         <p>Rotate the figure to see that \(\vec a \times \vec b\) stands at right angles to the whole parallelogram, on the side given by the right-hand rule. Its length equals the area, and swapping the order flips it (the dashed arrow).
@@ -198,9 +198,9 @@ extra_css: /assets/css/course.css
             <span class="demo-title">A line in space with a point travelling along it</span>
             <div class="pills"></div>
           </div>
-          <div class="demo-controls"><label>x₀ <input id="ln-x" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-x-out"></output></label><label>y₀ <input id="ln-y" type="range" min="-2" max="2" step="0.5" value="-1"><output id="ln-y-out"></output></label><label>z₀ <input id="ln-z" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-z-out"></output></label><label>a <input id="ln-a" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-a-out"></output></label><label>b <input id="ln-b" type="range" min="-3" max="3" step="0.5" value="2"><output id="ln-b-out"></output></label><label>c <input id="ln-c" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-c-out"></output></label><label>t <input id="ln-t" type="range" min="-3" max="3" step="0.05" value="0.5"><output id="ln-t-out"></output></label></div>
+          <div class="demo-controls"><label>\(x_0\) <input id="ln-x" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-x-out"></output></label><label>\(y_0\) <input id="ln-y" type="range" min="-2" max="2" step="0.5" value="-1"><output id="ln-y-out"></output></label><label>\(z_0\) <input id="ln-z" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-z-out"></output></label><label>\(a\) <input id="ln-a" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-a-out"></output></label><label>\(b\) <input id="ln-b" type="range" min="-3" max="3" step="0.5" value="2"><output id="ln-b-out"></output></label><label>\(c\) <input id="ln-c" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-c-out"></output></label><label>\(t\) <input id="ln-t" type="range" min="-3" max="3" step="0.05" value="0.5"><output id="ln-t-out"></output></label></div>
           <canvas id="demo-line-canvas" role="img" aria-label="A rotatable view of a line through a point with a direction vector, its shadow below, and a point at parameter t"></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the line</span><span class="key" style="--k:var(--rise)">direction d</span><span class="key" style="--k:var(--accent)">point at t</span><span class="key" style="--k:var(--ink-faint)">shadow below</span></span><span id="ln-note"></span></figcaption>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the line</span><span class="key" style="--k:var(--rise)">direction \(\vec d\)</span><span class="key" style="--k:var(--accent)">point at \(t\)</span><span class="key" style="--k:var(--ink-faint)">shadow below</span></span><span id="ln-note"></span></figcaption>
         </figure>
 
         <div class="example">

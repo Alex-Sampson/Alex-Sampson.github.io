@@ -1,11 +1,11 @@
 // Lecture 1: three animated figures (shared behaviour is in lesson.js)
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, tone, register } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register } = window.Lesson;
 
   // ======== Figure 1: direction field ========
   const equations = {
-    logistic: { f: (x, y) => 2 * y - y * y, box: [-2, 4, -1, 3.6], eq: [[0, false], [2, true]], note: "Every positive solution tends to y = 2." },
-    gompertz: { f: (x, y) => y > 0 ? -y * Math.log(y) : NaN, box: [-1, 6, 0, 3], eq: [[1, true]], note: "Defined for y > 0. Solutions tend to y = 1." },
+    logistic: { f: (x, y) => 2 * y - y * y, box: [-2, 4, -1, 3.6], eq: [[0, false], [2, true]], note: "Every positive solution tends to \\(y = 2\\)." },
+    gompertz: { f: (x, y) => y > 0 ? -y * Math.log(y) : NaN, box: [-1, 6, 0, 3], eq: [[1, true]], note: "Defined for \\(y > 0\\). Solutions tend to \\(y = 1\\)." },
     shift: { f: (x, y) => (x + y - 2) ** 2, box: [-2, 2, -1, 5], note: "Not autonomous, so there is no phase line." },
     cubic: { f: (x, y) => y * (y - 1) * (3 - y), box: [-2, 4, -1, 4], eq: [[0, true], [1, false], [3, true]], note: "Two stable equilibria, one unstable." }
   };
@@ -117,13 +117,13 @@
     }
     function set(name) {
       eq = equations[name]; curves = []; hover = null; layout();
-      $("field-note").textContent = eq.note;
+      rich($("field-note"), eq.note);
       document.querySelectorAll("#field-eq button").forEach(b => b.setAttribute("aria-pressed", b.dataset.eq === name));
     }
     canvas.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const p = at(e); hover = p && curve(...p); });
     canvas.addEventListener("pointerleave", () => (hover = null));
     canvas.addEventListener("click", e => { const p = at(e); if (p) add(...p); });
-    $("field-eq").addEventListener("click", e => { if (e.target.dataset.eq) { set(e.target.dataset.eq); add(0, start[e.target.dataset.eq]); } });
+    $("field-eq").addEventListener("click", e => { const b = e.target.closest("button[data-eq]"); if (b) { set(b.dataset.eq); add(0, start[b.dataset.eq]); } });
     const start = { logistic: 0.5, gompertz: 0.3, shift: 2, cubic: 1.4 };
     $("field-draw").addEventListener("click", () => add(parseFloat($("field-x0").value), parseFloat($("field-y0").value)));
     $("field-clear").addEventListener("click", () => (curves = []));
@@ -198,7 +198,7 @@
           if (bx - ax > 44) {
             c.globalAlpha = grow * fade; c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.setLineDash([4, 4]);
             line(c, ax, ay, bx, ay); line(c, bx, ay, bx, by); c.setLineDash([]);
-            c.fillStyle = C["ink-soft"]; c.font = "11px 'IBM Plex Mono', monospace";
+            c.fillStyle = C["ink-soft"]; c.font = "italic 14px KaTeX_Math, serif";
             c.textAlign = "center"; c.fillText("h", (ax + bx) / 2, ay + (by <= ay ? 14 : -6));
             if (Math.abs(by - ay) > 14) { c.textAlign = "left"; c.fillText("h·slope", bx + 7, (ay + by) / 2 + 4); }
           }
@@ -222,14 +222,14 @@
       const i = u === null ? Math.max(0, shown - 1) : shown, waiting = u === null && shown === 0;
       const a = pts[i], b = pts[i + 1], m = f(a[1]);
       const text = [
-        `at (${a[0].toFixed(2)}, ${a[1].toFixed(3)}) the slope is ${m.toFixed(3)}`,
-        waiting ? "move right by h along that slope" : `${a[1].toFixed(3)} + ${(+hIn.value).toFixed(2)} × ${m.toFixed(3)} = ${b[1].toFixed(3)}`,
-        waiting ? "record the new point and repeat" : `new point (${b[0].toFixed(2)}, ${b[1].toFixed(3)})`
+        `at ${tex(`(${a[0].toFixed(2)},\\,${a[1].toFixed(3)})`)} the slope is ${tex(m.toFixed(3))}`,
+        waiting ? `move right by ${tex("h")} along that slope` : tex(`${a[1].toFixed(3)} + ${(+hIn.value).toFixed(2)} \\times ${m < 0 ? `(${m.toFixed(3)})` : m.toFixed(3)} = ${b[1].toFixed(3)}`),
+        waiting ? "record the new point and repeat" : `new point ${tex(`(${b[0].toFixed(2)},\\,${b[1].toFixed(3)})`)}`
       ];
       const active = u === null ? -1 : u < 0.45 ? 0 : u < 0.87 ? 1 : 2;
       stages.forEach((li, k) => {
         const span = li.querySelector("span");
-        if (span.textContent !== text[k]) span.textContent = text[k];
+        rich(span, text[k]);
         li.classList.toggle("on", k === active);
       });
       const done = pts.slice(0, shown + 1);

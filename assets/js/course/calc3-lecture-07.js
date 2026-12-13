@@ -1,5 +1,6 @@
 // Lecture 7 (MATH 283): triple-integral regions, and cylindrical and spherical coordinates
 (() => {
+  const { tex } = window.Lesson;
   const S = window.Space;
   const { V, fmt, range } = S;
   const n2 = v => v.toFixed(2).replace("-", "−");
@@ -24,15 +25,15 @@
     g.curve(circle(2), { color: "ink", width: 2.4, lift: 0.05 });
     g.surface((s, a) => cylp(X * s, a, -1.2), [0.001, R], [0, TAU], { color: "ink", alpha: 0.1, nu: 3, nv: 48, mesh: [0, 0] });
     g.curve(circle(-1.2), { color: "ink", width: 1.8 });
-    g.label(cylp(X * R, 1.4, -1.2), "shadow D, radius √2", { dy: 18, align: "center", color: "ink-soft" });
+    g.label(cylp(X * R, 1.4, -1.2), "\\text{shadow } D,\\ \\text{radius } \\sqrt2", { dy: 18, align: "center", color: "ink-soft" });
     const bot = cylp(X * r, t, r * r), top = cylp(X * r, t, 4 - r * r), foot = cylp(X * r, t, -1.2);
     g.line(foot, bot, { color: "ink-faint", width: 1, dash: [3, 3] });
     g.line(bot, top, { color: "ink", width: 4.5, lift: 0.3 });
     g.dot(foot, { color: "flat", r: 4 });
     g.dot(bot, { color: "rise", r: 6 }); g.dot(top, { color: "accent", r: 6 });
-    g.label(top, `top ${n2(4 - r * r)}`, { color: "accent", dy: -10 });
-    g.label(bot, `bottom ${n2(r * r)}`, { color: "rise", dy: 18 });
-    g.note(`at (x, y) = (${n2(r * Math.cos(t))}, ${n2(r * Math.sin(t))}), z runs from x² + y² = ${n2(r * r)} to 4 − x² − y² = ${n2(4 - r * r)}`);
+    g.label(top, `\\text{top } ${n2(4 - r * r)}`, { color: "accent", dy: -10 });
+    g.label(bot, `\\text{bottom } ${n2(r * r)}`, { color: "rise", dy: 18 });
+    g.note(`at ${tex(`(x, y) = (${n2(r * Math.cos(t))},\\,${n2(r * Math.sin(t))})`)}, ${tex("z")} runs from ${tex(`x^2 + y^2 = ${n2(r * r)}`)} to ${tex(`4 - x^2 - y^2 = ${n2(4 - r * r)}`)}`);
   });
 
   // ---- Figure 2: one solid, six orders of integration ----
@@ -63,13 +64,15 @@
         xyz: ["z: 0 → 1", "y: 0 → 2 − z", "x: −√(1 − z) → √(1 − z)"]
       })[i + m + o],
       split: {
-        zyx: "the min means two integrals, split along y = 1 + x²",
-        zxy: "the min means two integrals once y > 1",
-        xzy: "the middle limit changes at y = 1, so this order needs two integrals"
+        zyx: "the min means two integrals, split along \\(y = 1 + x^2\\)",
+        zxy: "the min means two integrals once \\(y > 1\\)",
+        xzy: "the middle limit changes at \\(y = 1\\), so this order needs two integrals"
       },
       ticks: { x: [1], y: [1, 2], z: [1] }
     }
   };
+  // a limit such as "z: 0 → min(1 − x², 2 − y)" as TeX
+  const limit = s => tex(s.replace(/−/g, "-").replace(/→/g, "\\to").replace(/√\(1 - z\)/g, "\\sqrt{1 - z}").replace(/²/g, "^2").replace("min", "\\min").replace(":", ":\\,"));
   let solid = solids.tet, order = "zyx";          // inner, middle, outer
   S.stage("demo-order", {
     inputs: ["or-s", "or-m"], note: "or-note", el: 22, az: 34, extent: () => solid.extent, center: () => solid.center,
@@ -120,7 +123,7 @@
     g.line(point(now, b, c0), point(now, b, c1), { color: "ink", width: 4.5, lift: 0.3 });
     g.dot(point(now, b, c0), { color: "ink", r: 4 }); g.dot(point(now, b, c1), { color: "ink", r: 4 });
     const [outer, middle, innermost] = solid.limits(i, m, o);
-    g.note(`d${i} d${m} d${o} · outer ${outer} · middle ${middle} · inner ${innermost}` + (solid.split[order] ? ` · ${solid.split[order]}` : ""));
+    g.note(`${tex(`d${i}\\,d${m}\\,d${o}`)} · outer ${limit(outer)} · middle ${limit(middle)} · inner ${limit(innermost)}` + (solid.split[order] ? ` · ${solid.split[order]}` : ""));
   });
 
   // ---- Figure 3: cylindrical coordinates, as three surfaces meeting at a point ----
@@ -135,10 +138,10 @@
     g.line([0, 0, z], p, { color: "accent", width: 2.8, lift: 0.1 });
     g.label(cylp(r / 2, th, z), `r = ${n2(r)}`, { color: "accent", dy: -8 });
     g.label(V.lerp(f, p, 0.5), `z = ${n2(z)}`, { dy: 4 });
-    g.angle(O, [1, 0, 0], cylp(1, Math.min(th, Math.PI - 0.03), 0), { label: "θ", r: 0.6, color: "ink" });
+    g.angle(O, [1, 0, 0], cylp(1, Math.min(th, Math.PI - 0.03), 0), { label: "\\theta", r: 0.6, color: "ink" });
     element(g, (a, b, c) => cylp(r + 0.3 * a, th + 0.32 * b, z + 0.35 * c));
     g.dot(p, { color: "accent", r: 6 });
-    g.note(`x = r cos θ = ${n2(p[0])} · y = r sin θ = ${n2(p[1])} · z = ${n2(z)} · the small box has sides dr, r dθ, dz, so dV = r dz dr dθ`);
+    g.note(`${tex(`x = r\\cos\\theta = ${n2(p[0])}`)} · ${tex(`y = r\\sin\\theta = ${n2(p[1])}`)} · ${tex(`z = ${n2(z)}`)} · the small box has sides ${tex("dr,\\ r\\,d\\theta,\\ dz")}, so ${tex("dV = r\\,dz\\,dr\\,d\\theta")}`);
   });
 
   // ---- Figure 4: spherical coordinates: a sphere, a cone and a half-plane ----
@@ -151,12 +154,12 @@
     g.curve(range(90, 0, TAU).map(a => sphp(rho, a, ph)), { color: "ink-soft", width: 1.6 });
     const p = sphp(rho, th, ph), f = [p[0], p[1], 0];
     g.line(O, f, { color: "ink-faint", width: 1.6 }); g.line(f, p, { color: "ink-faint", width: 1.2, dash: [3, 3] });
-    g.arrow(O, p, { color: "accent", width: 3, label: "ρ" });
-    g.angle(O, [0, 0, 1], p, { label: "φ", r: 0.7, color: "accent" });
-    g.angle(O, [1, 0, 0], cylp(1, Math.min(th, Math.PI - 0.03), 0), { label: "θ", r: 0.5, color: "ink" });
+    g.arrow(O, p, { color: "accent", width: 3, label: "\\rho" });
+    g.angle(O, [0, 0, 1], p, { label: "\\varphi", r: 0.7, color: "accent" });
+    g.angle(O, [1, 0, 0], cylp(1, Math.min(th, Math.PI - 0.03), 0), { label: "\\theta", r: 0.5, color: "ink" });
     element(g, (a, b, c) => sphp(rho + 0.28 * a, th + 0.34 * b, Math.min(Math.PI, ph + 0.28 * c)));
     g.dot(p, { color: "accent", r: 6 });
-    g.note(`x = ${n2(p[0])} · y = ${n2(p[1])} · z = ${n2(p[2])} · the small box has sides dρ, ρ dφ, ρ sin φ dθ, so dV = ρ² sin φ dρ dθ dφ`);
+    g.note(`${tex(`x = ${n2(p[0])}`)} · ${tex(`y = ${n2(p[1])}`)} · ${tex(`z = ${n2(p[2])}`)} · the small box has sides ${tex("d\\rho,\\ \\rho\\,d\\varphi,\\ \\rho\\sin\\varphi\\,d\\theta")}, so ${tex("dV = \\rho^2\\sin\\varphi\\,d\\rho\\,d\\theta\\,d\\varphi")}`);
   });
 
   // ---- Figure 5: the region of the spherical example, filled by sweeping θ ----
@@ -179,8 +182,8 @@
       g.line(O, p(S2, a, cone), { color: "ink", width: 1.6 });
     }
     g.line(O, p(S2, 0, 0), { color: "ink", width: 1.6 });
-    g.label(p(S2, t, cone / 3), "sphere ρ = √2", { color: "accent", dy: -10 });
-    g.label(p(1, t, cone), "cone φ = π/4", { color: "rise", dy: 18 });
-    g.note(`θ swept from 0 to ${n2(t)} of π/2 ≈ 1.57 · region: 0 ≤ ρ ≤ √2, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ π/2`);
+    g.label(p(S2, t, cone / 3), "\\text{sphere } \\rho = \\sqrt2", { color: "accent", dy: -10 });
+    g.label(p(1, t, cone), "\\text{cone } \\varphi = \\pi/4", { color: "rise", dy: 18 });
+    g.note(`${tex("\\theta")} swept from ${tex("0")} to ${tex(n2(t))} of ${tex("\\pi/2 \\approx 1.57")} · region: ${tex("0 \\le \\rho \\le \\sqrt2,\\ 0 \\le \\varphi \\le \\pi/4,\\ 0 \\le \\theta \\le \\pi/2")}`);
   });
 })();

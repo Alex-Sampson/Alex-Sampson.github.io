@@ -1,5 +1,6 @@
 // Lecture 1 (MATH 283): a point and its distances to the coordinate planes, spheres, vector addition
 (() => {
+  const { tex } = window.Lesson;
   const S = window.Space;
   const { V, fmt, vec } = S;
   const GREEN = [58, 120, 90];
@@ -30,8 +31,8 @@
     seg([x, 0, z], GREEN, `|y| = ${fmt(Math.abs(y))}`);
     g.arrow([0, 0, 0], p, { color: "ink-soft", width: 1.6 });
     g.dot(p, { color: "accent", r: 7 });
-    g.label(p, `(${fmt(x)}, ${fmt(y)}, ${fmt(z)})`, { dx: 12, dy: z < 0 ? 20 : -12 });
-    g.note(`distance to xy-plane ${fmt(Math.abs(z))} · yz-plane ${fmt(Math.abs(x))} · xz-plane ${fmt(Math.abs(y))} · to origin ${fmt(Math.hypot(x, y, z))}`);
+    g.label(p, `(${fmt(x)},\\,${fmt(y)},\\,${fmt(z)})`, { dx: 12, dy: z < 0 ? 20 : -12 });
+    g.note(`distance to \\(xy\\)-plane ${tex(fmt(Math.abs(z)))} · \\(yz\\)-plane ${tex(fmt(Math.abs(x)))} · \\(xz\\)-plane ${tex(fmt(Math.abs(y)))} · to origin ${tex(fmt(Math.hypot(x, y, z)))}`);
   });
 
   // ---- Figure 2: a sphere, the coordinate plane it is closest to, and the radius that just touches ----
@@ -53,7 +54,7 @@
     g.surface((u, v) => [a + r * Math.sin(v) * Math.cos(u), b + r * Math.sin(v) * Math.sin(u), c + r * Math.cos(v)],
       [0, 2 * Math.PI], [0, Math.PI], { color: "accent", alpha: 0.34, nu: 36, nv: 20, mesh: [12, 6], meshAlpha: 0.3 });
     g.dot(O, { color: "ink", r: 4.5 });
-    g.label(O, `(${fmt(a)}, ${fmt(b)}, ${fmt(c)})`, { dx: 8, dy: -10 });
+    g.label(O, `(${fmt(a)},\\,${fmt(b)},\\,${fmt(c)})`, { dx: 8, dy: -10 });
     // radius aimed at the nearest plane
     const tip = [...O]; tip[near] -= Math.sign(O[near] || 1) * r;
     g.line(O, tip, { color: "ink", width: 2.6, lift: 0.3 });
@@ -62,7 +63,7 @@
     if (Math.abs(gap) < 1e-9) g.dot(tip, { color: "rise", r: 6 });
     else if (gap > 0) g.line(tip, foot, { color: "rise", width: 2.4, dash: [5, 4], lift: 0.3 });
     const plane = ["yz", "xz", "xy"][near];
-    g.note(`(x − ${fmt(a)})² + (y − ${fmt(b)})² + (z − ${fmt(c)})² = ${fmt(r * r)} · nearest is the ${plane}-plane, ${fmt(d[near])} away: ` +
+    g.note(`\\((x - (${fmt(a)}))^2 + (y - (${fmt(b)}))^2 + (z - (${fmt(c)}))^2 = ${fmt(r * r)}\\) · nearest is the \\(${plane}\\)-plane, ${tex(fmt(d[near]))} away: ` +
       (gap > 1e-9 ? "it fits with room to spare" : gap < -1e-9 ? "the sphere crosses it" : "it just touches"));
   });
 
@@ -81,9 +82,9 @@
     g.curve([O, flat(a), flat(s)], { color: "ink-faint", width: 1.4, dash: [2, 4] });
     g.line(s, flat(s), { color: "ink-faint", width: 1, dash: [3, 3] });
     g.line(a, flat(a), { color: "ink-faint", width: 1, dash: [3, 3] });
-    g.arrow(O, a, { color: "accent", width: 3.2, label: "a" });
-    g.arrow(a, s, { color: "rise", width: 3.2, label: "b" });
-    g.arrow(O, s, { color: "ink", width: 3.6, label: "a + b" });
-    g.note(`a = ${vec(a)} · b = ${vec(b)} · a + b = ${vec(s)} · ‖a + b‖ = ${V.len(s).toFixed(2)} ≤ ‖a‖ + ‖b‖ = ${(V.len(a) + V.len(b)).toFixed(2)}`);
+    g.arrow(O, a, { color: "accent", width: 3.2, label: "\\vec a" });
+    g.arrow(a, s, { color: "rise", width: 3.2, label: "\\vec b" });
+    g.arrow(O, s, { color: "ink", width: 3.6, label: "\\vec a + \\vec b" });
+    g.note(`${tex(`\\vec a = ${vec(a)}`)} · ${tex(`\\vec b = ${vec(b)}`)} · ${tex(`\\vec a + \\vec b = ${vec(s)}`)} · ${tex(`\\|\\vec a + \\vec b\\| = ${V.len(s).toFixed(2)} \\le \\|\\vec a\\| + \\|\\vec b\\| = ${(V.len(a) + V.len(b)).toFixed(2)}`)}`);
   });
 })();

@@ -1,6 +1,6 @@
 // Lecture 5 (MATH 283): the gradient and directional derivatives, and the temperature of a plate
 (() => {
-  const { $ } = window.Lesson;
+  const { $, tex } = window.Lesson;
   const S = window.Space;
   const { V, range } = S;
   const n2 = v => v.toFixed(2).replace("-", "−");
@@ -39,13 +39,13 @@
     g.line(V.sub(P, V.scale(1.1, tan)), V.add(P, V.scale(1.1, tan)), { color: "ink", width: 3.4, lift: 0.1 });
     if (size > 1e-9) {
       const shown = Math.min(1.6, 0.35 * size);
-      g.arrow(P0, [px + shown * grad[0] / size, py + shown * grad[1] / size, BASE], { color: "rise", width: 3.4, label: "∇f" });
+      g.arrow(P0, [px + shown * grad[0] / size, py + shown * grad[1] / size, BASE], { color: "rise", width: 3.4, label: "\\nabla f" });
     }
-    g.arrow(P0, [px + u[0], py + u[1], BASE], { color: "accent", width: 3, label: "u" });
+    g.arrow(P0, [px + u[0], py + u[1], BASE], { color: "accent", width: 3, label: "\\vec u" });
     g.dot(P0, { color: "flat", r: 4.5 });
     g.dot(P, { color: "accent", r: 6.5 });
     g.label(P, "P", { dy: -10 });
-    g.note(`∇f(P) = ⟨${n2(grad[0])}, ${n2(grad[1])}⟩ · |∇f| = ${n2(size)} · D_u f = ∇f · u = ${n2(D)} = slope of the black tangent line`);
+    g.note(`${tex(`\\nabla f(P) = \\langle ${n2(grad[0])},\\,${n2(grad[1])}\\rangle`)} · ${tex(`\\|\\nabla f\\| = ${n2(size)}`)} · ${tex(`D_{\\vec u} f = \\nabla f \\cdot \\vec u = ${n2(D)}`)} = slope of the black tangent line`);
   });
 
   // ---- Figure 2: temperature T = 2x² + y² − y + 3 over the unit disk, and around its rim ----
@@ -64,12 +64,12 @@
     g.curve(rim.map(t => [Math.cos(t), Math.sin(t), 0]), { color: "ink-soft", width: 1.4 });
     crit.forEach(t => g.dot([Math.cos(t), Math.sin(t), z(Tb(t))], { color: "flat", r: 4.5 }));
     g.dot([0, 0.5, z(T(0, 0.5))], { color: "rise", r: 5.5 });
-    g.label([0, 0.5, z(T(0, 0.5))], "coldest 2.75", { color: "rise", dy: 18 });
+    g.label([0, 0.5, z(T(0, 0.5))], "\\text{coldest } 2.75", { color: "rise", dy: 18 });
     const x = Math.cos(th), y = Math.sin(th), p = [x, y, z(Tb(th))];
     g.line([x, y, 0], p, { color: "accent", width: 2, dash: [4, 3] });
     g.dot([x, y, 0], { color: "accent", r: 4 });
     g.dot(p, { color: "accent", r: 7 });
-    g.label(p, `${Tb(th).toFixed(2)} °C`, { color: "accent", dy: -12 });
+    g.label(p, `${Tb(th).toFixed(2)}^\\circ\\text{C}`, { color: "accent", dy: -12 });
     // the same temperatures unrolled: T against the angle θ
     g.overlay((c, w, h) => {
       const L = 34, R = w - 12, B = h - 16, top = h * 0.76;
@@ -78,7 +78,7 @@
       c.beginPath(); c.moveTo(L, top - 4); c.lineTo(L, B); c.lineTo(R, B); c.stroke();
       c.font = "11px 'IBM Plex Mono', monospace"; c.fillStyle = g.rgba("ink-soft");
       c.textAlign = "right"; [3, 4, 5].forEach(v => c.fillText(String(v), L - 6, Y(v) + 4));
-      c.textAlign = "center"; ["0", "π/2", "π", "3π/2", "2π"].forEach((s, i) => c.fillText(s, Math.min(R - 8, X(i * Math.PI / 2)), h - 3));
+      c.textAlign = "center"; c.font = "13px KaTeX_Main, serif"; ["0", "π/2", "π", "3π/2", "2π"].forEach((s, i) => c.fillText(s, Math.min(R - 8, X(i * Math.PI / 2)), h - 3));
       c.lineWidth = 2.4;
       rim.slice(0, -1).forEach((t, i) => {
         c.beginPath(); c.moveTo(X(t), Y(Tb(t))); c.lineTo(X(rim[i + 1]), Y(Tb(rim[i + 1])));
@@ -87,6 +87,6 @@
       crit.forEach(t => { c.beginPath(); c.arc(X(t), Y(Tb(t)), 3.5, 0, 7); c.fillStyle = g.rgba("flat"); c.fill(); });
       c.beginPath(); c.arc(X(th), Y(Tb(th)), 6, 0, 7); c.fillStyle = g.rgba("accent"); c.fill();
     });
-    g.note(`(x, y) = (${n2(x)}, ${n2(y)}) · T = ${Tb(th).toFixed(2)} °C · hottest 5.25 °C at θ = 7π/6 and 11π/6`);
+    g.note(`${tex(`(x, y) = (${n2(x)},\\,${n2(y)})`)} · ${tex(`T = ${Tb(th).toFixed(2)}^\\circ\\text{C}`)} · hottest ${tex("5.25^\\circ\\text{C}")} at ${tex("\\theta = 7\\pi/6")} and ${tex("11\\pi/6")}`);
   });
 })();
