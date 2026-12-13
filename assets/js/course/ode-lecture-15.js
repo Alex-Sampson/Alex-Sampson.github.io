@@ -17,7 +17,7 @@
       const { c, w, h } = fit(canvas), half = 5;
       c.clearRect(0, 0, w, h);
       const side = Math.min(w - 40, h - 30), bx = (w - side) / 2;
-      const v = axes(c, [bx, 6, bx + side, 6 + side], [-half, half, -half, half], "", [1, 1]);
+      const v = axes(c, [bx, 6, side, side], [-half, half, -half, half], "", [1, 1]);
       const M = cur(), P = ([x, y]) => [v.X(M[0] * x + M[1] * y), v.Y(M[2] * x + M[3] * y)];
       c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
       // moved grid lines
