@@ -1,0 +1,344 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-14/
+title: "Laplace transform applications and convolution"
+description: "Lecture 14 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 14</div>
+        <h1>Impulses, convolution, and transform rules</h1>
+        <p class="lede">Sudden kicks modelled by the delta function, products of transforms undone by convolution, and calculus in the \(s\)-domain for transforms that are not in the table.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="forcing">
+        <h3 class="section-label">1 · Generalised forcing terms</h3>
+
+        <p>When solving ODEs with Laplace transforms we often meet forcing that is not an ordinary smooth function: step inputs and instantaneous impulses. These are modelled by the Heaviside step function and the Dirac delta function.</p>
+
+        <h4 id="step">The step function \(u(t - a)\)</h4>
+        <p>As in Lecture 11, \(u(t - a)\) is a switch that turns on at \(t = a\):</p>
+        \[ u(t - a) = \begin{cases} 0, & t \lt a, \\ 1, & t \ge a. \end{cases} \]
+        <p>For example, \(f(t) = u(t - 3)\cos t\) is a cosine wave that starts at \(t = 3\) and is zero before then. Its transform comes from</p>
+        \[ \mathcal{L}\{u(t - a)f(t)\} = e^{-as}\,\mathcal{L}\{f(t + a)\}. \]
+
+        <h4 id="delta">The Dirac delta \(\delta(t - a)\)</h4>
+        <p>The delta "function" is not a function in the classical sense. It is a <dfn>distribution</dfn>: it only makes sense when integrated against another function. It models an instantaneous impulse at time \(t = a\), and is defined by what it does under an integral:</p>
+        \[ \int_{-\infty}^{\infty}\delta(t - a)\,dt = 1, \qquad \int_0^\infty f(t)\,\delta(t - a)\,dt = f(a) \quad (a \gt 0,\ f \text{ continuous at } a). \]
+        <p class="caution">You never evaluate \(\delta(t - a)\) at a point; you only use it under integrals. Informally it is zero away from \(t = a\) and "infinitely concentrated" at \(a\), with total area 1. One way to make this precise: \(\delta(t - a)\) is the limit of tall thin rectangles of width \(\varepsilon\) and height \(1/\varepsilon\) at \(a\), as \(\varepsilon \to 0\).</p>
+        <p>Taking \(f(t) = e^{-st}\) in the second property gives its transform:</p>
+        \[ \mathcal{L}\{\delta(t - a)\} = \int_0^\infty e^{-st}\delta(t - a)\,dt = e^{-as}. \]
+        <p>This makes the delta function the natural model for sudden forces: a hammer blow, an instantaneous kick, an electric spark. In a mass–spring system an impulse leaves the position continuous but makes the velocity jump by the size of the impulse.</p>
+
+      </section>
+
+      <section id="impulse">
+        <h3 class="section-label">2 · An impulse and a delayed input</h3>
+
+        <div class="example">
+          <h4>Example 1 · A kick, then a cosine</h4>
+          <p>Find and graph the solution of \(y'' + 5y' + 6y = \delta\big(t - \tfrac\pi2\big) + u(t - \pi)\cos t\), \(y(0) = 0\), \(y'(0) = 0\).</p>
+          <div class="work">
+<p><strong>Step 1: transform both sides.</strong> With zero initial data the left side becomes \((s^2 + 5s + 6)Y\). On the right, \(\mathcal{L}\{\delta(t - \tfrac\pi2)\} = e^{-\pi s/2}\), and since \(\cos(t + \pi) = -\cos t\),</p>
+\[ \mathcal{L}\{u(t - \pi)\cos t\} = e^{-\pi s}\,\mathcal{L}\{\cos(t + \pi)\} = -e^{-\pi s}\,\frac{s}{s^2 + 1}. \]
+<p><strong>Step 2: solve for \(Y\).</strong></p>
+\[ Y(s) = \frac{e^{-\pi s/2}}{s^2 + 5s + 6} - \frac{s\,e^{-\pi s}}{(s^2 + 1)(s^2 + 5s + 6)}. \]
+<p><strong>Step 3: the impulse term.</strong> \(s^2 + 5s + 6 = (s + 2)(s + 3)\) and \(\dfrac{1}{(s + 2)(s + 3)} = \dfrac{1}{s + 2} - \dfrac{1}{s + 3}\), with inverse \(e^{-2t} - e^{-3t}\). Shifting by \(\tfrac\pi2\):</p>
+\[ \mathcal{L}^{-1}\Big\{\frac{e^{-\pi s/2}}{(s + 2)(s + 3)}\Big\} = u\big(t - \tfrac\pi2\big)\Big(e^{-2(t - \pi/2)} - e^{-3(t - \pi/2)}\Big). \]
+<p><strong>Step 4: partial fractions for the cosine term.</strong> Write</p>
+\[ \frac{s}{(s^2 + 1)(s + 2)(s + 3)} = \frac{As + B}{s^2 + 1} + \frac{C}{s + 2} + \frac{D}{s + 3}. \]
+<p>Cover-up gives \(C = \dfrac{-2}{(5)(1)} = -\tfrac25\) and \(D = \dfrac{-3}{(10)(-1)} = \tfrac{3}{10}\). Then the \(s^3\) coefficients give \(A + C + D = 0\), so \(A = \tfrac{1}{10}\), and the constant terms give \(6B + 3C + 2D = 0\), so \(B = \tfrac{1}{10}\). Inverting,</p>
+\[ f_2(t) = \mathcal{L}^{-1}\Big\{\frac{s}{(s^2 + 1)(s + 2)(s + 3)}\Big\} = \tfrac{1}{10}(\cos t + \sin t) - \tfrac25e^{-2t} + \tfrac{3}{10}e^{-3t}. \]
+<p>As a check, \(f_2(0) = \tfrac1{10} - \tfrac25 + \tfrac3{10} = 0\), as it must be: a response that starts from rest under ordinary (not impulsive) forcing starts at zero.</p>
+<p><strong>Step 5: shift.</strong> \(\mathcal{L}^{-1}\{e^{-\pi s}F_2(s)\} = u(t - \pi)f_2(t - \pi)\), and the minus sign from Step 1 comes along.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>Two slips in the notes. First, the transform of \(u(t - \pi)\cos t\) is \(-e^{-\pi s}s/(s^2 + 1)\), not \(+e^{-\pi s}s/(s^2 + 1)\), because \(\cos(t + \pi) = -\cos t\). Second, the partial fractions give \(\tfrac{s + 1}{10(s^2 + 1)}\), not \(\tfrac{1}{30(s^2 + 1)}\). The notes' version has \(f_2(0) = -\tfrac1{10} \ne 0\), which is why their graph jumps at \(t = \pi\); the true solution is continuous there (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Read it.</strong> Nothing happens until \(t = \tfrac\pi2\). The kick makes \(y'\) jump from \(0\) to \(1\), and \(y\) rises and decays like \(e^{-2t} - e^{-3t}\). From \(t = \pi\) the cosine drives the system, and once the exponentials die out the motion is the steady oscillation \(-\tfrac{1}{10}\big(\cos(t - \pi) + \sin(t - \pi)\big) = \tfrac{1}{10}(\cos t + \sin t)\).</p>
+          </div>
+          <div class="final">\[ y(t) = u\big(t - \tfrac\pi2\big)\Big(e^{-2(t - \pi/2)} - e^{-3(t - \pi/2)}\Big) + u(t - \pi)\Big(\tfrac1{10}(\cos t + \sin t) + \tfrac25e^{-2(t - \pi)} - \tfrac{3}{10}e^{-3(t - \pi)}\Big). \]</div>
+        </div>
+
+        <figure class="demo" id="demo-kick">
+          <div class="demo-head">
+            <span class="demo-title">\(y'' + 5y' + 6y = \delta(t - \tfrac\pi2) + u(t - \pi)\cos t\)</span>
+            <div class="pills"><button type="button" id="kick-play" class="primary">▶ Play</button></div>
+          </div>
+          <canvas id="demo-kick-canvas" class="short" role="img" aria-label="The solution y of t: zero until t equals pi over 2, a quick rise and decay after the kick, then a small steady oscillation once the cosine switches on at t equals pi."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(y(t)\)</span><span class="key" style="--k:var(--accent)">the kick at \(\tfrac\pi2\) and the switch at \(\pi\)</span><span class="key" style="--k:var(--flat)">steady state \(\tfrac1{10}(\cos t + \sin t)\)</span></span><span id="kick-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="convolution">
+        <h3 class="section-label">3 · Convolution</h3>
+
+        <p>The <dfn>convolution</dfn> of two functions \(f(t)\) and \(g(t)\) is</p>
+        \[ (f * g)(t) = \int_0^t f(\tau)\,g(t - \tau)\,d\tau. \]
+        <p>It describes how one function "smears" or "filters" another. In engineering it describes systems whose output at time \(t\) depends on the whole past history of the input, as in physics, control theory, and signal processing.</p>
+
+        <p><strong>Theorem (convolution theorem).</strong> \(\mathcal{L}\{f * g\} = \mathcal{L}\{f\}\cdot\mathcal{L}\{g\}\), that is, <em>convolution in the time domain becomes multiplication in the Laplace domain.</em></p>
+        <p><em>Why.</em> Write \(F(s)G(s) = \int_0^\infty e^{-s\tau}f(\tau)\,d\tau\int_0^\infty e^{-s\sigma}g(\sigma)\,d\sigma\) as a double integral and substitute \(\sigma = t - \tau\) in the inner one:</p>
+        \[ F(s)G(s) = \int_0^\infty\!\!\int_\tau^\infty e^{-st}f(\tau)g(t - \tau)\,dt\,d\tau = \int_0^\infty e^{-st}\underbrace{\int_0^t f(\tau)g(t - \tau)\,d\tau}_{(f * g)(t)}\,dt, \]
+        <p>where the second step swaps the order of integration over the region \(0 \le \tau \le t\).</p>
+
+        <p><strong>How to use it.</strong> If a transform is a product \(H(s) = F(s)G(s)\) of transforms you recognise, but you cannot easily invert \(H\) directly, then</p>
+        \[ h(t) = (f * g)(t) = \int_0^t f(\tau)\,g(t - \tau)\,d\tau. \]
+        <p>This gives an explicit time-domain formula, and it works even when \(g\) is only known as a function, not as a formula with a nice transform.</p>
+
+        <p><strong>Interpretation.</strong> Convolution accumulates the effect of \(f\) and \(g\) over time. In a mechanical system, if \(f\) is the <em>impulse response</em> (the solution with a single kick \(\delta(t)\) as input) and \(g\) is the input force, then \((f * g)(t)\) is the response to the whole history of \(g\): each earlier moment \(\tau\) contributes its input \(g(\tau)\), weighted by how much of a kick at time \(\tau\) is still felt at time \(t\).</p>
+
+        <figure class="demo" id="demo-conv">
+          <div class="demo-head">
+            <span class="demo-title">Flip, slide, multiply, integrate</span>
+            <div class="pills" id="conv-pre">
+              <button type="button" data-c="coscos">Example 2</button>
+              <button type="button" data-c="sins">Example 5</button>
+              <button type="button" data-c="onee">Example 4</button>
+              <button type="button" data-c="filter">a filter</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(t\) <input id="conv-t" type="range" min="0" max="8" step="0.01" value="2"><output id="conv-t-out"></output></label><button type="button" id="conv-play" class="primary">▶ Play</button></div>
+          <canvas id="demo-conv-canvas" role="img" aria-label="Top: f of tau and the flipped, shifted g of t minus tau, with the area under their product shaded. Bottom: the convolution as a function of t, traced up to the current t."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-soft)">\(f(\tau)\)</span><span class="key" style="--k:var(--rise)">\(g(t - \tau)\)</span><span class="key" style="--k:var(--accent)">their product, whose area is \((f * g)(t)\)</span></span><span id="conv-note"></span></figcaption>
+        </figure>
+        <p>The top panel is drawn against \(\tau\): \(g(t - \tau)\) is \(g\) flipped and slid so that its start sits at \(\tau = t\). The shaded area is one value of \(f * g\), plotted as the dot below.</p>
+
+        <div class="example">
+          <h4>Example 2 · \(\cos\omega t * \cos\omega t\)</h4>
+          <p>Find \(\cos\omega t * \cos\omega t = \displaystyle\int_0^t\cos(\omega\tau)\cos\big(\omega(t - \tau)\big)\,d\tau\) by integration, then check with the Laplace transform.</p>
+          <div class="work">
+<p><strong>Step 1: product to sum.</strong> \(\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]\) with \(A = \omega\tau\), \(B = \omega(t - \tau)\), so \(A + B = \omega t\) and \(A - B = \omega(2\tau - t)\):</p>
+\[ \cos(\omega\tau)\cos\big(\omega(t - \tau)\big) = \tfrac12\big[\cos\big(\omega(2\tau - t)\big) + \cos\omega t\big]. \]
+<p><strong>Step 2: integrate.</strong> The second term does not depend on \(\tau\): \(\int_0^t\cos\omega t\,d\tau = t\cos\omega t\). For the first, let \(u = 2\tau - t\), so \(d\tau = du/2\) and \(u\) runs from \(-t\) to \(t\):</p>
+\[ \int_0^t\cos\big(\omega(2\tau - t)\big)\,d\tau = \frac12\int_{-t}^{t}\cos(\omega u)\,du = \frac12\cdot\frac{2\sin\omega t}{\omega} = \frac{\sin\omega t}{\omega}. \]
+<p>Together: \(\tfrac12\big(\tfrac{\sin\omega t}{\omega} + t\cos\omega t\big)\).</p>
+<p><strong>Check with transforms.</strong> \(\mathcal{L}\{\cos\omega t * \cos\omega t\} = \Big(\dfrac{s}{s^2 + \omega^2}\Big)^2 = \dfrac{s^2}{(s^2 + \omega^2)^2}\). From the table, \(\mathcal{L}\{\tfrac{1}{2\omega}\sin\omega t\} = \dfrac{1}{2(s^2 + \omega^2)}\), and by the \(t f(t)\) rule \(\mathcal{L}\{\tfrac t2\cos\omega t\} = -\tfrac12\dfrac{d}{ds}\dfrac{s}{s^2 + \omega^2} = \dfrac{s^2 - \omega^2}{2(s^2 + \omega^2)^2}\). Their sum is \(\dfrac{(s^2 + \omega^2) + (s^2 - \omega^2)}{2(s^2 + \omega^2)^2} = \dfrac{s^2}{(s^2 + \omega^2)^2}\).</p>
+<p>The \(t\cos\omega t\) term grows without bound: this is resonance again (Lecture 6), since \(\cos\omega t * \cos\omega t\) is the velocity \(y'\) of the solution of \(y'' + \omega^2y = \cos\omega t\) that starts from rest: forcing at the natural frequency. (Its transform \(s^2/(s^2 + \omega^2)^2\) is \(sY\) for that \(Y = s/(s^2 + \omega^2)^2\).)</p>
+          </div>
+          <div class="final">\[ \cos\omega t * \cos\omega t = \frac{1}{2\omega}\sin\omega t + \frac t2\cos\omega t. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · An integral equation</h4>
+          <p>Solve \(y(t) + \displaystyle\int_0^t y(\tau)\cosh(t - \tau)\,d\tau = t + e^t\).</p>
+          <div class="work">
+<p>This is a <dfn>Volterra integral equation</dfn> of the second kind. The integral is a convolution, \(y * \cosh\), which suggests the Laplace transform.</p>
+<p><strong>Transform.</strong> With \(\mathcal{L}\{t\} = 1/s^2\), \(\mathcal{L}\{e^t\} = 1/(s - 1)\), \(\mathcal{L}\{\cosh t\} = s/(s^2 - 1)\) and the convolution theorem,</p>
+\[ Y\Big(1 + \frac{s}{s^2 - 1}\Big) = \frac{1}{s^2} + \frac{1}{s - 1}. \]
+<p><strong>Solve.</strong> The left factor is \(\dfrac{s^2 + s - 1}{s^2 - 1}\), and the right side is \(\dfrac{s - 1 + s^2}{s^2(s - 1)}\). The same quadratic appears in both and cancels:</p>
+\[ Y = \frac{s^2 + s - 1}{s^2(s - 1)}\cdot\frac{s^2 - 1}{s^2 + s - 1} = \frac{(s - 1)(s + 1)}{s^2(s - 1)} = \frac{s + 1}{s^2} = \frac1s + \frac{1}{s^2}. \]
+<p><strong>Check.</strong> \(\int_0^t(1 + \tau)\cosh(t - \tau)\,d\tau = e^t - 1\) (its transform is \(\tfrac{s + 1}{s^2}\cdot\tfrac{s}{s^2 - 1} = \tfrac{1}{s(s - 1)}\)), so \(y + y * \cosh = 1 + t + e^t - 1 = t + e^t\).</p>
+          </div>
+          <div class="final">\[ y(t) = 1 + t. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · A delayed product</h4>
+          <p>Find \(f(t)\) if \(\mathcal{L}\{f\} = \dfrac{e^{-as}}{s(s - 2)}\), using the convolution theorem.</p>
+          <div class="work">
+<p><strong>Step 1.</strong> Set the delay aside and invert \(F(s) = \dfrac{1}{s(s - 2)} = \dfrac1s\cdot\dfrac{1}{s - 2}\), the product of \(\mathcal{L}\{1\}\) and \(\mathcal{L}\{e^{2t}\}\).</p>
+<p><strong>Step 2: the convolution.</strong></p>
+\[ (1 * e^{2t})(t) = \int_0^t 1\cdot e^{2(t - \tau)}\,d\tau = e^{2t}\Big[-\tfrac12e^{-2\tau}\Big]_0^t = e^{2t}\Big(\tfrac12 - \tfrac12e^{-2t}\Big) = \tfrac12\big(e^{2t} - 1\big). \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes simplify \(e^{2t}\big(\tfrac12 - \tfrac12e^{-2t}\big)\) to \(\tfrac12(1 - e^{-2t})\); it is \(\tfrac12(e^{2t} - 1)\). A quick check: \(1/(s(s - 2))\) has a pole at \(s = 2\), so its inverse must grow like \(e^{2t}\) (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Step 3: shift.</strong> By the second shifting theorem, \(e^{-as}\) delays this to start at \(t = a\).</p>
+          </div>
+          <div class="final">\[ f(t) = \tfrac12\big(e^{2(t - a)} - 1\big)\,u(t - a). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · Two sines</h4>
+          <p>Find \(f(t)\) if \(\mathcal{L}\{f\} = \dfrac{240}{(s^2 + 1)(s^2 + 25)}\), using convolution.</p>
+          <div class="work">
+<p><strong>Step 1: a product of transforms.</strong> \(\mathcal{L}\{\sin t\} = \dfrac{1}{s^2 + 1}\) and \(\mathcal{L}\{\sin 5t\} = \dfrac{5}{s^2 + 25}\), so \(\dfrac{240}{(s^2 + 1)(s^2 + 25)} = 48\,\mathcal{L}\{\sin t\}\,\mathcal{L}\{\sin 5t\}\) and</p>
+\[ f(t) = 48\,(\sin t * \sin 5t) = 48\int_0^t\sin\tau\,\sin\big(5(t - \tau)\big)\,d\tau. \]
+<p><strong>Step 2: product to sum.</strong> \(\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]\), with \(A - B = 6\tau - 5t\) and \(A + B = 5t - 4\tau\):</p>
+\[ \sin\tau\,\sin\big(5(t - \tau)\big) = \tfrac12\big[\cos(6\tau - 5t) - \cos(4\tau - 5t)\big]. \]
+<p><strong>Step 3: integrate.</strong></p>
+\[ \int_0^t\cos(6\tau - 5t)\,d\tau = \tfrac16\big[\sin(6\tau - 5t)\big]_0^t = \tfrac16(\sin t + \sin 5t), \qquad \int_0^t\cos(4\tau - 5t)\,d\tau = \tfrac14(-\sin t + \sin 5t). \]
+<p>So \(f(t) = 24\big[\tfrac16(\sin t + \sin 5t) - \tfrac14(-\sin t + \sin 5t)\big] = 24\big[\tfrac{5}{12}\sin t - \tfrac{1}{12}\sin 5t\big]\).</p>
+<p><strong>Check by partial fractions.</strong> \(\dfrac{240}{(s^2 + 1)(s^2 + 25)} = \dfrac{10}{s^2 + 1} - \dfrac{10}{s^2 + 25}\), whose inverse is \(10\sin t - 2\sin 5t\).</p>
+          </div>
+          <div class="final">\[ f(t) = 10\sin t - 2\sin 5t. \]</div>
+        </div>
+
+      </section>
+
+      <section id="rules">
+        <h3 class="section-label">4 · Calculus in the \(s\)-domain</h3>
+
+        <p>Sometimes a transform matches no table entry directly but can be handled with calculus.</p>
+
+        <p><strong>Differentiation in \(s\).</strong> Multiplying \(f(t)\) by \(t^n\) differentiates its transform:</p>
+        \[ \mathcal{L}\{t^nf(t)\} = (-1)^n\frac{d^n}{ds^n}\mathcal{L}\{f(t)\}. \]
+        <p>This handles functions like \(t\sin t\) and \(t^2e^{-t}\) (Lecture 11).</p>
+
+        <p><strong>Integration in \(t\).</strong> Integrating in the time domain divides the transform by \(s\):</p>
+        \[ \mathcal{L}\Big\{\int_0^t f(\tau)\,d\tau\Big\} = \frac1s\,\mathcal{L}\{f(t)\}. \]
+        <p>This is the convolution theorem with \(g = 1\): \(\int_0^t f(\tau)\,d\tau = (f * 1)(t)\). It is useful when an inverse transform has a factor \(1/s\) or \(1/s^2\).</p>
+
+        <p><strong>Exponential shift (first shifting theorem).</strong> Multiplying by \(e^{at}\) shifts the transform:</p>
+        \[ \mathcal{L}\{e^{at}f(t)\} = F(s - a), \qquad \mathcal{L}\{e^{-at}f(t)\} = F(s + a). \]
+        <p>These rules "undo" exponentials by shifting the \(s\)-variable.</p>
+
+        <p><strong>Strategy.</strong> These tools are most useful when a transform is not in standard form but is the derivative or integral of something recognisable, involves a logarithm, or is a product of rational functions and exponentials.</p>
+
+        <div class="example">
+          <h4>Example 6 · A damped \(t\sin t\)</h4>
+          <p>Find \(\mathcal{L}\{te^{-kt}\sin t\}\).</p>
+          <div class="work">
+<p><strong>Step 1: without the exponential.</strong> \(\mathcal{L}\{t\sin t\} = -\dfrac{d}{ds}\dfrac{1}{s^2 + 1} = \dfrac{2s}{(s^2 + 1)^2}\).</p>
+<p><strong>Step 2: shift.</strong> Multiplying by \(e^{-kt}\) replaces \(s\) by \(s + k\).</p>
+          </div>
+          <div class="final">\[ \mathcal{L}\{te^{-kt}\sin t\} = \frac{2(s + k)}{\big[(s + k)^2 + 1\big]^2}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · A logarithm</h4>
+          <p>Find \(f(t)\) if \(\mathcal{L}\{f\} = \ln\dfrac{s^2 + 1}{(s - 1)^2}\).</p>
+          <div class="work">
+<p>A logarithm suggests differentiating in \(s\), which turns it into rational functions.</p>
+<p><strong>Step 1: differentiate.</strong> With \(F(s) = \ln(s^2 + 1) - 2\ln(s - 1)\),</p>
+\[ F'(s) = \frac{2s}{s^2 + 1} - \frac{2}{s - 1}, \qquad \mathcal{L}\{tf(t)\} = -F'(s) = \frac{2}{s - 1} - \frac{2s}{s^2 + 1}. \]
+<p><strong>Step 2: invert.</strong> \(tf(t) = 2e^t - 2\cos t\), so \(f(t) = \dfrac{2}{t}\big(e^t - \cos t\big)\).</p>
+<p>(The method relies on \(F(s) \to 0\) as \(s \to \infty\), true of every Laplace transform; here \(\ln\frac{s^2 + 1}{(s - 1)^2} \to \ln 1 = 0\). Otherwise \(F\) would only be determined up to a constant.)</p>
+<p>Near \(t = 0\), \(e^t - \cos t = t + O(t^2)\), so \(f(t) \to 2\): \(f\) is bounded there, and its transform exists for \(s \gt 1\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes say this \(f\) is singular at \(t = 0\). It is not: the numerator \(e^t - \cos t\) also vanishes at \(t = 0\), and \(f(t) \to 2\) (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ f(t) = \frac2t\big(e^t - \cos t\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · Dividing by \(s\)</h4>
+          <p>Find \(f(t)\) if \(\mathcal{L}\{f\} = \dfrac{1}{s(s^2 + 4)}\).</p>
+          <div class="work">
+<p>Write \(\mathcal{L}\{f\} = \dfrac1s G(s)\) with \(G(s) = \dfrac{1}{s^2 + 4}\), so \(g(t) = \tfrac12\sin 2t\). By the integration rule,</p>
+\[ f(t) = \int_0^t\tfrac12\sin 2\tau\,d\tau = \Big[-\tfrac14\cos 2\tau\Big]_0^t = \tfrac14(1 - \cos 2t). \]
+          </div>
+          <div class="final">\[ f(t) = \tfrac14(1 - \cos 2t). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 9 · Dividing by \(s^2\)</h4>
+          <p>Find \(f(t)\) if \(\mathcal{L}\{f\} = \dfrac{1}{s^2(s^2 + 1)}\).</p>
+          <div class="work">
+<p>Here \(G(s) = \dfrac{1}{s^2 + 1}\), \(g(t) = \sin t\), and dividing by \(s^2\) integrates twice:</p>
+\[ \int_0^u\sin\tau\,d\tau = 1 - \cos u, \qquad f(t) = \int_0^t(1 - \cos u)\,du = t - \sin t. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Check the answer with partial fractions.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\dfrac{1}{s^2(s^2 + 1)} = \dfrac{1}{s^2} - \dfrac{1}{s^2 + 1}\), whose inverse is \(t - \sin t\).</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ f(t) = t - \sin t. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \(y'' + y = \delta(t - 2)\), \(y(0) = y'(0) = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = \sin(t - 2)\,u(t - 2). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\((s^2 + 1)Y = e^{-2s}\), so \(Y = e^{-2s}\cdot\dfrac{1}{s^2 + 1}\). The inverse of \(\dfrac{1}{s^2 + 1}\) is \(\sin t\), delayed by 2. At rest until \(t = 2\), the kick sets it oscillating with velocity \(1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Compute \(t * e^t\) by integration, and check with transforms.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ t * e^t = e^t - t - 1. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\int_0^t\tau e^{t - \tau}\,d\tau = e^t\int_0^t\tau e^{-\tau}\,d\tau = e^t\big[1 - (t + 1)e^{-t}\big] = e^t - t - 1\), integrating by parts.</p>
+<p>Check: \(\dfrac{1}{s^2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s - 1} - \dfrac{1}{s} - \dfrac{1}{s^2}\), whose inverse is \(e^t - 1 - t\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Use the integration rule to find \(\mathcal{L}^{-1}\Big\{\dfrac{1}{s(s + 1)}\Big\}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 1 - e^{-t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\dfrac{1}{s + 1}\) is the transform of \(e^{-t}\), and dividing by \(s\) integrates: \(\int_0^te^{-\tau}\,d\tau = 1 - e^{-t}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find \(\mathcal{L}\{t\cos 2t\}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{s^2 - 4}{(s^2 + 4)^2}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+\[ -\frac{d}{ds}\frac{s}{s^2 + 4} = -\frac{(s^2 + 4) - 2s^2}{(s^2 + 4)^2} = \frac{s^2 - 4}{(s^2 + 4)^2}. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="14" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 14</span>
+        <span><a href="/teaching/differential-equations/lecture-13/">← Lecture 13</a> · <a href="/teaching/differential-equations/lecture-15/">Lecture 15 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="14" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#forcing">Steps and impulses</a></li>
+        <li><a class="plain" href="#impulse">An impulse example</a></li>
+        <li><a class="plain" href="#convolution">Convolution</a></li>
+        <li><a class="plain" href="#rules">Calculus in s</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="14" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-14.js' | relative_url }}"></script>

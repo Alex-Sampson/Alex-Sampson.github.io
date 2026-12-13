@@ -1,0 +1,280 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-09/
+title: "Higher-order equations as linear systems"
+description: "Lecture 9 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 9</div>
+        <h1>Systems of linear equations</h1>
+        <p class="lede">Guessing \(\mathbf{y} = \mathbf{x}e^{\lambda t}\) turns a system of differential equations into an eigenvalue problem, and every higher-order equation can be written as such a system.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="form">
+        <h3 class="section-label">1 · Linear systems</h3>
+
+        <p>So far we have solved single equations of various orders. Many real problems, though, lead to <dfn>systems</dfn> of first order equations: several unknown functions whose rates of change depend on each other. And, as we will see, any \(n\)th order linear equation can be rewritten as a system of \(n\) first order equations.</p>
+
+        <p>We consider a <dfn>constant coefficient linear system</dfn>
+        \[ \mathbf{y}'(t) = A\,\mathbf{y}(t), \]
+        where \(\mathbf{y}(t) = (y_1(t), \dots, y_n(t))^T\) is a vector of unknown functions and \(A\) is a fixed \(n \times n\) matrix that does not depend on \(t\). This is the <em>homogeneous</em> system; adding a forcing term \(\mathbf{f}(t)\) gives a nonhomogeneous one, which we meet in Lecture 12. Here we stay with the basic idea and do not yet diagonalise or exponentiate matrices.</p>
+
+      </section>
+
+      <section id="ansatz">
+        <h3 class="section-label">2 · The guess \(\mathbf{y} = \mathbf{x}e^{\lambda t}\)</h3>
+
+        <p>For a single equation we guessed \(y = e^{\lambda t}\). For a system we guess
+        \[ \mathbf{y}(t) = \mathbf{x}\,e^{\lambda t}, \]
+        with \(\mathbf{x}\) an unknown <em>constant vector</em> and \(\lambda\) an unknown constant. Then \(\mathbf{y}' = \lambda\mathbf{x}\,e^{\lambda t}\), while \(A\mathbf{y} = (A\mathbf{x})\,e^{\lambda t}\). Setting them equal and dividing by \(e^{\lambda t}\), which is never zero,
+        \[ A\mathbf{x} = \lambda\mathbf{x}. \]
+        This is precisely an <dfn>eigenvalue problem</dfn>: \(\lambda\) must be an <dfn>eigenvalue</dfn> of \(A\), and \(\mathbf{x} \ne \mathbf{0}\) a corresponding <dfn>eigenvector</dfn>.</p>
+
+        <p>Geometrically, an eigenvector is a direction that \(A\) does not turn: \(A\mathbf{x}\) points along \(\mathbf{x}\), stretched by \(\lambda\). The solution that starts there has velocity \(A\mathbf{y}\) pointing straight along the line, so it slides along that line forever. Turn the vector in the figure and look for those directions.</p>
+
+        <figure class="demo" id="demo-eigen">
+          <div class="demo-head">
+            <span class="demo-title">Hunting for eigenvectors</span>
+            <div class="pills">
+              <button type="button" data-m="-1,2,2,-1">Example 1</button>
+              <button type="button" data-m="0,1,-2,-3">Example 3</button>
+              <button type="button" data-m="1,-1,1,1">Example 2</button>
+              <button type="button" id="eigen-play" class="primary">▶ Turn</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>direction of \(\mathbf{x}\) <input id="eigen-th" type="range" min="0" max="180" step="0.5" value="20"><output id="eigen-th-out"></output></label></div>
+          <canvas id="demo-eigen-canvas" role="img" aria-label="A unit vector x, the vector A x, and the solution of y prime equals A y that passes through x"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(\mathbf{x}\)</span><span class="key" style="--k:var(--accent)">\(A\mathbf{x}\)</span><span class="key" style="--k:var(--rise)">solution through \(\mathbf{x}\)</span><span class="key" style="--k:var(--flat)">eigen-directions</span></span><span id="eigen-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="eigen">
+        <h3 class="section-label">3 · Solving the eigenvalue problem</h3>
+
+        <p>From linear algebra, \(\lambda\) and \(\mathbf{x} \ne \mathbf{0}\) satisfy \((A - \lambda I)\,\mathbf{x} = \mathbf{0}\). A nonzero solution exists exactly when \(A - \lambda I\) is not invertible, so \(\lambda\) is found from the <dfn>characteristic equation</dfn>
+        \[ \det(A - \lambda I) = 0. \]
+        Each root \(\lambda_i\) is an eigenvalue, and each has at least one eigenvector \(\mathbf{x}_i\), found by solving \((A - \lambda_iI)\,\mathbf{x} = \mathbf{0}\).</p>
+
+        <p>Each eigenpair gives a solution \(\mathbf{x}_ie^{\lambda_it}\). If \(A\) has \(n\) <em>distinct</em> eigenvalues, their eigenvectors are independent, and the general solution is
+        \[ \mathbf{y}(t) = C_1\mathbf{x}_1e^{\lambda_1t} + \dots + C_n\mathbf{x}_ne^{\lambda_nt}. \]
+        Repeated eigenvalues take more care; we come back to them in Lecture 10.</p>
+
+        <div class="example">
+          <h4>Example 1 · Distinct real eigenvalues</h4>
+          <p>Solve \(y_1' = -y_1 + 2y_2\), \(y_2' = 2y_1 - y_2\).</p>
+          <div class="work">
+<p><strong>Matrix form.</strong></p>
+\[ \mathbf{y}' = A\mathbf{y}, \qquad A = \begin{pmatrix} -1 & 2 \\ 2 & -1 \end{pmatrix}. \]
+<p><strong>Eigenvalues.</strong> (We could skip the guess and go straight here; we did it once above.)</p>
+\[ \det(A - \lambda I) = (-1 - \lambda)^2 - 4 = 0 \quad\Longrightarrow\quad -1 - \lambda = \pm 2, \]
+<p>so \(\lambda_1 = 1\) and \(\lambda_2 = -3\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Find an eigenvector for \(\lambda = 1\) and one for \(\lambda = -3\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(A - I = \begin{pmatrix} -2 & 2 \\ 2 & -2 \end{pmatrix}\): the first row says \(x_2 = x_1\), so \(\mathbf{x}_1 = (1, 1)^T\). \(A + 3I = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}\): \(x_2 = -x_1\), so \(\mathbf{x}_2 = (1, -1)^T\). Any nonzero multiple works.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>General solution.</strong> Two distinct eigenvalues give two independent solutions:</p>
+\[ \mathbf{y}(t) = C_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{t} + C_2\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-3t}. \]
+          </div>
+          <div class="final">\[ y_1 = C_1e^{t} + C_2e^{-3t}, \qquad y_2 = C_1e^{t} - C_2e^{-3t}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="complex">
+        <h3 class="section-label">4 · Complex eigenvalues</h3>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Find the general solution of \(y_1' = y_1 - y_2\), \(y_2' = y_1 + y_2\).</p>
+          <div class="work">
+<p><strong>Eigenvalues.</strong> \(A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}\), and</p>
+\[ \det(A - \lambda I) = (1 - \lambda)^2 + 1 = 0 \quad\Longrightarrow\quad 1 - \lambda = \pm i \quad\Longrightarrow\quad \lambda = 1 \pm i. \]
+<p><strong>Eigenvectors.</strong> For \(\lambda_1 = 1 + i\),</p>
+\[ (A - \lambda_1I)\,\mathbf{x} = \begin{pmatrix} -i & -1 \\ 1 & -i \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \mathbf{0}. \]
+<p>The first row gives \(x_2 = -ix_1\), so \(\mathbf{x}_1 = (1, -i)^T\). For \(\lambda_2 = 1 - i\) we get the complex conjugate, \(\mathbf{x}_2 = (1, i)^T\).</p>
+<p><strong>A complex solution.</strong> Using Euler's formula \(e^{it} = \cos t + i\sin t\),</p>
+\[ \mathbf{x}_1e^{(1+i)t} = e^{t}(\cos t + i\sin t)\begin{pmatrix} 1 \\ -i \end{pmatrix} = e^{t}\begin{pmatrix} \cos t \\ \sin t \end{pmatrix} + i\,e^{t}\begin{pmatrix} \sin t \\ -\cos t \end{pmatrix}. \]
+<p>The solution from \(\lambda_2\) is its complex conjugate, \(e^{t}(\cos t - i\sin t,\ \sin t + i\cos t)^T\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The handwritten notes write the second solution as \(e^{t}(\cos t + i\sin t,\ i\cos t - \sin t)^T\), using \(e^{+it}\) where \(e^{-it}\) belongs, and take the imaginary part as \(\tfrac{1}{2i}(\mathbf{y}_1 + \mathbf{y}_2)\), which should be \(\tfrac{1}{2i}(\mathbf{y}_1 - \mathbf{y}_2)\). The final answer is correct (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Real solutions.</strong> Because the system is real, the real and imaginary parts of a complex solution are solutions themselves: \(\operatorname{Re}\mathbf{y} = \tfrac12(\mathbf{y}_1 + \mathbf{y}_2)\) and \(\operatorname{Im}\mathbf{y} = \tfrac{1}{2i}(\mathbf{y}_1 - \mathbf{y}_2)\). So \(e^{t}(\cos t, \sin t)^T\) and \(e^{t}(\sin t, -\cos t)^T\) are two independent real solutions. Flipping the sign of the second does no harm.</p>
+          </div>
+          <div class="final">\[ \mathbf{y}(t) = e^{t}\left[C_1\begin{pmatrix} \cos t \\ \sin t \end{pmatrix} + C_2\begin{pmatrix} -\sin t \\ \cos t \end{pmatrix}\right]. \]</div>
+        </div>
+
+        <p>The real part \(1\) of \(\lambda\) gives the factor \(e^{t}\); the imaginary part \(\pm 1\) gives \(\cos t\) and \(\sin t\). Example 2 in the figure has no real eigen-directions at all: every solution spirals.</p>
+
+        <p><strong>In general,</strong> if \(\lambda = \alpha + i\beta\) has eigenvector \(\mathbf{x} = \mathbf{a} + i\mathbf{b}\) (with \(\mathbf{a}\), \(\mathbf{b}\) real vectors), then \(\mathbf{x}e^{\lambda t} = \mathbf{u} + i\mathbf{v}\) with</p>
+        \[ \mathbf{u} = e^{\alpha t}\big[\mathbf{a}\cos\beta t - \mathbf{b}\sin\beta t\big], \qquad \mathbf{v} = e^{\alpha t}\big[\mathbf{a}\sin\beta t + \mathbf{b}\cos\beta t\big]. \]
+        <p>One can show that \(\mathbf{u}\) and \(\mathbf{v}\) are linearly independent real solutions, and the conjugate eigenvalue gives nothing new. So the general real solution is \(\mathbf{y} = C_1\mathbf{u} + C_2\mathbf{v}\), which is exactly what we did in the example, with \(\mathbf{a} = (1, 0)^T\) and \(\mathbf{b} = (0, -1)^T\).</p>
+
+      </section>
+
+      <section id="reduction">
+        <h3 class="section-label">5 · Higher-order equations as systems</h3>
+
+        <p>One powerful reason to work with systems: any single higher-order linear equation can be written as a first order system. Take \(y'' + a_1y' + a_0y = 0\) and name the unknown and its derivative:
+        \[ y_1 = y, \qquad y_2 = y'. \]
+        Then \(y_1' = y_2\), and the equation says \(y_2' = y'' = -a_0y_1 - a_1y_2\). In matrix form,
+        \[ \begin{pmatrix} y_1 \\ y_2 \end{pmatrix}' = \begin{pmatrix} 0 & 1 \\ -a_0 & -a_1 \end{pmatrix}\begin{pmatrix} y_1 \\ y_2 \end{pmatrix}. \]
+        Its characteristic equation is \(\det\begin{pmatrix} -\lambda & 1 \\ -a_0 & -a_1 - \lambda \end{pmatrix} = \lambda^2 + a_1\lambda + a_0 = 0\), exactly the characteristic equation of the original equation.</p>
+
+        <p><strong>Order \(n\).</strong> For \(y^{(n)} + a_{n-1}(t)\,y^{(n-1)} + \dots + a_1(t)\,y' + a_0(t)\,y = f(t)\):</p>
+        <ol>
+          <li><strong>Introduce new variables</strong> \(x_1 = y,\ x_2 = y',\ x_3 = y'',\ \dots,\ x_n = y^{(n-1)}\).</li>
+          <li><strong>The first \(n - 1\) equations are free:</strong> \(x_1' = x_2,\ x_2' = x_3,\ \dots,\ x_{n-1}' = x_n\).</li>
+          <li><strong>The last comes from the equation.</strong> Since \(x_n' = y^{(n)}\),
+          \[ x_n' = f(t) - a_{n-1}(t)\,x_n - \dots - a_1(t)\,x_2 - a_0(t)\,x_1. \]</li>
+          <li><strong>Combine</strong> into \(\mathbf{X}' = A(t)\,\mathbf{X} + \mathbf{g}(t)\), with</li>
+        </ol>
+        \[ A(t) = \begin{pmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & & & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & -a_2 & \cdots & -a_{n-1} \end{pmatrix}, \qquad \mathbf{g}(t) = \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ f(t) \end{pmatrix}. \]
+        <p>So any higher-order linear equation is <em>equivalent</em> to a first order system of dimension \(n\): \(y\) solves the equation exactly when \(\mathbf{X} = (y, y', \dots, y^{(n-1)})^T\) solves the system.</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Solve \(y'' + 3y' + 2y = 0\) by rewriting it as a system.</p>
+          <div class="work">
+<p><strong>Convert.</strong> With \(x_1 = y\), \(x_2 = y'\): \(x_1' = x_2\) and \(x_2' = -2x_1 - 3x_2\), so</p>
+\[ \mathbf{x}' = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}\mathbf{x}. \]
+<p><strong>Eigenvalues.</strong> \(\det(A - \lambda I) = (-\lambda)(-3 - \lambda) + 2 = \lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2)\), so \(\lambda_1 = -1\), \(\lambda_2 = -2\).</p>
+<p><strong>Eigenvectors.</strong> \(A + I = \begin{pmatrix} 1 & 1 \\ -2 & -2 \end{pmatrix}\) gives \(\mathbf{x}_1 = (1, -1)^T\). \(A + 2I = \begin{pmatrix} 2 & 1 \\ -2 & -1 \end{pmatrix}\) gives \(\mathbf{x}_2 = (1, -2)^T\). Notice each eigenvector has the form \((1, \lambda)^T\): its second entry is the derivative of the first.</p>
+<p><strong>Read off \(y\).</strong> \(\mathbf{x}(t) = C_1(1, -1)^Te^{-t} + C_2(1, -2)^Te^{-2t}\), and \(y = x_1\) is its first component.</p>
+          </div>
+          <div class="final">\[ y(t) = C_1e^{-t} + C_2e^{-2t}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · A third order equation</h4>
+          <p>Solve \(y''' + 2y'' - y' - 2y = 0\) by converting it to a first order system.</p>
+          <div class="work">
+<p><strong>Convert.</strong> With \(x_1 = y\), \(x_2 = y'\), \(x_3 = y''\): \(x_1' = x_2\), \(x_2' = x_3\), and \(x_3' = y''' = 2x_1 + x_2 - 2x_3\). So</p>
+\[ \mathbf{x}' = A\mathbf{x}, \qquad A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 2 & 1 & -2 \end{pmatrix}. \]
+<p><strong>Eigenvalues.</strong> \(\det(A - \lambda I) = -(\lambda^3 + 2\lambda^2 - \lambda - 2)\), and \(\lambda^3 + 2\lambda^2 - \lambda - 2 = \lambda^2(\lambda + 2) - (\lambda + 2) = (\lambda - 1)(\lambda + 1)(\lambda + 2)\). So \(\lambda = 1, -1, -2\).</p>
+<p><strong>Eigenvectors.</strong> We row reduce \(A - \lambda I\) (Lecture 13 shows the row operations) and read off the solution:</p>
+\[ A - I \;\to\; \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad x_1 = x_2 = x_3, \qquad \mathbf{x}_1 = (1, 1, 1)^T; \]
+\[ A + I \;\to\; \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad x_1 = x_3,\ x_2 = -x_3, \qquad \mathbf{x}_2 = (1, -1, 1)^T; \]
+\[ A + 2I \;\to\; \begin{pmatrix} 1 & 0 & -\tfrac14 \\ 0 & 1 & \tfrac12 \\ 0 & 0 & 0 \end{pmatrix}, \qquad x_1 = \tfrac14x_3,\ x_2 = -\tfrac12x_3, \qquad \mathbf{x}_3 = (1, -2, 4)^T \ (x_3 = 4). \]
+<p>Again each eigenvector is \((1, \lambda, \lambda^2)^T\).</p>
+<p><strong>Read off \(y\).</strong> \(\mathbf{x}(t) = C_1(1,1,1)^Te^{t} + C_2(1,-1,1)^Te^{-t} + C_3(1,-2,4)^Te^{-2t}\), and \(y\) is the first component.</p>
+          </div>
+          <div class="final">\[ y(t) = C_1e^{t} + C_2e^{-t} + C_3e^{-2t}. \]</div>
+        </div>
+
+        <p><strong>Key takeaways.</strong> For \(\mathbf{y}' = A\mathbf{y}\), the guess \(\mathbf{y} = \mathbf{x}e^{\lambda t}\) leads directly to the eigenvalue problem \(A\mathbf{x} = \lambda\mathbf{x}\). Solving \(\det(A - \lambda I) = 0\) gives the possible \(\lambda\), each with an exponential solution \(\mathbf{x}e^{\lambda t}\). And every \(n\)th order linear equation is a first order system of size \(n\), so the system approach unifies the theory: linear algebra and linear differential equations are the same subject here.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Write \(y''' - 4y'' + y' + 6y = e^{t}\) as a first order system \(\mathbf{X}' = A\mathbf{X} + \mathbf{g}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{X}' = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -1 & 4 \end{pmatrix}\mathbf{X} + \begin{pmatrix} 0 \\ 0 \\ e^{t} \end{pmatrix}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Let \(x_1 = y\), \(x_2 = y'\), \(x_3 = y''\). Then \(x_1' = x_2\) and \(x_2' = x_3\).</p>
+<p>Solve the equation for \(y''' = e^{t} - 6y - y' + 4y''\), so \(x_3' = -6x_1 - x_2 + 4x_3 + e^{t}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Solve \(\mathbf{y}' = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\mathbf{y}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{y} = C_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{3t} + C_2\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\((2 - \lambda)^2 - 1 = 0\) gives \(\lambda = 3\) and \(\lambda = 1\).</p>
+<p>\(A - 3I = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}\) gives \((1, 1)^T\); \(A - I = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\) gives \((1, -1)^T\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(\mathbf{y}' = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\mathbf{y}\) with real solutions.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{y} = C_1\begin{pmatrix} \cos t \\ -\sin t \end{pmatrix} + C_2\begin{pmatrix} \sin t \\ \cos t \end{pmatrix}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\lambda^2 + 1 = 0\), so \(\lambda = \pm i\) (\(\alpha = 0\), \(\beta = 1\)).</p>
+<p>For \(\lambda = i\): \(-ix_1 + x_2 = 0\), so \(\mathbf{x} = (1, i)^T\), with \(\mathbf{a} = (1, 0)^T\) and \(\mathbf{b} = (0, 1)^T\).</p>
+<p>Then \(\mathbf{u} = \mathbf{a}\cos t - \mathbf{b}\sin t\) and \(\mathbf{v} = \mathbf{a}\sin t + \mathbf{b}\cos t\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Solve the system of Example 1 with \(\mathbf{y}(0) = (3, 1)^T\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_1 = 2e^{t} + e^{-3t}, \qquad y_2 = 2e^{t} - e^{-3t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>At \(t = 0\): \(C_1 + C_2 = 3\) and \(C_1 - C_2 = 1\).</p>
+<p>Adding, \(C_1 = 2\); then \(C_2 = 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="9" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 9</span>
+        <span><a href="/teaching/differential-equations/lecture-08/">← Lecture 8</a> · <a href="/teaching/differential-equations/lecture-10/">Lecture 10 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="9" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#form">Linear systems</a></li>
+        <li><a class="plain" href="#ansatz">The guess</a></li>
+        <li><a class="plain" href="#eigen">Eigenvalues</a></li>
+        <li><a class="plain" href="#complex">Complex eigenvalues</a></li>
+        <li><a class="plain" href="#reduction">Equations as systems</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="9" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-09.js' | relative_url }}"></script>

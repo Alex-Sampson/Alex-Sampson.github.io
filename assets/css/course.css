@@ -69,6 +69,8 @@ body.has-motion-bg .lesson-side::before { display: none; }
 
 .lesson table { border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .lesson th, .lesson td { padding: var(--s-1) var(--s-4); border-bottom: 1px solid var(--rule); text-align: right; }
+.table-wrap { overflow-x: auto; margin: var(--s-3) 0; }
+.table-wrap td, .table-wrap th { text-align: left; }
 
 /* Examples and questions: mono label in the margin, as on the Teaching page */
 .example, .quiz { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); margin: var(--s-5) 0; }
@@ -129,3 +131,14 @@ body.has-motion-bg .lesson-side::before { display: none; }
 
 /* Defined terms: the page scarlet */
 .lesson dfn { font-style: italic; font-weight: 600; color: var(--accent); }
+
+/* Lecture 13: row-reduction stepper */
+.rref-stage { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-4) 0; min-height: 13rem; align-content: start; }
+.rref-op { font: 0.85rem var(--mono); color: var(--accent-ink); min-height: 1.6rem; }
+.rref-count { color: var(--ink-faint); margin-right: var(--s-2); }
+.rref-matrix table { border-collapse: separate; border-spacing: 0; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+.rref-matrix td { padding: 0.35rem 0.9rem; text-align: right; border: 0; min-width: 2.4rem; transition: background 0.25s; }
+.rref-matrix td.rhs { border-left: 1px solid var(--ink-soft); }
+.rref-matrix tr.hot td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.rref-matrix td.piv { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .rref-matrix td { transition: none; } }

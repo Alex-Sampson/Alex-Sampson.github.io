@@ -1,0 +1,338 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-07/
+title: "Higher-order equations"
+description: "Lecture 7 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 7</div>
+        <h1>Higher-order linear equations</h1>
+        <p class="lede">Everything we did for second order equations, extended to order \(n\): independence and the Wronskian, characteristic roots, Cauchy–Euler, and both methods for a particular solution.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="intro">
+        <h3 class="section-label">1 · The equations</h3>
+
+        <p>In this lecture we look at <dfn>higher-order linear differential equations</dfn>
+        \[ a_n(x)\,y^{(n)} + a_{n-1}(x)\,y^{(n-1)} + \dots + a_1(x)\,y' + a_0(x)\,y = r(x), \]
+        where \(a_n, \dots, a_0\) and \(r\) are given functions and \(a_n \not\equiv 0\). This is mostly review: each idea from second order equations carries over to order \(n\), with \(n\) solutions where we had two. We will cover</p>
+        <ul>
+          <li>linear independence of solutions and the Wronskian,</li>
+          <li>homogeneous equations with constant coefficients,</li>
+          <li>Cauchy–Euler equations of order \(n\),</li>
+          <li>undetermined coefficients, and</li>
+          <li>variation of parameters.</li>
+        </ul>
+        <p>The basic fact behind all of it: on an interval where the coefficients are continuous and \(a_n \ne 0\), the homogeneous equation has exactly \(n\) linearly independent solutions \(y_1, \dots, y_n\), and every solution is a combination \(C_1y_1 + \dots + C_ny_n\). An initial value problem needs \(n\) conditions, \(y(x_0), y'(x_0), \dots, y^{(n-1)}(x_0)\), one for each constant.</p>
+
+      </section>
+
+      <section id="wronskian">
+        <h3 class="section-label">2 · Independence and the Wronskian</h3>
+
+        <p>Functions \(y_1, \dots, y_n\) are <dfn>linearly independent</dfn> on an interval if the only way to have
+        \[ c_1y_1(x) + \dots + c_ny_n(x) = 0 \quad\text{for all } x \text{ in the interval} \]
+        is \(c_1 = c_2 = \dots = c_n = 0\). Equivalently, none of them is a linear combination of the others.</p>
+
+        <p>To test this we use the <dfn>Wronskian</dfn>, the determinant of the functions and their first \(n - 1\) derivatives:
+        \[ W(y_1, \dots, y_n)(x) = \begin{vmatrix} y_1 & y_2 & \cdots & y_n \\ y_1' & y_2' & \cdots & y_n' \\ \vdots & \vdots & \ddots & \vdots \\ y_1^{(n-1)} & y_2^{(n-1)} & \cdots & y_n^{(n-1)} \end{vmatrix}. \]
+        If \(W(x_0) \ne 0\) at a single point \(x_0\), then \(y_1, \dots, y_n\) are linearly independent on any interval containing \(x_0\). So checking the Wronskian at one convenient point is an easy test.</p>
+
+        <p>Why it works: if \(c_1y_1 + \dots + c_ny_n = 0\) on the interval, we can differentiate it \(n - 1\) times. At \(x_0\) that gives \(n\) linear equations for the \(c_i\) whose matrix is the one in the Wronskian. A nonzero determinant forces every \(c_i = 0\).</p>
+
+        <p class="caution"><strong>For solutions, the test is exact.</strong> When \(y_1, \dots, y_n\) all solve the same homogeneous equation, the Wronskian is either zero at every point of the interval or zero at none. So for solutions, \(W \ne 0\) at one point and independence are the same thing. For arbitrary functions, \(W \equiv 0\) does not prove dependence.</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Show that \(e^{x}\), \(e^{2x}\), \(e^{3x}\) are linearly independent.</p>
+          <div class="work">
+<p><strong>Choose a point.</strong> At \(x = 0\) every exponential equals \(1\), so the rows are just powers of the rates:</p>
+\[ W(0) = \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 4 & 9 \end{vmatrix} = 1(18 - 12) - 1(9 - 3) + 1(4 - 2) = 2. \]
+<p>Since \(W(0) \ne 0\), the three functions are independent on every interval.</p>
+          </div>
+          <div class="final">\[ W(0) = 2 \ne 0 \quad\Longrightarrow\quad \text{independent}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="constant">
+        <h3 class="section-label">3 · Constant coefficients</h3>
+
+        <p>A constant coefficient homogeneous equation has the form
+        \[ a_ny^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_1y' + a_0y = 0, \qquad a_n \ne 0. \]
+        We try the exponential <dfn>ansatz</dfn> (a fancy word for guess) \(y = e^{rx}\). Each derivative brings down a factor of \(r\), so the equation becomes \(e^{rx}\) times the <dfn>characteristic polynomial</dfn>
+        \[ a_nr^n + a_{n-1}r^{n-1} + \dots + a_1r + a_0 = 0. \]
+        It has \(n\) roots counted with multiplicity, and each root contributes solutions:</p>
+        <ol>
+          <li><strong>A simple real root</strong> \(r\) gives \(e^{rx}\).</li>
+          <li><strong>A real root of multiplicity \(m\)</strong> gives \(e^{rx}, xe^{rx}, x^2e^{rx}, \dots, x^{m-1}e^{rx}\).</li>
+          <li><strong>A complex pair</strong> \(\alpha \pm i\beta\) gives \(e^{\alpha x}\cos\beta x\) and \(e^{\alpha x}\sin\beta x\). If the pair is repeated \(m\) times, multiply these by \(1, x, \dots, x^{m-1}\).</li>
+        </ol>
+        <p>Altogether we always get exactly \(n\) independent solutions.</p>
+
+        <p>The roots tell us the shape of every solution before we write anything down. The real part says whether a solution grows or decays, and the imaginary part says how fast it oscillates. Move the roots of a cubic in the figure and watch its three basic solutions change.</p>
+
+        <figure class="demo" id="demo-roots">
+          <div class="demo-head">
+            <span class="demo-title">Roots of a cubic and the solutions they give</span>
+            <div class="pills">
+              <button type="button" data-set="-1,-0.3,3">decaying</button>
+              <button type="button" data-set="0.3,0,2">growing</button>
+              <button type="button" data-set="-0.5,-0.5,0">triple root</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>real root \(r_1\) <input id="roots-r" type="range" min="-1.5" max="0.5" step="0.05" value="-1"><output id="roots-r-out"></output></label><label>\(\alpha\) <input id="roots-a" type="range" min="-1" max="0.4" step="0.05" value="-0.3"><output id="roots-a-out"></output></label><label>\(\beta\) <input id="roots-b" type="range" min="0" max="4" step="0.1" value="3"><output id="roots-b-out"></output></label></div>
+          <canvas id="demo-roots-canvas" role="img" aria-label="Three roots in the complex plane on the left, and the three basic solutions they produce on the right"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">from \(r_1\)</span><span class="key" style="--k:var(--accent)">from \(\alpha \pm i\beta\), first</span><span class="key" style="--k:var(--rise)">from \(\alpha \pm i\beta\), second</span></span><span id="roots-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 2 · Distinct real roots</h4>
+          <p>Solve \(y''' - 6y'' + 11y' - 6y = 0\).</p>
+          <div class="work">
+<p><strong>Characteristic polynomial.</strong> \(r^3 - 6r^2 + 11r - 6 = 0\). For a cubic we look for an integer root among the divisors of the constant term, \(\pm1, \pm2, \pm3, \pm6\). Here \(r = 1\) works, and dividing by \(r - 1\) leaves \(r^2 - 5r + 6 = (r - 2)(r - 3)\).</p>
+<p>The roots \(1, 2, 3\) are real and distinct, and their exponentials are independent by Example 1.</p>
+          </div>
+          <div class="final">\[ y = C_1e^{x} + C_2e^{2x} + C_3e^{3x}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · A repeated root</h4>
+          <p>Solve \(y''' - 3y' + 2y = 0\).</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Factor \(r^3 - 3r + 2\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(r = 1\) is a root, and dividing leaves \(r^2 + r - 2 = (r - 1)(r + 2)\). So \(r^3 - 3r + 2 = (r - 1)^2(r + 2)\): the root \(1\) is double.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Solutions.</strong> The double root gives \(e^{x}\) and \(xe^{x}\); the simple root \(-2\) gives \(e^{-2x}\).</p>
+          </div>
+          <div class="final">\[ y = C_1e^{x} + C_2xe^{x} + C_3e^{-2x}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · A repeated complex pair</h4>
+          <p>Solve \(y^{(4)} + 2y'' + y = 0\).</p>
+          <div class="work">
+<p><strong>Characteristic polynomial.</strong> \(r^4 + 2r^2 + 1 = (r^2 + 1)^2\). So \(\pm i\) are roots of multiplicity \(2\).</p>
+<p><strong>Solutions.</strong> The pair \(\pm i\) (so \(\alpha = 0\), \(\beta = 1\)) gives \(\cos x\) and \(\sin x\); because it is repeated, we also get \(x\cos x\) and \(x\sin x\). Four roots, four solutions.</p>
+          </div>
+          <div class="final">\[ y = (C_1 + C_2x)\cos x + (C_3 + C_4x)\sin x. \]</div>
+        </div>
+
+      </section>
+
+      <section id="euler">
+        <h3 class="section-label">4 · Cauchy–Euler equations of order \(n\)</h3>
+
+        <p>A <dfn>Cauchy–Euler equation</dfn> of order \(n\) has the form
+        \[ a_nx^ny^{(n)} + a_{n-1}x^{n-1}y^{(n-1)} + \dots + a_1xy' + a_0y = 0, \qquad x \gt 0. \]
+        As in Lecture 4 we try \(y = x^r\). Then \(y' = rx^{r-1}\), \(y'' = r(r-1)x^{r-2}\), and in general \(x^ky^{(k)} = r(r-1)\cdots(r-k+1)\,x^r\). Every term is a multiple of \(x^r\), and we get the <dfn>indicial equation</dfn>
+        \[ a_n\,r(r-1)\cdots(r-n+1) + \dots + a_1r + a_0 = 0. \]
+        The three cases match the constant coefficient ones, with \(e^{x}\) replaced by \(x\) and \(x\) by \(\ln x\):</p>
+        <ol>
+          <li>a simple real root \(r\) gives \(x^r\);</li>
+          <li>a root of multiplicity \(m\) gives \(x^r, x^r\ln x, \dots, x^r(\ln x)^{m-1}\);</li>
+          <li>a complex pair \(\alpha \pm i\beta\) gives \(x^{\alpha}\cos(\beta\ln x)\) and \(x^{\alpha}\sin(\beta\ln x)\).</li>
+        </ol>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Solve \(x^3y''' + xy' - y = 0\) for \(x \gt 0\).</p>
+          <div class="work">
+<p><strong>Indicial equation.</strong> With \(y = x^r\): \(r(r-1)(r-2) + r - 1 = 0\). Both pieces share a factor \(r - 1\):</p>
+\[ (r - 1)\big[r(r - 2) + 1\big] = (r - 1)(r^2 - 2r + 1) = (r - 1)^3. \]
+<p><strong>Solutions.</strong> \(r = 1\) is a triple root, so we get \(x\), \(x\ln x\) and \(x(\ln x)^2\).</p>
+          </div>
+          <div class="final">\[ y = x\big(C_1 + C_2\ln x + C_3(\ln x)^2\big). \]</div>
+        </div>
+
+      </section>
+
+      <section id="undetermined">
+        <h3 class="section-label">5 · Undetermined coefficients</h3>
+
+        <p>Now consider the nonhomogeneous equation with constant coefficients
+        \[ y^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_1y' + a_0y = r(x). \]
+        As before, the general solution is \(y = y_h + y_p\). If \(r(x)\) is built from exponentials, sines, cosines and polynomials (including finite sums and products), we guess a form for \(y_p\) with unknown coefficients, substitute, and solve the resulting linear equations. The guidelines are the ones from Lecture 5:</p>
+        <ul>
+          <li>if \(r\) is a polynomial of degree \(d\), guess a polynomial of degree \(d\);</li>
+          <li>if \(r\) involves \(e^{\alpha x}\), possibly times a polynomial, sine or cosine, guess the same shape;</li>
+          <li>if any term of the guess is a homogeneous solution, multiply the guess by the smallest power of \(x\) that removes the overlap. With a root of multiplicity \(m\), that power can be as large as \(x^m\).</li>
+        </ul>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Find a particular solution of \(y''' - y' = 2x\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(r^3 - r = r(r - 1)(r + 1)\), so \(y_h = C_1 + C_2e^{x} + C_3e^{-x}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The right side is a degree one polynomial. Why does \(Ax + B\) fail, and what should we guess?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The constant \(B\) is a homogeneous solution (root \(0\)), so it would vanish. Multiply the whole guess by \(x\): \(y_p = Ax^2 + Bx\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Plug in.</strong> \(y_p' = 2Ax + B\) and \(y_p''' = 0\), so \(y_p''' - y_p' = -2Ax - B = 2x\). Hence \(A = -1\) and \(B = 0\).</p>
+          </div>
+          <div class="final">\[ y_p = -x^2. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · Overlap with a triple root</h4>
+          <p>Find a particular solution of \(y''' - 3y'' + 3y' - y = e^{x}\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(r^3 - 3r^2 + 3r - 1 = (r - 1)^3\), so \(e^{x}\), \(xe^{x}\) and \(x^2e^{x}\) are all homogeneous solutions.</p>
+<p><strong>Guess.</strong> \(Ae^{x}\), \(Axe^{x}\) and \(Ax^2e^{x}\) all overlap, so we need \(y_p = Ax^3e^{x}\).</p>
+<p><strong>Plug in.</strong> Writing \(y = v\,e^{x}\), the operator \((D - 1)^3\) sends \(ve^{x}\) to \(v'''e^{x}\). With \(v = Ax^3\), \(v''' = 6A\), so \(6A = 1\).</p>
+          </div>
+          <div class="final">\[ y_p = \tfrac16x^3e^{x}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="variation">
+        <h3 class="section-label">6 · Variation of parameters</h3>
+
+        <p>Undetermined coefficients needs constant coefficients and a special right side. For anything else we use variation of parameters. Write the equation in standard form, with leading coefficient \(1\):
+        \[ y^{(n)} + p_1(x)\,y^{(n-1)} + \dots + p_{n-1}(x)\,y' + p_n(x)\,y = r(x). \]
+        Given \(n\) independent homogeneous solutions \(y_1, \dots, y_n\) with Wronskian \(W\), a particular solution is</p>
+        <div class="final">\[ y_p(x) = \sum_{i=1}^{n} y_i(x)\int\frac{W_i(x)\,r(x)}{W(x)}\,dx, \]</div>
+        <p>where \(W_i\) is the determinant \(W\) with its \(i\)th column replaced by \((0, 0, \dots, 0, 1)^{T}\). For \(n = 2\) this is exactly the formula from Lecture 6: \(W_1 = -y_2\) and \(W_2 = y_1\).</p>
+        <p>It comes from the same idea. We look for \(y_p = u_1y_1 + \dots + u_ny_n\) and require \(u_1'y_1^{(k)} + \dots + u_n'y_n^{(k)} = 0\) for \(k = 0, \dots, n - 2\). Substituting leaves one more equation, \(u_1'y_1^{(n-1)} + \dots + u_n'y_n^{(n-1)} = r\). Cramer's rule (Lecture 13) solves this system: \(u_i' = W_i r / W\).</p>
+
+        <div class="example">
+          <h4>Example 8</h4>
+          <p>Find a particular solution of \(y''' + y' = \tan x\) on \(-\tfrac{\pi}{2} \lt x \lt \tfrac{\pi}{2}\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(r^3 + r = r(r^2 + 1)\), so \(y_1 = 1\), \(y_2 = \cos x\), \(y_3 = \sin x\).</p>
+<p><strong>Wronskian.</strong> Expanding along the first column,</p>
+\[ W = \begin{vmatrix} 1 & \cos x & \sin x \\ 0 & -\sin x & \cos x \\ 0 & -\cos x & -\sin x \end{vmatrix} = \sin^2 x + \cos^2 x = 1. \]
+<p><strong>The \(W_i\).</strong> Replace each column in turn by \((0, 0, 1)^T\) and expand along that column:</p>
+\[ W_1 = \begin{vmatrix} \cos x & \sin x \\ -\sin x & \cos x \end{vmatrix} = 1, \qquad W_2 = -\begin{vmatrix} 1 & \sin x \\ 0 & \cos x \end{vmatrix} = -\cos x, \qquad W_3 = \begin{vmatrix} 1 & \cos x \\ 0 & -\sin x \end{vmatrix} = -\sin x. \]
+<p><strong>Integrate.</strong> With \(r = \tan x\):</p>
+\[ \int\tan x\,dx = -\ln(\cos x), \qquad \int -\cos x\tan x\,dx = \cos x, \]
+\[ \int -\sin x\tan x\,dx = \int\frac{\cos^2 x - 1}{\cos x}\,dx = \sin x - \ln(\sec x + \tan x). \]
+<p><strong>Combine.</strong> \(y_p = -\ln(\cos x) + \cos^2 x + \sin^2 x - \sin x\ln(\sec x + \tan x)\). The \(\cos^2 x + \sin^2 x = 1\) is a homogeneous solution, so we drop it.</p>
+          </div>
+          <div class="final">\[ y_p = -\ln(\cos x) - \sin x\,\ln(\sec x + \tan x). \]</div>
+        </div>
+
+        <p>To sum up: linear independence, tested with the Wronskian, tells us when we have all the homogeneous solutions. For constant coefficients, exponentials (possibly times powers of \(x\)) give them. Undetermined coefficients handles special right sides, and variation of parameters handles the rest, once the homogeneous solutions are known.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">7 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \(y^{(4)} - 16y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = C_1e^{2x} + C_2e^{-2x} + C_3\cos 2x + C_4\sin 2x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(r^4 - 16 = (r^2 - 4)(r^2 + 4)\), with roots \(\pm 2\) and \(\pm 2i\).</p>
+<p>The real roots give \(e^{\pm 2x}\); the pair \(\pm 2i\) gives \(\cos 2x\) and \(\sin 2x\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Are \(1\), \(x\), \(x^2\) linearly independent on \(\mathbb{R}\)?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ W = 2 \ne 0, \text{ so yes.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The Wronskian matrix is upper triangular:</p>
+\[ W = \begin{vmatrix} 1 & x & x^2 \\ 0 & 1 & 2x \\ 0 & 0 & 2 \end{vmatrix} = 1\cdot 1\cdot 2 = 2. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(x^3y''' - 3x^2y'' + 6xy' - 6y = 0\) for \(x \gt 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = C_1x + C_2x^2 + C_3x^3. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>With \(y = x^r\): \(r(r-1)(r-2) - 3r(r-1) + 6r - 6 = 0\).</p>
+<p>Every term has a factor \(r - 1\): \((r - 1)\big[r(r - 2) - 3r + 6\big] = (r - 1)(r^2 - 5r + 6) = (r - 1)(r - 2)(r - 3)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find a particular solution of \(y''' - y'' = 3 + e^{x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = -\tfrac32x^2 + xe^{x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(r^3 - r^2 = r^2(r - 1)\): the root \(0\) is double and \(1\) is simple. So \(1\), \(x\) and \(e^x\) are homogeneous solutions.</p>
+<p>By superposition, guess \(Ax^2\) for the \(3\) (two powers of \(x\), for the double root) and \(Bxe^{x}\) for the \(e^{x}\).</p>
+<p>\(L[Ax^2] = -2A = 3\) gives \(A = -\tfrac32\). For \(xe^{x}\), \((xe^x)''' - (xe^x)'' = (x + 3)e^x - (x + 2)e^x = e^x\), so \(B = 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="7" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 7</span>
+        <span><a href="/teaching/differential-equations/lecture-06/">← Lecture 6</a> · <a href="/teaching/differential-equations/lecture-08/">Lecture 8 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="7" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#intro">The equations</a></li>
+        <li><a class="plain" href="#wronskian">The Wronskian</a></li>
+        <li><a class="plain" href="#constant">Constant coefficients</a></li>
+        <li><a class="plain" href="#euler">Cauchy–Euler</a></li>
+        <li><a class="plain" href="#undetermined">Undetermined coefficients</a></li>
+        <li><a class="plain" href="#variation">Variation of parameters</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="7" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-07.js' | relative_url }}"></script>

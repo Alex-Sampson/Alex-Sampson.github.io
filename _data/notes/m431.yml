@@ -19,8 +19,39 @@ errata:
   - text: 'Example 2: the first guess forces \(A = \tfrac12\) and \(A = 0\) (not \(2\) and \(0\)). Example 5: the last line is missing a plus sign before \(\tfrac{x}{4}\).'
     web: fixed
     lecture: 5
-  - text: 'The cosine–sine form of the real general solution holds for matrices like the one in the example, not for every matrix with complex eigenvalues.'
+  - text: 'Variation of parameters, first example: the derivatives should read \(y_1'' = 2e^{2x}\cos x - e^{2x}\sin x\) and \(y_2'' = 2e^{2x}\sin x + e^{2x}\cos x\); the PDF has \(e^{x}\) in place of \(e^{2x}\) in one term of each. The Wronskian is correct.'
+    web: fixed
+    lecture: 6
+  - text: 'Complex eigenvalues example: the second complex solution is \(e^{t}(\cos t - i\sin t,\ \sin t + i\cos t)^T\), not \(e^{t}(\cos t + i\sin t,\ i\cos t - \sin t)^T\), and the imaginary part is \(\tfrac{1}{2i}(\mathbf{y}_1 - \mathbf{y}_2)\), not \(\tfrac{1}{2i}(\mathbf{y}_1 + \mathbf{y}_2)\). The final answer is correct.'
+    web: fixed
+    lecture: 9
+  - text: 'Example 1: the real solution \(e^{\alpha t}\big[C_1(\cos\beta t, \sin\beta t)^T + C_2(-\sin\beta t, \cos\beta t)^T\big]\) holds for matrices of the form \(\begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}\), like the one in the example, not for every matrix with eigenvalues \(\alpha \pm i\beta\). The answer to the example is correct.'
+    web: fixed
     lecture: 10
+  - text: 'Example 0.5: the step-function form \([\dots]\,u(t-2)\) does not satisfy the equation for \(t < 2\), where it is zero but the right side \(50t - 100\) is not. The formula \(y = 10(t-2) - 4 + 2e^{-(t-2)}\sin 2(t-2)\) solves the problem for all \(t\); no step is needed.'
+    web: fixed
+    lecture: 11
+  - text: 'Rabbits vs sheep: the two outcomes are swapped. Starting below the saddle''s stable manifold the solution goes to \((3, 0)\), so rabbits win; starting above it, it goes to \((0, 2)\) and sheep win.'
+    web: fixed
+    lecture: 12
+  - text: 'Hyperbolic forcing example: the solution \(A = -2, B = -2, C = 1, D = 0\) does not satisfy equation (i). The system has the unique solution \(A = 0, B = 2, C = 0, D = 1\), so \(\mathbf{x}_p = (2\sinh t,\ \sinh t)^T\).'
+    web: fixed
+    lecture: 12
+  - text: 'Determinants: cofactor expansion is not how a computer calculates a determinant (it takes about \(n!\) operations). Software row-reduces and tracks the effect of each row operation, about \(n^3\) operations.'
+    web: fixed
+    lecture: 13
+  - text: 'Problem 1: \(\mathcal{L}\{u(t-\pi)\cos t\} = -e^{-\pi s}s/(s^2+1)\), since \(\cos(t+\pi) = -\cos t\); and the partial fraction for \(s/((s^2+1)(s+2)(s+3))\) has \(\tfrac{s+1}{10(s^2+1)}\), not \(\tfrac{1}{30(s^2+1)}\). The correct solution is continuous at \(t = \pi\); the jump in the graph comes from these slips.'
+    web: fixed
+    lecture: 14
+  - text: 'Problem 4: \(\int_0^t e^{2(t-\tau)}\,d\tau = \tfrac12(e^{2t} - 1)\), not \(\tfrac12(1 - e^{-2t})\), so \(f(t) = \tfrac12\big(e^{2(t-a)} - 1\big)u(t-a)\).'
+    web: fixed
+    lecture: 14
+  - text: 'Problem 7: \(f(t) = \tfrac2t(e^t - \cos t)\) is not singular at \(t = 0\); it tends to \(2\).'
+    web: fixed
+    lecture: 14
+  - text: 'Example 1.1 (cancellation): with \(C = \begin{pmatrix} 3 & 0 \\ 5 & 0 \end{pmatrix}\), \(AC = \begin{pmatrix} 13 & 0 \\ 0 & 0 \end{pmatrix} \ne AB\). A correct choice is \(C = \begin{pmatrix} 1 & 0 \\ 2 & 0 \end{pmatrix}\).'
+    web: fixed
+    lecture: 15
 sections:
   - name: "Lecture notes"
     files:
@@ -52,33 +83,53 @@ sections:
       - label: "Variation of parameters, forced oscillations"
         short: "Variation of parameters"
         file: "m431-06-variation-of-parameters.pdf"
+        web: "/teaching/differential-equations/lecture-06/"
+        updated: 2026-12-13
       - label: "Higher-order equations"
         short: "Higher-order equations"
         file: "m431-07-higher-order-equations.pdf"
+        web: "/teaching/differential-equations/lecture-07/"
+        updated: 2026-12-13
       - label: "Power series method"
         short: "Power series"
         file: "m431-08-power-series-method.pdf"
+        web: "/teaching/differential-equations/lecture-08/"
+        updated: 2026-12-13
       - label: "Higher-order equations as linear systems"
         short: "Linear systems"
         file: "m431-09-linear-systems.pdf"
+        web: "/teaching/differential-equations/lecture-09/"
+        updated: 2026-12-13
       - label: "Phase plane analysis"
         short: "Phase plane"
         file: "m431-10-phase-plane-analysis.pdf"
+        web: "/teaching/differential-equations/lecture-10/"
+        updated: 2026-12-13
       - label: "Laplace transforms"
         short: "Laplace transforms"
         file: "m431-11-laplace-transforms.pdf"
+        web: "/teaching/differential-equations/lecture-11/"
+        updated: 2026-12-13
       - label: "Nonlinear and nonhomogeneous systems"
         short: "Nonlinear systems"
         file: "m431-12-nonlinear-nonhomogeneous-systems.pdf"
+        web: "/teaching/differential-equations/lecture-12/"
+        updated: 2026-12-13
       - label: "Row reduction, determinants, Cramer's rule"
         short: "Row reduction"
         file: "m431-13-row-reduction-determinants-cramer.pdf"
+        web: "/teaching/differential-equations/lecture-13/"
+        updated: 2026-12-13
       - label: "Applications of Laplace transforms, convolution"
         short: "Convolution"
         file: "m431-14-laplace-applications-convolution.pdf"
+        web: "/teaching/differential-equations/lecture-14/"
+        updated: 2026-12-13
       - label: "Matrix inverses"
         short: "Matrix inverses"
         file: "m431-15-matrix-inverses.pdf"
+        web: "/teaching/differential-equations/lecture-15/"
+        updated: 2026-12-13
   - name: "Test reviews"
     files:
       - label: "Test 1 review"

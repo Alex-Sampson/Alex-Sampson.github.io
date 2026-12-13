@@ -1,0 +1,330 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-12/
+title: "Nonlinear and nonhomogeneous systems"
+description: "Lecture 12 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 12</div>
+        <h1>Nonlinear and nonhomogeneous systems</h1>
+        <p class="lede">Two ways systems get harder: nonlinear terms, which we handle near each equilibrium by linearising with the Jacobian, and forcing, which we handle as for single equations, with undetermined coefficients or variation of parameters.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="overview">
+        <h3 class="section-label">1 · Extending the theory of systems</h3>
+
+        <ul>
+          <li><strong>Nonlinear systems</strong> appear whenever a device's behaviour cannot be captured with a single proportionality constant: a pendulum swinging through large angles, predator–prey interactions, saturation in amplifiers.</li>
+          <li><strong>Nonhomogeneous linear systems</strong> add forcing or inputs: the right-hand side drives the system, as a sinusoidal voltage source drives an RLC circuit.</li>
+        </ul>
+        <p>Both are unavoidable in real-world problems and engineering design.</p>
+
+      </section>
+
+      <section id="nonlinear">
+        <h3 class="section-label">2 · Nonlinear autonomous systems</h3>
+
+        <p>A nonlinear \(n\)-dimensional <dfn>autonomous</dfn> system is</p>
+        \[ \mathbf{x}' = \mathbf{f}(\mathbf{x}), \qquad \mathbf{f}: \mathbb{R}^n \to \mathbb{R}^n \text{ not linear}. \]
+        <p>It is autonomous because the right side does not depend explicitly on the independent variable \(t\). Typical nonlinearities are products \(x_1x_2\), powers \(x^3\), and functions such as \(\sin x\); each breaks the superposition principle.</p>
+
+        <p><strong>Definition (equilibrium, or critical point).</strong> \(\mathbf{x}_*\) is an <dfn>equilibrium</dfn> if \(\mathbf{f}(\mathbf{x}_*) = \mathbf{0}\). This is the same definition as for linear systems: the derivative \(\mathbf{x}'\) is zero there. A nonlinear system can have several.</p>
+
+        <h4 id="jacobian">Linearising with the Jacobian</h4>
+        <p>In one variable we approximate a function by its tangent line, \(f(x) \approx f(x_*) + f'(x_*)(x - x_*)\). For a vector field \(\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^n\) the same idea holds, and the derivative at a point is the Jacobian matrix.</p>
+
+        <p><strong>Definition (Jacobian).</strong> For \(\mathbf{f}(x_1, \dots, x_n) = (f_1, \dots, f_n)^T\), the <dfn>Jacobian</dfn> at \(\mathbf{x}_*\) is</p>
+        \[ J(\mathbf{x}_*) = \frac{\partial\mathbf{f}}{\partial\mathbf{x}}\bigg|_{\mathbf{x} = \mathbf{x}_*} = \begin{pmatrix} \dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n} \\ \vdots & \ddots & \vdots \\ \dfrac{\partial f_n}{\partial x_1} & \cdots & \dfrac{\partial f_n}{\partial x_n} \end{pmatrix}_{\mathbf{x} = \mathbf{x}_*}. \]
+        <p>Row \(i\) holds the partial derivatives of the \(i\)-th component \(f_i\).</p>
+
+        <p><strong>First-order (tangent) approximation.</strong> Near \(\mathbf{x}_*\),</p>
+        \[ \mathbf{f}(\mathbf{x}) = \mathbf{f}(\mathbf{x}_*) + J(\mathbf{x}_*)(\mathbf{x} - \mathbf{x}_*) + \text{higher-order terms}. \]
+        <p>If \(\mathbf{x}_*\) is an equilibrium, \(\mathbf{f}(\mathbf{x}_*) = \mathbf{0}\), and dropping the higher-order terms leaves the <dfn>linearised system</dfn></p>
+        \[ \boxed{\ \mathbf{y}' = J(\mathbf{x}_*)\,\mathbf{y}, \qquad \mathbf{y} = \mathbf{x} - \mathbf{x}_*.\ } \]
+        <p>This is a linear system with constant coefficients, so everything from Lecture 10 applies to it.</p>
+
+        <div class="example">
+          <h4>Example 1 · Four equilibria</h4>
+          <p>Find the location and type of all critical points of \(u' = v - v^2\), \(v' = u - u^2\) by linearising.</p>
+          <div class="work">
+<p><strong>Step 1: critical points.</strong> Set both right sides to zero:</p>
+\[ v - v^2 = v(1 - v) = 0 \Rightarrow v = 0 \text{ or } 1, \qquad u - u^2 = u(1 - u) = 0 \Rightarrow u = 0 \text{ or } 1. \]
+<p>So there are four: \((0, 0)\), \((1, 0)\), \((0, 1)\), \((1, 1)\).</p>
+<p><strong>Step 2: Jacobian.</strong> With \(f_1 = v - v^2\) and \(f_2 = u - u^2\),</p>
+\[ J(u, v) = \begin{pmatrix} \partial f_1/\partial u & \partial f_1/\partial v \\ \partial f_2/\partial u & \partial f_2/\partial v \end{pmatrix} = \begin{pmatrix} 0 & 1 - 2v \\ 1 - 2u & 0 \end{pmatrix}. \]
+<p><strong>Step 3: evaluate at each point.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Point \((u, v)\)</th><th>\(J(u, v)\)</th><th>Eigenvalues</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td>\((0, 0)\)</td><td>\(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\)</td><td>\(\pm 1\)</td><td>saddle (unstable)</td></tr>
+<tr><td>\((1, 1)\)</td><td>\(\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}\)</td><td>\(\pm 1\)</td><td>saddle (unstable)</td></tr>
+<tr><td>\((1, 0)\)</td><td>\(\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\)</td><td>\(\pm i\)</td><td>center\(^*\)</td></tr>
+<tr><td>\((0, 1)\)</td><td>\(\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\)</td><td>\(\pm i\)</td><td>center\(^*\)</td></tr>
+</tbody></table></div>
+<p><strong>Trace–determinant check.</strong> Each \(J\) has the form</p>
+\[ \begin{pmatrix} 0 & \beta \\ \gamma & 0 \end{pmatrix}, \]
+<p>so \(\tau = 0\) and \(\Delta = -\beta\gamma\): \(\Delta \lt 0\) gives a saddle, and \(\Delta \gt 0\) with \(\tau = 0\) a center of the linearised system.</p>
+<p>\(^*\)Because \(\operatorname{Re}\lambda = 0\) at the centers, the linear test is inconclusive there: the nonlinear terms decide whether the closed orbits persist, shrink, or expand. Settling that in general needs perturbation theory, which our book does not cover.</p>
+<p>For this particular system we can settle it anyway. The function \(H(u, v) = \tfrac13u^3 - \tfrac12u^2 - \tfrac13v^3 + \tfrac12v^2\) is constant along solutions, because</p>
+\[ \frac{dH}{dt} = (u^2 - u)\,u' + (v - v^2)\,v' = (u^2 - u)(v - v^2) + (v - v^2)(u - u^2) = 0. \]
+<p>So trajectories lie on level curves of \(H\). Near \((1, 0)\), \(H\) has a strict local minimum and near \((0, 1)\) a strict local maximum, and the level curves around a strict extremum are closed: both really are centers.</p>
+          </div>
+          <div class="final">\[ (0, 0),\ (1, 1): \text{saddles}; \qquad (1, 0),\ (0, 1): \text{centers}. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-nl">
+          <div class="demo-head">
+            <span class="demo-title">Phase portraits of nonlinear systems</span>
+            <div class="pills" id="nl-sys">
+              <button type="button" data-sys="ex1">Example 1</button>
+              <button type="button" data-sys="ex2">Example 2</button>
+              <button type="button" data-sys="ex3">Example 3</button>
+              <button type="button" data-sys="pend">pendulum</button>
+            </div>
+          </div>
+          <div class="demo-controls pills">
+            <button type="button" id="nl-sweep">Draw a few trajectories</button>
+            <button type="button" id="nl-clear">Clear</button>
+            <button type="button" id="nl-flow" aria-pressed="true">Flow</button>
+          </div>
+          <canvas id="demo-nl-canvas" role="img" aria-label="Phase portrait of a nonlinear system with its equilibria marked. Click to draw the trajectory through a point."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">moving away from the nearest equilibrium</span><span class="key" style="--k:var(--fall)">moving towards it</span><span class="key" style="--k:var(--ink)">equilibria: filled stable, hollow unstable, ringed center</span><span class="key" style="--k:var(--accent)">separatrix</span></span><span id="nl-note"></span></figcaption>
+        </figure>
+        <p>Click to draw the trajectory through a point. Near each equilibrium the picture looks like the linear portrait of Lecture 10 for its Jacobian; further away, the nonlinear terms bend it.</p>
+
+        <h4 id="hartman">When does linearising tell the truth?</h4>
+        <p><strong>Theorem (Hartman–Grobman, informal).</strong> If every eigenvalue of \(J(\mathbf{x}_*)\) has nonzero real part, the nonlinear flow near \(\mathbf{x}_*\) is qualitatively the same as the flow of \(\mathbf{y}' = J(\mathbf{x}_*)\mathbf{y}\). (In technical terms, the two are topologically conjugate near the equilibrium.) We will not use this formally, but it is the reason linearising works. To classify stability:</p>
+        <ul>
+          <li>all \(\operatorname{Re}\lambda \lt 0\) \(\Rightarrow\) asymptotically stable;</li>
+          <li>any \(\operatorname{Re}\lambda \gt 0\) \(\Rightarrow\) unstable;</li>
+          <li>some \(\operatorname{Re}\lambda = 0\) and none positive \(\Rightarrow\) the test is inconclusive and needs more work.</li>
+        </ul>
+
+        <div class="example">
+          <h4>Example 2 · Competition: rabbits and sheep</h4>
+          <p>Study the phase plane of the Lotka–Volterra competition model</p>
+          \[ \dot x = x(3 - x - 2y), \qquad \dot y = y(2 - x - y), \qquad x, y \ge 0, \]
+          <p>where \(x(t)\) is the population of rabbits and \(y(t)\) the population of sheep.</p>
+          <div class="work">
+<p><strong>Model assumptions.</strong></p>
+<ol>
+<li><em>Logistic growth.</em> Alone, each species grows to its own carrying capacity: \(\dot x = x(3 - x)\) if \(y = 0\), and \(\dot y = y(2 - y)\) if \(x = 0\). Rabbits level off near \(3\), sheep near \(2\).</li>
+<li><em>Competition.</em> When the species meet they interfere with each other's access to food, modelled by the extra terms \(-2xy\) for rabbits and \(-xy\) for sheep. The larger coefficient for rabbits says the sheep compete more aggressively.</li>
+<li><em>Effect of interaction.</em> Encounters lower each species' growth rate in proportion to the size of the other population: more sheep, a larger penalty for the rabbits.</li>
+</ol>
+<p><strong>Fixed points.</strong> Solving \(\dot x = 0\) and \(\dot y = 0\) together: either \(x = 0\) or \(x + 2y = 3\), and either \(y = 0\) or \(x + y = 2\). The four combinations give \((0, 0)\), \((0, 2)\), \((3, 0)\), and \((1, 1)\).</p>
+<p><strong>Jacobian.</strong> Expanding, \(\dot x = 3x - x^2 - 2xy\) and \(\dot y = 2y - xy - y^2\), so</p>
+\[ J(x, y) = \begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}. \]
+<ol>
+<li><strong>At \((0, 0)\):</strong> \(J = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}\), \(\lambda = 3, 2\): an <strong>unstable node</strong>. Near zero both populations grow; there is no competition yet.</li>
+<li><strong>At \((0, 2)\):</strong> \(J = \begin{pmatrix} -1 & 0 \\ -2 & -2 \end{pmatrix}\), \(\lambda = -1, -2\): a <strong>stable node</strong>. Rabbits die out and sheep settle at 2.</li>
+<li><strong>At \((3, 0)\):</strong> \(J = \begin{pmatrix} -3 & -6 \\ 0 & -1 \end{pmatrix}\), \(\lambda = -3, -1\): a <strong>stable node</strong>. Sheep die out and rabbits settle at 3.</li>
+<li><strong>At \((1, 1)\):</strong> \(J = \begin{pmatrix} -1 & -2 \\ -1 & -1 \end{pmatrix}\), \(\tau = -2\), \(\Delta = -1 \lt 0\): a <strong>saddle</strong>. Coexistence is unstable; small deviations push the system towards one species winning.</li>
+</ol>
+<p><strong>The global picture.</strong> The saddle's stable manifold, the two trajectories that run into \((1, 1)\), splits the quadrant in two. Its direction at \((1, 1)\) is the eigenvector for \(\lambda = -1 - \sqrt2\), namely \((\sqrt2, 1)^T\), so it rises to the right.</p>
+<ul>
+<li>Starting <em>below</em> it, the solution goes to \((3, 0)\): rabbits win and the sheep die out.</li>
+<li>Starting <em>above</em> it, the solution goes to \((0, 2)\): sheep win and the rabbits die out.</li>
+</ul>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes have these two cases the other way round. Below the stable manifold \(y\) is small relative to \(x\), and the flow carries the solution to the rabbits-only equilibrium \((3, 0)\); you can check this in the figure with Example 2 (see <a href="#errata">errata</a>).</p></details>
+<p>This is the principle of <strong>competitive exclusion</strong>: with limited resources, typically one species drives the other to extinction.</p>
+          </div>
+          <div class="final">\[ (0, 0): \text{unstable node}; \quad (0, 2),\ (3, 0): \text{stable nodes}; \quad (1, 1): \text{saddle}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · From a second-order equation</h4>
+          <p>Find the location and type of all critical points of \(y'' + 9y + y^2 = 0\) by converting it to a system and linearising.</p>
+          <div class="work">
+<p><strong>Step 1: system.</strong> Let \(x_1 = y\), \(x_2 = y'\). Then \(x_1' = x_2\) and \(x_2' = -9x_1 - x_1^2\).</p>
+<p><strong>Step 2: critical points.</strong> \(x_2 = 0\) and \(-9x_1 - x_1^2 = -x_1(9 + x_1) = 0\), so \((0, 0)\) and \((-9, 0)\).</p>
+<p><strong>Step 3: Jacobian.</strong> With \(\mathbf{f} = (x_2,\ -9x_1 - x_1^2)^T\),</p>
+\[ J(x_1, x_2) = \begin{pmatrix} 0 & 1 \\ -9 - 2x_1 & 0 \end{pmatrix}. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Evaluate \(J\) at both points and classify them.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>At \((0, 0)\): \(\begin{pmatrix} 0 & 1 \\ -9 & 0 \end{pmatrix}\), \(\lambda^2 + 9 = 0\), \(\lambda = \pm 3i\). At \((-9, 0)\): \(\begin{pmatrix} 0 & 1 \\ 9 & 0 \end{pmatrix}\), \(\lambda^2 - 9 = 0\), \(\lambda = \pm 3\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Step 4: classify.</strong> At \((-9, 0)\) the eigenvalues are real with opposite signs: a <strong>saddle</strong>. Trajectories approach along one direction and leave along the other, so small disturbances grow.</p>
+<p>At \((0, 0)\) the linearisation is a center, with nearby solutions circling the origin. As in Example 1 the linear test alone is inconclusive, but here the energy \(E = \tfrac12x_2^2 + \tfrac92x_1^2 + \tfrac13x_1^3\) is constant along solutions (check \(dE/dt = 0\)) and has a strict minimum at the origin, so the orbits near the origin really are closed: nearby solutions are bounded and periodic.</p>
+          </div>
+          <div class="final">\[ (0, 0): \text{center}; \qquad (-9, 0): \text{saddle}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="nonhomogeneous">
+        <h3 class="section-label">3 · Nonhomogeneous linear systems</h3>
+
+        <p>Now consider \(\mathbf{x}' = A\mathbf{x} + \mathbf{g}(t)\) with a constant matrix \(A\). As for a single equation, the general solution is \(\mathbf{x} = \mathbf{x}_h + \mathbf{x}_p\): the general solution of \(\mathbf{x}' = A\mathbf{x}\) from Lecture 9 plus one particular solution. The method of undetermined coefficients works as before, just with more unknowns.</p>
+
+        <div class="example">
+          <h4>Example 4 · Hyperbolic forcing</h4>
+          <p>Find a particular solution of</p>
+          \[ v' = 4v - 8u + 2\cosh t, \qquad u' = 2v - 6u + \cosh t + 2\sinh t. \]
+          <div class="work">
+<p><strong>Step 1: matrix form.</strong> With \(\mathbf{x} = (v, u)^T\),</p>
+\[ \mathbf{x}' = A\mathbf{x} + \mathbf{g}(t), \qquad A = \begin{pmatrix} 4 & -8 \\ 2 & -6 \end{pmatrix}, \qquad \mathbf{g}(t) = \begin{pmatrix} 2\cosh t \\ \cosh t + 2\sinh t \end{pmatrix}. \]
+<p><strong>Step 2: guess.</strong> The forcing involves \(\cosh t\) and \(\sinh t\), so guess the same form in each component:</p>
+\[ \mathbf{x}_p = \begin{pmatrix} A\cosh t + B\sinh t \\ C\cosh t + D\sinh t \end{pmatrix}. \]
+<p>(The letters \(A, B, C, D\) here are unknown numbers, not the matrix.) This guess is safe because \(e^{\pm t}\) do not solve the homogeneous system: the eigenvalues of the matrix are \(2\) and \(-4\).</p>
+<p><strong>Step 3: substitute.</strong> Using \((\cosh t)' = \sinh t\) and \((\sinh t)' = \cosh t\),</p>
+\[ \mathbf{x}_p' = \begin{pmatrix} B\cosh t + A\sinh t \\ D\cosh t + C\sinh t \end{pmatrix}, \qquad A\mathbf{x}_p + \mathbf{g} = \begin{pmatrix} (4A - 8C + 2)\cosh t + (4B - 8D)\sinh t \\ (2A - 6C + 1)\cosh t + (2B - 6D + 2)\sinh t \end{pmatrix}. \]
+<p><strong>Step 4: match coefficients.</strong> Comparing \(\cosh t\) and \(\sinh t\) in each row:</p>
+\[ \begin{aligned} \text{(i)}\ &A - 4B + 8D = 0, &\qquad \text{(ii)}\ &B - 4A + 8C = 2, \\ \text{(iii)}\ &C - 2B + 6D = 2, &\qquad \text{(iv)}\ &D - 2A + 6C = 1. \end{aligned} \]
+<p><strong>Step 5: augmented matrix.</strong> With unknowns in the order \(A, B, C, D\),</p>
+\[ \left[\begin{array}{rrrr|r} 1 & -4 & 0 & 8 & 0 \\ -4 & 1 & 8 & 0 & 2 \\ 0 & -2 & 1 & 6 & 2 \\ -2 & 0 & 6 & 1 & 1 \end{array}\right]. \]
+<p>Solve by row reduction (Lecture 13), a calculator's <code>rref</code>, or software. The solution is \(A = 0\), \(B = 2\), \(C = 0\), \(D = 1\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes give \(A = -2\), \(B = -2\), \(C = 1\), \(D = 0\). Those values fail equation (i): \(-2 + 8 + 0 = 6 \ne 0\). The system above has the unique solution \(A = 0\), \(B = 2\), \(C = 0\), \(D = 1\) (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Check.</strong> With \(v_p = 2\sinh t\) and \(u_p = \sinh t\): \(v_p' = 2\cosh t\) and \(4v_p - 8u_p + 2\cosh t = 2\cosh t\); \(u_p' = \cosh t\) and \(2v_p - 6u_p + \cosh t + 2\sinh t = \cosh t\).</p>
+<p><strong>General solution.</strong> For \(\lambda = 2\), \(A - 2I = \begin{pmatrix} 2 & -8 \\ 2 & -8 \end{pmatrix}\) gives \((4, 1)^T\); for \(\lambda = -4\), \(A + 4I = \begin{pmatrix} 8 & -8 \\ 2 & -2 \end{pmatrix}\) gives \((1, 1)^T\).</p>
+          </div>
+          <div class="final">\[ \mathbf{x}_p = \begin{pmatrix} 2\sinh t \\ \sinh t \end{pmatrix}, \qquad \mathbf{x} = c_1e^{2t}\begin{pmatrix} 4 \\ 1 \end{pmatrix} + c_2e^{-4t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + \begin{pmatrix} 2\sinh t \\ \sinh t \end{pmatrix}. \]</div>
+        </div>
+
+        <h4 id="variation">Variation of parameters</h4>
+        <p>This method builds a particular solution of \(\mathbf{x}' = A\mathbf{x} + \mathbf{g}(t)\), with \(\mathbf{g}\) continuous, from the homogeneous solutions. Suppose we know a <dfn>fundamental matrix</dfn> \(Y(t)\) for \(\mathbf{x}' = A\mathbf{x}\): a matrix whose columns are independent solutions, so \(Y' = AY\). The homogeneous solutions are \(\mathbf{x}_h = Y(t)\mathbf{c}\) with \(\mathbf{c}\) constant.</p>
+        <p>Let the constant vector vary: try \(\mathbf{x}_p = Y(t)\mathbf{u}(t)\). Then</p>
+        \[ \mathbf{x}_p' = Y'\mathbf{u} + Y\mathbf{u}' = AY\mathbf{u} + Y\mathbf{u}', \]
+        <p>and \(\mathbf{x}_p' = A\mathbf{x}_p + \mathbf{g}\) becomes \(AY\mathbf{u} + Y\mathbf{u}' = AY\mathbf{u} + \mathbf{g}\), that is, \(Y(t)\,\mathbf{u}'(t) = \mathbf{g}(t)\). Multiplying by \(Y^{-1}(t)\) (inverses are Lecture 15),</p>
+        \[ \mathbf{u}'(t) = Y^{-1}(t)\,\mathbf{g}(t), \qquad \mathbf{u}(t) = \int Y^{-1}(t)\,\mathbf{g}(t)\,dt, \qquad \boxed{\ \mathbf{x}_p(t) = Y(t)\int Y^{-1}(t)\,\mathbf{g}(t)\,dt,\ } \]
+        <p>with the integral taken component by component.</p>
+        <ul>
+          <li>This needs \(Y(t)\) to be invertible, which holds whenever its columns come from a basis of solutions of the homogeneous system.</li>
+          <li>In practice variation of parameters is most useful when \(\mathbf{g}(t)\) is not a combination of exponentials, polynomials, sines and cosines, that is, when undetermined coefficients fails.</li>
+        </ul>
+        <p>None of the homework requires this method, so we finish with another undetermined coefficients problem.</p>
+
+        <div class="example">
+          <h4>Example 5 · Polynomial forcing</h4>
+          <p>Solve \(u' = 4v\), \(v' = 4u - 16t^2 + 2\) by undetermined coefficients, solving for the coefficients with an augmented matrix.</p>
+          <div class="work">
+<p><strong>Step 1: matrix form.</strong> \(\mathbf{x} = (u, v)^T\), \(A = \begin{pmatrix} 0 & 4 \\ 4 & 0 \end{pmatrix}\), \(\mathbf{g} = \begin{pmatrix} 0 \\ -16t^2 + 2 \end{pmatrix}\).</p>
+<p><strong>Step 2: guess.</strong> \(\mathbf{g}\) is quadratic in \(t\), so guess</p>
+\[ \mathbf{x}_p = \begin{pmatrix} At^2 + Bt + C \\ Dt^2 + Et + F \end{pmatrix}, \qquad \mathbf{x}_p' = \begin{pmatrix} 2At + B \\ 2Dt + E \end{pmatrix}, \qquad A\mathbf{x}_p + \mathbf{g} = \begin{pmatrix} 4Dt^2 + 4Et + 4F \\ (4A - 16)t^2 + 4Bt + 4C + 2 \end{pmatrix}. \]
+<p><strong>Step 3: match coefficients of \(t^2\), \(t\), \(1\).</strong></p>
+\[ \text{first row: } 0 = 4D, \quad 2A = 4E, \quad B = 4F; \qquad \text{second row: } 0 = 4A - 16, \quad 2D = 4B, \quad E = 4C + 2. \]
+<p>Six equations in the six unknowns \(A, B, C, D, E, F\) (columns in that order):</p>
+\[ \left[\begin{array}{rrrrrr|r} 0 & 0 & 0 & 4 & 0 & 0 & 0 \\ 2 & 0 & 0 & 0 & -4 & 0 & 0 \\ 0 & -1 & 0 & 0 & 0 & 4 & 0 \\ 4 & 0 & 0 & 0 & 0 & 0 & 16 \\ 0 & -4 & 0 & 2 & 0 & 0 & 0 \\ 0 & 0 & -4 & 0 & 1 & 0 & 2 \end{array}\right]. \]
+<p><strong>Step 4: solve.</strong> This one is quick by hand: \(D = 0\) and \(A = 4\); then \(E = 2A/4 = 2\), \(B = 2D/4 = 0\), \(F = B/4 = 0\), and \(C = (E - 2)/4 = 0\).</p>
+<p><strong>Step 5: homogeneous part.</strong> \(\begin{pmatrix} 0 & 4 \\ 4 & 0 \end{pmatrix}\) has \(\lambda = \pm 4\) with eigenvectors \((1, 1)^T\) and \((1, -1)^T\).</p>
+          </div>
+          <div class="final">\[ \mathbf{x}(t) = c_1e^{4t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2e^{-4t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 4t^2 \\ 2t \end{pmatrix}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>The undamped pendulum is \(x' = y\), \(y' = -\sin x\). Find and classify the equilibria with \(-\pi \le x \le \pi\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ (0, 0): \text{center of the linearisation (a true center)}; \qquad (\pm\pi, 0): \text{saddles}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(y = 0\) and \(\sin x = 0\), so \(x = 0, \pm\pi\). The Jacobian is \(J = \begin{pmatrix} 0 & 1 \\ -\cos x & 0 \end{pmatrix}\).</p>
+<p>At \((0, 0)\): \(\lambda = \pm i\), inconclusive by linearisation alone; the energy \(\tfrac12y^2 - \cos x\) is conserved and has a strict minimum there, so it is a true center. At \((\pm\pi, 0)\): \(J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\), \(\lambda = \pm 1\), a saddle (the pendulum balanced upside down). Load "pendulum" in the figure.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find and classify the equilibria of \(x' = x(2 - x - y)\), \(y' = y(x - 1)\), with \(x, y \ge 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ (0, 0): \text{saddle}; \quad (2, 0): \text{saddle}; \quad (1, 1): \text{stable spiral}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>From \(y' = 0\): \(y = 0\) or \(x = 1\). With \(y = 0\), \(x(2 - x) = 0\) gives \((0, 0)\) and \((2, 0)\); with \(x = 1\), \(2 - 1 - y = 0\) gives \((1, 1)\).</p>
+<p>\(J = \begin{pmatrix} 2 - 2x - y & -x \\ y & x - 1 \end{pmatrix}\). At \((0, 0)\): \(\lambda = 2, -1\). At \((2, 0)\): \(\begin{pmatrix} -2 & -2 \\ 0 & 1 \end{pmatrix}\), \(\lambda = -2, 1\). At \((1, 1)\): \(\begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}\), \(\tau = -1\), \(\Delta = 1\), \(\tau^2 - 4\Delta = -3 \lt 0\).</p>
+<p>All real parts are nonzero, so by Hartman–Grobman the linearisation is reliable at each point.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the general solution of \(\mathbf{x}' = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\mathbf{x} + \begin{pmatrix} 1 \\ -1 \end{pmatrix}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{x} = c_1e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2e^{t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} -1 \\ 1 \end{pmatrix}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Constant forcing, so guess a constant \(\mathbf{x}_p = (a, c)^T\). Then \(\mathbf{0} = A\mathbf{x}_p + \mathbf{g}\): \(2a + c = -1\) and \(a + 2c = 1\), so \(a = -1\), \(c = 1\).</p>
+<p>A constant particular solution is an equilibrium: here the system's only critical point is \((-1, 1)\), not the origin.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find a particular solution of \(x_1' = x_2\), \(x_2' = -x_1 + e^t\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{x}_p = \tfrac12e^t\begin{pmatrix} 1 \\ 1 \end{pmatrix}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Guess \(\mathbf{x}_p = e^t(a, b)^T\). Then \(a = b\) from the first row and \(b = -a + 1\) from the second, so \(a = b = \tfrac12\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="12" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 12</span>
+        <span><a href="/teaching/differential-equations/lecture-11/">← Lecture 11</a> · <a href="/teaching/differential-equations/lecture-13/">Lecture 13 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="12" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#overview">Overview</a></li>
+        <li><a class="plain" href="#nonlinear">Nonlinear systems</a></li>
+        <li><a class="plain" href="#hartman">When linearising works</a></li>
+        <li><a class="plain" href="#nonhomogeneous">Nonhomogeneous systems</a></li>
+        <li><a class="plain" href="#variation">Variation of parameters</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="12" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/phase.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-12.js' | relative_url }}"></script>

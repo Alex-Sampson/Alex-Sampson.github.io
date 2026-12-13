@@ -1,0 +1,269 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-08/
+title: "Power series method"
+description: "Lecture 8 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 8</div>
+        <h1>Power series solutions</h1>
+        <p class="lede">When no closed form is in reach, we build the solution one coefficient at a time, from a recurrence the equation hands us.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="series">
+        <h3 class="section-label">1 · Power series</h3>
+
+        <p>So far we have used reduction of order, characteristic equations and a few other tricks. In many practical problems these do not apply, or become too cumbersome. A powerful (no pun intended) approach is to look for the solution as a <dfn>power series</dfn> around a point where the equation behaves nicely. In this course we will mostly expand around \(x = 0\).</p>
+
+        <p>A power series centred at \(x = 0\), often called a <dfn>Maclaurin series</dfn>, has the form
+        \[ \sum_{n=0}^{\infty} a_nx^n = a_0 + a_1x + a_2x^2 + \cdots, \]
+        where the \(a_n\) are constants, the coefficients of the series. The most famous examples are
+        \[ e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!}, \qquad \cos x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{(2n)!}. \]</p>
+
+        <p><strong>Radius of convergence.</strong> Each power series converges (sums to a finite value) for \(x\) in an interval \(-R \lt x \lt R\) and diverges for \(|x| \gt R\). The number \(R\) is the <dfn>radius of convergence</dfn>; it depends on how fast the coefficients \(a_n\) shrink. If \(R = \infty\), the series converges for every real \(x\). Inside the interval a power series can be differentiated term by term, which is what makes the method below work.</p>
+
+      </section>
+
+      <section id="ordinary">
+        <h3 class="section-label">2 · Ordinary and singular points</h3>
+
+        <p>Consider an equation of order \(n\),
+        \[ P_n(x)\,y^{(n)} + P_{n-1}(x)\,y^{(n-1)} + \dots + P_1(x)\,y' + P_0(x)\,y = 0. \]
+        A point \(x_0\) is an <dfn>ordinary point</dfn> if \(P_n(x_0) \ne 0\) and every ratio \(P_k(x)/P_n(x)\) is <em>analytic</em> at \(x_0\), meaning it has a convergent power series there. Otherwise \(x_0\) is a <dfn>singular point</dfn>. For polynomial coefficients this is simple: the singular points are the zeros of \(P_n\), including complex ones.</p>
+
+        <p>The theorem that makes the method reliable: at an ordinary point \(x_0\), every solution has a power series about \(x_0\), and that series converges at least out to the nearest singular point, measured in the complex plane. In this lecture we only expand about ordinary points. Singular points need a different method (Frobenius), which we do not cover yet.</p>
+
+      </section>
+
+      <section id="method">
+        <h3 class="section-label">3 · The method</h3>
+
+        <ol>
+          <li><strong>Assume</strong> a power series solution \(y = \sum_{n=0}^{\infty} a_nx^n\).</li>
+          <li><strong>Differentiate</strong> term by term:
+          \[ y' = \sum_{n=1}^{\infty} na_nx^{n-1}, \qquad y'' = \sum_{n=2}^{\infty} n(n-1)a_nx^{n-2}. \]</li>
+          <li><strong>Substitute</strong> the series into the equation.</li>
+          <li><strong>Align the powers.</strong> Shift indices so every sum is written in terms of the same \(x^n\).</li>
+          <li><strong>Match coefficients.</strong> A power series is zero on an interval only if every coefficient is zero. This gives a <dfn>recurrence relation</dfn> for the \(a_n\).</li>
+          <li><strong>Identify the free constants</strong>, usually \(a_0 = y(0)\) and \(a_1 = y'(0)\) for a second order equation.</li>
+          <li><strong>Write the solution</strong> as \(y = a_0\,(\text{one series}) + a_1\,(\text{another series})\).</li>
+        </ol>
+
+        <div class="example">
+          <h4>Example 1 · A familiar equation</h4>
+          <p>Solve \(y'' + y = 0\) with a power series about \(x = 0\).</p>
+          <div class="work">
+<p><strong>Assume and differentiate.</strong> With \(y = \sum a_nx^n\), the equation becomes</p>
+\[ \sum_{n=2}^{\infty} n(n-1)a_nx^{n-2} + \sum_{n=0}^{\infty} a_nx^n = 0. \]
+<p><strong>Align the powers.</strong> The first sum is written in \(x^{n-2}\). Let \(m = n - 2\), so \(n = 2\) becomes \(m = 0\):</p>
+\[ \sum_{n=2}^{\infty} n(n-1)a_nx^{n-2} = \sum_{m=0}^{\infty}(m+2)(m+1)a_{m+2}x^m. \]
+<p>Renaming \(m\) back to \(n\), both sums now start at \(n = 0\) and run over \(x^n\):</p>
+\[ \sum_{n=0}^{\infty}\big[(n+2)(n+1)a_{n+2} + a_n\big]x^n = 0. \]
+<p><strong>Match coefficients.</strong> Every bracket must vanish, which gives the recurrence</p>
+\[ a_{n+2} = -\frac{a_n}{(n+2)(n+1)}, \qquad n \ge 0. \]
+<p><strong>Run it.</strong> The recurrence steps by two, so \(a_0\) controls the even coefficients and \(a_1\) the odd ones:</p>
+\[ a_2 = -\frac{a_0}{2}, \quad a_4 = -\frac{a_2}{12} = \frac{a_0}{24}, \qquad a_3 = -\frac{a_1}{6}, \quad a_5 = -\frac{a_3}{20} = \frac{a_1}{120}. \]
+<p>So \(a_{2k} = \dfrac{(-1)^k a_0}{(2k)!}\) and \(a_{2k+1} = \dfrac{(-1)^k a_1}{(2k+1)!}\). We recognise the series:</p>
+\[ y = a_0\Big(1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots\Big) + a_1\Big(x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots\Big). \]
+          </div>
+          <div class="final">\[ y = a_0\cos x + a_1\sin x. \]</div>
+        </div>
+
+        <p>We knew this from the characteristic equation, but now we have derived it from nothing but the equation itself. The same procedure works when there is no characteristic equation to use.</p>
+
+        <figure class="demo" id="demo-series">
+          <div class="demo-head">
+            <span class="demo-title">Partial sums closing in on the solution</span>
+            <div class="pills">
+              <button type="button" data-eq="0">\(y'' + y = 0\)</button>
+              <button type="button" data-eq="1">\(y'' + (1 + x^2)y = 0\)</button>
+              <button type="button" data-eq="2">\((1 + x^2)y'' + 2xy' = 0\)</button>
+              <button type="button" id="series-play" class="primary">▶ Add terms</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>terms up to \(x^N\), \(N\) <input id="series-n" type="range" min="1" max="40" step="1" value="5"><output id="series-n-out"></output></label></div>
+          <canvas id="demo-series-canvas" role="img" aria-label="A solution of the equation and the partial sum of its power series"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">solution</span><span class="key" style="--k:var(--accent)">partial sum \(a_0 + a_1x + \dots + a_Nx^N\)</span><span class="key" style="--k:var(--rise)">guaranteed interval \(|x| \lt R\)</span></span><span id="series-note"></span></figcaption>
+        </figure>
+
+        <p>Try the third equation. Its solution with \(a_0 = 0\), \(a_1 = 1\) is \(\tan^{-1}x\), a perfectly smooth function on the whole line. Yet the partial sums only settle down on \(-1 \lt x \lt 1\). The reason is in the complex plane: \(1 + x^2 = 0\) at \(x = \pm i\), which are singular points at distance \(1\) from the origin.</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Solve \(y'' - xy' + y = 0\) about \(x = 0\).</p>
+          <div class="work">
+<p><strong>Substitute.</strong> The middle term is \(x\cdot\sum na_nx^{n-1} = \sum na_nx^n\), already in powers \(x^n\):</p>
+\[ \sum_{n=2}^{\infty} n(n-1)a_nx^{n-2} - \sum_{n=1}^{\infty} na_nx^n + \sum_{n=0}^{\infty} a_nx^n = 0. \]
+<p><strong>Align the powers.</strong> Shift the first sum as in Example 1:</p>
+\[ \sum_{n=0}^{\infty}(n+2)(n+1)a_{n+2}x^n - \sum_{n=1}^{\infty} na_nx^n + \sum_{n=0}^{\infty} a_nx^n = 0. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The middle sum starts at \(n = 1\). Match the coefficient of \(x^0\) and of \(x^n\) for \(n \ge 1\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(x^0\): \(2a_2 + a_0 = 0\), so \(a_2 = -\tfrac{a_0}{2}\). For \(n \ge 1\): \((n+2)(n+1)a_{n+2} - na_n + a_n = 0\), so</p>
+\[ a_{n+2} = \frac{(n-1)\,a_n}{(n+2)(n+1)}. \]
+<button type="button">Flip back</button></div>
+</div>
+<p>The case \(n = 0\) of this formula also gives \(a_2 = -\tfrac{a_0}{2}\), so one recurrence covers every \(n \ge 0\).</p>
+<p><strong>The odd series stops.</strong> For \(n = 1\) the factor \(n - 1\) is zero, so \(a_3 = 0\), and then \(a_5 = a_7 = \dots = 0\). The odd part is just \(a_1x\). Indeed, \(y = x\) solves the equation: \(0 - x + x = 0\).</p>
+<p><strong>The even series does not.</strong> \(a_2 = -\tfrac{a_0}{2}\), \(a_4 = \tfrac{1\cdot a_2}{12} = -\tfrac{a_0}{24}\), \(a_6 = \tfrac{3a_4}{30} = -\tfrac{a_0}{240}\), and so on.</p>
+          </div>
+          <div class="final">\[ y = a_0\Big(1 - \frac{x^2}{2} - \frac{x^4}{24} - \frac{x^6}{240} - \cdots\Big) + a_1x. \]</div>
+        </div>
+
+        <p>One can leave a solution like this as a series, or try to recognise a known function. Here there are no singular points (the leading coefficient is \(1\)), so the even series converges for every \(x\).</p>
+
+      </section>
+
+      <section id="more">
+        <h3 class="section-label">4 · More examples</h3>
+
+        <div class="example">
+          <h4>Example 3 · A three-term recurrence</h4>
+          <p>Solve \(y'' + (1 + x^2)\,y = 0\) about \(x = 0\).</p>
+          <div class="work">
+<p><strong>Substitute.</strong> The term \(x^2y\) contributes \(\sum a_nx^{n+2}\):</p>
+\[ \sum_{n=2}^{\infty} n(n-1)a_nx^{n-2} + \sum_{n=0}^{\infty} a_nx^n + \sum_{n=0}^{\infty} a_nx^{n+2} = 0. \]
+<p><strong>Align the powers.</strong> Shift the first sum down by two (\(m = n - 2\)) and the last up by two (\(m = n + 2\)):</p>
+\[ \sum_{m=0}^{\infty}(m+2)(m+1)a_{m+2}x^m + \sum_{m=0}^{\infty} a_mx^m + \sum_{m=2}^{\infty} a_{m-2}x^m = 0. \]
+<p><strong>Match coefficients.</strong> The last sum starts at \(m = 2\), so the first two powers are special:</p>
+\[ m = 0:\ 2a_2 + a_0 = 0, \qquad m = 1:\ 6a_3 + a_1 = 0, \]
+\[ m \ge 2:\ (m+2)(m+1)a_{m+2} + a_m + a_{m-2} = 0. \]
+<p>Each new coefficient now depends on <em>two</em> earlier ones, so there is no simple closed formula. But the recurrence computes as many terms as we like: with \(a_0 = 1\), \(a_1 = 0\), we get \(a_2 = -\tfrac12\), \(a_4 = -\tfrac{a_2 + a_0}{12} = -\tfrac{1}{24}\), and so on.</p>
+          </div>
+          <div class="final">\[ y = \sum_{n=0}^{\infty} a_nx^n, \quad a_2 = -\frac{a_0}{2},\ a_3 = -\frac{a_1}{6},\ a_{n+2} = -\frac{a_n + a_{n-2}}{(n+2)(n+1)}\ (n \ge 2). \]</div>
+        </div>
+
+        <p>No further reduction to elementary functions is available, so we leave the solution as a power series. This is the second equation in the figure.</p>
+
+        <div class="example">
+          <h4>Example 4 · A first order equation</h4>
+          <p>Solve \(xy' - 3y = k\), where \(k\) is a constant, by a power series about \(x = 0\).</p>
+          <div class="work">
+<p>This is a first order linear equation, but we ignore integrating factors and proceed purely by power series.</p>
+<p><strong>Substitute.</strong> \(xy' = \sum_{n=1}^{\infty} na_nx^n\), so</p>
+\[ \sum_{n=1}^{\infty} na_nx^n - 3\sum_{n=0}^{\infty} a_nx^n = k. \]
+<p><strong>Separate the constant term.</strong> Writing \(3\sum a_nx^n = 3a_0 + \sum_{n\ge 1}3a_nx^n\),</p>
+\[ -3a_0 + \sum_{n=1}^{\infty}(n - 3)\,a_nx^n = k. \]
+<p><strong>Match coefficients.</strong> The constant terms give \(-3a_0 = k\), so \(a_0 = -\tfrac{k}{3}\). The right side has no \(x^n\) for \(n \ge 1\), so \((n - 3)a_n = 0\). This forces \(a_n = 0\) for every \(n \ne 3\), and puts no condition at all on \(a_3\), which is free.</p>
+          </div>
+          <div class="final">\[ y = -\frac{k}{3} + Cx^3. \]</div>
+        </div>
+
+        <p>This matches what an integrating factor gives, which is a good check. Notice that \(x = 0\) is a <em>singular</em> point here, since the leading coefficient \(x\) vanishes there. The series method happened to work anyway, but only one free constant appeared, and at a singular point we cannot count on the method in general.</p>
+
+        <p><strong>Key takeaways.</strong> Power series are a fundamental tool near ordinary points. The work is in setting up the recurrence for the \(a_n\). The series converges at least out to the nearest singular point of the equation, in the complex plane. Singular points need more delicate methods. The technique is most useful when closed-form methods fail, or when we only need the solution near \(x = 0\).</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \(y' - y = 0\) with a power series about \(x = 0\), and recognise the answer.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = a_0\sum_{n=0}^{\infty}\frac{x^n}{n!} = a_0e^x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Shift \(y' = \sum_{n\ge 1} na_nx^{n-1} = \sum_{n\ge 0}(n+1)a_{n+1}x^n\).</p>
+<p>Matching \(x^n\): \((n+1)a_{n+1} - a_n = 0\), so \(a_{n+1} = \dfrac{a_n}{n+1}\).</p>
+<p>Then \(a_1 = a_0\), \(a_2 = \tfrac{a_0}{2}\), \(a_3 = \tfrac{a_0}{6}\), and in general \(a_n = \tfrac{a_0}{n!}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the recurrence for \(y'' - xy = 0\) (Airy's equation) and the first three nonzero terms of each series.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = a_0\Big(1 + \frac{x^3}{6} + \frac{x^6}{180} + \cdots\Big) + a_1\Big(x + \frac{x^4}{12} + \frac{x^7}{504} + \cdots\Big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The term \(xy = \sum a_nx^{n+1}\) shifts to \(\sum_{n\ge 1} a_{n-1}x^n\).</p>
+<p>\(x^0\): \(2a_2 = 0\), so \(a_2 = 0\). For \(n \ge 1\): \((n+2)(n+1)a_{n+2} = a_{n-1}\), that is \(a_{n+3} = \dfrac{a_n}{(n+3)(n+2)}\).</p>
+<p>This steps by three: \(a_3 = \tfrac{a_0}{6}\), \(a_6 = \tfrac{a_3}{30}\); \(a_4 = \tfrac{a_1}{12}\), \(a_7 = \tfrac{a_4}{42}\); and \(a_2 = a_5 = a_8 = \dots = 0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the singular points of \((x^2 - 4)\,y'' + xy' + y = 0\). How large an interval about \(x = 0\) is a series solution guaranteed to converge on?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x = \pm 2; \quad \text{at least } -2 \lt x \lt 2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The leading coefficient \(x^2 - 4\) vanishes at \(x = \pm 2\), and nowhere else in the complex plane.</p>
+<p>\(x = 0\) is an ordinary point, and the nearest singular point is at distance \(2\), so \(R \ge 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>For \(y'' - 2xy' + 4y = 0\), show that one series solution is a polynomial, and find it.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = 1 - 2x^2 \quad (a_0 = 1,\ a_1 = 0). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Matching \(x^n\): \((n+2)(n+1)a_{n+2} - 2na_n + 4a_n = 0\), so \(a_{n+2} = \dfrac{2(n - 2)\,a_n}{(n+2)(n+1)}\).</p>
+<p>With \(a_0 = 1\): \(a_2 = -2\), and \(a_4 = 0\) because of the factor \(n - 2\). So every later even coefficient is zero.</p>
+<p>Check: \(y'' = -4\), \(-2xy' = 8x^2\), \(4y = 4 - 8x^2\), and the sum is \(0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="8" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 8</span>
+        <span><a href="/teaching/differential-equations/lecture-07/">← Lecture 7</a> · <a href="/teaching/differential-equations/lecture-09/">Lecture 9 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="8" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#series">Power series</a></li>
+        <li><a class="plain" href="#ordinary">Ordinary points</a></li>
+        <li><a class="plain" href="#method">The method</a></li>
+        <li><a class="plain" href="#more">More examples</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="8" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-08.js' | relative_url }}"></script>

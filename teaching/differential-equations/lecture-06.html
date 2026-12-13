@@ -1,0 +1,342 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-06/
+title: "Variation of parameters, forced oscillations"
+description: "Lecture 6 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 6</div>
+        <h1>Forced oscillations and variation of parameters</h1>
+        <p class="lede">What a periodic push does to a spring or a circuit, and a method for a particular solution that works when guessing cannot.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="forced">
+        <h3 class="section-label">1 · Forced oscillations and resonance</h3>
+
+        <p>A common physical source of constant coefficient equations is a mass on a spring pushed by an outside force:
+        \[ m\,y''(t) + c\,y'(t) + k\,y(t) = F(t). \]
+        Here \(m\) is the mass, \(c \ge 0\) the damping and \(k\) the stiffness of the spring. With \(c = 0\) we have the <dfn>undamped</dfn> case. Then the free motion oscillates at the <dfn>natural frequency</dfn> \(\omega_0 = \sqrt{k/m}\), and a sinusoidal force \(F(t) = A\cos(\omega t)\) or \(A\sin(\omega t)\) can produce <dfn>resonance</dfn> when \(\omega = \omega_0\).</p>
+
+        <div class="example">
+          <h4>Example 1 · Undamped forcing</h4>
+          <p>Solve \(y'' + 16y = 56\cos(4t)\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 + 16 = 0\) gives \(\lambda = \pm 4i\), so</p>
+\[ y_h = C_1\cos(4t) + C_2\sin(4t). \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The forcing is \(56\cos(4t)\). Why will \(y_p = A\cos(4t) + B\sin(4t)\) not work, and what do we try instead?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Both \(\cos(4t)\) and \(\sin(4t)\) already solve the homogeneous equation, so the left side sends that guess to zero. As in Lecture 5 we multiply by \(t\): \(y_p = t\,(A\cos 4t + B\sin 4t)\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Plug in.</strong> For \(y_p = t\,(A\cos 4t + B\sin 4t)\) the terms with a factor \(t\) cancel against \(16y_p\), and what is left is</p>
+\[ y_p'' + 16y_p = -8A\sin(4t) + 8B\cos(4t). \]
+<p><strong>Determine the coefficients.</strong> Matching \(56\cos(4t)\) gives \(A = 0\) and \(8B = 56\), so \(B = 7\) and \(y_p = 7t\sin(4t)\).</p>
+          </div>
+          <div class="final">\[ y = C_1\cos(4t) + C_2\sin(4t) + 7t\sin(4t). \]</div>
+        </div>
+
+        <p>The factor \(t\) is the whole story. The term \(7t\sin(4t)\) oscillates with an amplitude that grows without bound: every push arrives in step with the motion and adds to it. That is resonance. Move the forcing frequency off \(4\) in the figure and the growth stops: the response instead swells and fades in <dfn>beats</dfn>, which get slower and taller as \(\omega\) approaches \(4\).</p>
+
+        <figure class="demo" id="demo-resonance">
+          <div class="demo-head">
+            <span class="demo-title">Pushing a spring at different frequencies</span>
+            <div class="pills">
+              <button type="button" data-set="4,0">\(\omega = 4\)</button>
+              <button type="button" data-set="3.2,0">beats</button>
+              <button type="button" data-set="4,0.6">damped</button>
+              <button type="button" id="res-play" class="primary">▶ Play</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>forcing \(\omega\) <input id="res-w" type="range" min="2" max="6" step="0.05" value="4"><output id="res-w-out"></output></label><label>damping \(c\) <input id="res-c" type="range" min="0" max="2" step="0.05" value="0"><output id="res-c-out"></output></label></div>
+          <canvas id="demo-resonance-canvas" role="img" aria-label="Solution of y double prime plus c y prime plus 16 y equals 56 cos omega t starting from rest"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(y(t)\), starting from rest</span><span class="key" style="--k:var(--accent)">steady state amplitude</span><span class="key" style="--k:var(--flat)">\(\pm\tfrac{56}{8}\,t\), the resonant envelope</span></span><span id="res-note"></span></figcaption>
+        </figure>
+
+        <p>Real springs have some damping, and then the amplitude stays bounded. The next example shows what remains.</p>
+
+        <div class="example">
+          <h4>Example 2 · Damped forcing</h4>
+          <p>Solve \(y'' + 2y' + 5y = 4\cos t + 8\sin t\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 + 2\lambda + 5 = 0\) gives \(\lambda = -1 \pm 2i\), so</p>
+\[ y_h = e^{-t}\big(C_1\cos 2t + C_2\sin 2t\big). \]
+<p><strong>Guess.</strong> Now \(\cos t\) and \(\sin t\) are not homogeneous solutions, so \(y_p = A\cos t + B\sin t\) is the right shape. Then \(y_p' = -A\sin t + B\cos t\) and \(y_p'' = -A\cos t - B\sin t\), and</p>
+\[ y_p'' + 2y_p' + 5y_p = (4A + 2B)\cos t + (4B - 2A)\sin t. \]
+<p><strong>Determine the coefficients.</strong> We need \(4A + 2B = 4\) and \(4B - 2A = 8\). The first gives \(B = 2 - 2A\); then \(8 - 8A - 2A = 8\), so \(A = 0\) and \(B = 2\).</p>
+          </div>
+          <div class="final">\[ y = e^{-t}\big(C_1\cos 2t + C_2\sin 2t\big) + 2\sin t. \]</div>
+        </div>
+
+        <p>The factor \(e^{-t}\) damps the homogeneous part away, whatever \(C_1\) and \(C_2\) are, and every solution settles onto \(2\sin t\): the <dfn>steady state</dfn> motion.</p>
+
+      </section>
+
+      <section id="circuits">
+        <h3 class="section-label">2 · Electrical circuits</h3>
+
+        <p>The same equation describes the current \(I(t)\) in a series circuit with a resistor \(R\), an inductor \(L\) and a capacitor \(C\), driven by a voltage \(E(t)\):
+        \[ L\,I''(t) + R\,I'(t) + \frac{1}{C}\,I(t) = \frac{dE}{dt}. \]
+        Inductance plays the part of mass, resistance of damping, and \(1/C\) of the spring constant. If \(E(t)\) is sinusoidal, we again guess sines and cosines.</p>
+
+        <div class="example">
+          <h4>Example 3 · An RLC circuit</h4>
+          <p>Take \(L = 0.2\), \(R = 8\), \(C = 1.25\times 10^{-3}\) and \(E(t) = 10\sin(10t)\). Find the steady state current.</p>
+          <div class="work">
+<p><strong>Set up.</strong> \(1/C = 800\) and \(E'(t) = 100\cos(10t)\), so</p>
+\[ 0.2\,I'' + 8\,I' + 800\,I = 100\cos(10t). \]
+<p><strong>Guess.</strong> \(I_p = A\cos(10t) + B\sin(10t)\). Then \(0.2\,I_p'' = -20A\cos(10t) - 20B\sin(10t)\) and \(8I_p' = -80A\sin(10t) + 80B\cos(10t)\). Collecting,</p>
+\[ (780A + 80B)\cos(10t) + (780B - 80A)\sin(10t) = 100\cos(10t). \]
+<p><strong>Determine the coefficients.</strong> The sine equation gives \(A = \tfrac{39}{4}B\). Then \(780\cdot\tfrac{39}{4}B + 80B = 7685B = 100\), so</p>
+\[ B = \frac{20}{1537} \approx 0.0130, \qquad A = \frac{195}{1537} \approx 0.1269. \]
+<p>The homogeneous roots are \(\lambda = -20 \pm 60i\), so the transient dies off like \(e^{-20t}\), within a fraction of a second, and \(I_p\) is what we measure.</p>
+          </div>
+          <div class="final">\[ I_p(t) = \tfrac{195}{1537}\cos(10t) + \tfrac{20}{1537}\sin(10t). \]</div>
+        </div>
+
+      </section>
+
+      <section id="variation">
+        <h3 class="section-label">3 · Variation of parameters</h3>
+
+        <p>Undetermined coefficients is quick, but it only applies to constant coefficient equations whose right side is built from exponentials, sines, cosines and polynomials. For a right side like \(\csc x\) or \(\tfrac{1}{x^2 + 1}\) there is no finite family of shapes to guess from. The <dfn>method of variation of parameters</dfn> works for any linear second order equation
+        \[ y'' + p(x)\,y' + q(x)\,y = r(x), \]
+        on an interval where \(p\), \(q\) and \(r\) are continuous, provided we already know the homogeneous solutions.</p>
+
+        <p><strong>The idea.</strong> Let \(y_1\) and \(y_2\) be two linearly independent solutions of the homogeneous equation \(y'' + py' + qy = 0\). The homogeneous solutions are \(c_1y_1 + c_2y_2\) with <em>constants</em> \(c_1, c_2\). We let the constants vary, and look for</p>
+        \[ y_p(x) = u_1(x)\,y_1(x) + u_2(x)\,y_2(x). \]
+
+        <p><strong>Where the formula comes from.</strong> Two unknown functions give us room for one extra condition, so we choose one that keeps the derivatives simple:
+        \[ u_1'y_1 + u_2'y_2 = 0. \]
+        Then \(y_p' = u_1y_1' + u_2y_2'\), and \(y_p'' = u_1'y_1' + u_2'y_2' + u_1y_1'' + u_2y_2''\). Substituting, the terms \(u_1(y_1'' + py_1' + qy_1)\) and \(u_2(y_2'' + py_2' + qy_2)\) vanish, and what is left is
+        \[ u_1'y_1' + u_2'y_2' = r. \]
+        These are two linear equations for \(u_1'\) and \(u_2'\). Their determinant is the <dfn>Wronskian</dfn>
+        \[ W(x) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix} = y_1y_2' - y_2y_1', \]
+        which is never zero on the interval because \(y_1\) and \(y_2\) are independent. Solving gives \(u_1' = -\dfrac{y_2 r}{W}\) and \(u_2' = \dfrac{y_1 r}{W}\), so</p>
+        <div class="final">\[ y_p(x) = -\,y_1(x)\int \frac{y_2(x)\,r(x)}{W(x)}\,dx \;+\; y_2(x)\int \frac{y_1(x)\,r(x)}{W(x)}\,dx. \]</div>
+        <p>The general solution is then \(y = y_h + y_p\). Any constant of integration we keep only adds a multiple of \(y_1\) or \(y_2\), which \(y_h\) already contains, so we may drop them.</p>
+
+        <p class="caution"><strong>Standard form first.</strong> The formula uses the \(r\) of \(y'' + py' + qy = r\), with leading coefficient \(1\). If the equation reads \(a(x)\,y'' + \dots = g(x)\), divide by \(a(x)\) before reading off \(r = g/a\).</p>
+
+        <p>The condition \(u_1'y_1 + u_2'y_2 = 0\) has a picture. At each point \(x_0\), freeze the parameters: \(u_1(x_0)\,y_1 + u_2(x_0)\,y_2\) is an honest homogeneous solution, and the condition says it has the same value <em>and the same slope</em> as \(y_p\) at \(x_0\). So \(y_p\) is a curve that, at every point, is tangent to a homogeneous solution, and slides from one to the next as \(x\) moves.</p>
+
+        <figure class="demo" id="demo-vary">
+          <div class="demo-head">
+            <span class="demo-title">The parameters vary along \(y_p\)</span>
+            <div class="pills"><button type="button" id="vary-play" class="primary">▶ Play</button></div>
+          </div>
+          <div class="demo-controls"><label>\(x_0\) <input id="vary-x" type="range" min="0.08" max="1.49" step="0.005" value="0.5"><output id="vary-x-out"></output></label></div>
+          <canvas class="short" id="demo-vary-canvas" role="img" aria-label="The particular solution of y double prime plus 4 y equals csc 2x with the homogeneous solution that touches it at x0"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">\(y_p\) for \(y'' + 4y = \csc 2x\)</span><span class="key" style="--k:var(--ink)">\(u_1(x_0)\cos 2x + u_2(x_0)\sin 2x\)</span></span><span id="vary-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="examples">
+        <h3 class="section-label">4 · Worked examples</h3>
+
+        <p>Each example follows the same four steps: solve the homogeneous equation, compute the Wronskian, form the two integrands \(y_2r/W\) and \(y_1r/W\), and integrate.</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Find the general solution of \(y'' - 4y' + 5y = e^{2x}\csc x\) on \(0 \lt x \lt \pi\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 - 4\lambda + 5 = 0\) gives \(\lambda = 2 \pm i\). So \(y_1 = e^{2x}\cos x\) and \(y_2 = e^{2x}\sin x\).</p>
+<p><strong>Wronskian.</strong> \(y_1' = e^{2x}(2\cos x - \sin x)\) and \(y_2' = e^{2x}(2\sin x + \cos x)\), so</p>
+\[ W = e^{4x}\big[\cos x\,(2\sin x + \cos x) - \sin x\,(2\cos x - \sin x)\big] = e^{4x}(\cos^2 x + \sin^2 x) = e^{4x}. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The handwritten derivatives read \(y_1' = 2e^{2x}\cos x - e^{x}\sin x\) and \(y_2' = 2e^{x}\sin x + e^{2x}\cos x\). Each \(e^{x}\) should be \(e^{2x}\). The Wronskian \(e^{4x}\) is correct (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Integrands.</strong> With \(r = e^{2x}\csc x\),</p>
+\[ \frac{y_2 r}{W} = \frac{e^{2x}\sin x \cdot e^{2x}\csc x}{e^{4x}} = 1, \qquad \frac{y_1 r}{W} = \frac{e^{2x}\cos x \cdot e^{2x}\csc x}{e^{4x}} = \cot x. \]
+<p><strong>Integrate.</strong> \(\int 1\,dx = x\) and \(\int \cot x\,dx = \ln|\sin x|\), so</p>
+\[ y_p = -e^{2x}\cos x\cdot x + e^{2x}\sin x\,\ln|\sin x|. \]
+          </div>
+          <div class="final">\[ y = e^{2x}\big(C_1\cos x + C_2\sin x - x\cos x + \sin x\,\ln|\sin x|\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Find the general solution of \(y'' + 2y' + 2y = 4e^{-x}\sec^3 x\) on \(-\tfrac{\pi}{2} \lt x \lt \tfrac{\pi}{2}\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 + 2\lambda + 2 = 0\) gives \(\lambda = -1 \pm i\), so \(y_1 = e^{-x}\cos x\) and \(y_2 = e^{-x}\sin x\).</p>
+<p><strong>Wronskian.</strong> \(y_1' = -e^{-x}(\cos x + \sin x)\) and \(y_2' = e^{-x}(\cos x - \sin x)\). Factoring out \(e^{-2x}\),</p>
+\[ W = e^{-2x}\big[\cos x(\cos x - \sin x) + \sin x(\cos x + \sin x)\big] = e^{-2x}. \]
+<p><strong>Integrands.</strong></p>
+\[ \frac{y_1 r}{W} = \frac{e^{-x}\cos x\cdot 4e^{-x}\sec^3 x}{e^{-2x}} = 4\sec^2 x, \qquad \frac{y_2 r}{W} = 4\,\frac{\sin x}{\cos^3 x}. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Compute \(\displaystyle\int 4\,\frac{\sin x}{\cos^3 x}\,dx\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Let \(u = \cos x\), so \(du = -\sin x\,dx\). Then \(\int 4\sin x\cos^{-3}x\,dx = -4\int u^{-3}\,du = 2u^{-2} = 2\sec^2 x\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Combine.</strong> With \(\int 4\sec^2 x\,dx = 4\tan x\),</p>
+\[ y_p = -e^{-x}\cos x\cdot 2\sec^2 x + e^{-x}\sin x\cdot 4\tan x. \]
+<p>We may leave it there. If we simplify, \(y_p = e^{-x}\,\dfrac{4\sin^2 x - 2}{\cos x} = 2e^{-x}\sec x - 4e^{-x}\cos x\), and the last term is a homogeneous solution, so \(y_p = 2e^{-x}\sec x\) works just as well.</p>
+          </div>
+          <div class="final">\[ y = e^{-x}(C_1\cos x + C_2\sin x) + 2e^{-x}\sec x. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Find the general solution of \(y'' + 6y' + 9y = \dfrac{16e^{-3x}}{x^2 + 1}\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \((\lambda + 3)^2 = 0\) is a repeated root, so \(y_1 = e^{-3x}\) and \(y_2 = xe^{-3x}\).</p>
+<p><strong>Wronskian.</strong> \(y_1' = -3e^{-3x}\) and \(y_2' = e^{-3x}(1 - 3x)\), so</p>
+\[ W = e^{-6x}(1 - 3x) + 3xe^{-6x} = e^{-6x}. \]
+<p><strong>Integrands.</strong> The exponentials cancel:</p>
+\[ \frac{y_1 r}{W} = \frac{16}{x^2 + 1}, \qquad \frac{y_2 r}{W} = \frac{16x}{x^2 + 1}. \]
+<p><strong>Integrate.</strong> \(\int \frac{16x}{x^2+1}\,dx = 8\ln(x^2 + 1)\) and \(\int \frac{16}{x^2+1}\,dx = 16\tan^{-1}x\). So</p>
+\[ y_p = -8e^{-3x}\ln(x^2 + 1) + 16xe^{-3x}\tan^{-1}x. \]
+          </div>
+          <div class="final">\[ y = C_1e^{-3x} + C_2xe^{-3x} - 8e^{-3x}\ln(x^2 + 1) + 16xe^{-3x}\tan^{-1}x. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Find the general solution of \(y'' + 4y = \csc(2x)\) on \(0 \lt x \lt \tfrac{\pi}{2}\).</p>
+          <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda = \pm 2i\), so \(y_1 = \cos 2x\) and \(y_2 = \sin 2x\).</p>
+<p><strong>Wronskian.</strong> \(W = \cos 2x\cdot 2\cos 2x - \sin 2x\cdot(-2\sin 2x) = 2\).</p>
+<p><strong>Integrands.</strong> \(\dfrac{y_2 r}{W} = \dfrac{\sin 2x\csc 2x}{2} = \dfrac12\) and \(\dfrac{y_1 r}{W} = \dfrac12\cot 2x\).</p>
+<p><strong>Integrate.</strong> With \(u = 2x\), \(\int \cot 2x\,dx = \tfrac12\int\cot u\,du = \tfrac12\ln|\sin 2x|\). So</p>
+\[ y_p = -\tfrac12 x\cos 2x + \tfrac14\sin 2x\,\ln|\sin 2x|. \]
+<p>This is the curve in the figure above.</p>
+          </div>
+          <div class="final">\[ y = C_1\cos 2x + C_2\sin 2x - \tfrac12 x\cos 2x + \tfrac14\sin 2x\,\ln|\sin 2x|. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · Non-constant coefficients</h4>
+          <p>Find the general solution of \(x^2y'' - xy' - 3y = x^8 - x^5\) for \(x \gt 0\).</p>
+          <div class="work">
+<p>This is a Cauchy–Euler equation (Lecture 4). We could guess a polynomial, but we use variation of parameters to show the method works with non-constant coefficients.</p>
+<p><strong>Standard form.</strong> Divide by \(x^2\):</p>
+\[ y'' - \frac1x\,y' - \frac{3}{x^2}\,y = x^6 - x^3, \qquad\text{so}\qquad r(x) = x^6 - x^3. \]
+<p><strong>Homogeneous part.</strong> \(y = x^m\) in \(x^2y'' - xy' - 3y = 0\) gives \(m(m-1) - m - 3 = m^2 - 2m - 3 = 0\), so \(m = 3\) or \(m = -1\). Take \(y_1 = x^3\), \(y_2 = x^{-1}\).</p>
+<p><strong>Wronskian.</strong> \(W = x^3\cdot(-x^{-2}) - x^{-1}\cdot 3x^2 = -4x\).</p>
+<p><strong>Integrands.</strong></p>
+\[ \frac{y_2 r}{W} = \frac{x^5 - x^2}{-4x} = -\frac{x^4 - x}{4}, \qquad \frac{y_1 r}{W} = \frac{x^9 - x^6}{-4x} = -\frac{x^8 - x^5}{4}. \]
+<p><strong>Integrate and combine.</strong> The two minus signs flip the signs in the formula:</p>
+\[ y_p = x^3\int\frac{x^4 - x}{4}\,dx - x^{-1}\int\frac{x^8 - x^5}{4}\,dx = x^3\Big(\frac{x^5}{20} - \frac{x^2}{8}\Big) - x^{-1}\Big(\frac{x^9}{36} - \frac{x^6}{24}\Big). \]
+<p>You may stop there. Collecting powers, \(\tfrac{1}{20} - \tfrac{1}{36} = \tfrac{1}{45}\) and \(-\tfrac18 + \tfrac{1}{24} = -\tfrac{1}{12}\), so \(y_p = \tfrac{x^8}{45} - \tfrac{x^5}{12}\).</p>
+          </div>
+          <div class="final">\[ y = C_1x^3 + C_2x^{-1} + \frac{x^8}{45} - \frac{x^5}{12}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find a particular solution of \(y'' + y = \sec x\) on \(-\tfrac{\pi}{2} \lt x \lt \tfrac{\pi}{2}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = x\sin x + \cos x\,\ln(\cos x). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Take \(y_1 = \cos x\), \(y_2 = \sin x\); then \(W = 1\).</p>
+<p>The integrands are \(y_2 r = \tan x\) and \(y_1 r = 1\), with integrals \(-\ln(\cos x)\) and \(x\).</p>
+<p>So \(y_p = -\cos x\,\big(-\ln\cos x\big) + \sin x\cdot x\). On this interval \(\cos x \gt 0\), so no absolute value is needed.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find a particular solution of \(y'' - 2y' + y = \dfrac{e^x}{x}\) for \(x \gt 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = xe^x\ln x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The root \(1\) is repeated: \(y_1 = e^x\), \(y_2 = xe^x\), and \(W = e^{2x}\).</p>
+<p>The integrands are \(y_2r/W = 1\) and \(y_1r/W = \tfrac1x\), with integrals \(x\) and \(\ln x\).</p>
+<p>So \(y_p = -e^x\cdot x + xe^x\ln x\). The first term is \(-y_2\), a homogeneous solution, so we drop it.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(y'' + 9y = 5\cos 2t\) with \(y(0) = 0\), \(y'(0) = 0\). Is there resonance?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = \cos 2t - \cos 3t. \quad\text{No resonance: } 2 \ne 3. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The natural frequency is \(3\) and the forcing frequency is \(2\), so \(y_p = A\cos 2t\) works: \((-4 + 9)A = 5\) gives \(A = 1\).</p>
+<p>Then \(y = C_1\cos 3t + C_2\sin 3t + \cos 2t\). From \(y(0) = 0\), \(C_1 = -1\); from \(y'(0) = 0\), \(C_2 = 0\).</p>
+<p>The solution stays bounded; it is a beat between frequencies \(2\) and \(3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Use variation of parameters to find a particular solution of \(y'' - y = e^{x}\). Compare with undetermined coefficients.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = \tfrac12 xe^x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Take \(y_1 = e^x\), \(y_2 = e^{-x}\); then \(W = e^x(-e^{-x}) - e^{-x}e^x = -2\).</p>
+<p>The integrands are \(y_2r/W = -\tfrac12\) and \(y_1r/W = -\tfrac12e^{2x}\), with integrals \(-\tfrac x2\) and \(-\tfrac14e^{2x}\).</p>
+<p>So \(y_p = \tfrac x2e^x - \tfrac14e^x\). Drop the homogeneous term \(-\tfrac14e^x\). Undetermined coefficients, with the guess \(Axe^x\), gives the same \(A = \tfrac12\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="6" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 6</span>
+        <span><a href="/teaching/differential-equations/lecture-05/">← Lecture 5</a> · <a href="/teaching/differential-equations/lecture-07/">Lecture 7 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="6" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#forced">Forced oscillations</a></li>
+        <li><a class="plain" href="#circuits">Circuits</a></li>
+        <li><a class="plain" href="#variation">Variation of parameters</a></li>
+        <li><a class="plain" href="#examples">Worked examples</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="6" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-06.js' | relative_url }}"></script>

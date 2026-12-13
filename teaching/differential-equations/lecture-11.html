@@ -1,0 +1,376 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-11/
+title: "Laplace transforms"
+description: "Lecture 11 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 11</div>
+        <h1>Laplace transforms</h1>
+        <p class="lede">Turning a differential equation into algebra: transform, solve for \(Y(s)\), and transform back. Step functions then let the same method handle forcing that switches on and off.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="definition">
+        <h3 class="section-label">1 · The transform</h3>
+
+        <p>In this lecture we derive the most common Laplace transforms, transform derivatives, and use the results to solve initial value problems. We also meet the formula for the transform of \(t^nf(t)\), and the unit step function for forcing that is piecewise in time.</p>
+
+        <div>
+          <p><strong>Definition (Laplace transform).</strong> Let \(f(t)\) be defined for \(t \ge 0\). The <dfn>Laplace transform</dfn> of \(f\), written \(\mathcal{L}\{f(t)\}\) or \(F(s)\), is</p>
+          \[ \mathcal{L}\{f(t)\} = F(s) = \int_0^\infty e^{-st}f(t)\,dt, \]
+          <p>provided the improper integral converges, which it does for \(\operatorname{Re}(s)\) large enough for every function we meet here.</p>
+        </div>
+
+        <p>For each \(s\), \(F(s)\) is a single number: the area under \(e^{-st}f(t)\). The weight \(e^{-st}\) discounts late times, more heavily the larger \(s\) is. The figure shows this for a few functions; the right panel plots \(F\) itself.</p>
+
+        <figure class="demo" id="demo-lap">
+          <div class="demo-head">
+            <span class="demo-title">\(F(s)\) is the area under \(e^{-st}f(t)\)</span>
+            <div class="pills" id="lap-f">
+              <button type="button" data-f="one">\(1\)</button>
+              <button type="button" data-f="t">\(t\)</button>
+              <button type="button" data-f="exp">\(e^{t/2}\)</button>
+              <button type="button" data-f="cos">\(\cos 3t\)</button>
+              <button type="button" data-f="tsin">\(t\sin 2t\)</button>
+              <button type="button" data-f="win">Example 6</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(s\) <input id="lap-s" type="range" min="0.2" max="4" step="0.01" value="1"><output id="lap-s-out"></output></label></div>
+          <canvas id="demo-lap-canvas" role="img" aria-label="Left: a function f of t, the weight e to the minus s t, and the shaded area under their product. Right: the transform F of s with the current value of s marked."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-soft)">\(f(t)\)</span><span class="key" style="--k:var(--flat)">weight \(e^{-st}\)</span><span class="key" style="--k:var(--accent)">\(e^{-st}f(t)\) and its area \(F(s)\)</span></span><span id="lap-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="table">
+        <h3 class="section-label">2 · Common transforms</h3>
+
+        <p><strong>1. \(\mathcal{L}\{1\}\).</strong></p>
+        \[ \mathcal{L}\{1\} = \int_0^\infty e^{-st}\,dt = \Big[\frac{e^{-st}}{-s}\Big]_0^\infty = \frac{1}{s}, \qquad \operatorname{Re}(s) \gt 0. \]
+
+        <p><strong>2. \(\mathcal{L}\{t\}\).</strong> Integrate by parts with \(u = t\), \(dv = e^{-st}\,dt\), so \(v = -e^{-st}/s\):</p>
+        \[ \mathcal{L}\{t\} = \Big[-\frac{te^{-st}}{s}\Big]_0^\infty + \frac1s\int_0^\infty e^{-st}\,dt = 0 + \frac1s\cdot\frac1s = \frac{1}{s^2}, \qquad \operatorname{Re}(s) \gt 0. \]
+        <p>Repeating the argument gives \(\mathcal{L}\{t^n\} = n!/s^{n+1}\) for \(n = 0, 1, 2, \dots\)</p>
+
+        <p><strong>3. \(\mathcal{L}\{e^{at}\}\).</strong></p>
+        \[ \mathcal{L}\{e^{at}\} = \int_0^\infty e^{-st}e^{at}\,dt = \int_0^\infty e^{-(s - a)t}\,dt = \frac{1}{s - a}, \qquad \operatorname{Re}(s) \gt a. \]
+
+        <p><strong>4–5. \(\mathcal{L}\{\cos bt\}\) and \(\mathcal{L}\{\sin bt\}\).</strong></p>
+        \[ \mathcal{L}\{\cos bt\} = \int_0^\infty e^{-st}\cos bt\,dt = \frac{s}{s^2 + b^2}, \qquad \mathcal{L}\{\sin bt\} = \int_0^\infty e^{-st}\sin bt\,dt = \frac{b}{s^2 + b^2}, \qquad \operatorname{Re}(s) \gt 0. \]
+        <p>One quick way to see both: by item 3 with \(a = ib\), \(\mathcal{L}\{e^{ibt}\} = \dfrac{1}{s - ib} = \dfrac{s + ib}{s^2 + b^2}\), and \(e^{ibt} = \cos bt + i\sin bt\). Take real and imaginary parts.</p>
+
+        <p>The transform is <em>linear</em>, \(\mathcal{L}\{af + bg\} = aF + bG\), because the integral is.</p>
+
+        <h4 id="tn">The transform of \(t^nf(t)\)</h4>
+        <p>Although we do not derive it here, an extremely useful result is</p>
+        \[ \boxed{\ \mathcal{L}\{t^nf(t)\} = (-1)^n\frac{d^n}{ds^n}F(s)\ } \]
+        <p>where \(F(s) = \mathcal{L}\{f(t)\}\). Factors of \(t^n\) in the time domain become repeated derivatives in the \(s\)-domain.</p>
+
+        <div class="example">
+          <h4>Example 1 · Linearity</h4>
+          <p>Find the Laplace transform of \(f(t) = 2t - e^{2t} + \cos 3t\).</p>
+          <div class="work">
+<p>By linearity, \(\mathcal{L}\{2t - e^{2t} + \cos 3t\} = 2\mathcal{L}\{t\} - \mathcal{L}\{e^{2t}\} + \mathcal{L}\{\cos 3t\}\), and from the table</p>
+\[ \mathcal{L}\{t\} = \frac{1}{s^2}, \qquad \mathcal{L}\{e^{2t}\} = \frac{1}{s - 2}, \qquad \mathcal{L}\{\cos 3t\} = \frac{s}{s^2 + 9}. \]
+          </div>
+          <div class="final">\[ \mathcal{L}\{2t - e^{2t} + \cos 3t\} = \frac{2}{s^2} - \frac{1}{s - 2} + \frac{s}{s^2 + 9}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · A factor of \(t\)</h4>
+          <p>Find the Laplace transform of \(f(t) = t\sin 2t\).</p>
+          <div class="work">
+<p>Use \(\mathcal{L}\{tf(t)\} = -\dfrac{d}{ds}\mathcal{L}\{f(t)\}\) with \(\mathcal{L}\{\sin 2t\} = \dfrac{2}{s^2 + 4}\):</p>
+\[ \frac{d}{ds}\Big(\frac{2}{s^2 + 4}\Big) = 2\cdot\Big(-\frac{2s}{(s^2 + 4)^2}\Big) = -\frac{4s}{(s^2 + 4)^2}. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Find \(\mathcal{L}\{t^2e^{3t}\}\) the same way.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\dfrac{d^2}{ds^2}\dfrac{1}{s - 3} = \dfrac{2}{(s - 3)^3}\), and \((-1)^2 = 1\), so \(\mathcal{L}\{t^2e^{3t}\} = \dfrac{2}{(s - 3)^3}\).</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ \mathcal{L}\{t\sin 2t\} = -\frac{d}{ds}\Big(\frac{2}{s^2 + 4}\Big) = \frac{4s}{(s^2 + 4)^2}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="derivatives">
+        <h3 class="section-label">3 · Transforms of derivatives</h3>
+
+        <p>To solve ODEs with the Laplace transform we rely on formulas for \(\mathcal{L}\{y'\}\) and \(\mathcal{L}\{y''\}\). Both come from integration by parts. Write \(Y(s) = \mathcal{L}\{y(t)\}\) and assume \(e^{-st}y(t) \to 0\) as \(t \to \infty\) for \(\operatorname{Re}(s)\) large enough. Then</p>
+        \[ \mathcal{L}\{y'\} = \int_0^\infty e^{-st}y'(t)\,dt = \Big[e^{-st}y(t)\Big]_0^\infty + s\int_0^\infty e^{-st}y(t)\,dt = sY(s) - y(0). \]
+        <p>Applying this to \(y'\) in place of \(y\),</p>
+        \[ \mathcal{L}\{y''\} = s\,\mathcal{L}\{y'\} - y'(0) = s^2Y(s) - sy(0) - y'(0). \]
+
+        <p>This turns a <em>differential</em> equation for \(y(t)\) into an <em>algebraic</em> equation for \(Y(s)\), with the initial conditions built in. If we can solve for \(Y(s)\) and put it in a form where we recognise the function \(y(t)\) with \(\mathcal{L}\{y(t)\} = Y(s)\), then \(y = \mathcal{L}^{-1}\{Y\}\) and we have solved the ODE: transform, work with something easier, and transform back.</p>
+
+        <div class="example">
+          <h4>Example 3 · A first IVP</h4>
+          <p>Use the Laplace transform to solve \(y'' + 2y' - 3y = 1\), \(y(0) = 0\), \(y'(0) = -1\).</p>
+          <div class="work">
+<p><strong>Step 1: transform both sides.</strong> With \(\mathcal{L}\{y''\} = s^2Y - sy(0) - y'(0)\) and \(\mathcal{L}\{y'\} = sY - y(0)\),</p>
+\[ \big(s^2Y - s\cdot 0 - (-1)\big) + 2\big(sY - 0\big) - 3Y = \mathcal{L}\{1\} = \frac1s, \qquad\text{so}\qquad (s^2 + 2s - 3)Y + 1 = \frac1s. \]
+<p><strong>Step 2: solve for \(Y\).</strong></p>
+\[ (s^2 + 2s - 3)Y = \frac1s - 1 = \frac{1 - s}{s}, \qquad Y = \frac{1 - s}{s(s - 1)(s + 3)} = -\frac{1}{s(s + 3)}, \]
+<p>since \(1 - s = -(s - 1)\) cancels.</p>
+<p><strong>Step 3: partial fractions.</strong> Write \(-\dfrac{1}{s(s + 3)} = \dfrac{A}{s} + \dfrac{B}{s + 3}\), so \(-1 = A(s + 3) + Bs\).</p>
+<ul>
+<li>At \(s = 0\): \(-1 = 3A\), so \(A = -\tfrac13\).</li>
+<li>At \(s = -3\): \(-1 = -3B\), so \(B = \tfrac13\).</li>
+</ul>
+\[ Y(s) = \frac13\Big(\frac{1}{s + 3} - \frac1s\Big). \]
+<p><strong>Step 4: invert.</strong> \(\mathcal{L}^{-1}\{1/s\} = 1\) and \(\mathcal{L}^{-1}\{1/(s + 3)\} = e^{-3t}\).</p>
+          </div>
+          <div class="final">\[ y(t) = \tfrac13\big(e^{-3t} - 1\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · Cosine forcing</h4>
+          <p>Solve \(y'' - 6y' + 5y = 29\cos 2t\), \(y(0) = \tfrac{16}{5}\), \(y'(0) = \tfrac{31}{5}\).</p>
+          <div class="work">
+<p><strong>Step 1: transform.</strong></p>
+\[ \Big(s^2Y - \tfrac{16}{5}s - \tfrac{31}{5}\Big) - 6\Big(sY - \tfrac{16}{5}\Big) + 5Y = \frac{29s}{s^2 + 4}, \qquad (s^2 - 6s + 5)Y - \tfrac{16}{5}s + 13 = \frac{29s}{s^2 + 4}. \]
+<p><strong>Step 2: solve and set up partial fractions.</strong> Since \(s^2 - 6s + 5 = (s - 1)(s - 5)\),</p>
+\[ Y = \frac{29s + \big(\tfrac{16}{5}s - 13\big)(s^2 + 4)}{(s^2 + 4)(s - 1)(s - 5)} = \frac{N(s)}{(s^2 + 4)(s - 1)(s - 5)}, \qquad N(s) = \tfrac{16}{5}s^3 - 13s^2 + \tfrac{209}{5}s - 52. \]
+<p>A quadratic factor and two distinct linear factors, so</p>
+\[ Y = \frac{As + B}{s^2 + 4} + \frac{C}{s - 1} + \frac{D}{s - 5}, \qquad (As + B)(s - 1)(s - 5) + C(s^2 + 4)(s - 5) + D(s^2 + 4)(s - 1) = N(s). \quad (\star) \]
+<p><strong>\(C\) and \(D\) by cover-up.</strong> At \(s = 1\): \(N(1) = -20 = C\cdot 5\cdot(-4)\), so \(C = 1\). At \(s = 5\): \(N(5) = 232 = D\cdot 29\cdot 4\), so \(D = 2\).</p>
+<p><strong>\(A\) and \(B\).</strong> With \(C = 1\), \(D = 2\), the terms of \((\star)\) without \(A, B\) are \((s^2 + 4)(s - 5) + 2(s^2 + 4)(s - 1) = 3s^3 - 7s^2 + 12s - 28\). Since \((As + B)(s^2 - 6s + 5) = As^3 + (B - 6A)s^2 + \cdots\), matching coefficients gives</p>
+\[ s^3:\ A + 3 = \tfrac{16}{5} \ \Rightarrow\ A = \tfrac15, \qquad s^2:\ -6A + B - 7 = -13 \ \Rightarrow\ B = -\tfrac{24}{5}. \]
+<p>(The \(s^1\) and \(s^0\) rows agree with these values.) So</p>
+\[ Y = \frac{s - 24}{5(s^2 + 4)} + \frac{1}{s - 1} + \frac{2}{s - 5}. \]
+<p><strong>Step 3: invert.</strong> \(\dfrac{s - 24}{s^2 + 4} = \dfrac{s}{s^2 + 4} - 12\cdot\dfrac{2}{s^2 + 4} \mapsto \cos 2t - 12\sin 2t\).</p>
+<p>A quick check shows \(y(0) = \tfrac15 + 1 + 2 = \tfrac{16}{5}\) and \(y'(0) = -\tfrac{24}{5} + 1 + 10 = \tfrac{31}{5}\).</p>
+          </div>
+          <div class="final">\[ y(t) = e^t + 2e^{5t} + \tfrac15\cos 2t - \tfrac{12}{5}\sin 2t. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · Data at \(t = 2\)</h4>
+          <p>Solve \(y'' + 2y' + 5y = 50t - 100\), \(y(2) = -4\), \(y'(2) = 14\).</p>
+          <div class="work">
+<p><strong>Step 0: translate to \(\tau = 0\).</strong> The transform needs data at time zero, so set \(\tau = t - 2\) and \(h(\tau) = y(\tau + 2)\). Then</p>
+\[ h'' + 2h' + 5h = 50(\tau + 2) - 100 = 50\tau, \qquad h(0) = -4, \quad h'(0) = 14. \]
+<p><strong>Step 1: transform.</strong> \(\mathcal{L}\{h''\} = s^2H + 4s - 14\), \(\mathcal{L}\{2h'\} = 2sH + 8\), \(\mathcal{L}\{5h\} = 5H\), \(\mathcal{L}\{50\tau\} = 50/s^2\). So</p>
+\[ (s^2 + 2s + 5)H + 4s - 6 = \frac{50}{s^2}, \qquad H = \frac{50}{s^2(s^2 + 2s + 5)} - \frac{4s - 6}{s^2 + 2s + 5} = \frac{-4s^3 + 6s^2 + 50}{s^2(s^2 + 2s + 5)}. \]
+<p><strong>Step 2: partial fractions.</strong> Write \(H = \dfrac As + \dfrac{B}{s^2} + \dfrac{Cs + D}{s^2 + 2s + 5}\), so \(-4s^3 + 6s^2 + 50 = As(s^2 + 2s + 5) + B(s^2 + 2s + 5) + (Cs + D)s^2\). Matching coefficients:</p>
+\[ s^0:\ 5B = 50, \qquad s^1:\ 5A + 2B = 0, \qquad s^3:\ A + C = -4, \qquad s^2:\ 2A + B + D = 6, \]
+<p>so \(B = 10\), \(A = -4\), \(C = 0\), \(D = 4\), and</p>
+\[ H = -\frac4s + \frac{10}{s^2} + \frac{4}{(s + 1)^2 + 2^2}. \]
+<p><strong>Step 3: invert.</strong> Completing the square, \(\mathcal{L}^{-1}\Big\{\dfrac{4}{(s + 1)^2 + 2^2}\Big\} = 2e^{-\tau}\sin 2\tau\). So \(h(\tau) = 10\tau - 4 + 2e^{-\tau}\sin 2\tau\).</p>
+<p><strong>Step 4: return to \(t\).</strong> With \(\tau = t - 2\), \(y(t) = h(t - 2)\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes also offer \(\big[10(t - 2) - 4 + 2e^{-(t - 2)}\sin 2(t - 2)\big]u(t - 2)\) and say either form satisfies the equation. The step version is zero for \(t \lt 2\), where the right side \(50t - 100\) is not zero, so it does not satisfy the equation there. Nothing is switched on at \(t = 2\): the formula below solves the equation for all \(t\) (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ y(t) = 10(t - 2) - 4 + 2e^{-(t - 2)}\sin\big(2(t - 2)\big). \]</div>
+        </div>
+
+      </section>
+
+      <section id="steps">
+        <h3 class="section-label">4 · Step functions</h3>
+
+        <p>In real models a forcing term rarely acts for all \(t \ge 0\):</p>
+        <ul>
+          <li>in electrical engineering, a circuit is connected to a battery at \(t = a\);</li>
+          <li>in a mechanical system, a damper engages only after a preset time;</li>
+          <li>in control theory, a controller switches between modes.</li>
+        </ul>
+        <p>Each is piecewise in time, and the Laplace transform handles the jumps once we encode them with the unit step function.</p>
+
+        <div>
+          <p><strong>Definition (unit step, or Heaviside, function).</strong> For a constant \(a \ge 0\),</p>
+          \[ u(t - a) = \begin{cases} 0, & 0 \le t \lt a, \\ 1, & t \ge a. \end{cases} \]
+          <p>Think of it as a switch thrown at time \(t = a\).</p>
+        </div>
+
+        <p><strong>Transform of a step.</strong></p>
+        \[ \mathcal{L}\{u(t - a)\} = \int_0^\infty e^{-st}u(t - a)\,dt = \int_a^\infty e^{-st}\,dt = \frac{e^{-as}}{s}, \qquad \operatorname{Re}(s) \gt 0. \]
+        <p>The exponential \(e^{-as}\) records the delay; the factor \(1/s\) is the transform of a constant input.</p>
+
+        <p><strong>From pieces to one formula.</strong> Any finite list of pieces can be rewritten with steps: start with the first piece, and at each switching time add (new piece − old piece) times a step. For example,</p>
+        \[ f(t) = \begin{cases} t, & 0 \le t \lt 1, \\ 3t - 2, & 1 \le t \lt 4, \\ 5, & t \ge 4 \end{cases} \quad = \quad t + \big[(3t - 2) - t\big]u(t - 1) + \big[5 - (3t - 2)\big]u(t - 4). \]
+        <p>Writing one expression before transforming avoids doing a separate integral on each subinterval.</p>
+
+        <div>
+          <p><strong>Theorem (second shifting theorem).</strong> If \(\mathcal{L}\{f(t)\} = F(s)\) and \(a \gt 0\), then</p>
+          \[ \mathcal{L}\{f(t - a)u(t - a)\} = e^{-as}F(s), \qquad\text{equivalently}\qquad \mathcal{L}^{-1}\{e^{-as}F(s)\} = f(t - a)u(t - a). \]
+        </div>
+        <p><em>Proof.</em> Substitute \(\tau = t - a\):</p>
+        \[ \int_0^\infty e^{-st}f(t - a)u(t - a)\,dt = \int_a^\infty e^{-st}f(t - a)\,dt = e^{-as}\int_0^\infty e^{-s\tau}f(\tau)\,d\tau = e^{-as}F(s). \qquad\blacksquare \]
+        <p>Multiplying by \(u(t - a)\) erases the part of the graph before \(a\), and replacing \(t\) by \(t - a\) slides the graph right by \(a\). In the \(s\)-domain the two together are just the factor \(e^{-as}\).</p>
+        <p>In practice the forcing is usually written as \(g(t)u(t - a)\), not \(f(t - a)u(t - a)\). Taking \(f(t) = g(t + a)\) gives the form we will use:</p>
+        \[ \mathcal{L}\{g(t)u(t - a)\} = e^{-as}\,\mathcal{L}\{g(t + a)\}. \]
+
+      </section>
+
+      <section id="step-examples">
+        <h3 class="section-label">5 · Examples with steps</h3>
+
+        <div class="example">
+          <h4>Example 6 · A switched sine</h4>
+          <p>Write \(f(t) = \sin\pi t\) for \(2 \lt t \lt 4\) (and \(0\) otherwise) with step functions, and find its transform.</p>
+          <div class="work">
+<p><strong>Step form.</strong> The signal turns on at \(t = 2\) and off at \(t = 4\): \(f(t) = \sin(\pi t)\big[u(t - 2) - u(t - 4)\big]\). It is the last preset in the figure of section 1.</p>
+<p><strong>Transform.</strong> By the shifting theorem,</p>
+\[ \mathcal{L}\{\sin(\pi t)u(t - 2)\} = e^{-2s}\mathcal{L}\{\sin\pi(t + 2)\}, \qquad \mathcal{L}\{\sin(\pi t)u(t - 4)\} = e^{-4s}\mathcal{L}\{\sin\pi(t + 4)\}. \]
+<p>Since \(\sin(\pi t + 2\pi) = \sin(\pi t + 4\pi) = \sin\pi t\), both inner transforms are \(\mathcal{L}\{\sin\pi t\} = \dfrac{\pi}{s^2 + \pi^2}\).</p>
+          </div>
+          <div class="final">\[ F(s) = \frac{\pi}{s^2 + \pi^2}\big(e^{-2s} - e^{-4s}\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · A switched \(t^2\)</h4>
+          <p>Write \(f(t) = t^2\) for \(1 \lt t \lt 2\) (and \(0\) otherwise) with step functions, and find its transform.</p>
+          <div class="work">
+<p><strong>Step form.</strong> \(f(t) = t^2\big[u(t - 1) - u(t - 2)\big]\).</p>
+<p><strong>Transform.</strong> \(\mathcal{L}\{t^2u(t - 1)\} = e^{-s}\mathcal{L}\{(t + 1)^2\}\) and \(\mathcal{L}\{t^2u(t - 2)\} = e^{-2s}\mathcal{L}\{(t + 2)^2\}\). Using \(\mathcal{L}\{t^n\} = n!/s^{n+1}\):</p>
+\[ (t + 1)^2 = t^2 + 2t + 1 \ \mapsto\ \frac{2}{s^3} + \frac{2}{s^2} + \frac1s, \qquad (t + 2)^2 = t^2 + 4t + 4 \ \mapsto\ \frac{2}{s^3} + \frac{4}{s^2} + \frac4s. \]
+<p>The direct integral \(\int_1^2 t^2e^{-st}\,dt\) gives the same thing; the step method makes the on and off times visible as \(e^{-s}\) and \(e^{-2s}\).</p>
+          </div>
+          <div class="final">\[ F(s) = e^{-s}\Big(\frac{2}{s^3} + \frac{2}{s^2} + \frac1s\Big) - e^{-2s}\Big(\frac{2}{s^3} + \frac{4}{s^2} + \frac4s\Big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · A ramp that levels off</h4>
+          <p>Solve \(y'' + 2y' + 2y = f(t)\), \(y(0) = y'(0) = 0\), where \(f(t) = 4t\) for \(0 \lt t \lt 1\) and \(f(t) = 8\) for \(t \gt 1\).</p>
+          <div class="work">
+<p><strong>1. Steps.</strong> \(f(t) = 4t + (8 - 4t)u(t - 1)\): the bracket is \(0\) before \(t = 1\) and turns \(4t\) into \(8\) after.</p>
+<p><strong>2. Transform the forcing.</strong> \(\mathcal{L}\{4t\} = 4/s^2\), and \(\mathcal{L}\{(8 - 4t)u(t - 1)\} = e^{-s}\mathcal{L}\{8 - 4(t + 1)\} = e^{-s}\big(\tfrac4s - \tfrac{4}{s^2}\big)\).</p>
+<p><strong>3. Solve for \(Y\).</strong> With zero initial data, \((s^2 + 2s + 2)Y = F(s)\), so</p>
+\[ Y = \underbrace{\frac{4}{s^2(s^2 + 2s + 2)}}_{Y_0(s)} + e^{-s}\underbrace{\frac{4/s - 4/s^2}{s^2 + 2s + 2}}_{G(s)}. \]
+<p><strong>4a. Decompose \(Y_0\).</strong> From \(4 = (As + B)(s^2 + 2s + 2) + (Cs + D)s^2\):</p>
+\[ s^0:\ 2B = 4, \qquad s^1:\ 2A + 2B = 0, \qquad s^3:\ A + C = 0, \qquad s^2:\ 2A + B + D = 0, \]
+<p>so \(B = 2\), \(A = -2\), \(C = 2\), \(D = 2\), and \(Y_0 = -\dfrac2s + \dfrac{2}{s^2} + \dfrac{2s + 2}{s^2 + 2s + 2}\).</p>
+<p><strong>4b. Decompose \(G\).</strong> \(G = \dfrac{4}{s(s^2 + 2s + 2)} - \dfrac{4}{s^2(s^2 + 2s + 2)}\). The first fraction is \(\dfrac2s + \dfrac{-2s - 4}{s^2 + 2s + 2}\); the second is \(Y_0\). Subtracting,</p>
+\[ G = \frac4s - \frac{2}{s^2} - \frac{4(s + 1)}{s^2 + 2s + 2} - \frac{2}{s^2 + 2s + 2}. \]
+<p><strong>5. Invert.</strong> With \(s^2 + 2s + 2 = (s + 1)^2 + 1\), \(\mathcal{L}^{-1}\Big\{\dfrac{s + 1}{(s + 1)^2 + 1}\Big\} = e^{-t}\cos t\) and \(\mathcal{L}^{-1}\Big\{\dfrac{1}{(s + 1)^2 + 1}\Big\} = e^{-t}\sin t\). So</p>
+\[ y_0(t) = 2e^{-t}\cos t - 2 + 2t, \qquad g(t) = \mathcal{L}^{-1}\{G\} = -4e^{-t}\cos t - 2e^{-t}\sin t + 4 - 2t, \]
+<p>and by the shifting theorem \(\mathcal{L}^{-1}\{e^{-s}G\} = g(t - 1)u(t - 1)\).</p>
+<p><strong>Read it.</strong> For \(t \lt 1\) only \(y_0\) is present. After the switch, \(y_0 + g(t - 1)\) settles to \(-2 + 2t + 4 - 2(t - 1) = 4\), which is \(8/2\), the constant forcing over the coefficient of \(y\). The figure below shows the response, and what happens if the ramp switches off at a different time.</p>
+          </div>
+          <div class="final">\[ y(t) = 2e^{-t}\cos t - 2 + 2t + \big[-4e^{-(t - 1)}\cos(t - 1) - 2e^{-(t - 1)}\sin(t - 1) + 4 - 2(t - 1)\big]u(t - 1). \]</div>
+        </div>
+
+        <figure class="demo" id="demo-switch">
+          <div class="demo-head">
+            <span class="demo-title">\(y'' + 2y' + 2y = f(t)\): ramp up to \(4a\), then hold at \(8\)</span>
+            <div class="pills"><button type="button" id="sw-play" class="primary">▶ Play</button></div>
+          </div>
+          <div class="demo-controls"><label>switch time \(a\) <input id="sw-a" type="range" min="0.25" max="4" step="0.05" value="1"><output id="sw-a-out"></output></label></div>
+          <canvas id="demo-switch-canvas" class="short" role="img" aria-label="The forcing f of t, which ramps as 4 t until time a and then jumps to 8, and the solution y of t starting from rest, which settles at 4."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--flat)">forcing \(f(t)/2\)</span><span class="key" style="--k:var(--ink)">\(y(t)\)</span><span class="key" style="--k:var(--accent)">the switch at \(t = a\)</span></span><span id="sw-note"></span></figcaption>
+        </figure>
+        <p>The forcing is drawn at half height so that it sits on the same scale as its steady state \(y = f/2\). With \(a = 1\) this is Example 8. For \(a \gt 2\) the ramp overshoots \(8\), so the switch is a drop rather than a jump.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find \(\mathcal{L}\{3 - 5e^{-t} + 4\sin 3t\}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac3s - \frac{5}{s + 1} + \frac{12}{s^2 + 9}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Linearity, with \(\mathcal{L}\{1\} = 1/s\), \(\mathcal{L}\{e^{-t}\} = 1/(s + 1)\) and \(\mathcal{L}\{\sin 3t\} = 3/(s^2 + 9)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{s + 7}{s^2 + 4s + 13}\Big\}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ e^{-2t}\big(\cos 3t + \tfrac53\sin 3t\big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Complete the square: \(s^2 + 4s + 13 = (s + 2)^2 + 9\). Write the top in terms of \(s + 2\): \(s + 7 = (s + 2) + 5\).</p>
+\[ \frac{s + 7}{(s + 2)^2 + 9} = \frac{s + 2}{(s + 2)^2 + 3^2} + \frac53\cdot\frac{3}{(s + 2)^2 + 3^2}. \]
+<p>Shifting \(s\) to \(s + 2\) multiplies by \(e^{-2t}\), as in Examples 5 and 8.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(y'' + 4y = 0\), \(y(0) = 1\), \(y'(0) = 2\), with the Laplace transform.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = \cos 2t + \sin 2t. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(s^2Y - s - 2 + 4Y = 0\), so \(Y = \dfrac{s + 2}{s^2 + 4} = \dfrac{s}{s^2 + 4} + \dfrac{2}{s^2 + 4}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Solve \(y' - y = u(t - 1)\), \(y(0) = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = \big(e^{t - 1} - 1\big)u(t - 1). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(sY - Y = e^{-s}/s\), so \(Y = e^{-s}\cdot\dfrac{1}{s(s - 1)} = e^{-s}\Big(\dfrac{1}{s - 1} - \dfrac1s\Big)\).</p>
+<p>\(\mathcal{L}^{-1}\Big\{\dfrac{1}{s - 1} - \dfrac1s\Big\} = e^t - 1\), and the factor \(e^{-s}\) shifts it to start at \(t = 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="11" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 11</span>
+        <span><a href="/teaching/differential-equations/lecture-10/">← Lecture 10</a> · <a href="/teaching/differential-equations/lecture-12/">Lecture 12 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="11" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#definition">The transform</a></li>
+        <li><a class="plain" href="#table">Common transforms</a></li>
+        <li><a class="plain" href="#derivatives">Derivatives and IVPs</a></li>
+        <li><a class="plain" href="#steps">Step functions</a></li>
+        <li><a class="plain" href="#step-examples">Examples with steps</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="11" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-11.js' | relative_url }}"></script>

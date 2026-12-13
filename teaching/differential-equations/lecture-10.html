@@ -1,0 +1,306 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-10/
+title: "Phase plane analysis"
+description: "Lecture 10 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 10</div>
+        <h1>The phase plane and critical points</h1>
+        <p class="lede">Picturing every solution of a two-dimensional system at once, and reading off from the eigenvalues, or just the trace and determinant, what happens near equilibrium.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="plane">
+        <h3 class="section-label">1 · The phase plane</h3>
+
+        <p>Up to now we have mostly studied single equations. In engineering practice, though, many problems involve quantities that change together, and that leads to systems. In this lecture we focus on two-dimensional linear systems with constant coefficients: how to picture them, how to find and classify their equilibria, and what stability means.</p>
+
+        <p>A linear system with constant coefficients in two unknowns is</p>
+        \[ \begin{cases} u'(t) = a_{11}u(t) + a_{12}v(t), \\ v'(t) = a_{21}u(t) + a_{22}v(t), \end{cases} \qquad\text{or}\qquad \mathbf{x}'(t) = A\,\mathbf{x}(t), \quad \mathbf{x} = \begin{pmatrix} u \\ v \end{pmatrix},\ A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}. \]
+        <p>Everything here generalises to higher dimensions, but the planar case shows all the main ideas.</p>
+
+        <p>Instead of graphing \(u\) and \(v\) against \(t\), we plot \(v\) against \(u\), in the <dfn>phase plane</dfn>. Each point \((u, v)\) is a state of the system, and as \(t\) runs, the solution \(\mathbf{x}(t)\) traces out a <dfn>trajectory</dfn>. At each point the system tells us the velocity \(A\mathbf{x}\), so the plane carries a field of arrows, and trajectories follow them.</p>
+
+        <p>The <dfn>phase portrait</dfn> of a planar system is the collection of all its trajectories. Each initial condition gives exactly one trajectory, and two different trajectories never cross.</p>
+
+        <p>A <dfn>critical point</dfn> (or <dfn>equilibrium point</dfn>) is a point \(\mathbf{x}^*\) where the velocity vanishes, \(A\mathbf{x}^* = \mathbf{0}\). A solution that starts there stays there. The origin is always a critical point of \(\mathbf{x}' = A\mathbf{x}\), and if \(\det A \ne 0\) it is the only one. Nonhomogeneous systems can have equilibria elsewhere; we meet those in Lecture 12.</p>
+
+      </section>
+
+      <section id="eigen">
+        <h3 class="section-label">2 · Classification by eigenvalues</h3>
+
+        <p>Do trajectories near the origin move towards it, away from it, or around it? The eigenvalues of \(A\), the roots of \(\det(A - \lambda I) = 0\), decide. What matters is whether they are real or complex, positive or negative, distinct or repeated.</p>
+
+        <p><strong>Real, distinct eigenvalues.</strong> The general solution is \(C_1\mathbf{x}_1e^{\lambda_1t} + C_2\mathbf{x}_2e^{\lambda_2t}\), and the two eigenvector lines are straight-line trajectories.</p>
+        <ul>
+          <li>\(\lambda_1, \lambda_2 \lt 0\): an <dfn>asymptotically stable node</dfn>. Every trajectory moves in to the origin, arriving tangent to the eigenvector of the eigenvalue closer to zero (the slower one).</li>
+          <li>\(\lambda_1, \lambda_2 \gt 0\): an <dfn>unstable node</dfn>. Trajectories move away from the origin.</li>
+          <li>Opposite signs: a <dfn>saddle point</dfn>. Trajectories come in along the negative eigenvalue's line and leave along the positive one's; every other trajectory eventually leaves. A saddle is unstable.</li>
+        </ul>
+
+        <p><strong>Complex eigenvalues</strong> \(\lambda = \alpha \pm i\beta\), \(\beta \ne 0\). Solutions contain \(e^{\alpha t}\cos\beta t\) and \(e^{\alpha t}\sin\beta t\): the cosine and sine turn the state around the origin, and \(e^{\alpha t}\) sets the distance.</p>
+        <ul>
+          <li>\(\alpha \lt 0\): an <dfn>asymptotically stable spiral</dfn>, also called a stable focus. Trajectories spiral in.</li>
+          <li>\(\alpha \gt 0\): an <dfn>unstable spiral</dfn>. Trajectories spiral out.</li>
+          <li>\(\alpha = 0\): a <dfn>center</dfn>. Trajectories are closed curves around the origin, neither approaching nor escaping. This is <em>neutrally stable</em>.</li>
+        </ul>
+
+        <p><strong>A repeated real eigenvalue</strong> \(\lambda\) gives a <dfn>degenerate node</dfn>, of one of two kinds.</p>
+        <ul>
+          <li>If \(A = \lambda I\), every vector is an eigenvector and every trajectory is a straight line through the origin: a <dfn>star node</dfn>.</li>
+          <li>Otherwise there is only one eigenvector direction, and trajectories bend, all becoming tangent to that line at the origin: an <dfn>improper node</dfn>.</li>
+        </ul>
+        <p>Either way it is stable if \(\lambda \lt 0\) and unstable if \(\lambda \gt 0\).</p>
+
+        <figure class="demo" id="demo-phase">
+          <div class="demo-head">
+            <span class="demo-title">Phase portrait of \(\mathbf{x}' = A\mathbf{x}\)</span>
+            <div class="pills">
+              <button type="button" data-m="2,-2,2,2">Example 1</button>
+              <button type="button" data-m="8,-1,1,10">Example 2</button>
+              <button type="button" data-m="-6,-1,-9,-6">Example 3</button>
+              <button type="button" data-m="-1,4,3,-2">Example 4</button>
+              <button type="button" data-m="0,1,-1,0">center</button>
+              <button type="button" data-m="-1,0,0,-1">star</button>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <label>\(a_{11}\) <input id="ph-a" type="range" min="-10" max="10" step="0.25" value="2"><output id="ph-a-out"></output></label>
+            <label>\(a_{12}\) <input id="ph-b" type="range" min="-10" max="10" step="0.25" value="-2"><output id="ph-b-out"></output></label>
+            <label>\(a_{21}\) <input id="ph-c" type="range" min="-10" max="10" step="0.25" value="2"><output id="ph-c-out"></output></label>
+            <label>\(a_{22}\) <input id="ph-d" type="range" min="-10" max="10" step="0.25" value="2"><output id="ph-d-out"></output></label>
+          </div>
+          <div class="demo-controls pills">
+            <button type="button" id="ph-sweep">Draw a few trajectories</button>
+            <button type="button" id="ph-clear">Clear</button>
+            <button type="button" id="ph-flow" aria-pressed="true">Flow</button>
+          </div>
+          <canvas id="demo-phase-canvas" role="img" aria-label="Phase portrait of a planar linear system, with its point in the trace determinant plane in the corner. Click to draw the trajectory through a point."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">moving away from the origin</span><span class="key" style="--k:var(--fall)">moving towards it</span><span class="key" style="--k:var(--ink)">trajectory through a clicked point</span><span class="key" style="--k:var(--accent)">eigenvector lines</span></span><span id="ph-note"></span></figcaption>
+        </figure>
+
+        <p>Click anywhere in the figure to draw the trajectory through that point: forward in time in ink, backward dashed. The corner shows where \(A\) sits in the trace–determinant plane of section 4.</p>
+
+      </section>
+
+      <section id="stability">
+        <h3 class="section-label">3 · Stability</h3>
+
+        <p>In many engineering contexts we use these notions for an equilibrium:</p>
+        <ul>
+          <li><dfn>Stable</dfn>: a solution that starts near the equilibrium stays near it; it does not blow up or run away.</li>
+          <li><dfn>Asymptotically stable</dfn>: it stays near <em>and</em> moves towards the equilibrium, settling there over time.</li>
+          <li><dfn>Unstable</dfn>: some arbitrarily small disturbance grows or moves away.</li>
+        </ul>
+        <p>For a linear system \(\mathbf{x}' = A\mathbf{x}\), the real parts of the eigenvalues decide:</p>
+        <ul>
+          <li>all real parts \(\lt 0\) \(\Rightarrow\) asymptotically stable;</li>
+          <li>any real part \(\gt 0\) \(\Rightarrow\) unstable;</li>
+          <li>all real parts \(\le 0\), at least one \(= 0\) \(\Rightarrow\) borderline, and further analysis is needed (a center is stable but not asymptotically stable).</li>
+        </ul>
+
+      </section>
+
+      <section id="trace">
+        <h3 class="section-label">4 · Trace and determinant</h3>
+
+        <p>For a \(2\times 2\) matrix \(A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\), we can classify the origin without computing the eigenvalues. Define
+        \[ \tau = \operatorname{tr}A = a + d, \qquad \Delta = \det A = ad - bc. \]
+        The characteristic polynomial is \(\lambda^2 - \tau\lambda + \Delta\), so \(\lambda_1 + \lambda_2 = \tau\) and \(\lambda_1\lambda_2 = \Delta\), and \(\lambda = \tfrac12\big(\tau \pm \sqrt{\tau^2 - 4\Delta}\big)\).</p>
+
+        <ul>
+          <li>\(\Delta \lt 0\): the eigenvalues are real with opposite signs, so the origin is a <strong>saddle</strong> (always unstable).</li>
+          <li>\(\Delta \gt 0\): the eigenvalues have the same sign or are complex conjugates. The discriminant \(\tau^2 - 4\Delta\) decides which.
+            <ul>
+              <li>\(\tau^2 - 4\Delta \gt 0\): real and distinct, a <strong>node</strong>; stable if \(\tau \lt 0\), unstable if \(\tau \gt 0\).</li>
+              <li>\(\tau^2 - 4\Delta = 0\): a repeated eigenvalue, a <strong>degenerate node</strong>: a star node if \(A = \lambda I\), an improper node otherwise.</li>
+              <li>\(\tau^2 - 4\Delta \lt 0\): complex, a <strong>spiral</strong>; stable if \(\tau \lt 0\), unstable if \(\tau \gt 0\), and a <strong>center</strong> if \(\tau = 0\).</li>
+            </ul>
+          </li>
+          <li>\(\Delta = 0\): an eigenvalue is zero, and a whole line of points are equilibria. This borderline case needs separate treatment.</li>
+        </ul>
+
+        <p>So the trace (the sum of the eigenvalues) says whether solutions tend inward (\(\tau \lt 0\)) or outward (\(\tau \gt 0\)); the determinant (the product) separates saddles from everything else; and \(\tau^2 - 4\Delta\) separates real eigenvalues from complex ones. The parabola \(\Delta = \tau^2/4\) in the corner of the figure is where the eigenvalues become complex: above it, spirals; below it, nodes; under the axis, saddles; and centers on the positive \(\Delta\) axis.</p>
+
+      </section>
+
+      <section id="examples">
+        <h3 class="section-label">5 · Examples</h3>
+
+        <div class="example">
+          <h4>Example 1 · Complex eigenvalues</h4>
+          <p>Find the real general solution of \(u' = 2u - 2v\), \(v' = 2u + 2v\), and classify the origin.</p>
+          <div class="work">
+<p><strong>Eigenvalues.</strong> \(A = \begin{pmatrix} 2 & -2 \\ 2 & 2 \end{pmatrix}\) and</p>
+\[ \det(A - \lambda I) = (2 - \lambda)^2 + 4 = 0 \quad\Longrightarrow\quad 2 - \lambda = \pm 2i \quad\Longrightarrow\quad \lambda = 2 \pm 2i. \]
+<p><strong>Eigenvector.</strong> For \(\lambda = 2 + 2i\),</p>
+\[ A - \lambda I = \begin{pmatrix} -2i & -2 \\ 2 & -2i \end{pmatrix}, \qquad -2ix - 2y = 0 \ \Longrightarrow\ y = -ix, \qquad \mathbf{x} = \begin{pmatrix} 1 \\ -i \end{pmatrix}. \]
+<p>The eigenvalue \(2 - 2i\) has the conjugate eigenvector \((1, i)^T\), and gives nothing new.</p>
+<p><strong>Real solutions.</strong> As in Lecture 9, write \(\mathbf{x} = \mathbf{a} + i\mathbf{b}\) with \(\mathbf{a} = (1, 0)^T\), \(\mathbf{b} = (0, -1)^T\), and \(\alpha = 2\), \(\beta = 2\). Then</p>
+\[ \mathbf{u} = e^{2t}\big[\mathbf{a}\cos 2t - \mathbf{b}\sin 2t\big] = e^{2t}\begin{pmatrix} \cos 2t \\ \sin 2t \end{pmatrix}, \qquad \mathbf{v} = e^{2t}\big[\mathbf{a}\sin 2t + \mathbf{b}\cos 2t\big] = e^{2t}\begin{pmatrix} \sin 2t \\ -\cos 2t \end{pmatrix}. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The handwritten notes present \(e^{\alpha t}\big[C_1(\cos\beta t, \sin\beta t)^T + C_2(-\sin\beta t, \cos\beta t)^T\big]\) as the real solution for <em>any</em> \(2\times 2\) system with eigenvalues \(\alpha \pm i\beta\). That form is right for this matrix, which has the shape \(\begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}\), but not in general; in general use \(\mathbf{u}\) and \(\mathbf{v}\) built from the eigenvector (see <a href="#errata">errata</a>).</p></details>
+<p>Using \(-\mathbf{v}\) in place of \(\mathbf{v}\) gives the tidy form below.</p>
+<p><strong>Classify.</strong> The real part \(\alpha = 2 \gt 0\), so \(e^{2t}\) grows: the origin is an <strong>unstable spiral</strong>. The imaginary part \(\beta = 2\) makes solutions turn rather than move straight out.</p>
+          </div>
+          <div class="final">\[ u = e^{2t}\big(C_1\cos 2t - C_2\sin 2t\big), \qquad v = e^{2t}\big(C_1\sin 2t + C_2\cos 2t\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · A repeated eigenvalue</h4>
+          <p>Find the general solution of \(u' = 8u - v\), \(v' = u + 10v\), and classify the origin.</p>
+          <div class="work">
+<p><strong>Eigenvalues.</strong> \(\det(A - \lambda I) = (8 - \lambda)(10 - \lambda) + 1 = \lambda^2 - 18\lambda + 81 = (\lambda - 9)^2\). So \(\lambda = 9\) is repeated.</p>
+<p><strong>Eigenvector.</strong> \(A - 9I = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix}\) gives \(y = -x\), so \(\mathbf{v} = (1, -1)^T\). There is only one independent eigenvector, so \(\mathbf{v}e^{9t}\) is only one solution and we need another.</p>
+<p><strong>Generalised eigenvector.</strong> We look for \(\mathbf{w}\) with \((A - 9I)\,\mathbf{w} = \mathbf{v}\):</p>
+\[ \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} w_1 \\ w_2 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}. \]
+<p>Both rows say \(w_1 + w_2 = -1\). Choosing \(w_1 = 0\) gives \(\mathbf{w} = (0, -1)^T\).</p>
+<p><strong>The second solution.</strong> When a \(2\times 2\) matrix has a repeated eigenvalue \(\lambda\) with only one eigenvector \(\mathbf{v}\), a second solution is \(e^{\lambda t}(\mathbf{w} + t\mathbf{v})\). (Check: its derivative is \(e^{\lambda t}(\lambda\mathbf{w} + \mathbf{v} + \lambda t\mathbf{v})\), and \(A(\mathbf{w} + t\mathbf{v}) = \lambda\mathbf{w} + \mathbf{v} + \lambda t\mathbf{v}\).) So</p>
+\[ \mathbf{x}(t) = e^{9t}\Big[c_1\begin{pmatrix} 1 \\ -1 \end{pmatrix} + c_2\Big(\begin{pmatrix} 0 \\ -1 \end{pmatrix} + t\begin{pmatrix} 1 \\ -1 \end{pmatrix}\Big)\Big]. \]
+<p><strong>Classify.</strong> \(\lambda = 9 \gt 0\), so solutions grow like \(e^{9t}\): an <strong>unstable improper node</strong>. With only one eigenvector, trajectories are not straight lines; off the eigenvector line they curve outward.</p>
+          </div>
+          <div class="final">\[ u = e^{9t}(c_1 + c_2t), \qquad v = e^{9t}(-c_1 - c_2 - c_2t). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · A stable node</h4>
+          <p>Determine the type and stability of the critical point of \(u' = -6u - v\), \(v' = -9u - 6v\), then find the general solution.</p>
+          <div class="work">
+<p><strong>Eigenvalues.</strong> \(\det(A - \lambda I) = (\lambda + 6)^2 - 9 = 0\), so \(\lambda + 6 = \pm 3\): \(\lambda_1 = -3\), \(\lambda_2 = -9\).</p>
+<p><strong>Classify.</strong> Both real, distinct and negative: an <strong>asymptotically stable node</strong>. (Trace and determinant agree: \(\tau = -12\), \(\Delta = 27\), \(\tau^2 - 4\Delta = 36 \gt 0\).)</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Find the eigenvectors for \(\lambda = -3\) and \(\lambda = -9\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(A + 3I = \begin{pmatrix} -3 & -1 \\ -9 & -3 \end{pmatrix}\): \(y = -3x\), so \((1, -3)^T\). \(A + 9I = \begin{pmatrix} 3 & -1 \\ -9 & 3 \end{pmatrix}\): \(y = 3x\), so \((1, 3)^T\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Shape.</strong> The \(e^{-9t}\) part dies much faster, so trajectories come in tangent to the slow direction \((1, -3)^T\). Load Example 3 in the figure to see this.</p>
+          </div>
+          <div class="final">\[ \mathbf{x}(t) = C_1e^{-3t}\begin{pmatrix} 1 \\ -3 \end{pmatrix} + C_2e^{-9t}\begin{pmatrix} 1 \\ 3 \end{pmatrix}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · A saddle</h4>
+          <p>Determine the type and stability of the critical point of \(u' = -u + 4v\), \(v' = 3u - 2v\), then find the general solution.</p>
+          <div class="work">
+<p><strong>Eigenvalues.</strong> \(\det(A - \lambda I) = (\lambda + 1)(\lambda + 2) - 12 = \lambda^2 + 3\lambda - 10 = (\lambda + 5)(\lambda - 2)\), so \(\lambda_1 = -5\) and \(\lambda_2 = 2\).</p>
+<p><strong>Classify.</strong> Opposite signs: a <strong>saddle point</strong>, unstable. (Or directly: \(\Delta = 2 - 12 = -10 \lt 0\).)</p>
+<p><strong>Eigenvectors.</strong> \(A + 5I = \begin{pmatrix} 4 & 4 \\ 3 & 3 \end{pmatrix}\) gives \((1, -1)^T\). \(A - 2I = \begin{pmatrix} -3 & 4 \\ 3 & -4 \end{pmatrix}\) gives \(4y = 3x\), so \((4, 3)^T\).</p>
+<p><strong>Shape.</strong> Trajectories along \((1, -1)^T\) move in to the origin; any component along \((4, 3)^T\) grows like \(e^{2t}\) and carries the solution away.</p>
+          </div>
+          <div class="final">\[ u = C_1e^{-5t} + 4C_2e^{2t}, \qquad v = -C_1e^{-5t} + 3C_2e^{2t}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Classify the origin for \(A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Saddle (unstable).} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\Delta = 4 - 6 = -2 \lt 0\). A negative determinant means eigenvalues of opposite signs, whatever the trace.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Classify the origin for \(A = \begin{pmatrix} -2 & -5 \\ 1 & 0 \end{pmatrix}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Stable spiral } (\lambda = -1 \pm 2i). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\tau = -2\), \(\Delta = 0 + 5 = 5 \gt 0\), and \(\tau^2 - 4\Delta = 4 - 20 = -16 \lt 0\): complex eigenvalues.</p>
+<p>\(\tau \lt 0\), so the real part \(\tau/2 = -1\) is negative and the spiral is stable.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(\mathbf{x}' = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}\mathbf{x}\) and classify the origin.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \mathbf{x} = e^{3t}\Big[c_1\begin{pmatrix} 1 \\ 0 \end{pmatrix} + c_2\begin{pmatrix} t \\ 1 \end{pmatrix}\Big]; \ \text{unstable improper node.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\lambda = 3\) is repeated, and \(A - 3I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\) gives only \(\mathbf{v} = (1, 0)^T\).</p>
+<p>Solve \((A - 3I)\mathbf{w} = \mathbf{v}\): \(w_2 = 1\), so take \(\mathbf{w} = (0, 1)^T\). The second solution is \(e^{3t}(\mathbf{w} + t\mathbf{v}) = e^{3t}(t, 1)^T\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>For which \(k\) is the origin of \(\mathbf{x}' = \begin{pmatrix} k & 1 \\ -1 & k \end{pmatrix}\mathbf{x}\) a center? Stable? Unstable?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ k = 0: \text{center}; \quad k \lt 0: \text{stable spiral}; \quad k \gt 0: \text{unstable spiral}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\tau = 2k\), \(\Delta = k^2 + 1 \gt 0\), and \(\tau^2 - 4\Delta = -4 \lt 0\) for every \(k\): always complex, \(\lambda = k \pm i\).</p>
+<p>The sign of the trace, that is of \(k\), decides the rest.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="10" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 10</span>
+        <span><a href="/teaching/differential-equations/lecture-09/">← Lecture 9</a> · <a href="/teaching/differential-equations/lecture-11/">Lecture 11 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="10" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#plane">The phase plane</a></li>
+        <li><a class="plain" href="#eigen">Classification</a></li>
+        <li><a class="plain" href="#stability">Stability</a></li>
+        <li><a class="plain" href="#trace">Trace and determinant</a></li>
+        <li><a class="plain" href="#examples">Examples</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="10" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/phase.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-10.js' | relative_url }}"></script>

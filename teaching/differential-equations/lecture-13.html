@@ -1,0 +1,314 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/differential-equations/lecture-13/
+title: "Row reduction, determinants and Cramer's rule"
+description: "Lecture 13 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Differential Equations · Lecture 13</div>
+        <h1>Row reduction, determinants and Cramer's rule</h1>
+        <p class="lede">The linear algebra behind the last few lectures: solving \(A\mathbf{x} = \mathbf{b}\) by row reduction, testing \(A\) with a single number, and reading small solutions straight from determinants.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="overview">
+        <h3 class="section-label">1 · Solving linear systems</h3>
+
+        <p>Every linear algebra toolbox starts with one task: given a matrix equation \(A\mathbf{x} = \mathbf{b}\), decide</p>
+        <ol>
+          <li>whether a solution exists;</li>
+          <li>if so, whether it is unique;</li>
+          <li>if it is unique, what it is.</li>
+        </ol>
+        <p>We have already needed this: for the coefficients in undetermined coefficients (Lecture 12), and for eigenvectors (Lecture 9). Three tools do the job.</p>
+        <ul>
+          <li><strong>Row reduction</strong> (Gaussian elimination) <em>builds</em> the solution set by systematic arithmetic on rows.</li>
+          <li><strong>Determinants</strong> <em>diagnose</em> a square coefficient matrix with one number: \(\det A \ne 0\) exactly when the solution is unique.</li>
+          <li><strong>Cramer's rule</strong> <em>reads</em> the solution directly from determinants when \(A\) is small and invertible.</li>
+        </ul>
+
+      </section>
+
+      <section id="rref">
+        <h3 class="section-label">2 · Row reduction</h3>
+
+        <p><strong>Definition (elementary row operations).</strong> On an augmented matrix \([A \mid \mathbf{b}]\) we may</p>
+        <ol>
+          <li>swap two rows;</li>
+          <li>multiply a row by a nonzero scalar;</li>
+          <li>add a scalar multiple of one row to another row.</li>
+        </ol>
+        <p>Two matrices are <dfn>row-equivalent</dfn> if one can be turned into the other by these operations.</p>
+
+        <p><strong>Theorem.</strong> Row-equivalent augmented matrices represent systems with the same solutions.</p>
+        <p>Each operation can be undone by another of the same kind (swap back, multiply by \(1/c\), subtract the multiple again), so no solution is gained or lost at any step.</p>
+
+        <p><strong>Definition (reduced row-echelon form).</strong> A matrix is in <dfn>RREF</dfn> if</p>
+        <ol>
+          <li>the first nonzero entry (the <dfn>pivot</dfn>) in each nonzero row is \(1\);</li>
+          <li>each pivot is the only nonzero entry in its column;</li>
+          <li>pivot positions move strictly to the right going down the rows;</li>
+          <li>all zero rows, if any, are at the bottom.</li>
+        </ol>
+        <p>You may also stop at a <em>reduced form</em>: the same, except that the pivots need not be \(1\).</p>
+
+        <h4 id="algorithm">The algorithm</h4>
+        <ol>
+          <li><strong>Find the first pivot.</strong> Scan the first column from the top until you meet a nonzero entry. If it is not in the top row, swap rows to bring it there.</li>
+          <li><strong>Normalise the pivot row.</strong> Divide the whole row by the pivot, so the pivot becomes \(1\).</li>
+          <li><strong>Clear the pivot column.</strong> Add or subtract multiples of the pivot row to the other rows until every other entry in the column is \(0\).</li>
+          <li><strong>Move to the next pivot position.</strong> Go one row down and one column right. In that column, look only at the rows below the current pivot, find the first nonzero entry, and swap it up if necessary. If the column has no such entry, move one more column right.</li>
+          <li><strong>Repeat</strong> steps 2–4 until you run out of rows or columns. If in step 3 you cleared only <em>below</em> each pivot, the matrix is now in <dfn>row-echelon form</dfn>.</li>
+          <li><strong>Sweep upward.</strong> Starting with the last pivot and working up, use each pivot row to clear the entries above its pivot. (If you cleared above as well as below in step 3, there is nothing left to do.)</li>
+          <li><strong>Tidy up.</strong> Move any rows of zeros to the bottom.</li>
+        </ol>
+        <p>The result is the RREF: every pivot is \(1\), it is the only nonzero entry in its column, pivots march to the right going down, and zero rows sit at the bottom.</p>
+
+        <figure class="demo" id="demo-rref">
+          <div class="demo-head">
+            <span class="demo-title">Row reduction, one operation at a time</span>
+            <div class="pills" id="rref-sys">
+              <button type="button" data-sys="ex1">Example 1</button>
+              <button type="button" data-sys="many">infinitely many</button>
+              <button type="button" data-sys="none">no solution</button>
+              <button type="button" data-sys="cramer">Example 3</button>
+            </div>
+          </div>
+          <div class="demo-controls pills">
+            <button type="button" id="rref-back">← Back</button>
+            <button type="button" id="rref-next" class="primary">Next step →</button>
+            <button type="button" id="rref-reset">Start over</button>
+          </div>
+          <div class="rref-stage" id="rref-stage" aria-live="polite">
+            <div class="rref-op" id="rref-op"></div>
+            <div class="rref-matrix" id="rref-matrix"></div>
+          </div>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the row just changed</span><span class="key" style="--k:var(--ink)">pivots</span></span><span id="rref-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1 · A 3 × 3 system</h4>
+          <p>Solve \(x + y + 2z = 1\), \(2x + y + z = 2\), \(-x + 2y + 3z = -5\).</p>
+          <div class="work">
+<p><strong>Augmented matrix.</strong></p>
+\[ \left[\begin{array}{rrr|r} 1 & 1 & 2 & 1 \\ 2 & 1 & 1 & 2 \\ -1 & 2 & 3 & -5 \end{array}\right] \]
+<p><strong>Forward phase.</strong> Clear column 1 below the pivot with \(R_2 - 2R_1 \to R_2\) and \(R_3 + R_1 \to R_3\):</p>
+\[ \left[\begin{array}{rrr|r} 1 & 1 & 2 & 1 \\ 0 & -1 & -3 & 0 \\ 0 & 3 & 5 & -4 \end{array}\right] \]
+<p>Clear column 2 below its pivot with \(R_3 + 3R_2 \to R_3\):</p>
+\[ \left[\begin{array}{rrr|r} 1 & 1 & 2 & 1 \\ 0 & -1 & -3 & 0 \\ 0 & 0 & -4 & -4 \end{array}\right] \]
+<p>This is row-echelon form; the last row already says \(-4z = -4\).</p>
+<p><strong>Scale the pivots and sweep upward.</strong> \(-R_2 \to R_2\) and \(-\tfrac14R_3 \to R_3\) make the pivots \(1\); then \(R_2 - 3R_3 \to R_2\), \(R_1 - 2R_3 \to R_1\), and \(R_1 - R_2 \to R_1\) clear above them:</p>
+\[ \left[\begin{array}{rrr|r} 1 & 1 & 2 & 1 \\ 0 & 1 & 3 & 0 \\ 0 & 0 & 1 & 1 \end{array}\right] \ \longrightarrow\ \left[\begin{array}{rrr|r} 1 & 0 & 0 & 2 \\ 0 & 1 & 0 & -3 \\ 0 & 0 & 1 & 1 \end{array}\right]. \]
+<p><strong>Check.</strong> \(2 - 3 + 2 = 1\), \(4 - 3 + 1 = 2\), \(-2 - 6 + 3 = -5\).</p>
+<p>The stepper above does the same reduction in the order of the algorithm (clearing above and below each pivot as it goes), so its intermediate matrices differ, but it reaches the same RREF.</p>
+          </div>
+          <div class="final">\[ (x, y, z) = (2, -3, 1). \]</div>
+        </div>
+
+        <h4 id="reading">Reading the answer from the RREF</h4>
+        <p>The RREF answers all three questions at once.</p>
+        <ul>
+          <li>A row \([\,0\ \cdots\ 0 \mid c\,]\) with \(c \ne 0\) says \(0 = c\): there is <strong>no solution</strong>.</li>
+          <li>Otherwise there is a solution. It is <strong>unique</strong> if every column of \(A\) has a pivot.</li>
+          <li>If some column of \(A\) has no pivot, its variable is <dfn>free</dfn>: it can take any value, and there are <strong>infinitely many</strong> solutions.</li>
+        </ul>
+        <p>For example, the "infinitely many" preset in the figure ends at \(\left[\begin{array}{rrr|r} 1 & 0 & -1 & -1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 0 & 0 \end{array}\right]\). Column 3 has no pivot, so \(z\) is free, and \(x = -1 + z\), \(y = 3 - 2z\). Changing one number on the right side gives the "no solution" preset, whose last row reads \(0 = -1\).</p>
+
+      </section>
+
+      <section id="determinants">
+        <h3 class="section-label">3 · Determinants</h3>
+
+        <p><strong>Definition (determinant, recursive).</strong> For \(n \ge 1\), the determinant of an \(n \times n\) matrix \(A = [a_{ij}]\) is</p>
+        \[ \det A = \sum_{j=1}^n (-1)^{1+j}a_{1j}\det A_{1j}, \]
+        <p>where \(A_{1j}\) is the \((n - 1)\times(n - 1)\) matrix obtained by deleting row 1 and column \(j\), and \(\det[a_{11}] = a_{11}\). This is <dfn>cofactor expansion</dfn> along the first row; the signs \((-1)^{1+j}\) alternate \(+, -, +, \dots\)</p>
+        <p>For \(n = 2\) it gives the familiar formula</p>
+        \[ \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc. \]
+        <p>The definition is not the easiest way to compute a large determinant by hand, but it is the definition. (Expanding along any row or column, with the matching checkerboard of signs, gives the same number, so expand along whichever has the most zeros.)</p>
+        <details class="erratum"><summary>Error in the PDF here</summary>
+        <p>The notes say cofactor expansion is how a computer calculates determinants. It is not: expanding an \(n\times n\) determinant this way takes about \(n!\) operations. Software row-reduces instead, using the row-operation rules below to track the determinant, which takes about \(n^3\) operations (see <a href="#errata">errata</a>).</p></details>
+
+        <p><strong>Key facts</strong> (proofs are in any linear algebra text):</p>
+        <ul>
+          <li>Effect of row operations:
+            <ul>
+              <li>swapping two rows flips the sign;</li>
+              <li>scaling a row by \(\lambda\) scales the determinant by \(\lambda\);</li>
+              <li>adding a multiple of one row to another leaves it unchanged.</li>
+            </ul>
+          </li>
+          <li>\(\det(AB) = \det A\,\det B\).</li>
+          <li>\(\det A \ne 0 \iff A\) is invertible \(\iff A\mathbf{x} = \mathbf{b}\) has a unique solution for every \(\mathbf{b}\).</li>
+          <li>Geometrically, \(|\det A|\) is the \(n\)-dimensional volume of the parallelepiped spanned by the columns of \(A\), and the sign of \(\det A\) records whether \(A\) preserves or reverses orientation.</li>
+        </ul>
+        <p>The row-operation rules give a practical method: row-reduce to a triangular matrix, keeping track of swaps and scalings, and multiply the diagonal entries. In Example 1 the echelon form has diagonal \(1, -1, -4\) and only row additions were used, so \(\det A = 1\cdot(-1)\cdot(-4) = 4\).</p>
+
+        <figure class="demo" id="demo-det">
+          <div class="demo-head">
+            <span class="demo-title">\(\det A\) is the signed area spanned by the columns</span>
+            <div class="pills" id="det-pre">
+              <button type="button" data-m="1,0,0,1">\(I\)</button>
+              <button type="button" data-m="2,1,0.5,1.5">stretch</button>
+              <button type="button" data-m="1,0,1.5,1">shear</button>
+              <button type="button" data-m="0,1,1,0">swap columns</button>
+              <button type="button" data-m="2,1,1,0.5">singular</button>
+            </div>
+          </div>
+          <canvas id="demo-det-canvas" class="short" role="img" aria-label="The two columns of a 2 by 2 matrix drawn as arrows from the origin, with the parallelogram they span shaded. Drag the arrow tips to change the matrix."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">positive determinant</span><span class="key" style="--k:var(--fall)">negative</span><span class="key" style="--k:var(--flat)">the unit square, \(\det I = 1\)</span></span><span id="det-note"></span></figcaption>
+        </figure>
+        <p>Drag either arrow tip. The columns \(\mathbf{a}_1, \mathbf{a}_2\) are where \(A\) sends \((1, 0)\) and \((0, 1)\), so the unit square goes to the shaded parallelogram and areas scale by \(|\det A|\). When the columns line up, the area and the determinant are zero and \(A\) is not invertible.</p>
+
+        <div class="example">
+          <h4>Example 2 · A 4 × 4 determinant</h4>
+          <p>Compute \(\det A\) for \(A = \begin{pmatrix} 2 & -1 & 3 & 0 \\ 1 & 0 & -2 & 1 \\ 0 & 3 & 2 & 1 \\ 1 & -1 & 0 & 2 \end{pmatrix}\).</p>
+          <div class="work">
+<p><strong>Step 1: expand along the first row</strong> (signs \(+, -, +, -\)):</p>
+\[ \det A = 2M_{11} - (-1)M_{12} + 3M_{13} - 0\cdot M_{14}, \]
+<p>where \(M_{1j}\) is the determinant of the \(3\times 3\) matrix left after deleting row 1 and column \(j\):</p>
+\[ M_{11} = \begin{vmatrix} 0 & -2 & 1 \\ 3 & 2 & 1 \\ -1 & 0 & 2 \end{vmatrix}, \qquad M_{12} = \begin{vmatrix} 1 & -2 & 1 \\ 0 & 2 & 1 \\ 1 & 0 & 2 \end{vmatrix}, \qquad M_{13} = \begin{vmatrix} 1 & 0 & 1 \\ 0 & 3 & 1 \\ 1 & -1 & 2 \end{vmatrix}. \]
+<p><strong>Step 2: the minors.</strong> Expand each along its first row.</p>
+\[ M_{11} = 0 - (-2)\begin{vmatrix} 3 & 1 \\ -1 & 2 \end{vmatrix} + 1\begin{vmatrix} 3 & 2 \\ -1 & 0 \end{vmatrix} = 2(6 + 1) + (0 + 2) = 16, \]
+\[ M_{12} = 1\begin{vmatrix} 2 & 1 \\ 0 & 2 \end{vmatrix} - (-2)\begin{vmatrix} 0 & 1 \\ 1 & 2 \end{vmatrix} + 1\begin{vmatrix} 0 & 2 \\ 1 & 0 \end{vmatrix} = 4 + 2(-1) + (-2) = 0, \]
+\[ M_{13} = 1\begin{vmatrix} 3 & 1 \\ -1 & 2 \end{vmatrix} - 0 + 1\begin{vmatrix} 0 & 3 \\ 1 & -1 \end{vmatrix} = 7 + (-3) = 4. \]
+<p><strong>Step 3: assemble.</strong> \(\det A = 2(16) + 1(0) + 3(4) = 44\).</p>
+          </div>
+          <div class="final">\[ \det A = 44 \ne 0, \ \text{so } A \text{ is invertible}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="cramer">
+        <h3 class="section-label">4 · Cramer's rule</h3>
+
+        <p>For an \(n\times n\) matrix \(A\) and \(\mathbf{b} \in \mathbb{R}^n\), let \(A_i(\mathbf{b})\) be the matrix obtained by replacing the \(i\)-th column of \(A\) with \(\mathbf{b}\).</p>
+
+        <p><strong>Theorem (Cramer's rule).</strong> If \(\det A \ne 0\), the unique solution of \(A\mathbf{x} = \mathbf{b}\) has components</p>
+        \[ x_i = \frac{\det A_i(\mathbf{b})}{\det A}, \qquad i = 1, \dots, n. \]
+
+        <p><em>Why it works.</em> Write \(\mathbf{b} = A\mathbf{x} = x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n\), where \(\mathbf{a}_j\) are the columns of \(A\). Put this in column \(i\) of \(A\). The determinant is linear in each column, and a determinant with two equal columns is zero, so every term but \(x_i\mathbf{a}_i\) drops out:</p>
+        \[ \det A_i(\mathbf{b}) = \sum_j x_j\det[\mathbf{a}_1, \dots, \underbrace{\mathbf{a}_j}_{\text{column } i}, \dots, \mathbf{a}_n] = x_i\det A. \]
+        <p>Divide by \(\det A\). (Another route is the adjugate formula \(A^{-1} = \tfrac{1}{\det A}\operatorname{adj}A\), which we meet in Lecture 15.)</p>
+
+        <p class="caution">Cramer's rule is elegant but expensive: computed by cofactor expansion, each of its \(n + 1\) determinants costs about \(n!\) operations, against about \(n^3\) for elimination. In practice we use it only for \(n \le 3\), or in proofs.</p>
+
+        <div class="example">
+          <h4>Example 3 · A 2 × 2 system</h4>
+          <p>Solve \(2x + y = -2\), \(3x - 2y = 5\) by Cramer's rule.</p>
+          <div class="work">
+\[ A = \begin{pmatrix} 2 & 1 \\ 3 & -2 \end{pmatrix}, \qquad \mathbf{b} = \begin{pmatrix} -2 \\ 5 \end{pmatrix}, \qquad \det A = -4 - 3 = -7. \]
+<p>Replace column 1, then column 2, by \(\mathbf{b}\):</p>
+\[ \det A_x = \begin{vmatrix} -2 & 1 \\ 5 & -2 \end{vmatrix} = 4 - 5 = -1, \qquad \det A_y = \begin{vmatrix} 2 & -2 \\ 3 & 5 \end{vmatrix} = 10 + 6 = 16. \]
+<p>So \(x = \dfrac{-1}{-7} = \dfrac17\) and \(y = \dfrac{16}{-7} = -\dfrac{16}{7}\). Check: \(\tfrac27 - \tfrac{16}{7} = -2\) and \(\tfrac37 + \tfrac{32}{7} = 5\).</p>
+          </div>
+          <div class="final">\[ (x, y) = \Big(\tfrac17,\ -\tfrac{16}{7}\Big). \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \(x + 2y = 5\), \(3x + 4y = 6\) by row reduction, then check with Cramer's rule.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ (x, y) = \big(-4,\ \tfrac92\big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(R_2 - 3R_1\): \([\,0\ \ -2 \mid -9\,]\), so \(y = \tfrac92\); then \(x = 5 - 2y = -4\).</p>
+<p>Cramer: \(\det A = 4 - 6 = -2\), \(\det A_x = 20 - 12 = 8\), \(\det A_y = 6 - 15 = -9\); \(x = 8/(-2) = -4\), \(y = -9/(-2) = \tfrac92\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Compute \(\det\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 1 \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+\[ 1\begin{vmatrix} 1 & 4 \\ 6 & 0 \end{vmatrix} - 2\begin{vmatrix} 0 & 4 \\ 5 & 0 \end{vmatrix} + 3\begin{vmatrix} 0 & 1 \\ 5 & 6 \end{vmatrix} = -24 + 40 - 15 = 1. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>For which \(k\) does \(x + ky = 1\), \(kx + 4y = 2\) have a unique solution? What happens otherwise?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ k \ne \pm 2. \ \ k = 2: \text{infinitely many}; \ \ k = -2: \text{none}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\det\begin{pmatrix} 1 & k \\ k & 4 \end{pmatrix} = 4 - k^2\), which is zero exactly for \(k = \pm 2\).</p>
+<p>\(k = 2\): the second equation \(2x + 4y = 2\) is twice the first, so they describe one line. \(k = -2\): \(-2x + 4y = 2\), while twice the first gives \(-2x + 4y = -2\); parallel lines, no solution.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Use Cramer's rule to find only \(x\) in Example 1.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x = \frac{\det A_x}{\det A} = \frac84 = 2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+\[ \det A = \begin{vmatrix} 1 & 1 & 2 \\ 2 & 1 & 1 \\ -1 & 2 & 3 \end{vmatrix} = 1(1) - 1(7) + 2(5) = 4, \qquad \det A_x = \begin{vmatrix} 1 & 1 & 2 \\ 2 & 1 & 1 \\ -5 & 2 & 3 \end{vmatrix} = 1(1) - 1(11) + 2(9) = 8. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m431" n="13" %}
+{% raw %}
+      <footer class="foot">
+        <span>Differential Equations · Lecture 13</span>
+        <span><a href="/teaching/differential-equations/lecture-12/">← Lecture 12</a> · <a href="/teaching/differential-equations/lecture-14/">Lecture 14 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m431" n="13" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#overview">Solving linear systems</a></li>
+        <li><a class="plain" href="#rref">Row reduction</a></li>
+        <li><a class="plain" href="#reading">Reading the RREF</a></li>
+        <li><a class="plain" href="#determinants">Determinants</a></li>
+        <li><a class="plain" href="#cramer">Cramer's rule</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m431" n="13" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/rref.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-13.js' | relative_url }}"></script>
