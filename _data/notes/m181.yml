@@ -1,6 +1,11 @@
 title: "Calculus I"
-number: "MATH 181"
-role: "Teaching Assistant"
+slug: "calculus-1"
+summary: "Differential calculus: limits, continuity, derivatives, and applications including optimization and related rates."
+updated: 2026-12-12
+origin:
+  - place: "UNLV"
+    course: "MATH 181"
+    role: "teaching assistant"
 errata: []
 sections:
   - name: "Supplements"

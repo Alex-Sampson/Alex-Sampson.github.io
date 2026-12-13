@@ -1,0 +1,5 @@
+{%- comment -%} Where a course's material was made: "UNLV (MATH 283, teaching assistant)". Pass origin=. {%- endcomment -%}
+{%- for o in include.origin -%}
+{%- unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless -%}
+{{ o.place }} ({% if o.course %}{{ o.course }}, {% endif %}{{ o.role }}{% if o.when %}, {{ o.when }}{% endif %})
+{%- endfor -%}

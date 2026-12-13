@@ -1,7 +1,7 @@
 ---
 layout: default
 section: teaching
-permalink: /teaching/m431/lecture-01/
+permalink: /teaching/differential-equations/lecture-01/
 title: "Direction fields, Euler's method, separable equations"
 description: "Lecture 1 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
 katex: true
@@ -11,7 +11,7 @@ extra_css: /assets/css/course.css
   <div class="content">
     <header class="page-head">
       <div class="title-block">
-        <div class="eyebrow">UNLV · MATH 431 · Lecture 1</div>
+        <div class="eyebrow">Differential Equations · Lecture 1</div>
         <h1>Direction fields, Euler's method, and separable equations</h1>
         <p class="lede">What a first-order equation tells you before you solve it, how to approximate its solutions, and the first method for solving one exactly.</p>
       </div>
@@ -370,8 +370,8 @@ y = 4: &\quad (4)(3)(-1) = -12 < 0
 {% include lecture-errata.html id="m431" n="1" %}
 {% raw %}
       <footer class="foot">
-        <span>Teaching · MATH 431 · Lecture 1</span>
-        <span><a href="/teaching/m431/lecture-02/">Lecture 2 →</a> · <a href="/teaching/m431/">All ODE notes</a></span>
+        <span>Differential Equations · Lecture 1</span>
+        <span><a href="/teaching/differential-equations/lecture-02/">Lecture 2 →</a> · <a href="/teaching/differential-equations/">All ODE notes</a></span>
       </footer>
     </article>
 {% endraw %}
@@ -391,13 +391,7 @@ y = 4: &\quad (4)(3)(-1) = -12 < 0
         <li><a class="plain" href="#practice">Practice</a></li>
       </ul>
     </section>
-    <section>
-      <h4>Course</h4>
-      <ul>
-        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
-        <li><a href="/assets/teaching-materials/m431/m431-01-direction-fields-euler-separable.pdf">Original notes (PDF)</a></li>
-      </ul>
-    </section>
+    {% include lecture-course.html id="m431" n="1" %}
   </aside>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>

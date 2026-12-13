@@ -16,44 +16,68 @@ description: "Courses taught and assisted, with materials, notes, and study guid
         <h1>A record of teaching — and a place to keep the materials.</h1>
         <p class="lede">
           Teaching has been one of the most meaningful parts of my graduate experience. Below
-          is a record of the courses I've taught or assisted with, with notes and materials
-          linked where they exist.
+          are my course notes, in the usual course order, followed by a record of the courses
+          I've taught or assisted with.
         </p>
       </div>
     </header>
 
     <article class="article wide">
 
-      {% for g in site.data.teaching.groups %}
       <section>
-        <h3 class="section-label">{{ g.school }}</h3>
-        <ol class="timeline">
-          {% for c in g.items %}
+        <h3 class="section-label">Course notes</h3>
+        <p class="section-note">In the usual course order. Each course says where its notes were first written
+          and when its page was last updated; I revise the same notes wherever I teach the course again.</p>
+        <ol class="timeline courses">
+          {% for item in site.data.teaching.courses %}
+          {% if item.notes %}{% assign c = site.data.notes[item.notes] %}{% else %}{% assign c = item %}{% endif %}
+          {% assign pdfs = 0 %}{% assign web = 0 %}
+          {% for s in c.sections %}{% for f in s.files %}{% assign pdfs = pdfs | plus: 1 %}{% if f.web %}{% assign web = web | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
           <li>
-            <div class="when">{{ c.when }}</div>
+            <div class="when">{% for o in c.origin %}{{ o.place }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% for m in item.materials %}{% if forloop.first %} · FSU{% endif %}{% endfor %}</div>
             <div>
-              <h3>{{ c.title }}</h3>
-              <div class="role">{{ c.role }}</div>
-              <p class="body">{{ c.body | strip_newlines }}</p>
-              {% if c.materials %}
-              <div class="materials">
-                {% for m in c.materials %}
-                  {% if m.url %}
-                    <a href="{{ m.url }}"
-                       data-umami-event="Open teaching material"
-                       data-umami-event-material="{{ m.label | escape }}">{{ m.label }}</a>
-                  {% else %}
-                    <span class="placeholder">{{ m.label }}</span>
-                  {% endif %}
-                {% endfor %}
+              <h3>{% if item.notes %}<a class="plain" href="{{ '/teaching/' | append: c.slug | append: '/' | relative_url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h3>
+              <div class="role">
+                {% if item.notes %}{{ pdfs }} PDF{% if pdfs != 1 %}s{% endif %}{% if web > 0 %} · {{ web }} interactive lecture{% if web != 1 %}s{% endif %}{% endif %} (page updated {{ c.updated | date: "%B %-d, %Y" }}){% else %}Notes in preparation{% endif %}
               </div>
+              {% if c.summary %}<p class="body">{{ c.summary }}</p>{% endif %}
+              {% if item.placeholder %}<p class="body">{{ item.placeholder | strip_newlines }}</p>{% endif %}
+              <p class="origin">{% if item.notes %}First written at{% else %}Taught at{% endif %} {% include origin.html origin=c.origin %}.</p>
+              <div class="materials">
+                {% if item.notes %}<a href="{{ '/teaching/' | append: c.slug | append: '/' | relative_url }}">Notes</a>{% if c.errata.size > 0 %}<a href="{{ '/teaching/' | append: c.slug | append: '/#errata' | relative_url }}">Errata ({{ c.errata.size }})</a>{% endif %}{% endif %}
+              </div>
+              {% if item.materials %}
+              <ul class="extras">
+                {% for m in item.materials %}<li><a href="{{ m.url | relative_url }}"
+                   data-umami-event="Open teaching material"
+                   data-umami-event-material="{{ m.label | escape }}">{{ m.label }}</a> <span class="made">{{ m.made }}</span></li>{% endfor %}
+              </ul>
               {% endif %}
             </div>
           </li>
           {% endfor %}
         </ol>
       </section>
-      {% endfor %}
+
+      <section>
+        <h3 class="section-label">Teaching record</h3>
+        {% for g in site.data.teaching.record %}
+        <h4 class="record-school">{{ g.school }}</h4>
+        <ol class="timeline record">
+          {% for r in g.items %}
+          <li>
+            <div class="when">{{ r.when }}</div>
+            <div>
+              <h3>{{ r.title }}</h3>
+              <div class="role">{{ r.role }}</div>
+              {% if r.body %}<p class="body">{{ r.body | strip_newlines }}</p>{% endif %}
+              {% if r.links %}<div class="materials">{% for l in r.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endfor %}
+      </section>
 
       <section>
         <h3 class="section-label">Philosophy, in one paragraph</h3>

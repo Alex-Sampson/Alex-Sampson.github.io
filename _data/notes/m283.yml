@@ -1,6 +1,11 @@
 title: "Calculus III"
-number: "MATH 283"
-role: "Teaching Assistant"
+slug: "calculus-3"
+summary: "Multivariable calculus: partial derivatives, multiple integrals, vector fields, and the theorems of Green, Stokes, and Gauss."
+updated: 2026-12-13
+origin:
+  - place: "UNLV"
+    course: "MATH 283"
+    role: "teaching assistant"
 errata:
   - text: 'Planes, plane through \((1,1,1)\) containing a line: the normal is \(\langle -7, -6, -16\rangle\), not \(\langle -7, -6, 4\rangle\).'
     web: fixed
@@ -78,39 +83,48 @@ sections:
       - label: "3D coordinates and vectors"
         short: "Coordinates and vectors"
         file: "m283-01-coordinates-and-vectors.pdf"
-        web: "/teaching/m283/lecture-01/"
+        web: "/teaching/calculus-3/lecture-01/"
+        updated: 2026-12-13
       - label: "Dot product, cross product, lines"
         short: "Dot and cross products"
         file: "m283-02-dot-cross-products-lines.pdf"
-        web: "/teaching/m283/lecture-02/"
+        web: "/teaching/calculus-3/lecture-02/"
+        updated: 2026-12-13
       - label: "Lines, planes, vector functions, arc length"
         short: "Lines, planes, curves"
         file: "m283-03-lines-planes-vector-functions-arc-length.pdf"
-        web: "/teaching/m283/lecture-03/"
+        web: "/teaching/calculus-3/lecture-03/"
+        updated: 2026-12-13
       - label: "Functions of several variables, limits, continuity"
         short: "Several variables"
         file: "m283-04-several-variables-limits-continuity.pdf"
-        web: "/teaching/m283/lecture-04/"
+        web: "/teaching/calculus-3/lecture-04/"
+        updated: 2026-12-13
       - label: "Gradient, directional derivatives, maxima and minima"
         short: "Gradients and extrema"
         file: "m283-05-gradient-directional-derivatives-extrema.pdf"
-        web: "/teaching/m283/lecture-05/"
+        web: "/teaching/calculus-3/lecture-05/"
+        updated: 2026-12-13
       - label: "Lagrange multipliers and double integrals"
         short: "Lagrange, double integrals"
         file: "m283-06-lagrange-multipliers-double-integrals.pdf"
-        web: "/teaching/m283/lecture-06/"
+        web: "/teaching/calculus-3/lecture-06/"
+        updated: 2026-12-13
       - label: "Triple integrals: Cartesian, cylindrical, spherical"
         short: "Triple integrals"
         file: "m283-07-triple-integrals.pdf"
-        web: "/teaching/m283/lecture-07/"
+        web: "/teaching/calculus-3/lecture-07/"
+        updated: 2026-12-13
       - label: "Parametric surfaces, surface integrals, Stokes' theorem"
         short: "Surface integrals"
         file: "m283-08-surface-integrals-stokes.pdf"
-        web: "/teaching/m283/lecture-08/"
+        web: "/teaching/calculus-3/lecture-08/"
+        updated: 2026-12-13
       - label: "Stokes' and divergence theorems"
         short: "Stokes and divergence"
         file: "m283-09-stokes-divergence-theorems.pdf"
-        web: "/teaching/m283/lecture-09/"
+        web: "/teaching/calculus-3/lecture-09/"
+        updated: 2026-12-13
   - name: "Review and supplements"
     files:
       - label: "Midterm 1 practice exam, with solutions"

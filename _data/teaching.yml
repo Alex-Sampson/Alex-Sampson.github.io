@@ -1,9 +1,41 @@
-# Teaching record — grouped by institution.
-# Each group: school, items[].
-# Each item: when, title, role, body (text), materials[].
-# materials[] each: label, url (optional — if omitted, renders as placeholder).
+# Teaching page data.
+#
+# courses: the course library, in the usual course sequence (not by school).
+#   notes: id of _data/notes/<id>.yml (title, summary, origin, updated and the files
+#          come from there). Without notes, give title, origin and placeholder.
+#   materials[]: extra items not in the notes file; `made` says where and when.
+#
+# record: the teaching record, by institution, newest first.
+#   Each item: when, title, role, body (optional), links[] (optional: label, url).
 
-groups:
+courses:
+  - title: "Pre-Calculus II"
+    origin:
+      - place: "UNLV"
+        role: "instructor of record"
+        when: "summers 2023–2025"
+    placeholder: >
+      A consolidated set of notes and worked problems from three summers as
+      instructor of record is in preparation.
+
+  - notes: m181
+    materials:
+      - label: "Derivative Jeopardy — interactive review"
+        url: "/assets/teaching-materials/mac2311/derivative-jeopardy/"
+        made: "FSU · MAC2311 · Fall 2026"
+      - label: "Derivative Jeopardy — facilitator guide"
+        url: "/assets/teaching-materials/mac2311/derivative-jeopardy/facilitator-guide.html"
+        made: "FSU · MAC2311 · Fall 2026"
+
+  - notes: m182
+
+  - notes: m283
+
+  - notes: m251
+
+  - notes: m431
+
+record:
   - school: "Florida State University"
     items:
       - when: "Fall 2026"
@@ -12,14 +44,8 @@ groups:
         body: >
           Lead recurring class meetings and recitation activities for first-semester
           calculus, with an emphasis on conceptual interpretation, collaborative problem
-          solving, and clear mathematical communication. Course materials will be added
-          here as they are developed and refined.
-        materials:
-          - label: "Derivative Jeopardy — interactive review"
-            url: "/assets/teaching-materials/mac2311/derivative-jeopardy/"
-          - label: "Derivative Jeopardy — facilitator guide"
-            url: "/assets/teaching-materials/mac2311/derivative-jeopardy/facilitator-guide.html"
-          - label: "Lecture notes — coming soon"
+          solving, and clear mathematical communication. Materials are listed under
+          Calculus I above.
 
       - when: "2025 — current"
         title: "Pre-Calculus & College Algebra"
@@ -37,12 +63,7 @@ groups:
         role: "Instructor of Record"
         body: >
           Sole instructor across three summer sessions, with full responsibility for
-          course design, lecture delivery, assessment, and grading. A consolidated set
-          of notes and worked-problem materials is being prepared from these three
-          iterations.
-        materials:
-          - label: "Lecture notes — coming soon"
-          - label: "Past Exams — coming soon"
+          course design, lecture delivery, assessment, and grading.
 
       - when: "2021 — 2024"
         title: "Pre-Calculus II & Finite Mathematics — Online Course Development"
@@ -55,52 +76,16 @@ groups:
           to foster engagement in asynchronous online courses.
 
       - when: "UNLV · TA"
-        title: "Ordinary Differential Equations for Engineers"
-        role: "Teaching Assistant"
-        body: >
-          An applied ODE course for engineering students, covering first- and
-          second-order equations, linear and nonlinear systems, topics from linear
-          algebra, and Laplace transforms.
-        materials:
-          - label: "Notes"
-            url: "/teaching/m431/"
-
-      - when: "UNLV · TA"
-        title: "Introduction to Proofs"
-        role: "Teaching Assistant"
-        body: >
-          A transition course introducing students to formal mathematical reasoning:
-          logic, set theory, induction, and proof techniques.
-        materials:
-          - label: "Notes"
-            url: "/teaching/m251/"
-
-      - when: "UNLV · TA"
-        title: "Calculus III"
-        role: "Teaching Assistant"
-        body: >
-          Multivariable calculus: partial derivatives, multiple integrals, vector fields,
-          and the theorems of Green, Stokes, and Gauss.
-        materials:
-          - label: "Notes"
-            url: "/teaching/m283/"
-
-      - when: "UNLV · TA"
-        title: "Calculus II"
-        role: "Teaching Assistant"
-        body: >
-          Integral calculus and applications: techniques of integration, sequences and
-          series, and an introduction to differential equations.
-        materials:
-          - label: "Notes"
-            url: "/teaching/m182/"
-
-      - when: "UNLV · TA"
-        title: "Calculus I"
-        role: "Teaching Assistant"
-        body: >
-          Differential calculus: limits, continuity, derivatives, and applications
-          including optimization and related rates.
-        materials:
-          - label: "Notes"
-            url: "/teaching/m181/"
+        title: "Teaching assistant"
+        role: "Discussion sections"
+        links:
+          - label: "Calculus I"
+            url: "/teaching/calculus-1/"
+          - label: "Calculus II"
+            url: "/teaching/calculus-2/"
+          - label: "Calculus III"
+            url: "/teaching/calculus-3/"
+          - label: "Introduction to Proofs"
+            url: "/teaching/intro-to-proofs/"
+          - label: "Ordinary Differential Equations for Engineers"
+            url: "/teaching/differential-equations/"

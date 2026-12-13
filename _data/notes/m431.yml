@@ -1,6 +1,11 @@
 title: "Ordinary Differential Equations for Engineers"
-number: "MATH 431"
-role: "Teaching Assistant"
+slug: "differential-equations"
+summary: "An applied ODE course for engineering students, covering first- and second-order equations, linear and nonlinear systems, topics from linear algebra, and Laplace transforms."
+updated: 2026-12-13
+origin:
+  - place: "UNLV"
+    course: "MATH 431"
+    role: "teaching assistant"
 errata:
   - text: 'Example 1: solutions of \(y'' = 2y - y^2\) that start below \(0\) do not approach \(2\); they decrease without bound.'
     web: fixed
@@ -22,23 +27,28 @@ sections:
       - label: "Direction fields, Euler's method, separable equations"
         short: "Direction fields, Euler"
         file: "m431-01-direction-fields-euler-separable.pdf"
-        web: "/teaching/m431/lecture-01/"
+        web: "/teaching/differential-equations/lecture-01/"
+        updated: 2026-12-13
       - label: "Exact equations, integrating factors, Bernoulli's equation"
         short: "Exact equations"
         file: "m431-02-exact-equations-integrating-factors-bernoulli.pdf"
-        web: "/teaching/m431/lecture-02/"
+        web: "/teaching/differential-equations/lecture-02/"
+        updated: 2026-12-13
       - label: "Reduction of order and characteristic equations"
         short: "Reduction of order"
         file: "m431-03-reduction-of-order-characteristic-equations.pdf"
-        web: "/teaching/m431/lecture-03/"
+        web: "/teaching/differential-equations/lecture-03/"
+        updated: 2026-12-13
       - label: "Cauchy–Euler equations"
         short: "Cauchy–Euler"
         file: "m431-04-cauchy-euler.pdf"
-        web: "/teaching/m431/lecture-04/"
+        web: "/teaching/differential-equations/lecture-04/"
+        updated: 2026-12-13
       - label: "Method of undetermined coefficients"
         short: "Undetermined coefficients"
         file: "m431-05-undetermined-coefficients.pdf"
-        web: "/teaching/m431/lecture-05/"
+        web: "/teaching/differential-equations/lecture-05/"
+        updated: 2026-12-13
       - label: "Variation of parameters, forced oscillations"
         short: "Variation of parameters"
         file: "m431-06-variation-of-parameters.pdf"

@@ -8,7 +8,7 @@
         <ul>
           {% for e in c.errata %}{% if e.lecture == here %}<li>{{ e.text }}</li>{% endif %}{% endfor %}
         </ul>
-        <p><a href="{{ '/teaching/' | append: include.id | append: '/#errata' | relative_url }}">Errata for the whole course</a></p>
+        <p><a href="{{ '/teaching/' | append: c.slug | append: '/#errata' | relative_url }}">Errata for the whole course</a></p>
       </details>
       <script>{% include errata-open.js %}</script>
 {% endif %}

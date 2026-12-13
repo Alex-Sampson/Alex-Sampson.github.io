@@ -1,0 +1,10 @@
+{% assign c = site.data.notes[include.id] %}
+{% assign i = include.n | minus: 1 %}{% assign f = c.sections[0].files[i] %}
+<section>
+  <h4>Course</h4>
+  <ul>
+    <li><a href="{{ '/teaching/' | append: c.slug | append: '/' | relative_url }}">All course notes</a><span class="date">First written at {% include origin.html origin=c.origin %}</span></li>
+    <li><a href="{{ '/assets/teaching-materials/' | append: include.id | append: '/' | append: f.file | relative_url }}">Original notes (PDF)</a></li>
+    {% if f.updated %}<li><span class="date">(page updated {{ f.updated | date: "%B %-d, %Y" }})</span></li>{% endif %}
+  </ul>
+</section>

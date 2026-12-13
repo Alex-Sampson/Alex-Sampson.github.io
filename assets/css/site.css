@@ -1029,3 +1029,15 @@ figure.math-fig figcaption {
 .erratum > p { margin: var(--s-2) 0 0; padding: var(--s-2) var(--s-4); border-left: 2px solid var(--accent); background: color-mix(in oklch, var(--paper-deep) 60%, transparent); }
 @media print { .errata, .erratum { display: block; } }
 .errata .katex { font-size: 1.05em; }
+
+/* ===== Teaching page: course library and record ===== */
+.section-note { color: var(--ink-soft); font-size: var(--step-0); max-width: 42rem; margin: 0 0 var(--s-3); }
+.timeline .origin { margin: var(--s-2) 0 0; font: 0.78rem/1.5 var(--mono); color: var(--ink-faint); }
+.timeline h3 a.plain:hover { color: var(--accent-ink); }
+.timeline .extras { list-style: none; margin: var(--s-2) 0 0; padding: 0; font: 0.85rem var(--sans); }
+.timeline .extras li { margin: 0 0 var(--s-1); }
+.timeline .extras .made { display: block; font: 0.7rem var(--mono); color: var(--ink-faint); }
+.record-school { margin: var(--s-5) 0 0; font: 600 0.72rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.timeline.record > li { padding: var(--s-4) 0; }
+.timeline.record h3 { font-size: var(--step-1); }
+.page-head .provenance { margin: var(--s-3) 0 0; font: 0.8rem/1.5 var(--mono); color: var(--ink-soft); }

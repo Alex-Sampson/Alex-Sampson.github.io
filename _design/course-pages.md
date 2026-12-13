@@ -5,16 +5,36 @@ Read this before writing. The finished reference is Lecture 1 of MATH 431:
 
 | Piece | File |
 |---|---|
-| Page | `teaching/m431/lecture-01.html` |
+| Page | `teaching/differential-equations/lecture-01.html` |
 | Shared styles | `assets/css/course.css` (reuse; do not copy per page) |
 | Shared behaviour | `assets/js/course/lesson.js` |
 | Figures | `assets/js/course/ode-lecture-01.js` |
 | Source notes | `assets/teaching-materials/m431/*-01-*.pdf` |
 | Course data (lecture list, errata) | `_data/notes/m431.yml` |
-| Sidebar lecture tree | `_includes/lecture-tree.html` |
+| Sidebar lecture tree and course box | `_includes/lecture-tree.html`, `_includes/lecture-course.html` |
 | Errata lists | `_includes/course-notes.html` (course page), `_includes/lecture-errata.html` (lecture page) |
 
 When this guide and the reference page disagree, the page wins; then fix the guide.
+
+**Names.** Each course has two names. Its *id* is the school course number it
+started from (`m431`); the data file, the PDF folder, the figure scripts and
+the `id="…"` of every include use it. Its *slug* is the subject (`calculus-3`,
+`differential-equations`); page addresses and the page files use it
+(`teaching/<slug>.html`, `teaching/<slug>/lecture-NN.html`,
+`/teaching/<slug>/lecture-NN/`). The slug is the `slug:` field of the data file.
+Courses are organised by subject, not by school: the same notes are revised
+wherever Alex teaches the course again, and each says where it came from.
+
+**Course data** (`_data/notes/<id>.yml`): `title`, `slug`, `summary` (one
+sentence for the teaching page), `updated` (date of the last real change to the
+course's web pages, shown as "(page updated …)"; it never claims the PDFs
+changed; set it by hand, GitHub Pages cannot read it from Git), `origin` (a list:
+`place`, `course`, `role`, optional `when`; add an entry when the notes are
+revised for a course somewhere else), `errata`, and `sections` of files. Each
+file has `label` and `file`, plus `short` (sidebar name), `web` and `updated`
+once it has a web page. The teaching page (`teaching.html`, `_data/teaching.yml`)
+lists the courses in the usual course sequence and counts PDFs and interactive
+lectures itself.
 
 ## 1. Purpose
 
@@ -30,11 +50,11 @@ from Alex's material and Alex reviews.
 3. Build on a new branch. One lecture at a time.
 4. Check the math (section 8) and the page (section 9).
 5. Show Alex a local preview. **Never commit, push or publish without Alex's explicit yes.**
-6. In `_data/notes/<course>.yml`, give that lecture's entry
-   `web: "/teaching/<course>/lecture-NN/"` (the course page then shows
+6. In `_data/notes/<id>.yml`, give that lecture's entry
+   `web: "/teaching/<slug>/lecture-NN/"` and `updated:` (the course page then shows
    "interactive version" and the sidebar tree links the page) and make sure it
    has a `short:` name for the tree. Add any errors you found to `errata`
-   (section 8).
+   (section 8). Change the course's `updated:` too.
 
 Keep the original PDF linked from the new page.
 
@@ -81,7 +101,7 @@ Use `<em>` for ordinary stress; it stays black.
 ---
 layout: default
 section: teaching
-permalink: /teaching/<course>/lecture-NN/
+permalink: /teaching/<slug>/lecture-NN/
 title: "…"
 description: "…"
 katex: true
@@ -90,7 +110,7 @@ extra_css: /assets/css/course.css
 <main class="page lesson-page">
   <div class="content">
     <header class="page-head"><div class="title-block">
-      <div class="eyebrow">UNLV · MATH 000 · Lecture N</div>
+      <div class="eyebrow">Calculus III · Lecture N</div>
       <h1>…</h1><p class="lede">…</p>
     </div></header>
 {% raw %}
@@ -100,17 +120,17 @@ extra_css: /assets/css/course.css
         …
       </section>
 {% endraw %}
-{% include lecture-errata.html id="<course>" n="N" %}
+{% include lecture-errata.html id="<id>" n="N" %}
 {% raw %}
       <footer class="foot">…</footer>
     </article>
 {% endraw %}
   </div>
   <aside class="meta-side lesson-side">
-    {% include lecture-tree.html id="<course>" n="N" %}
+    {% include lecture-tree.html id="<id>" n="N" %}
     <section><h4>On this page</h4>
       <ul class="lesson-toc"><li><a class="plain" href="#slug">Name</a></li></ul></section>
-    <section><h4>Course</h4><ul>…course page and original PDF…</ul></section>
+    {% include lecture-course.html id="<id>" n="N" %}
   </aside>
 </main>
 <!-- KaTeX auto-render, then the page script: copy the two tags from Lecture 1 -->
@@ -123,13 +143,17 @@ include closes the raw block and reopens it. `n` is the lecture number without
 a leading zero.
 
 **Sidebar.** `lecture-tree.html` lists every lecture in the course's first
-section of `_data/notes/<course>.yml`, in order, by its `short:` name: past
+section of `_data/notes/<id>.yml`, in order, by its `short:` name: past
 lectures darker, the current one filled scarlet, later ones faint, and lectures
 with no web page marked PDF and linked to the PDF. `lesson.js` moves the "On
 this page" list under the current lecture, so leave that list in the page; its
 links must be `#hash` links, because the highlight that follows scrolling reads
 them. The rail scrolls on its own if it is taller than the window. Below `60em`
 it sits under the article.
+
+The eyebrow names the subject and lecture, not a school. Where the notes come
+from is shown once, in the Course box (`lecture-course.html`: course page,
+"First written at …", the original PDF and the page's `updated` date).
 
 ## 6. Examples and solutions
 
@@ -251,7 +275,7 @@ spans, so click handlers must use `event.target.closest("button")`.
   where the notes have 9).
 
 **Errata** (the name used everywhere; not "known errors") live only in
-`_data/notes/<course>.yml`, one entry per error:
+`_data/notes/<id>.yml`, one entry per error:
 
 ```yaml
 errata:
@@ -300,16 +324,16 @@ text or a `.caution` box.
 Preview (no Jekyll install needed):
 
 ```bash
-python3 _tools/preview_course_page.py teaching/m431/lecture-01.html
+python3 _tools/preview_course_page.py teaching/differential-equations/lecture-01.html
 ```
 
 The preview serves the named page at `/` and every lecture at its permalink,
 filling in the lecture tree and the lecture's errata list from
-`_data/notes/<course>.yml`. If a preview server is refused access to
+`_data/notes/<id>.yml`. If a preview server is refused access to
 `~/Documents`, copy `_tools`, `_data`, `_includes`, `teaching`, `assets/css` and
 `assets/js` elsewhere and run it from the copy.
 
-The previewer does not serve course pages (`/teaching/<course>/`), which need
+The previewer does not serve the teaching page or course pages (`/teaching/<slug>/`), which need
 Jekyll. After a change to `course-notes.html` or the errata data, check the
 live course page once it is published, and say that you could not check it
 beforehand.

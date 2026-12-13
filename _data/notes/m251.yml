@@ -1,6 +1,11 @@
 title: "Introduction to Proofs"
-number: "MATH 251"
-role: "Teaching Assistant"
+slug: "intro-to-proofs"
+summary: "A transition course introducing students to formal mathematical reasoning: logic, set theory, induction, and proof techniques."
+updated: 2026-12-12
+origin:
+  - place: "UNLV"
+    course: "MATH 251"
+    role: "teaching assistant"
 errata: []
 sections:
   - name: "Lecture notes"

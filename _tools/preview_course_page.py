@@ -20,7 +20,6 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..6
 def lecture_tree(course, here):
     """Stands in for _includes/lecture-tree.html."""
     data = (ROOT / "_data/notes" / f"{course}.yml").read_text()
-    number = re.search(r'^number: "(.*)"', data, re.M)[1]
     first = data.split("sections:\n", 1)[1].split('\n  - name:')[0]  # the lecture notes section
     items = []
     for n, entry in enumerate(first.split("      - label:")[1:], 1):
@@ -30,7 +29,7 @@ def lecture_tree(course, here):
         tag = "" if "web" in field else ' <span class="pdf-tag">PDF</span>'
         mark = ' aria-current="page"' if n == here else ""
         items.append(f'<li class="{state}"><a class="plain" href="{url}"{mark}>{field["short"]}{tag}</a></li>')
-    return f'<section class="lecture-tree"><h4>{number} lectures</h4><ol>{"".join(items)}</ol></section>'
+    return f'<section class="lecture-tree"><h4>Lectures</h4><ol>{"".join(items)}</ol></section>'
 
 
 def lecture_errata(course, here):
@@ -47,11 +46,22 @@ def lecture_errata(course, here):
             f'<ul>{lis}</ul><p><a href="/teaching/{course}/#errata">Errata for the whole course</a></p></details><script>{js}</script>')
 
 
+def lecture_course(course, here):
+    """Stands in for _includes/lecture-course.html."""
+    data = (ROOT / "_data/notes" / f"{course}.yml").read_text()
+    slug = re.search(r'^slug: "(.*)"', data, re.M)[1]
+    entry = data.split("sections:\n", 1)[1].split("      - label:")[here]
+    pdf = re.search(r'file: "(.*)"', entry)[1]
+    return (f'<section><h4>Course</h4><ul><li><a href="/teaching/{slug}/">All course notes</a></li>'
+            f'<li><a href="/assets/teaching-materials/{course}/{pdf}">Original notes (PDF)</a></li></ul></section>')
+
+
 def build(page=PAGE):
     _, front, body = page.read_text().split("---\n", 2)
     body = re.sub(r"\{\{ '([^']*)' \| relative_url \}\}", r"\1", body)
     body = re.sub(r'\{% include lecture-tree\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_tree(m[1], int(m[2])), body)
     body = re.sub(r'\{% include lecture-errata\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_errata(m[1], int(m[2])), body)
+    body = re.sub(r'\{% include lecture-course\.html id="(\w+)" n="(\d+)" %\}', lambda m: lecture_course(m[1], int(m[2])), body)
     body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
     if "{%" in body:
         return "<pre>This previewer does not understand other Liquid tags.</pre>"
@@ -78,7 +88,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path.startswith("/assets/"):
             del self.headers["If-Modified-Since"]
             return super().do_GET()
-        lecture = re.fullmatch(r"/teaching/(\w+)/(lecture-\d+)/", path)  # links between lectures
+        lecture = re.fullmatch(r"/teaching/([\w-]+)/(lecture-\d+)/", path)  # links between lectures
         target = ROOT / "teaching" / lecture[1] / f"{lecture[2]}.html" if lecture else PAGE if path == "/" else None
         if target is None or not target.is_file():
             return self.send_error(404)

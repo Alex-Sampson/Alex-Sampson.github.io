@@ -1,6 +1,11 @@
 title: "Calculus II"
-number: "MATH 182"
-role: "Teaching Assistant"
+slug: "calculus-2"
+summary: "Integral calculus and applications: techniques of integration, sequences and series, and an introduction to differential equations."
+updated: 2026-12-12
+origin:
+  - place: "UNLV"
+    course: "MATH 182"
+    role: "teaching assistant"
 errata: []
 sections:
   - name: "Techniques of integration"

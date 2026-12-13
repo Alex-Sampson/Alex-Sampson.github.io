@@ -1,7 +1,7 @@
 {% assign c = site.data.notes[include.id] %}
 {% assign here = include.n | plus: 0 %}
 <section class="lecture-tree">
-  <h4>{{ c.number }} lectures</h4>
+  <h4>Lectures</h4>
   <ol>
     {% for f in c.sections[0].files %}
     <li class="{% if forloop.index == here %}here{% elsif forloop.index < here %}past{% endif %}">
