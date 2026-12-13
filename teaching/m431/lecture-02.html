@@ -1,0 +1,331 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m431/lecture-02/
+title: "Exact equations, integrating factors, Bernoulli"
+description: "Lecture 2 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 431 · Lecture 2</div>
+        <h1>Exact equations, integrating factors, and Bernoulli's equation</h1>
+        <p class="lede">When an equation is secretly the derivative of something, how to make it so when it is not, and two families you can always solve.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="exact">
+        <h3 class="section-label">1 · Exact equations</h3>
+
+        <p>Many ODEs cannot be solved in terms of elementary functions. So far we have two classes that can: equations we solve by direct integration, and separable equations. We now turn to another class, the exact equations. Rather than defining them first, let us do an example that motivates the idea.</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Solve \(2x + y^2 + 2xy\,y' = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x^2 + xy^2 = c. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>This equation is neither linear nor separable, so we need a new idea.</p>
+<p><strong>Notice something.</strong> Consider the function \(\psi(x,y) = x^2 + xy^2\). Its partial derivatives are</p>
+\[ \frac{\partial \psi}{\partial x} = 2x + y^2, \qquad \frac{\partial \psi}{\partial y} = 2xy. \]
+<p>These are exactly the two pieces of our equation.</p>
+<p><strong>Use the chain rule.</strong> Since \(y\) depends on \(x\), the equation says</p>
+\[ \frac{\partial \psi}{\partial x} + \frac{\partial \psi}{\partial y}\frac{dy}{dx} = \frac{d}{dx}\,\psi\big(x, y(x)\big) = 0. \]
+<p><strong>Integrate.</strong> A function of \(x\) with zero derivative is constant, so \(x^2 + xy^2 = c\).</p>
+<p>We call \(\psi(x,y) = c\) an <em>implicit solution</em>. If you recall from Calculus III, these are the level sets of \(\psi\), and the different values of \(c\) give the whole family of solutions.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <p>The key was finding \(\psi\). Write a general equation of this type as
+        \[ M(x,y) + N(x,y)\,y' = 0, \qquad \text{or equivalently} \qquad M\,dx + N\,dy = 0. \]
+        It is called <dfn>exact</dfn> if there is a function \(\psi\) with
+        \[ \frac{\partial \psi}{\partial x} = M, \qquad \frac{\partial \psi}{\partial y} = N, \]
+        and then \(\psi(x,y) = c\) solves it. Finding \(\psi\) is the same problem as finding a potential function for a conservative vector field.</p>
+        <p>How can we tell whether such a \(\psi\) exists? If it does, and its second partial derivatives are continuous, the mixed partials agree:
+        \[ M_y = \psi_{xy} = \psi_{yx} = N_x. \]
+        Conversely, if \(M\) and \(N\) have continuous first partials and \(M_y = N_x\) on a rectangle (or any region without holes), then \(\psi\) exists. This gives a test we can check before doing any integration.</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Is \([2x\cos y + 1]\,dx - [x^2 \sin y + 1]\,dy = 0\) exact? If so, find its general solution.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>Yes, it is exact.</p>\[ x^2\cos y + x - y = c. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Read off \(M\) and \(N\).</strong> Watch the sign on the second bracket:</p>
+\[ M = 2x\cos y + 1, \qquad N = -x^2 \sin y - 1. \]
+<p><strong>Test for exactness.</strong></p>
+\[ M_y = -2x\sin y = N_x, \]
+<p>so the equation is exact.</p>
+<p><strong>Integrate \(M\) in \(x\).</strong> We treat \(y\) as a constant, so the "constant of integration" may depend on \(y\):</p>
+\[ \psi(x,y) = \int (2x\cos y + 1)\,dx = x^2\cos y + x + k(y). \]
+<p><strong>Match the other partial.</strong> We also need \(\psi_y = N\):</p>
+\[ -x^2\sin y + k'(y) = -x^2\sin y - 1 \quad\Longrightarrow\quad k'(y) = -1. \]
+<p>So \(k(y) = -y\), and we may absorb any constant into \(c\). The implicit solution is \(x^2\cos y + x - y = c\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <figure class="demo" id="demo-levels">
+          <div class="demo-head">
+            <span class="demo-title">Solutions as level curves</span>
+            <div class="pills"><button type="button" data-psi="a" aria-pressed="true">Example 1</button><button type="button" data-psi="b" aria-pressed="false">Example 2</button><button type="button" data-psi="c" aria-pressed="false">Example 3</button></div>
+          </div>
+          <div class="demo-controls"><span>Click anywhere to follow the solution through that point.</span><button type="button" id="levels-play" aria-pressed="true">Travel</button></div>
+          <canvas id="demo-levels-canvas" role="img" aria-label="Level curves of psi with a point travelling along the chosen curve and the gradient arrow perpendicular to it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">chosen solution</span><span class="key" style="--k:var(--accent)">∇ψ = (M, N)</span><span class="key" style="--k:var(--rise)">direction of travel</span></span><span id="levels-note"></span></figcaption>
+        </figure>
+
+        <details>
+          <summary>What the figure shows</summary>
+          <ul>
+            <li>The arrow \((M, N)\) is the gradient of \(\psi\). It stays perpendicular to the curve, which is exactly what \(M\,dx + N\,dy = 0\) says.</li>
+            <li>Where \(M = N = 0\) the gradient vanishes, the direction is undetermined, and level curves can cross.</li>
+          </ul>
+        </details>
+
+      </section>
+
+      <section id="factors">
+        <h3 class="section-label">2 · Integrating factors</h3>
+
+        <p>Sometimes an equation is not exact. We can then try to make it exact by multiplying through by a function \(\mu(x,y)\), called an <dfn>integrating factor</dfn>:
+        \[ \mu M\,dx + \mu N\,dy = 0. \]
+        This is exact when \((\mu M)_y = (\mu N)_x\), that is,
+        \[ \mu_y M + \mu M_y = \mu_x N + \mu N_x. \]
+        That is a partial differential equation, which is not any easier. So we <em>hope</em> that \(\mu\) depends on only one variable.</p>
+        <p>If \(\mu = \mu(x)\), then \(\mu_y = 0\) and we are left with
+        \[ \frac{1}{\mu}\frac{d\mu}{dx} = \frac{M_y - N_x}{N}. \]
+        If the right side depends on \(x\) alone, call it \(R(x)\), and then \(\mu(x) = e^{\int R(x)\,dx}\).</p>
+        <p>In the same way, if \(\mu = \mu(y)\) we need
+        \[ \frac{1}{\mu}\frac{d\mu}{dy} = \frac{N_x - M_y}{M} \]
+        to depend on \(y\) alone, and then \(\mu(y) = e^{\int \tilde R(y)\,dy}\).</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Find an integrating factor for \(2\cosh x\cos y\,dx - \sinh x \sin y\,dy = 0\) and solve.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>\(\mu(x) = \sinh x\), and</p>\[ \sinh^2 x\,\cos y = c. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Check exactness.</strong> Here \(M = 2\cosh x\cos y\) and \(N = -\sinh x\sin y\), so</p>
+\[ M_y = -2\cosh x\sin y, \qquad N_x = -\cosh x\sin y. \]
+<p>These differ, so the equation is not exact.</p>
+<p><strong>Try \(\mu = \mu(x)\).</strong></p>
+\[ \frac{M_y - N_x}{N} = \frac{-\cosh x\sin y}{-\sinh x\sin y} = \coth x. \]
+<p>The \(y\)'s cancel, which is what we hoped for.</p>
+<p><strong>Integrate.</strong></p>
+\[ \mu(x) = \exp\left( \int \coth x\,dx \right) = e^{\ln|\sinh x|} = |\sinh x|. \]
+<p>Any constant multiple of an integrating factor works just as well, so we take \(\mu = \sinh x\).</p>
+<p><strong>Solve the exact equation.</strong> Multiplying through,</p>
+\[ 2\sinh x\cosh x\cos y\,dx - \sinh^2 x\sin y\,dy = 0. \]
+<p>Integrating the first piece in \(x\), using \(\tfrac{d}{dx}\sinh^2 x = 2\sinh x\cosh x\),</p>
+\[ \psi = \sinh^2 x\cos y + k(y). \]
+<p>Then \(\psi_y = -\sinh^2 x\sin y + k'(y)\) must equal \(-\sinh^2 x\sin y\), so \(k'(y) = 0\). Hence \(\sinh^2 x\cos y = c\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="linear">
+        <h3 class="section-label">3 · Linear first order equations</h3>
+
+        <p>A <dfn>linear first order equation</dfn> can always be brought to the form
+        \[ y' + P(x)\,y = Q(x). \]
+        Integrating factors work here too, and in my opinion this case is much easier. Multiply by \(\mu(x)\):
+        \[ \mu y' + \mu P y = \mu Q. \]
+        By the product rule, \((\mu y)' = \mu y' + \mu' y\). So if we choose \(\mu\) with \(\mu' = \mu P\), the left side is exactly \((\mu y)'\). Separating variables gives \(\mu = e^{\int P\,dx}\). Then
+        \[ (\mu y)' = \mu Q \quad\Longrightarrow\quad y = \frac{1}{\mu}\left( \int \mu Q\,dx + C \right). \]
+        It looks like a mess, but it is an explicit formula for the solution of <em>any</em> linear first order equation, provided we can do the integrals.</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Solve \(y' + y\sin x = e^{\cos x}\), \(y(0) = -2.5\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = e^{\cos x}\left( x - \frac{5}{2e} \right). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Identify the pieces.</strong> \(P(x) = \sin x\) and \(Q(x) = e^{\cos x}\).</p>
+<p><strong>Integrating factor.</strong></p>
+\[ \mu(x) = e^{\int \sin x\,dx} = e^{-\cos x}. \]
+<p><strong>Use it.</strong> The left side becomes a derivative, and the right side simplifies beautifully:</p>
+\[ \left( e^{-\cos x}\,y \right)' = e^{-\cos x}\,e^{\cos x} = 1. \]
+<p>So \(e^{-\cos x} y = x + C\), that is, \(y = e^{\cos x}(x + C)\).</p>
+<p><strong>Initial condition.</strong> At \(x = 0\) we have \(\cos 0 = 1\), so</p>
+\[ y(0) = e\,(0 + C) = -\tfrac52 \quad\Longrightarrow\quad C = -\frac{5}{2e}. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="bernoulli">
+        <h3 class="section-label">4 · Bernoulli's equation</h3>
+
+        <p><dfn>Bernoulli's equation</dfn> is a nonlinear first order equation that becomes linear after the right substitution:
+        \[ y' + P(x)\,y = Q(x)\,y^a, \]
+        where \(a\) is any real number. For \(a \neq 0, 1\) it is not linear. Let \(u = y^{1-a}\). Then
+        \[ u' = (1-a)\,y^{-a}y' = (1-a)\,y^{-a}\big( Q y^a - P y \big) = (1-a)\big( Q - P u \big), \]
+        which is the linear equation
+        \[ u' + (1-a)P\,u = (1-a)\,Q. \]
+        We solve it with an integrating factor and substitute back.</p>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Solve \(y' + xy = x y^{-1}\), \(y(0) = 3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \sqrt{1 + 8e^{-x^2}}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Recognise the form.</strong> This is Bernoulli's equation with \(P = x\), \(Q = x\) and \(a = -1\). So \(u = y^{1-a} = y^2\).</p>
+<p><strong>The linear equation.</strong> With \(1 - a = 2\),</p>
+\[ u' + 2x\,u = 2x. \]
+<p><strong>Integrating factor.</strong> \(\mu = e^{\int 2x\,dx} = e^{x^2}\), so</p>
+\[ \left( e^{x^2} u \right)' = 2x\,e^{x^2}. \]
+<p><strong>Integrate.</strong> Let \(w = x^2\), so \(dw = 2x\,dx\), and \(\int 2x e^{x^2}dx = e^{x^2} + C\). Therefore</p>
+\[ u = 1 + C e^{-x^2}. \]
+<p><strong>But remember!</strong> \(u = y^2\), so \(y = \pm\sqrt{u}\). Since \(y(0) = 3\) is positive we take the positive root.</p>
+<p><strong>Initial condition.</strong> \(\sqrt{1 + C} = 3\) gives \(C = 8\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <figure class="demo" id="demo-bern">
+          <div class="demo-head">
+            <span class="demo-title">What the substitution does</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>y(0) <input id="bern-y0" type="range" min="0.2" max="3" step="0.05" value="3"><output id="bern-y0-out"></output></label></div>
+          <canvas class="short" id="demo-bern-canvas" role="img" aria-label="The curves y of x and u equals y squared side by side for the chosen initial value"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">your solution</span><span class="key" style="--k:var(--flat)">other initial values</span></span><span id="bern-note"></span></figcaption>
+        </figure>
+
+        <p>On the left is the nonlinear equation for \(y\), on the right the linear equation for \(u = y^2\). In the \(u\) picture every solution is the same bell shape \(e^{-x^2}\), scaled and shifted up by \(1\). That structure is what linearity gives us.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \((2xy + 3)\,dx + (x^2 + 4y)\,dy = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x^2 y + 3x + 2y^2 = c. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Here \(M_y = 2x = N_x\), so the equation is exact. Integrating \(M\) in \(x\),</p>
+\[ \psi = x^2 y + 3x + k(y). \]
+<p>Then \(\psi_y = x^2 + k'(y) = x^2 + 4y\), so \(k(y) = 2y^2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find an integrating factor and solve \((3xy + y^2)\,dx + (x^2 + xy)\,dy = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>\(\mu = x\), and</p>\[ x^3 y + \tfrac12 x^2 y^2 = c. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>We have \(M_y = 3x + 2y\) and \(N_x = 2x + y\), so it is not exact. But</p>
+\[ \frac{M_y - N_x}{N} = \frac{x + y}{x(x+y)} = \frac1x \]
+<p>depends on \(x\) alone, so \(\mu = e^{\int dx/x} = x\) (up to sign). The new equation \((3x^2y + xy^2)\,dx + (x^3 + x^2 y)\,dy = 0\) is exact, and \(\psi = x^3 y + \tfrac12 x^2 y^2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(y' + \dfrac{y}{x} = x\) for \(x > 0\), with \(y(1) = 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \frac{x^2}{3} + \frac{2}{3x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Here \(P = 1/x\), so \(\mu = e^{\ln x} = x\). Then \((xy)' = x^2\), so \(xy = \tfrac13 x^3 + C\). From \(y(1) = 1\) we get \(C = \tfrac23\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Solve \(y' + y = y^2\), \(y(0) = \tfrac12\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \frac{1}{1 + e^{x}}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Bernoulli with \(a = 2\), so \(u = y^{-1}\) and the linear equation is \(u' - u = -1\). With \(\mu = e^{-x}\),</p>
+\[ (e^{-x}u)' = -e^{-x} \quad\Longrightarrow\quad u = 1 + Ce^{x}. \]
+<p>Since \(u(0) = 2\), we get \(C = 1\). Note that \(y \equiv 0\) also solves the differential equation, but not this initial condition.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 431 · Lecture 2</span>
+        <span><a href="/teaching/m431/lecture-01/">← Lecture 1</a> · <a href="/teaching/m431/lecture-03/">Lecture 3 →</a> · <a href="/teaching/m431/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#exact">Exact equations</a></li>
+        <li><a class="plain" href="#factors">Integrating factors</a></li>
+        <li><a class="plain" href="#linear">Linear equations</a></li>
+        <li><a class="plain" href="#bernoulli">Bernoulli</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m431/m431-02-exact-equations-integrating-factors-bernoulli.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-02.js' | relative_url }}"></script>

@@ -17,8 +17,8 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..6
          "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap")
 
 
-def build():
-    _, front, body = PAGE.read_text().split("---\n", 2)
+def build(page=PAGE):
+    _, front, body = page.read_text().split("---\n", 2)
     body = re.sub(r"\{\{ '([^']*)' \| relative_url \}\}", r"\1", body)
     body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
     if "{%" in body:
@@ -46,9 +46,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path.startswith("/assets/"):
             del self.headers["If-Modified-Since"]
             return super().do_GET()
-        if path != "/":
+        lecture = re.fullmatch(r"/teaching/(\w+)/(lecture-\d+)/", path)  # links between lectures
+        target = ROOT / "teaching" / lecture[1] / f"{lecture[2]}.html" if lecture else PAGE if path == "/" else None
+        if target is None or not target.is_file():
             return self.send_error(404)
-        page = build().encode()
+        page = build(target).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(page)))

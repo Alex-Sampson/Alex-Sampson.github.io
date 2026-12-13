@@ -1,0 +1,205 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m431/lecture-04/
+title: "Cauchy–Euler equations"
+description: "Lecture 4 of MATH 431 (ODEs for Engineers), with an interactive figure and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 431 · Lecture 4</div>
+        <h1>Cauchy–Euler equations</h1>
+        <p class="lede">Equations whose coefficients are powers of x: a guess, a quadratic, and three cases you have essentially seen before.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="idea">
+        <h3 class="section-label">1 · Trying a power</h3>
+
+        <p>A second order <dfn>Cauchy–Euler equation</dfn> has the form
+        \[ a x^2 y'' + b x y' + c y = 0, \]
+        where \(a, b, c\) are constants, \(a \neq 0\), and we take \(x \gt 0\). Each derivative is matched with the same power of \(x\). Differentiating lowers a power by one and the coefficient puts it back, so we try
+        \[ y = x^r. \]</p>
+        <p>Then \(y' = r x^{r-1}\) and \(y'' = r(r-1)x^{r-2}\), and substituting gives
+        \[ a x^2\, r(r-1)x^{r-2} + b x\, r x^{r-1} + c x^r = \big[ a\,r(r-1) + b\,r + c \big] x^r = 0. \]
+        Since \(x^r \neq 0\) for \(x \gt 0\), we need the <dfn>indicial equation</dfn>
+        \[ a\,r(r-1) + b\,r + c = 0. \]
+        It is a quadratic in \(r\), and its roots decide the form of the general solution.</p>
+
+      </section>
+
+      <section id="cases">
+        <h3 class="section-label">2 · Three cases</h3>
+
+        <p><strong>Two real roots \(r_1 \neq r_2\).</strong> The ratio \(x^{r_1}/x^{r_2} = x^{r_1 - r_2}\) is not constant, so the two solutions are independent:
+        \[ y = C_1x^{r_1} + C_2x^{r_2}. \]</p>
+        <p><strong>A repeated root \(r\).</strong> Now \(x^r\) appears twice, and we need a second solution. Reduction of order from Lecture 3 produces it. In standard form \(P = \dfrac{b}{ax}\), and a repeated root of \(a r^2 + (b-a)r + c\) is \(r = \dfrac{a-b}{2a}\). Therefore
+        \[ y_2 = x^r\int \frac{e^{-\int P\,dx}}{x^{2r}}\,dx = x^r \int x^{-b/a}\, x^{-2r}\,dx = x^r\int \frac{dx}{x} = x^r\ln x, \]
+        since \(-b/a - 2r = -1\). So
+        \[ y = C_1x^r + C_2x^r\ln x. \]</p>
+        <p><strong>Complex roots \(\alpha \pm i\beta\).</strong> Using Euler's formula,
+        \[ x^{\alpha + i\beta} = x^\alpha e^{i\beta\ln x} = x^\alpha\big( \cos(\beta\ln x) + i\sin(\beta\ln x) \big). \]
+        The real and imaginary parts are two independent real solutions:
+        \[ y = x^\alpha\big( C_1\cos(\beta\ln x) + C_2\sin(\beta\ln x) \big). \]</p>
+        <p>Here is a way to see all three cases at once. Put \(t = \ln x\). Then \(x^r = e^{rt}\) and \(x^r \ln x = t e^{rt}\): a Cauchy–Euler equation is a constant coefficient equation in disguise. Switch the horizontal axis in the figure and watch.</p>
+
+        <figure class="demo" id="demo-ce">
+          <div class="demo-head">
+            <span class="demo-title">The same solution, two ways of measuring x</span>
+            <div class="pills"><button type="button" data-axis="x" aria-pressed="true">against x</button><button type="button" data-axis="t" aria-pressed="false">against t = ln x</button><button type="button" data-preset="1,-4,-1,0">A</button><button type="button" data-preset="-3,4,1,0">B</button><button type="button" data-preset="-1,10,1,0">C</button></div>
+          </div>
+          <div class="demo-controls"><label>b <input id="ce-b" type="range" min="-3" max="7" step="0.25" value="-1"><output id="ce-b-out"></output></label><label>c <input id="ce-c" type="range" min="-5" max="16" step="0.25" value="10"><output id="ce-c-out"></output></label><label>y(1) <input id="ce-y0" type="range" min="-2" max="2" step="0.25" value="1"><output id="ce-y0-out"></output></label><label>y′(1) <input id="ce-v0" type="range" min="-3" max="3" step="0.25" value="0"><output id="ce-v0-out"></output></label></div>
+          <canvas id="demo-ce-canvas" role="img" aria-label="The solution of x squared y double prime plus b x y prime plus c y equals zero, against x or against ln x"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">solution</span><span class="key" style="--k:var(--accent)">x = 1, where the conditions are set</span></span><span id="ce-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="examples">
+        <h3 class="section-label">3 · Worked examples</h3>
+
+        <div class="example">
+          <h4>Example A</h4>
+          <p>Solve \(x^2y'' + xy' - 4y = 0\), \(y(1) = -1\), \(y'(1) = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = -\tfrac12x^2 - \tfrac12x^{-2}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Indicial equation.</strong> Trying \(y = x^r\),</p>
+\[ r(r-1) + r - 4 = r^2 - 4 = 0 \quad\Longrightarrow\quad r = \pm 2. \]
+<p>Two distinct real roots, so \(y = C_1x^2 + C_2x^{-2}\).</p>
+<p><strong>Initial conditions.</strong> Differentiating, \(y' = 2C_1x - 2C_2x^{-3}\). At \(x = 1\),</p>
+\[ C_1 + C_2 = -1, \qquad 2C_1 - 2C_2 = 0. \]
+<p>So \(C_1 = C_2 = -\tfrac12\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example B</h4>
+          <p>Find the general solution of \(x^2y'' - 3xy' + 4y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = C_1x^2 + C_2x^2\ln x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Indicial equation.</strong></p>
+\[ r(r-1) - 3r + 4 = r^2 - 4r + 4 = (r-2)^2 = 0. \]
+<p><strong>A repeated root</strong> \(r = 2\), so the second solution carries a logarithm.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example C</h4>
+          <p>Find the general solution of \(x^2y'' - xy' + 10y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = x\big( C_1\cos(3\ln x) + C_2\sin(3\ln x) \big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Indicial equation.</strong></p>
+\[ r(r-1) - r + 10 = r^2 - 2r + 10 = 0. \]
+<p><strong>Solve.</strong> The discriminant is \(4 - 40 = -36\), so \(r = 1 \pm 3i\).</p>
+<p><strong>Read off</strong> \(\alpha = 1\) and \(\beta = 3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the general solution of \(x^2y'' - 2xy' + 2y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = C_1x + C_2x^2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The indicial equation \(r(r-1) - 2r + 2 = r^2 - 3r + 2 = 0\) has roots \(1\) and \(2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Solve \(x^2y'' + 5xy' + 4y = 0\), \(y(1) = 2\), \(y'(1) = 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = x^{-2}(2 + 5\ln x). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Here \(r^2 + 4r + 4 = 0\), so \(r = -2\) twice and \(y = x^{-2}(C_1 + C_2\ln x)\). From \(y(1) = C_1 = 2\). Differentiating,</p>
+\[ y' = -2x^{-3}(C_1 + C_2\ln x) + C_2x^{-3}, \]
+<p>so \(y'(1) = -4 + C_2 = 1\) and \(C_2 = 5\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the general solution of \(x^2y'' + xy' + 4y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = C_1\cos(2\ln x) + C_2\sin(2\ln x). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(r(r-1) + r + 4 = r^2 + 4 = 0\) gives \(r = \pm 2i\), so \(\alpha = 0\) and \(\beta = 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 431 · Lecture 4</span>
+        <span><a href="/teaching/m431/lecture-03/">← Lecture 3</a> · <a href="/teaching/m431/lecture-05/">Lecture 5 →</a> · <a href="/teaching/m431/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#idea">The idea</a></li>
+        <li><a class="plain" href="#cases">Three cases</a></li>
+        <li><a class="plain" href="#examples">Examples</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m431/m431-04-cauchy-euler.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-04.js' | relative_url }}"></script>

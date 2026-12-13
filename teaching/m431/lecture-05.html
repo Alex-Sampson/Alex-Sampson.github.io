@@ -1,0 +1,331 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m431/lecture-05/
+title: "Method of undetermined coefficients"
+description: "Lecture 5 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 431 · Lecture 5</div>
+        <h1>The method of undetermined coefficients</h1>
+        <p class="lede">Nonhomogeneous equations: how to choose a guess that can work, and what to do when the obvious one cannot.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="structure">
+        <h3 class="section-label">1 · Nonhomogeneous equations</h3>
+
+        <p>So far we have dealt with homogeneous equations. Now consider a nonhomogeneous linear equation
+        \[ y'' + p(x)\,y' + q(x)\,y = r(x), \qquad r \not\equiv 0. \]
+        To solve it we need one <dfn>particular solution</dfn> \(y_p\), together with the general solution \(y_h\) of the associated homogeneous equation. The general solution is then
+        \[ y = y_h + y_p. \]</p>
+        <p>We just plug it in to check:
+        \[ (y_h + y_p)'' + p\,(y_h + y_p)' + q\,(y_h + y_p) = \underbrace{y_h'' + py_h' + qy_h}_{=\,0} + y_p'' + py_p' + qy_p = r. \]
+        Nothing is missed: the difference of any two solutions solves the homogeneous equation, so it is already part of \(y_h\).</p>
+        <p>This is why nonhomogeneous problems are more work: we have to solve the homogeneous one anyway. What remains is to find \(y_p\).</p>
+
+      </section>
+
+      <section id="guess">
+        <h3 class="section-label">2 · Choosing a guess</h3>
+
+        <p>The <dfn>method of undetermined coefficients</dfn> applies to constant coefficient equations
+        \[ y'' + a y' + b y = r(x), \]
+        where \(r\) is built from exponentials, sines and cosines, and polynomials. The unfortunate part of this technique is that it can feel like guessing. I hope the examples show why it is not: we choose a guess whose derivatives have the same shape as \(r\), and then <em>determine</em> its coefficients.</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Find the general solution of \(y'' + 4y' + 5y = e^{3x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac{1}{26}e^{3x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 + 4\lambda + 5 = 0\) gives \(\lambda = -2 \pm i\), so</p>
+\[ y_h = e^{-2x}(c_1\cos x + c_2\sin x). \]
+<p><strong>Choose the guess.</strong> The function \(e^{3x}\) keeps showing up no matter how many times we differentiate it. So let us match it: \(y_p = Ae^{3x}\).</p>
+<p><strong>Plug in.</strong> We have \(y_p' = 3Ae^{3x}\) and \(y_p'' = 9Ae^{3x}\), so</p>
+\[ (9A + 12A + 5A)\,e^{3x} = e^{3x}. \]
+<p><strong>Determine the coefficient.</strong> \(26A = 1\), so \(A = \tfrac{1}{26}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Find the general solution of \(y'' + 4y' + 5y = 2\sin x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac14\sin x - \tfrac14\cos x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The homogeneous part is the same as in Example 1, so we only need \(y_p\).</p>
+<p><strong>A first attempt that fails.</strong> Mimicking Example 1, try \(y_p = A\sin x\). Then</p>
+\[ -A\sin x + 4A\cos x + 5A\sin x = 2\sin x, \]
+<p>that is,</p>
+\[ (4A - 2)\sin x + 4A\cos x = 0. \]
+<p>Sine and cosine are linearly independent, so both coefficients must vanish: \(A = \tfrac12\) <em>and</em> \(A = 0\). That is a contradiction, so something must have gone wrong. Differentiating a sine produces a cosine, and our guess had no room for one.</p>
+<p><strong>The better guess.</strong> Take \(y_p = A\sin x + B\cos x\). Then</p>
+\[ y_p' = A\cos x - B\sin x, \qquad y_p'' = -A\sin x - B\cos x. \]
+<p><strong>Plug in and group.</strong></p>
+\[ (4A - 4B - 2)\sin x + (4A + 4B)\cos x = 0. \]
+<p><strong>Solve.</strong> The second bracket gives \(B = -A\), and the first then gives \(8A = 2\). So \(A = \tfrac14\), \(B = -\tfrac14\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <figure class="demo" id="demo-guess">
+          <div class="demo-head">
+            <span class="demo-title">Determine the coefficients yourself</span>
+            <div class="pills"><button type="button" id="guess-solve" class="primary">Solve it</button></div>
+          </div>
+          <div class="demo-controls"><label>A <input id="guess-a" type="range" min="-1" max="1" step="0.05" value="0.6"><output id="guess-a-out"></output></label><label>B <input id="guess-b" type="range" min="-1" max="1" step="0.05" value="0.3"><output id="guess-b-out"></output></label></div>
+          <canvas class="short" id="demo-guess-canvas" role="img" aria-label="The right hand side 2 sin x compared with the left hand side applied to your guess"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">target r(x) = 2 sin x</span><span class="key" style="--k:var(--accent)">your guess put through the left side</span><span class="key" style="--k:var(--flat)">your guess y_p</span></span><span id="guess-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Find a particular solution of \(y'' + 4y' + 5y = 4x^2 - 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = \tfrac45x^2 - \tfrac{32}{25}x + \tfrac{63}{125}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Choose the guess.</strong> The right side is a polynomial of degree \(2\), so we take a full polynomial of degree \(2\): \(y_p = Ax^2 + Bx + C\).</p>
+<p><strong>Plug in.</strong> With \(y_p' = 2Ax + B\) and \(y_p'' = 2A\),</p>
+\[ 5A\,x^2 + (8A + 5B)\,x + (2A + 4B + 5C) = 4x^2 - 1. \]
+<p><strong>Match powers of \(x\).</strong></p>
+\[ 5A = 4, \qquad 8A + 5B = 0, \qquad 2A + 4B + 5C = -1. \]
+<p><strong>Solve in order.</strong> First \(A = \tfrac45\), then \(B = -\tfrac{32}{25}\). The last equation reads \(\tfrac85 - \tfrac{128}{25} + 5C = -1\), so \(5C = \tfrac{63}{25}\) and \(C = \tfrac{63}{125}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="combine">
+        <h3 class="section-label">3 · Products and sums</h3>
+
+        <p>What if \(r\) is a <em>product</em> of these types? Then we take the product of the two guesses.</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Find a particular solution of \(y'' - 3y' - 4y = -8e^x\cos 2x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = \tfrac{10}{13}e^x\cos 2x + \tfrac{2}{13}e^x\sin 2x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Choose the guess.</strong> An exponential times a cosine calls for \(y_p = e^x(A\cos 2x + B\sin 2x)\).</p>
+<p><strong>Differentiate.</strong></p>
+\[ y_p' = e^x\big[ (A + 2B)\cos 2x + (B - 2A)\sin 2x \big], \]
+\[ y_p'' = e^x\big[ (4B - 3A)\cos 2x - (4A + 3B)\sin 2x \big]. \]
+<p><strong>Plug in and match.</strong> Collecting the cosine and sine terms of \(y_p'' - 3y_p' - 4y_p\),</p>
+\[ -10A - 2B = -8, \qquad 2A - 10B = 0. \]
+<p><strong>Solve.</strong> The second gives \(A = 5B\). Then \(52B = 8\), so \(B = \tfrac{2}{13}\) and \(A = \tfrac{10}{13}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <p>And if \(r = g_1 + g_2\) is a <em>sum</em>? Then solve \(y'' + ay' + by = g_1\) and \(y'' + ay' + by = g_2\) separately. By linearity, \(y_p = y_{p1} + y_{p2}\) solves the original equation. Two easier problems instead of one harder one. This is often called <dfn>superposition</dfn>.</p>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Find the general solution of \(y'' - 4y' + 4y = x + 1 + \sin 2x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = c_1e^{2x} + c_2xe^{2x} + \tfrac14x + \tfrac12 + \tfrac18\cos 2x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Homogeneous part.</strong> \(\lambda^2 - 4\lambda + 4 = 0\) has the repeated root \(2\), so \(y_h = c_1e^{2x} + c_2xe^{2x}\).</p>
+<p><strong>First piece,</strong> \(r = x + 1\). Try \(y_{p1} = Ax + B\):</p>
+\[ 4Ax + (4B - 4A) = x + 1 \quad\Longrightarrow\quad A = \tfrac14, \;\; B = \tfrac12. \]
+<p><strong>Second piece,</strong> \(r = \sin 2x\). Try \(y_{p2} = A\sin 2x + B\cos 2x\). The \(4y\) term cancels against the \(y''\) term, leaving</p>
+\[ 8B\sin 2x - 8A\cos 2x = \sin 2x. \]
+<p>So \(A = 0\) and \(B = \tfrac18\).</p>
+<p><strong>Assemble.</strong> \(y = y_h + y_{p1} + y_{p2}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="overlap">
+        <h3 class="section-label">4 · When the guess is already a solution</h3>
+
+        <p>There is one more thing that can go wrong. Suppose \(r = e^{-x}\) while \(y_h = c_1e^{-x} + c_2e^{3x}\). The guess \(Ae^{-x}\) is <em>absorbed</em> into the homogeneous solution: the left side turns it into zero, whatever \(A\) is.</p>
+        <p>We do what we did for a repeated root: multiply the guess by \(x\). The rule is that if a term of the guess already appears in \(y_h\), multiply the guess by \(x\). If it still appears, which happens with a repeated root, multiply by \(x^2\).</p>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Find a particular solution of \(y'' - 2y' - 3y = e^{3x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = \tfrac14xe^{3x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Homogeneous part first.</strong> The roots are \(-1\) and \(3\), so \(e^{3x}\) already solves the homogeneous equation. The guess \(Ae^{3x}\) cannot work.</p>
+<p><strong>Multiply by \(x\).</strong> Take \(y_p = Axe^{3x}\). Then</p>
+\[ y_p' = A(1 + 3x)e^{3x}, \qquad y_p'' = A(6 + 9x)e^{3x}. \]
+<p><strong>Plug in.</strong> The terms with \(x\) cancel, as they must, and we are left with</p>
+\[ 4Ae^{3x} = e^{3x} \quad\Longrightarrow\quad A = \tfrac14. \]
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Find a particular solution of \(y'' - 4y' + 4y = e^{2x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = \tfrac12x^2e^{2x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>A repeated root.</strong> Here both \(e^{2x}\) and \(xe^{2x}\) solve the homogeneous equation, so neither \(Ae^{2x}\) nor \(Axe^{2x}\) can work.</p>
+<p><strong>Multiply by \(x^2\).</strong> With \(y_p = Ax^2e^{2x}\),</p>
+\[ y_p' = A(2x + 2x^2)e^{2x}, \qquad y_p'' = A(2 + 8x + 4x^2)e^{2x}. \]
+<p><strong>Plug in.</strong> Everything cancels except \(2Ae^{2x} = e^{2x}\), so \(A = \tfrac12\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="longrun">
+        <h3 class="section-label">5 · What happens in the long run</h3>
+
+        <p>Look again at Example 2. The homogeneous part carries \(e^{-2x}\), so it dies away whatever \(c_1\) and \(c_2\) are. Every solution settles onto the same oscillation \(y_p\). Engineers call \(y_h\) the <dfn>transient</dfn> and \(y_p\) the <dfn>steady state</dfn>.</p>
+
+        <figure class="demo" id="demo-steady">
+          <div class="demo-head">
+            <span class="demo-title">Different starts, one long run behaviour</span>
+            <div class="pills"><button type="button" id="steady-play" class="primary">▶ Play</button></div>
+          </div>
+          <div class="demo-controls"><label>y(0) <input id="steady-y0" type="range" min="-2" max="2" step="0.1" value="1.5"><output id="steady-y0-out"></output></label><label>y′(0) <input id="steady-v0" type="range" min="-4" max="4" step="0.25" value="0"><output id="steady-v0-out"></output></label></div>
+          <canvas class="short" id="demo-steady-canvas" role="img" aria-label="Solutions of y double prime plus 4 y prime plus 5 y equals 2 sin x approaching the steady state"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">your solution</span><span class="key" style="--k:var(--accent)">steady state y_p</span><span class="key" style="--k:var(--flat)">other starts</span></span><span id="steady-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the general solution of \(y'' - y = 3e^{2x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = c_1e^{x} + c_2e^{-x} + e^{2x}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The roots are \(\pm 1\), so \(e^{2x}\) is not part of \(y_h\). Trying \(Ae^{2x}\) gives \(4A - A = 3\), so \(A = 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find a particular solution of \(y'' + 4y = 8x^2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = 2x^2 - 1. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Try \(Ax^2 + Bx + C\). Then \(2A + 4Ax^2 + 4Bx + 4C = 8x^2\), so \(A = 2\), \(B = 0\), \(C = -1\). Notice that the constant term is needed even though \(r\) has none.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find a particular solution of \(y'' + y = 2\cos x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = x\sin x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Here \(y_h = c_1\cos x + c_2\sin x\), so we multiply the guess by \(x\): \(y_p = x(A\cos x + B\sin x)\). A computation gives</p>
+\[ y_p'' + y_p = -2A\sin x + 2B\cos x, \]
+<p>so \(A = 0\) and \(B = 1\). The amplitude grows without bound: this is <em>resonance</em>.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find a particular solution of \(y'' - 2y' + y = 6e^{x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y_p = 3x^2e^x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The root \(1\) is repeated, so \(y_p = Ax^2e^x\). Writing \(y_p = v e^x\), the left side equals \(v''e^x\). So \(2A = 6\) and \(A = 3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 431 · Lecture 5</span>
+        <span><a href="/teaching/m431/lecture-04/">← Lecture 4</a> · <a href="/teaching/m431/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#structure">The structure</a></li>
+        <li><a class="plain" href="#guess">Choosing a guess</a></li>
+        <li><a class="plain" href="#combine">Products and sums</a></li>
+        <li><a class="plain" href="#overlap">When the guess fails</a></li>
+        <li><a class="plain" href="#longrun">The long run</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m431/m431-05-undetermined-coefficients.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-05.js' | relative_url }}"></script>

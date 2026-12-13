@@ -1,0 +1,323 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m431/lecture-03/
+title: "Reduction of order and characteristic equations"
+description: "Lecture 3 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 431 · Lecture 3</div>
+        <h1>Reduction of order and constant coefficients</h1>
+        <p class="lede">Second order equations: how one solution gives you another, and how a quadratic equation solves every constant coefficient problem.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="basics">
+        <h3 class="section-label">1 · Linear second order equations</h3>
+
+        <p>Chapter one was largely about first order equations. We now develop the theory of second order equations, whose solutions can behave much more dramatically. The general <dfn>linear second order equation</dfn> is
+        \[ y'' + P(x)\,y' + Q(x)\,y = R(x). \]
+        If \(R \equiv 0\) the equation is called <dfn>homogeneous</dfn>.</p>
+        <p>Homogeneous linear equations have a special property: any <em>linear combination</em> of solutions is again a solution. Indeed, if \(y_1\) and \(y_2\) solve it and \(y = c_1y_1 + c_2y_2\), then
+        \[ y'' + Py' + Qy = c_1\big(y_1'' + Py_1' + Qy_1\big) + c_2\big(y_2'' + Py_2' + Qy_2\big) = 0. \]</p>
+        <p>Two functions are <dfn>linearly dependent</dfn> if one is a constant multiple of the other, say \(y_1 = a\,y_2\). Otherwise they are <dfn>linearly independent</dfn>. A quick test is to look at the ratio \(y_1/y_2\) and ask whether it is constant. An equivalent statement: \(k_1y_1 + k_2y_2 \equiv 0\) forces \(k_1 = k_2 = 0\).</p>
+        <p>When \(P\) and \(Q\) are continuous on an interval, two linearly independent solutions \(y_1, y_2\) form a <dfn>basis of solutions</dfn> there, and the general solution is
+        \[ y(x) = c_1 y_1(x) + c_2 y_2(x). \]
+        A particular solution is now fixed by <em>two</em> initial conditions.</p>
+
+      </section>
+
+      <section id="known">
+        <h3 class="section-label">2 · Building a second solution</h3>
+
+        <p>Suppose we somehow know one solution \(y_1\), by inspection or some other information. We can then <em>construct</em> a second one. Try \(y_2 = u\,y_1\), where \(u\) is not constant. Then
+        \[ y' = u'y_1 + uy_1', \qquad y'' = u''y_1 + 2u'y_1' + uy_1''. \]
+        Substituting into \(y'' + Py' + Qy = 0\) and collecting by \(u\),
+        \[ u''y_1 + u'\big(2y_1' + Py_1\big) + u\underbrace{\big(y_1'' + Py_1' + Qy_1\big)}_{=\,0} = 0. \]
+        Now comes the <dfn>reduction of order</dfn>. With \(U = u'\) this is a first order equation,
+        \[ U' + \left( \frac{2y_1'}{y_1} + P \right) U = 0, \]
+        which is separable. Solving it gives \(U = y_1^{-2}\, e^{-\int P\,dx}\), and therefore
+        \[ y_2 = y_1 \int \frac{1}{y_1^2}\, e^{-\int P(x)\,dx}\,dx. \]
+        The formula needs the equation in standard form, and an interval on which \(y_1 \neq 0\).</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Solve \(x^2y'' - 5xy' + 9y = 0\) for \(x > 0\), given that \(y_1 = x^3\) is a solution.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = c_1x^3 + c_2x^3\ln x. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Standard form first.</strong> Divide by \(x^2\):</p>
+\[ y'' - \frac5x\,y' + \frac{9}{x^2}\,y = 0, \]
+<p>so \(P(x) = -5/x\).</p>
+<p><strong>The exponential factor.</strong></p>
+\[ e^{-\int P\,dx} = e^{\int 5/x\,dx} = e^{5\ln x} = x^5. \]
+<p><strong>Apply the formula.</strong></p>
+\[ y_2 = x^3\int \frac{x^5}{x^6}\,dx = x^3 \int \frac{dx}{x} = x^3 \ln x. \]
+<p><strong>Independence.</strong> The ratio \(y_2/y_1 = \ln x\) is not constant, so we have a basis of solutions.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="reduce">
+        <h3 class="section-label">3 · Reducing the order by substitution</h3>
+
+        <p>What if we cannot find a first solution, or the equation is not linear? Broadly there are three situations. These are good rules of thumb, but not the word of god.</p>
+        <p><strong>Case 1.</strong> A general equation \(G(x, y, y', y'') = 0\). Often, though not always, we identify one solution and construct the second as above.</p>
+        <p><strong>Case 2.</strong> \(G(y, y', y'') = 0\): the independent variable does not appear, and the equation is called <dfn>autonomous</dfn>. Set \(u = y'\), and crucially treat \(u\) as a function of \(y\). By the chain rule,
+        \[ y'' = \frac{du}{dx} = \frac{du}{dy}\frac{dy}{dx} = u\,\frac{du}{dy}. \]</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Solve \(y\,y'' = 3(y')^2\) by reducing it to first order.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = \pm\frac{1}{\sqrt{C_1x + C_2}}, \qquad \text{together with } y \equiv 0. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Substitute.</strong> The equation does not involve \(x\), so let \(u = y'\) with \(u = u(y)\). It becomes</p>
+\[ y\,u\,\frac{du}{dy} = 3u^2. \]
+<p><strong>Look for lost solutions.</strong> We are about to divide by \(u\) and by \(y\). If \(u = 0\) then \(y\) is constant, and every constant satisfies the original equation. Keep these in mind.</p>
+<p><strong>Separate and integrate.</strong> For \(u \neq 0\), \(y \neq 0\),</p>
+\[ \int \frac{du}{u} = 3\int \frac{dy}{y} \quad\Longrightarrow\quad \ln|u| = 3\ln|y| + c \quad\Longrightarrow\quad u = K y^3. \]
+<p><strong>A second first order equation.</strong> Since \(u = y'\),</p>
+\[ \frac{dy}{dx} = K y^3 \quad\Longrightarrow\quad \int y^{-3}\,dy = \int K\,dx \quad\Longrightarrow\quad -\frac{1}{2y^2} = Kx + c_0. \]
+<p><strong>Solve for \(y\).</strong> Renaming the constants,</p>
+\[ y^2 = \frac{1}{C_1x + C_2}, \qquad y = \pm\frac{1}{\sqrt{C_1x + C_2}}. \]
+<p>Taking \(C_1 = 0\) recovers the nonzero constant solutions, and \(y \equiv 0\) is listed separately.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <p><strong>Case 3.</strong> \(G(x, y', y'') = 0\): the function \(y\) itself does not appear. Set \(u = y'\) and \(u' = y''\) directly. Here we do not need the chain rule.</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Solve \(2x\,y'' = 3y'\) for \(x > 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = c_1x^{5/2} + c_2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Substitute.</strong> With \(u = y'\),</p>
+\[ 2x\,\frac{du}{dx} = 3u. \]
+<p><strong>Separate.</strong></p>
+\[ \int \frac{du}{u} = \int \frac{3}{2x}\,dx \quad\Longrightarrow\quad \ln|u| = \tfrac32 \ln x + c \quad\Longrightarrow\quad u = K x^{3/2}. \]
+<p>The case \(u = 0\) is included by allowing \(K = 0\).</p>
+<p><strong>Integrate once more.</strong></p>
+\[ y = \int K x^{3/2}\,dx = \tfrac25 K x^{5/2} + c_2. \]
+<p>Writing \(c_1 = \tfrac25 K\) gives the result.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="constant">
+        <h3 class="section-label">4 · Constant coefficients</h3>
+
+        <p>Arguably the easiest equations to solve are linear homogeneous ones with <em>constant</em> coefficients. In second order,
+        \[ a y'' + b y' + c y = 0, \qquad a \neq 0. \]
+        We look for a solution of the form \(y = e^{\lambda t}\) (I use \(t\) here just to mix things up). Substituting,
+        \[ a\lambda^2 e^{\lambda t} + b\lambda e^{\lambda t} + c e^{\lambda t} = 0, \]
+        and dividing by \(e^{\lambda t}\), which is never zero, leaves the <dfn>characteristic equation</dfn>
+        \[ a\lambda^2 + b\lambda + c = 0, \qquad \lambda = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}. \]
+        There are three cases.</p>
+        <ul>
+          <li><strong>Two real roots</strong> (\(b^2 \gt 4ac\)): \(y = c_1e^{\lambda_1 t} + c_2 e^{\lambda_2 t}\).</li>
+          <li><strong>A repeated root</strong> (\(b^2 = 4ac\)): \(y = c_1e^{\lambda t} + c_2\, t e^{\lambda t}\).</li>
+          <li><strong>Complex conjugate roots</strong> \(\alpha \pm i\beta\) (\(b^2 \lt 4ac\)): \(y = e^{\alpha t}\big(c_1\cos\beta t + c_2 \sin\beta t\big)\).</li>
+        </ul>
+        <p>In the repeated case \(e^{\lambda t}\) alone gives only one solution. The second, \(te^{\lambda t}\), comes from reduction of order: here \(P = b/a = -2\lambda\), so \(y_2 = e^{\lambda t}\int e^{-2\lambda t}e^{2\lambda t}\,dt = t e^{\lambda t}\).</p>
+
+        <figure class="demo" id="demo-roots">
+          <div class="demo-head">
+            <span class="demo-title">Where the roots are decides what the solution does</span>
+            <div class="pills"><button type="button" data-preset="-2,-3,1,-1">Example 4</button><button type="button" data-preset="-4,4,1,0">Example 5</button><button type="button" data-preset="2,10,1,0">Example 6</button><button type="button" id="roots-replay">Replay</button></div>
+          </div>
+          <div class="demo-controls"><label>b <input id="roots-b" type="range" min="-2" max="6" step="0.25" value="2"><output id="roots-b-out"></output></label><label>c <input id="roots-c" type="range" min="-4" max="12" step="0.25" value="10"><output id="roots-c-out"></output></label><label>y(0) <input id="roots-y0" type="range" min="-2" max="2" step="0.25" value="1"><output id="roots-y0-out"></output></label><label>y′(0) <input id="roots-v0" type="range" min="-4" max="4" step="0.25" value="0"><output id="roots-v0-out"></output></label></div>
+          <canvas class="short" id="demo-roots-canvas" role="img" aria-label="Left, the two characteristic roots in the complex plane. Right, the solution with the chosen initial conditions."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">roots λ</span><span class="key" style="--k:var(--ink)">solution y(t)</span><span class="key" style="--k:var(--flat)">envelope</span></span><span id="roots-note"></span></figcaption>
+        </figure>
+
+        <details>
+          <summary>Things to try (for y″ + by′ + cy = 0)</summary>
+          <ul>
+            <li>Set \(b = 0\) with \(c \gt 0\). The roots sit on the imaginary axis and the oscillation never decays.</li>
+            <li>Fix \(b = 4\) and slide \(c\) through \(4\). The two real roots collide, then leave the real axis.</li>
+            <li>Move the roots into the right half plane and watch the solution grow.</li>
+          </ul>
+        </details>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Solve \(y'' - 2y' - 3y = 0\), \(y(0) = 1\), \(y'(0) = -1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = e^{-t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Characteristic equation.</strong></p>
+\[ \lambda^2 - 2\lambda - 3 = 0 \quad\Longrightarrow\quad \lambda_1 = -1, \;\; \lambda_2 = 3. \]
+<p>So the general solution is \(y = c_1e^{-t} + c_2e^{3t}\).</p>
+<p><strong>Impose the initial conditions.</strong></p>
+\[ y(0) = c_1 + c_2 = 1, \qquad y'(0) = -c_1 + 3c_2 = -1. \]
+<p>Adding the two equations gives \(4c_2 = 0\). So \(c_2 = 0\), \(c_1 = 1\).</p>
+<p>Notice that the growing exponential is switched off exactly. Nudge \(y'(0)\) in the figure and it comes right back.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Find the general solution of \(y'' - 4y' + 4y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = c_1e^{2t} + c_2\,te^{2t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Characteristic equation.</strong></p>
+\[ \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0. \]
+<p><strong>A repeated root</strong> \(\lambda = 2\). One solution is \(e^{2t}\), and the second is \(te^{2t}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Find the general real solution of \(y'' + 2y' + 10y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = e^{-t}\big(C_1\cos 3t + C_2\sin 3t\big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Characteristic equation.</strong> \(\lambda^2 + 2\lambda + 10 = 0\), so</p>
+\[ \lambda = \frac{-2 \pm \sqrt{4 - 40}}{2} = \frac{-2 \pm 6i}{2} = -1 \pm 3i. \]
+<p><strong>The complex form.</strong> We could stop at \(y = c_1e^{(-1+3i)t} + c_2 e^{(-1-3i)t}\). But we usually want real functions.</p>
+<p><strong>Euler's identity</strong> \(e^{i\theta} = \cos\theta + i\sin\theta\), with cosine even and sine odd, gives</p>
+\[ y = e^{-t}\Big( (c_1 + c_2)\cos 3t + i\,(c_1 - c_2)\sin 3t \Big). \]
+<p><strong>Read off two real solutions.</strong> Choosing \(c_1, c_2\) suitably shows that \(e^{-t}\cos 3t\) and \(e^{-t}\sin 3t\) each solve the equation. They are linearly independent, so they form a basis, and we can skip all that algebra next time.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Solve \(y'' + y' - 6y = 0\), \(y(0) = 5\), \(y'(0) = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = 3e^{2t} + 2e^{-3t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The roots of \(\lambda^2 + \lambda - 6 = 0\) are \(2\) and \(-3\). The conditions read \(c_1 + c_2 = 5\) and \(2c_1 - 3c_2 = 0\), so \(c_1 = 3\), \(c_2 = 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the general solution of \(y'' + 6y' + 9y = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = (c_1 + c_2 t)\,e^{-3t}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\((\lambda + 3)^2 = 0\) has the repeated root \(-3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(y'' - 4y' + 13y = 0\), \(y(0) = 1\), \(y'(0) = 8\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = e^{2t}(\cos 3t + 2\sin 3t). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The roots are \(2 \pm 3i\), so \(y = e^{2t}(C_1\cos 3t + C_2\sin 3t)\). Then \(y(0) = C_1 = 1\) and \(y'(0) = 2C_1 + 3C_2 = 8\), so \(C_2 = 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Solve \(x\,y'' + y' = 0\) for \(x > 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = c_1\ln x + c_2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Only derivatives appear, so set \(u = y'\). Then \(x u' + u = 0\), that is, \((xu)' = 0\). Hence \(u = c_1/x\), and integrating gives the result.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 431 · Lecture 3</span>
+        <span><a href="/teaching/m431/lecture-02/">← Lecture 2</a> · <a href="/teaching/m431/lecture-04/">Lecture 4 →</a> · <a href="/teaching/m431/">All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#basics">Linearity</a></li>
+        <li><a class="plain" href="#known">A known solution</a></li>
+        <li><a class="plain" href="#reduce">Lowering the order</a></li>
+        <li><a class="plain" href="#constant">Constant coefficients</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m431/m431-03-reduction-of-order-characteristic-equations.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-03.js' | relative_url }}"></script>

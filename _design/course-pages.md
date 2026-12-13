@@ -7,7 +7,8 @@ Read this before writing. The finished reference is Lecture 1 of MATH 431:
 |---|---|
 | Page | `teaching/m431/lecture-01.html` |
 | Shared styles | `assets/css/course.css` (reuse; do not copy per page) |
-| Figures and behaviour | `assets/js/course/ode-lecture-01.js` |
+| Shared behaviour | `assets/js/course/lesson.js` |
+| Figures | `assets/js/course/ode-lecture-01.js` |
 | Source notes | `assets/teaching-materials/m431/*-01-*.pdf` |
 
 When this guide and the reference page disagree, the page wins; then fix the guide.
@@ -133,9 +134,11 @@ only) and, inside it, **Show me how** (the full explanation).
 `.work` and includes the equations after it. Next step, Pause, Show all and
 Replay are added by the script; it waits when scrolled off screen.
 
-That script currently lives in `ode-lecture-01.js`, together with the KaTeX
-rendering and contents-rail highlighting. **Before building the second page, move
-those shared parts into `assets/js/course/lesson.js`** rather than copying them.
+That behaviour, KaTeX rendering, the contents rail and the canvas helpers live
+in `assets/js/course/lesson.js`. Load it before the page's own script, which
+holds only that page's figures (`const { … } = window.Lesson;`). Use
+`view(canvas, draw)` for a figure that redraws on input, and `register` for one
+that animates.
 
 ## 7. Figures and animation
 
@@ -163,6 +166,10 @@ Preview (no Jekyll install needed):
 ```bash
 python3 _tools/preview_course_page.py teaching/m431/lecture-01.html
 ```
+
+The preview serves the named page at `/` and every lecture at its permalink. If
+a preview server is refused access to `~/Documents`, copy `_tools`, `_data`,
+`teaching`, `assets/css` and `assets/js` elsewhere and run it from the copy.
 
 Then confirm, on a desktop width and at 375px:
 
