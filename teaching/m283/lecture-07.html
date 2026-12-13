@@ -1,0 +1,273 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-07/
+title: "Triple integrals in Cartesian, cylindrical and spherical coordinates"
+description: "Lecture 7 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 7</div>
+        <h1>Triple integrals, in three coordinate systems</h1>
+        <p class="lede">Setting up triple integrals over general solids, and changing to cylindrical and spherical coordinates.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="cartesian">
+        <h3 class="section-label">1 · Triple integrals in Cartesian coordinates</h3>
+
+        <p>Triple integrals work like double integrals. On a box \(B = [a,b]\times[c,d]\times[r,s]\), a continuous \(f\) satisfies \(\iiint_B f\,dV = \int_r^s\!\int_c^d\!\int_a^b f\,dx\,dy\,dz\), and the order does not matter. For a general region \(W\), the bounds are set up from the inside out: the innermost bounds are functions of the two outer variables, and the outer two bounds come from the <dfn>shadow</dfn> \(D\) of \(W\) on a coordinate plane. So
+        \[ \iiint_W f\,dV = \iint_D \Big(\int_{z_1}^{z_2} f\,dz\Big)\,dA, \]
+        where \(z_1 = z_1(x,y)\) and \(z_2 = z_2(x,y)\) are the lower and upper surfaces over \((x,y)\).
+        The volume of \(W\) is \(\iiint_W dV\).</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Set up, but do not evaluate, the integral giving the volume of the region \(W\) bounded by \(z = x^2 + y^2\) and \(z = 4 - x^2 - y^2\).</p>
+          <div class="work">
+<p><strong>Innermost bounds.</strong> For a fixed \((x,y)\), the solid runs from the paraboloid \(z = x^2 + y^2\) up to \(z = 4 - x^2 - y^2\).</p>
+<p><strong>Shadow.</strong> The two surfaces meet where \(x^2 + y^2 = 4 - x^2 - y^2\), that is \(x^2 + y^2 = 2\). So the shadow \(D\) is the disk of radius \(\sqrt2\). Its bounds are \(-\sqrt{2-x^2} \le y \le \sqrt{2-x^2}\) and \(-\sqrt2 \le x \le \sqrt2\).</p>
+          </div>
+          <div class="final">\[ \operatorname{Vol}(W) = \int_{-\sqrt2}^{\sqrt2}\int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}}\int_{x^2+y^2}^{4-x^2-y^2} dz\,dy\,dx. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Evaluate \(\iiint_W (1 + xy)\,dV\), where \(W\) is the solid bounded by the plane \(x + y + z = 1\) and the coordinate planes.</p>
+          <div class="work">
+<p><strong>Bounds.</strong> The solid is the tetrahedron with vertices \((0,0,0)\), \((1,0,0)\), \((0,1,0)\), \((0,0,1)\). The bottom is \(z = 0\) and the top is \(z = 1 - x - y\). The shadow is the triangle \(0 \le y \le 1 - x\), \(0 \le x \le 1\). So
+\[ \iiint_W (1 + xy)\,dV = \int_0^1\!\!\int_0^{1-x}\!\!\int_0^{1-x-y} (1 + xy)\,dz\,dy\,dx. \]</p>
+<p><strong>Inner integral.</strong> \(\displaystyle\int_0^{1-x-y}(1+xy)\,dz = (1 + xy)(1 - x - y)\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Expand \((1+xy)(1-x-y)\) and find the volume of \(W\) by integrating \(1\) over the same bounds.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\((1+xy)(1-x-y) = 1 - x - y + xy - x^2y - xy^2\). The volume is \(\int_0^1\!\int_0^{1-x}(1-x-y)\,dy\,dx = \tfrac16\), the volume of the tetrahedron.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Middle and outer.</strong> The middle integral over \(y\) gives \(\tfrac16(-x^4 + 3x^3 - 5x + 3)\), and integrating over \(x\) from \(0\) to \(1\) gives \(\tfrac16\cdot\tfrac{21}{20} = \tfrac{21}{120} = \tfrac{7}{40}\).</p>
+<p><strong>Check.</strong> The volume is \(\tfrac16\), and \(\iiint_W xy\,dV = \tfrac{1}{120}\). So the total is \(\tfrac16 + \tfrac1{120} = \tfrac{7}{40}\).</p>
+<p><strong>Note.</strong> The handwritten notes give the outer result as \(\tfrac{70}{4}\) and then \(0.175\). The fraction is a typo: the correct value is \(\tfrac{21}{120} = \tfrac{7}{40}\) (see errata).</p>
+          </div>
+          <div class="final">\[ \iiint_W (1 + xy)\,dV = \frac{7}{40}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Set up, but do not evaluate, the integral of \(f\) over the tetrahedron of Example 2 in the orders \(dx\,dy\,dz\) and \(dy\,dz\,dx\).</p>
+          <div class="work">
+<p>In each order, the innermost bounds are the lines from the faces of the tetrahedron, and the shadow is the triangle in the two outer variables. For \(dx\,dy\,dz\), the inner variable \(x\) runs from \(0\) to the plane \(x = 1 - y - z\), and the shadow in the \(yz\)-plane is the triangle \(0 \le y \le 1 - z\), \(0 \le z \le 1\).</p>
+<p>For \(dy\,dz\,dx\), the inner variable \(y\) runs from \(0\) to \(1 - x - z\), and the shadow in the \(xz\)-plane is \(0 \le z \le 1 - x\), \(0 \le x \le 1\).</p>
+          </div>
+          <div class="final">\[ dx\,dy\,dz:\quad \int_0^1\!\!\int_0^{1-z}\!\!\int_0^{1-y-z} f\,dx\,dy\,dz, \qquad dy\,dz\,dx:\quad \int_0^1\!\!\int_0^{1-x}\!\!\int_0^{1-x-z} f\,dy\,dz\,dx. \]</div>
+        </div>
+
+      </section>
+
+      <section id="cylindrical">
+        <h3 class="section-label">2 · Cylindrical coordinates</h3>
+
+        <p>In <dfn>cylindrical coordinates</dfn>, \(x = r\cos\theta\), \(y = r\sin\theta\), \(z = z\), and the volume element becomes \(dV = r\,dz\,dr\,d\theta\). The extra factor \(r\) is the Jacobian and must always be included, even when it looks like part of the integrand. Cylindrical coordinates are natural when the region or the integrand is symmetric about the \(z\)-axis.</p>
+
+        <figure class="demo" id="demo-cyl">
+          <div class="demo-head">
+            <span class="demo-title">A point in cylindrical coordinates</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>r <input id="cy-r" type="range" min="0" max="2" step="0.01" value="1.2"><output id="cy-r-out"></output></label><label>θ <input id="cy-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="cy-th-out"></output></label><label>z <input id="cy-z" type="range" min="0" max="3" step="0.01" value="1.4"><output id="cy-z-out"></output></label></div>
+          <canvas id="demo-cyl-canvas" role="img" aria-label="A point at radius r, angle theta and height z, with its cylindrical coordinate curves"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">point (r, θ, z)</span><span class="key" style="--k:var(--ink)">radius r and height z</span><span class="key" style="--k:var(--flat)">angle θ</span></span><span id="cy-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Set up and evaluate the volume of the region between \(z = 0\) and \(z = r^2\), for \(0 \le r \le 2\) and \(-\tfrac\pi2 \le \theta \le \tfrac\pi2\).</p>
+          <div class="work">
+<p>The integrand is \(1\), but the volume element carries the factor \(r\). So the integrand in the iterated integral is \(r\), not \(1\), and the inner integral is \(\int_0^{r^2} r\,dz = r^3\).</p>
+<p>Then \(\int_0^2 r^3\,dr = 4\), and \(\int_{-\pi/2}^{\pi/2}d\theta = \pi\). The volume is \(4\pi\).</p>
+          </div>
+          <div class="final">\[ \int_{-\pi/2}^{\pi/2}\!\int_0^2\!\int_0^{r^2} r\,dz\,dr\,d\theta = 4\pi. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Let \(E\) be the solid bounded by \(x^2 + y^2 = 1\), \(z = 0\), and the cone \(z^2 = 4x^2 + 4y^2\) (with \(z \ge 0\)). Evaluate \(\iiint_E x^2\,dV\).</p>
+          <div class="work">
+<p><strong>Solid.</strong> The cylinder \(x^2+y^2 = 1\) has radius \(1\), the plane \(z = 0\) is the bottom, and the cone \(z^2 = 4x^2 + 4y^2\) is \(z = 2r\) on the upper nappe. So the bounds are \(0 \le z \le 2r\), \(0 \le r \le 1\), \(0 \le \theta \le 2\pi\).</p>
+<p><strong>Integrand.</strong> \(x^2 = r^2\cos^2\theta\), so
+\[ \iiint_E x^2\,dV = \int_0^{2\pi}\!\!\int_0^1\!\!\int_0^{2r} r^2\cos^2\theta\cdot r\,dz\,dr\,d\theta. \]</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Do the \(z\) integral first. What is the integrand in \(r\) and \(\theta\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\int_0^{2r} dz = 2r\), so the integrand becomes \(2r^4\cos^2\theta\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Inner integrals.</strong> \(\int_0^1 2r^4\,dr = \tfrac25\). Then \(\int_0^{2\pi}\cos^2\theta\,d\theta = \pi\), so the total is \(\tfrac25\cdot\pi = \tfrac{2\pi}{5}\).</p>
+          </div>
+          <div class="final">\[ \iiint_E x^2\,dV = \frac{2\pi}{5}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="spherical">
+        <h3 class="section-label">3 · Spherical coordinates</h3>
+
+        <p>In <dfn>spherical coordinates</dfn>, \(x = \rho\sin\varphi\cos\theta\), \(y = \rho\sin\varphi\sin\theta\), \(z = \rho\cos\varphi\), with \(\rho = \sqrt{x^2+y^2+z^2} \ge 0\), \(0 \le \varphi \le \pi\), and \(0 \le \theta \le 2\pi\). The volume element is \(dV = \rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi\). Here \(\varphi\) is the angle from the positive \(z\)-axis, and \(\theta\) is the same angle as in cylindrical coordinates. Spheres \(\rho = \text{const}\), cones \(\varphi = \text{const}\) and half-planes \(\theta = \text{const}\) are the coordinate surfaces.</p>
+
+        <figure class="demo" id="demo-sph">
+          <div class="demo-head">
+            <span class="demo-title">A point in spherical coordinates</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>ρ <input id="sp-rho" type="range" min="0" max="2" step="0.01" value="1.4"><output id="sp-rho-out"></output></label><label>θ <input id="sp-th" type="range" min="0" max="6.2832" step="0.01" value="0.8"><output id="sp-th-out"></output></label><label>φ <input id="sp-ph" type="range" min="0" max="3.1416" step="0.01" value="0.8"><output id="sp-ph-out"></output></label></div>
+          <canvas id="demo-sph-canvas" role="img" aria-label="A point at distance rho from the origin, with angle phi from the z axis and angle theta in the xy plane"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">point (ρ, θ, φ)</span><span class="key" style="--k:var(--ink)">ρ from the origin</span><span class="key" style="--k:var(--flat)">the cone φ</span></span><span id="sp-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Use spherical coordinates to evaluate \(\displaystyle\int_0^1\!\!\int_0^{\sqrt{1-x^2}}\!\!\int_{\sqrt{x^2+y^2}}^{\sqrt{2-x^2-y^2}} xy\,dz\,dy\,dx\).</p>
+          <div class="work">
+<p><strong>Region.</strong> The bounds \(0 \le x \le 1\), \(0 \le y \le \sqrt{1-x^2}\) describe the quarter-disk in the first quadrant of the \(xy\)-plane. So \(0 \le \theta \le \tfrac{\pi}{2}\). The lower surface \(z = \sqrt{x^2+y^2}\) is the cone \(\varphi = \tfrac{\pi}{4}\), and the upper surface \(z = \sqrt{2-x^2-y^2}\) is the sphere \(\rho = \sqrt2\). So \(0 \le \varphi \le \tfrac{\pi}{4}\) and \(0 \le \rho \le \sqrt2\).</p>
+<p><strong>Integrand.</strong> \(xy = \rho^2\sin^2\varphi\cos\theta\sin\theta\), and \(dV = \rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi\). So the integrand is \(\rho^4\sin^3\varphi\cos\theta\sin\theta\).</p>
+<p><strong>Three integrals.</strong> \(\displaystyle\int_0^{\sqrt2}\rho^4\,d\rho = \tfrac{4\sqrt2}{5}\), \(\displaystyle\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta = \tfrac12\), and \(\displaystyle\int_0^{\pi/4}\sin^3\varphi\,d\varphi = \tfrac{8 - 5\sqrt2}{12}\). The product is \(\tfrac{4\sqrt2}{5}\cdot\tfrac12\cdot\tfrac{8-5\sqrt2}{12} = \tfrac{4\sqrt2 - 5}{15}\).</p>
+          </div>
+          <div class="final">\[ \frac{4\sqrt2 - 5}{15} \approx 0.0438. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>A hydrogen atom's electron in its ground state has probability density \(|\psi|^2 = \dfrac{1}{\pi a_0^3}e^{-2r/a_0}\). Find the probability that the electron lies between the spheres \(r = a_0\) and \(r = 2a_0\).</p>
+          <div class="work">
+<p><strong>Set up.</strong> The density is spherically symmetric, so the integrand has no angular dependence:
+\[ P = \int_{a_0}^{2a_0}\!\!\int_0^{\pi}\!\!\int_0^{2\pi} \frac{1}{\pi a_0^3}e^{-2r/a_0}\,r^2\sin\varphi\,d\theta\,d\varphi\,dr. \]</p>
+<p><strong>Angles.</strong> \(\int_0^{2\pi}d\theta = 2\pi\) and \(\int_0^\pi\sin\varphi\,d\varphi = 2\), so \(P = \dfrac{4}{a_0^3}\displaystyle\int_{a_0}^{2a_0} r^2 e^{-2r/a_0}\,dr\).</p>
+<p><strong>Radial integral.</strong> Integrate by parts twice. This gives \(\displaystyle\int_{a_0}^{2a_0} r^2 e^{-2r/a_0}\,dr = a_0^3\left(-\tfrac{13}{4}e^{-4} + \tfrac54 e^{-2}\right)\). Multiplying by \(\tfrac{4}{a_0^3}\) gives the result.</p>
+<p><strong>Note.</strong> The units cancel. The answer does not depend on \(a_0\).</p>
+          </div>
+          <div class="final">\[ P = -13e^{-4} + 5e^{-2} \approx 0.4385, \]
+so the electron is in that shell about \(44\%\) of the time.</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Set up, but do not evaluate, \(\iiint_W dV\) for the region \(W\) below the plane \(z = 6\) and above the paraboloid \(z = x^2 + y^2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \int_{-\sqrt6}^{\sqrt6}\!\int_{-\sqrt{6-x^2}}^{\sqrt{6-x^2}}\!\int_{x^2+y^2}^{6} dz\,dy\,dx. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The paraboloid meets \(z = 6\) where \(x^2 + y^2 = 6\), so the shadow is the disk of radius \(\sqrt6\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Evaluate \(\displaystyle\int_0^1\!\!\int_0^{2\pi}\!\!\int_0^{1} r\,dr\,d\theta\,dz\) for the cylindrical box.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The integral over \(r\) is \(\tfrac12\), over \(\theta\) is \(2\pi\), and over \(z\) is \(1\). The product is \(\tfrac12\cdot 2\pi\cdot 1 = \pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Convert the point with Cartesian coordinates \((0, 0, 3)\) to spherical coordinates.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\((\rho, \theta, \varphi) = (3, \text{any } \theta, 0)\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\rho = \sqrt{0 + 0 + 9} = 3\). Since \(z = \rho\cos\varphi\), \(\cos\varphi = 1\) and \(\varphi = 0\). The point is on the \(z\)-axis, so \(\theta\) is not determined.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find the volume of the ball of radius \(2\) using spherical coordinates.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac{32\pi}{3}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^2 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi\cdot 2\cdot\tfrac{8}{3} = \tfrac{32\pi}{3}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Evaluate \(\displaystyle\iiint_E z\,dV\), where \(E\) is the solid between the cone \(\varphi = \tfrac\pi3\) and the sphere \(\rho = 2\), in the region \(z \ge 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac{3\pi}{2}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>In spherical coordinates \(z = \rho\cos\varphi\), so the integrand is \(\rho^3\cos\varphi\sin\varphi\). Then \(\displaystyle\int_0^2\rho^3\,d\rho = 4\), \(\displaystyle\int_0^{\pi/3}\cos\varphi\sin\varphi\,d\varphi = \tfrac38\), and \(\int_0^{2\pi}d\theta = 2\pi\). The product is \(4\cdot\tfrac38\cdot2\pi = 3\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 7</span>
+        <span><a href="/teaching/m283/lecture-06/">← Lecture 6</a> ·  · <a href="/teaching/m283/lecture-08/">Lecture 8 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#cartesian">Cartesian</a></li>
+        <li><a class="plain" href="#cylindrical">Cylindrical</a></li>
+        <li><a class="plain" href="#spherical">Spherical</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-07-triple-integrals.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-07.js' | relative_url }}"></script>

@@ -169,6 +169,11 @@ holds only that page's figures (`const { … } = window.Lesson;`). Use
 `view(canvas, draw)` for a figure that redraws on input, and `register` for one
 that animates.
 
+For three-dimensional figures (Calculus III), load `assets/js/course/space.js`
+after `lesson.js`. It draws space with a fixed oblique projection, so the x axis
+points to the lower left, and provides `scene`, `arrow`, `axes`, `circle` and
+`polyline`. Figures stay in this one projection, with no drag-to-rotate.
+
 ## 7. Figures and animation
 
 Add a figure only where seeing something move teaches it. Alex found static,

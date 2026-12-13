@@ -1,0 +1,289 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-08/
+title: "Parametrized surfaces, surface integrals and Stokes' theorem"
+description: "Lecture 8 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 8</div>
+        <h1>Surfaces, surface integrals and Stokes' theorem</h1>
+        <p class="lede">Parametrizing surfaces, integrating over them, and checking Stokes' theorem on a paraboloid.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="param">
+        <h3 class="section-label">1 · Parametrized surfaces</h3>
+
+        <p>A <dfn>parametrized surface</dfn> is a continuous, one-to-one map \(\vec r : D \subseteq \mathbb{R}^2 \to \mathbb{R}^3\), \(\vec r(u,v) = \langle x(u,v), y(u,v), z(u,v)\rangle\), whose image is the surface \(S\). The two parameters \(u,v\) play the role that \(t\) played for a curve. Spherical, cylindrical and polar coordinates are all parametrizations. A graph \(z = f(x,y)\) is parametrized by \(\vec r(x,y) = \langle x, y, f(x,y)\rangle\).</p>
+
+        <figure class="demo" id="demo-torus">
+          <div class="demo-head">
+            <span class="demo-title">A torus, built from circles</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>θ <input id="to-th" type="range" min="0" max="6.2832" step="0.01" value="0.5"><output id="to-th-out"></output></label><label>a <input id="to-a" type="range" min="1" max="3" step="0.1" value="2"><output id="to-a-out"></output></label><label>b <input id="to-b" type="range" min="0.2" max="1.5" step="0.05" value="0.7"><output id="to-b-out"></output></label></div>
+          <canvas id="demo-torus-canvas" role="img" aria-label="A torus with the circle at parameter theta drawn in the cross-section, with the surface wireframe"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">circle at θ</span><span class="key" style="--k:var(--ink-faint)">torus wireframe</span></span><span id="to-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Let \(S\) be the surface \(x = (a + b\cos\theta)\cos\varphi\), \(y = (a + b\cos\theta)\sin\varphi\), \(z = b\sin\theta\), for \(0 \le \theta, \varphi \le 2\pi\) with \(a > b\). Describe \(S\).</p>
+          <div class="work">
+<p><strong>Fix \(\theta = 0\).</strong> Then \(x = (a+b)\cos\varphi\), \(y = (a+b)\sin\varphi\), \(z = 0\). This is a circle of radius \(a+b\) in the \(xy\)-plane.</p>
+<p><strong>Fix \(\theta = \theta_0\).</strong> Then \(z = b\sin\theta_0\), and the curve is a circle of radius \(a + b\cos\theta_0\) centred on the \(z\)-axis at height \(b\sin\theta_0\). So the cross-sections are circles of radius from \(a + b\) down to \(a - b\), and the height moves between \(-b\) and \(b\).</p>
+<p>Together these circles sweep out the surface. Setting \(\theta\) as the angle around the tube and \(\varphi\) as the angle around the \(z\)-axis gives the torus.</p>
+          </div>
+          <div class="final">\(S\) is a torus with centre at the origin, tube radius \(b\), and distance \(a\) from the \(z\)-axis to the centre of the tube.</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Let \(\vec r(u,v)\) parametrize the sphere of radius \(a\) by \(\vec r(\theta,\varphi) = \langle a\cos\theta\sin\varphi,\ a\sin\theta\sin\varphi,\ a\cos\varphi\rangle\) on \(\theta \in [0,2\pi]\), \(\varphi \in [0,\pi]\). Find \(\|\vec r_\theta\times\vec r_\varphi\|\).</p>
+          <div class="work">
+<p>\(\vec r_\theta = \langle -a\sin\theta\sin\varphi,\ a\cos\theta\sin\varphi,\ 0\rangle\) and \(\vec r_\varphi = \langle a\cos\theta\cos\varphi,\ a\sin\theta\cos\varphi,\ -a\sin\varphi\rangle\).</p>
+<p>The cross product has length \(a^2\sin\varphi\), so the area element is \(dS = a^2\sin\varphi\,d\theta\,d\varphi\). This matches the sphere in spherical coordinates with \(\rho = a\) fixed.</p>
+          </div>
+          <div class="final">\[ \|\vec r_\theta\times\vec r_\varphi\| = a^2\sin\varphi. \]</div>
+        </div>
+
+      </section>
+
+      <section id="area">
+        <h3 class="section-label">2 · Tangent planes and surface area</h3>
+
+        <p>If \(\vec r(u,v)\) is a surface, then \(\vec r_u\) is tangent to the surface along the curve \(v = v_0\), and \(\vec r_v\) is tangent along \(u = u_0\). The normal to the tangent plane at \((u_0,v_0)\) is \(\vec n = \vec r_u \times \vec r_v\). The <dfn>surface area</dfn> is
+        \[ \operatorname{Area}(S) = \iint_D \|\vec r_u\times\vec r_v\|\,du\,dv = \iint_S dS. \]
+        For a graph \(z = f(x,y)\), this becomes \(\displaystyle\iint_D \sqrt{f_x^2 + f_y^2 + 1}\,dA\).</p>
+
+      </section>
+
+      <section id="scalar">
+        <h3 class="section-label">3 · Surface integrals of scalar functions</h3>
+
+        <p>For a continuous \(f\) on \(S\), the <dfn>surface integral</dfn> of \(f\) is
+        \[ \iint_S f\,dS = \iint_D f(\vec r(u,v))\,\|\vec r_u\times\vec r_v\|\,du\,dv. \]
+        For a graph \(z = g(x,y)\), it is \(\displaystyle\iint_S f\,dS = \iint_D f(x,y,g(x,y))\sqrt{g_x^2+g_y^2+1}\,dA\).</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Evaluate \(\displaystyle\iint_S z^3\,dS\), where \(S\) is the sphere of radius \(a\).</p>
+          <div class="work">
+<p>Use \(z = a\cos\varphi\) and \(dS = a^2\sin\varphi\,d\varphi\,d\theta\) from Example 2. Then</p>
+\[ \iint_S z^3\,dS = \int_0^{2\pi}\!\!\int_0^\pi a^3\cos^3\varphi\cdot a^2\sin\varphi\,d\varphi\,d\theta = 2\pi a^5\int_0^\pi\cos^3\varphi\sin\varphi\,d\varphi. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Substitute \(u = \cos\varphi\), so \(du = -\sin\varphi\,d\varphi\). What are the limits, and what is \(\int_{-1}^{1}u^3\,du\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The limits become \(1\) to \(-1\), which flips the sign, so the integral is \(\int_{-1}^{1}u^3\,du = 0\) by symmetry.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Result.</strong> The integral is \(0\), by the odd symmetry of \(\cos^3\).</p>
+          </div>
+          <div class="final">\[ \iint_S z^3\,dS = 0. \]</div>
+        </div>
+
+      </section>
+
+      <section id="flux">
+        <h3 class="section-label">4 · Surface integrals of vector fields</h3>
+
+        <p>For a continuous vector field \(\vec F\) and an oriented surface \(S\) with unit normal \(\vec n\), the <dfn>flux</dfn> of \(\vec F\) through \(S\) is
+        \[ \iint_S \vec F\cdot d\vec S = \iint_S \vec F\cdot\vec n\,dS = \iint_D \vec F(\vec r(u,v))\cdot(\vec r_u\times\vec r_v)\,du\,dv. \]
+        Reversing the orientation changes the sign of the flux. For a graph \(z = g(x,y)\) with upward orientation, \(\vec r_x\times\vec r_y = \langle -g_x, -g_y, 1\rangle\).</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Let \(\vec F = \langle -x, -y, z^3\rangle\), and let \(S\) be the cone \(z = \sqrt{x^2+y^2}\) with \(1 \le z \le 3\), oriented downward. Compute \(\iint_S \vec F\cdot d\vec S\).</p>
+          <div class="work">
+<p><strong>Parametrize.</strong> \(\vec r(r,\theta) = \langle r\cos\theta,\ r\sin\theta,\ r\rangle\) with \(0 \le \theta \le 2\pi\) and \(1 \le r \le 3\).</p>
+<p><strong>Normal.</strong> \(\vec r_r = \langle\cos\theta,\sin\theta,1\rangle\) and \(\vec r_\theta = \langle -r\sin\theta, r\cos\theta, 0\rangle\), so \(\vec r_r\times\vec r_\theta = \langle -r\cos\theta,\ -r\sin\theta,\ r\rangle\). This points up and out, so for the downward orientation we use \(\langle r\cos\theta, r\sin\theta, -r\rangle\).</p>
+<p><strong>Integrand.</strong> \(\vec F(\vec r) = \langle -r\cos\theta, -r\sin\theta, r^3\rangle\). Dotting with the downward normal gives \(-r^2\cos^2\theta - r^2\sin^2\theta - r^4 = -r^2 - r^4\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Dot \(\langle -r\cos\theta, -r\sin\theta, r^3\rangle\) with \(\langle r\cos\theta, r\sin\theta, -r\rangle\). What is the result in terms of \(r\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(-r^2\cos^2\theta - r^2\sin^2\theta - r^4 = -r^2 - r^4\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Integrate.</strong> \(\displaystyle\int_0^{2\pi}\!\!\int_1^3 (-r^2 - r^4)\,dr\,d\theta = 2\pi\Big[-\tfrac{r^3}{3} - \tfrac{r^5}{5}\Big]_1^3 = 2\pi\Big(-\tfrac{856}{15}\Big) = -\tfrac{1712\pi}{15}\).</p>
+<p><strong>Check.</strong> The bracket \([-\tfrac{r^3}{3} - \tfrac{r^5}{5}]_1^3 = -\tfrac{856}{15}\) gives the total above.</p>
+          </div>
+          <div class="final">\[ \iint_S \vec F\cdot d\vec S = -\frac{1712\pi}{15} \approx -358.56. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Let \(\vec r(s,t) = \langle s\cos t,\ s\sin t,\ t\rangle\) with \(0 \le s \le 1\), \(0 \le t \le 2\pi\), and \(\vec F = \langle x, y, z - 2y\rangle\). Compute \(\iint_S \vec F\cdot d\vec S\).</p>
+          <div class="work">
+<p><strong>Normal.</strong> \(\vec r_s = \langle\cos t, \sin t, 0\rangle\) and \(\vec r_t = \langle -s\sin t, s\cos t, 1\rangle\), so \(\vec r_s\times\vec r_t = \langle \sin t, -\cos t, s\rangle\).</p>
+<p><strong>Integrand.</strong> \(\vec F(\vec r) = \langle s\cos t, s\sin t, t - 2s\sin t\rangle\). Dotting gives \(s\sin t\cos t - s\sin t\cos t + s(t - 2s\sin t) = ts - 2s^2\sin t\).</p>
+<p><strong>Integrate.</strong> \(\displaystyle\int_0^{2\pi}\!\!\int_0^1 (ts - 2s^2\sin t)\,ds\,dt = \int_0^{2\pi}\Big(\tfrac{t}{2} - \tfrac{2}{3}\sin t\Big)dt = \pi^2 + 0 = \pi^2\).</p>
+          </div>
+          <div class="final">\[ \iint_S \vec F\cdot d\vec S = \pi^2. \]</div>
+        </div>
+
+      </section>
+
+      <section id="stokes">
+        <h3 class="section-label">5 · Stokes' theorem</h3>
+
+        <p><dfn>Stokes' theorem</dfn> says that for an oriented piecewise smooth surface \(S\) with boundary curve \(\partial S\), oriented positively, and a vector field \(\vec F\) that is smooth on an open set containing \(S\),
+        \[ \oint_{\partial S}\vec F\cdot d\vec r = \iint_S (\nabla\times\vec F)\cdot d\vec S, \qquad \nabla\times\vec F = \begin{vmatrix}\hat\imath & \hat\jmath & \hat k\\ \partial_x & \partial_y & \partial_z \\ F_1 & F_2 & F_3\end{vmatrix}. \]
+        The theorem lets us compute a hard surface integral by a line integral, or the reverse. In particular, two surfaces with the same boundary give the same value.</p>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Let \(S\) be the paraboloid \(z = 9 - x^2 - y^2\) above the \(xy\)-plane, and \(\vec F = \langle 2z - y,\ x + z,\ 3x - 2y\rangle\). Verify Stokes' theorem.</p>
+          <div class="work">
+<p><strong>Left side.</strong> The boundary is the circle \(x^2 + y^2 = 9\) in the plane \(z = 0\). Parametrize by \(\vec r(t) = \langle 3\cos t, 3\sin t, 0\rangle\), \(0 \le t \le 2\pi\). On the curve, \(\vec F = \langle -3\sin t, 3\cos t, 9\cos t - 6\sin t\rangle\), and
+\[ \oint \vec F\cdot d\vec r = \int_0^{2\pi}(9\sin^2 t + 9\cos^2 t)\,dt = 18\pi. \]</p>
+<p><strong>Right side.</strong> \(\nabla\times\vec F = \langle -3, -1, 2\rangle\), and for the graph \(\vec r(x,y) = \langle x,y,9-x^2-y^2\rangle\) we have \(\vec r_x\times\vec r_y = \langle 2x, 2y, 1\rangle\). So \((\nabla\times\vec F)\cdot(\vec r_x\times\vec r_y) = -6x - 2y + 2\). Integrating over the disk \(x^2+y^2\le 9\), the linear terms vanish, leaving \(2\cdot\text{Area} = 2\cdot 9\pi = 18\pi\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Compute \(\nabla\times\vec F\) by taking the cross product of \(\langle\partial_x,\partial_y,\partial_z\rangle\) with \(\langle 2z-y, x+z, 3x-2y\rangle\). Check the first component.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The first component is \(\partial_y(3x-2y) - \partial_z(x+z) = -2 - 1 = -3\).</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">Both sides equal \(18\pi\).</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Let \(S\) be the graph \(z = e^{-(x^2+y^2)}\) over the unit disk, and \(\vec F = \langle e^{y+z} - 2y,\ xe^{y+z} + y,\ e^{x+y}\rangle\). Compute \(\oint_{\partial S}\vec F\cdot d\vec r\).</p>
+          <div class="work">
+<p><strong>Use a simpler surface.</strong> The boundary of \(S\) is the unit circle at height \(z = e^{-1}\). Stokes' theorem says any surface with the same boundary gives the same flux. So replace \(S\) with the flat unit disk \(S'\) at height \(z = e^{-1}\), with upward normal \(\hat k\).</p>
+<p><strong>Curl.</strong> The \(\hat k\)-component of \(\nabla\times\vec F\) is \(2\), and the flat disk has normal \(\hat k\). So
+\[ \oint_{\partial S}\vec F\cdot d\vec r = \iint_{S'}(\nabla\times\vec F)\cdot\hat k\,dS = \iint_{S'} 2\,dS = 2\cdot\text{Area}(S') = 2\pi. \]</p>
+          </div>
+          <div class="final">\[ \oint_{\partial S}\vec F\cdot d\vec r = 2\pi. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Parametrize the cylinder \(x^2 + y^2 = 4\) for \(0 \le z \le 3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \vec r(\theta, z) = \langle 2\cos\theta,\ 2\sin\theta,\ z\rangle, \qquad 0\le\theta\le 2\pi,\ 0\le z\le 3. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The circle of radius \(2\) is \(\langle 2\cos\theta, 2\sin\theta\rangle\), and \(z\) is free on \([0,3]\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find \(\displaystyle\iint_S 1\,dS\) for the sphere of radius \(2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\(16\pi\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The integral of \(1\) is the surface area, \(4\pi a^2 = 4\pi\cdot 4 = 16\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Compute the flux of \(\vec F = \langle 0, 0, 1\rangle\) through the unit disk in the plane \(z = 0\), oriented upward.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\(\pi\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\vec F\cdot\hat k = 1\), so the flux is the area of the disk, \(\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Use Stokes' theorem to find \(\oint_C (-y\,dx + x\,dy)\), where \(C\) is the unit circle traversed counterclockwise.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\(2\pi\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>For \(\vec F = \langle -y, x, 0\rangle\), \(\nabla\times\vec F = \langle 0, 0, 2\rangle\). Using the unit disk with upward normal, the line integral is \(\iint 2\,dA = 2\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Let \(\vec F = \langle x, y, z\rangle\), and let \(S\) be the unit sphere with outward normal. Find the flux of \(\vec F\) through \(S\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\(4\pi\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>On the unit sphere \(\vec F\cdot\vec n = \langle x,y,z\rangle\cdot\langle x,y,z\rangle = 1\), so the flux is the surface area, \(4\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 8</span>
+        <span><a href="/teaching/m283/lecture-07/">← Lecture 7</a> ·  · <a href="/teaching/m283/lecture-09/">Lecture 9 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#param">Parametrized surfaces</a></li>
+        <li><a class="plain" href="#area">Tangent planes and area</a></li>
+        <li><a class="plain" href="#scalar">Scalar surface integrals</a></li>
+        <li><a class="plain" href="#flux">Vector surface integrals</a></li>
+        <li><a class="plain" href="#stokes">Stokes' theorem</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-08-surface-integrals-stokes.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-08.js' | relative_url }}"></script>

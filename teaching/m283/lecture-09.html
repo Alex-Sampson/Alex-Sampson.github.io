@@ -1,0 +1,248 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-09/
+title: "Stokes' theorem and the divergence theorem"
+description: "Lecture 9 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 9</div>
+        <h1>Stokes' theorem and the divergence theorem</h1>
+        <p class="lede">Using Stokes' theorem and the divergence theorem, and comparing the four big theorems of vector calculus.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="stokes">
+        <h3 class="section-label">1 · Stokes' theorem in use</h3>
+
+        <p>Stokes' theorem turns a line integral around a closed curve into a surface integral of the curl. To use it, we choose a surface with that boundary; the answer does not depend on the choice, so we pick the simplest one. The orientation must match: the surface's normal and the boundary curve's direction must agree by the right-hand rule. If the surface is oriented downward, the boundary runs clockwise when viewed from above.</p>
+
+        <figure class="demo" id="demo-hemi">
+          <div class="demo-head">
+            <span class="demo-title">The bottom hemisphere and its boundary circle</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>θ <input id="hm-th" type="range" min="0" max="6.2832" step="0.01" value="0.6"><output id="hm-th-out"></output></label></div>
+          <canvas id="demo-hemi-canvas" role="img" aria-label="The lower hemisphere of radius 2, with its boundary circle, a point moving on the circle, and the tangent direction there"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">boundary, clockwise from above</span><span class="key" style="--k:var(--ink-faint)">hemisphere (downward normal)</span><span class="key" style="--k:var(--flat)">point r(θ)</span></span><span id="hm-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Let \(\vec F = \langle 2y - z,\ x + y^2 - z,\ 4y - 3x\rangle\), and let \(S\) be the bottom half of \(x^2+y^2+z^2 = 4\), oriented downward. Verify Stokes' theorem.</p>
+          <div class="work">
+<p><strong>Curl.</strong> \(\nabla\times\vec F = \langle 4+1,\ -1+3,\ 1-2\rangle = \langle 5, 2, -1\rangle\).</p>
+<p><strong>Surface side.</strong> Downward on the bottom half is the outward direction of the sphere, so \(\vec n = \langle \sin\varphi\cos\theta, \sin\varphi\sin\theta, \cos\varphi\rangle\) with \(\pi/2 \le \varphi \le \pi\), and \(dS = 4\sin\varphi\,d\varphi\,d\theta\). Then \(\nabla\times\vec F\cdot\vec n = 5\sin\varphi\cos\theta + 2\sin\varphi\sin\theta - \cos\varphi\), and
+\[ \iint_S (\nabla\times\vec F)\cdot d\vec S = \int_0^{2\pi}\!\!\int_{\pi/2}^{\pi}\big(20\sin^2\varphi\cos\theta + 8\sin^2\varphi\sin\theta - 4\sin\varphi\cos\varphi\big)\,d\varphi\,d\theta. \]
+The first two terms integrate to \(0\) over \(\theta\). The last gives \(-4\int_{\pi/2}^{\pi}\sin\varphi\cos\varphi\,d\varphi\cdot 2\pi = -4\cdot\big(-\tfrac12\big)\cdot 2\pi = 4\pi\).</p>
+<p><strong>Line side.</strong> The boundary is the circle \(x^2 + y^2 = 4\) at \(z = 0\), traversed clockwise from above: \(\vec r(t) = \langle 2\cos t, -2\sin t, 0\rangle\). On it \(\vec F = \langle -4\sin t,\ 2\cos t + 4\sin^2 t,\ -8\sin t - 6\cos t\rangle\), and \(\vec r^{\prime}(t) = \langle -2\sin t, -2\cos t, 0\rangle\). So
+\[ \oint\vec F\cdot d\vec r = \int_0^{2\pi}\big(8\sin^2 t - 4\cos^2 t - 8\sin^2 t\cos t\big)\,dt = 8\pi - 4\pi - 0 = 4\pi. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Why does \(\vec r(t) = \langle 2\cos t, 2\sin t, 0\rangle\) (counterclockwise from above) give the wrong sign here?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Counterclockwise from above is the positive orientation for an upward normal. The downward hemisphere needs the boundary to run clockwise from above, so that the surface lies to the right of the direction of travel as seen from below.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Note.</strong> The handwritten notes get \(-4\pi\) on both sides. Their parametrization of the sphere has \(\vec r_\theta\times\vec r_\varphi = -2\sin\varphi\,\vec r\), which points inward (upward on the bottom half), not downward. Flipping that sign gives \(+4\pi\). Their line integral also evaluates to \(+4\pi\) with the integrand they wrote, so the arithmetic sign is wrong there too (see errata).</p>
+          </div>
+          <div class="final">Both sides equal \(4\pi\).</div>
+        </div>
+
+      </section>
+
+      <section id="divergence">
+        <h3 class="section-label">2 · The divergence theorem</h3>
+
+        <p>The <dfn>divergence theorem</dfn> says that for a bounded solid \(W\) with outward-oriented boundary \(\partial W\), and a vector field \(\vec F\) that is smooth on \(W\),
+        \[ \iint_{\partial W}\vec F\cdot d\vec S = \iiint_W \operatorname{div}\vec F\,dV, \qquad \operatorname{div}\vec F = \nabla\cdot\vec F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}. \]
+        It is useful when the divergence is simple and the boundary is awkward. Remember that the normal must point <em>outward</em>, and that the solid is the region inside the boundary, not the surface itself.</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Find the flux of \(\vec F = \langle z, y, x\rangle\) through the unit sphere.</p>
+          <div class="work">
+<p><strong>Divergence.</strong> \(\operatorname{div}\vec F = 0 + 1 + 0 = 1\).</p>
+<p><strong>Volume.</strong> By the divergence theorem, the flux equals \(\iiint_B 1\,dV\), the volume of the unit ball: \(\dfrac43\pi\).</p>
+          </div>
+          <div class="final">\[ \iint_S \vec F\cdot d\vec S = \frac{4\pi}{3}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Let \(W\) be the solid bounded by the parabolic cylinder \(z = 1 - x^2\), the planes \(z = 0\), \(y = 0\), and \(y + z = 2\). Let \(\vec F = \langle xy,\ y^2 + e^{xz^2},\ \sin(xy)\rangle\). Compute \(\iint_{\partial W}\vec F\cdot d\vec S\).</p>
+          <div class="work">
+<p><strong>Divergence.</strong> \(\operatorname{div}\vec F = y + 2y + 0 = 3y\). This is simpler than the surface integral over five faces.</p>
+<p><strong>Bounds.</strong> The base in the \(xz\)-plane is \(0 \le z \le 1 - x^2\), so \(-1 \le x \le 1\). For each such \((x,z)\), \(0 \le y \le 2 - z\). So
+\[ \iiint_W 3y\,dV = \int_{-1}^1\!\!\int_0^{1-x^2}\!\!\int_0^{2-z} 3y\,dy\,dz\,dx = \int_{-1}^1\!\!\int_0^{1-x^2}\frac32(2-z)^2\,dz\,dx. \]</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Integrate \(\tfrac32(2-z)^2\) in \(z\) from \(0\) to \(h = 1 - x^2\). What is the result in terms of \(h\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\tfrac32\int_0^h(4 - 4z + z^2)\,dz = \tfrac32\big(4h - 2h^2 + \tfrac{h^3}{3}\big) = 6h - 3h^2 + \tfrac{h^3}{2}\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Outer integral.</strong> With \(h = 1 - x^2\), use \(\int_{-1}^1 h\,dx = \tfrac43\), \(\int_{-1}^1 h^2\,dx = \tfrac{16}{15}\) and \(\int_{-1}^1 h^3\,dx = \tfrac{32}{35}\). Then \(6\cdot\tfrac43 - 3\cdot\tfrac{16}{15} + \tfrac12\cdot\tfrac{32}{35} = \tfrac{184}{35}\).</p>
+<p><strong>Check.</strong> A direct numerical integration of the triple integral gives \(5.2571\), matching \(\tfrac{184}{35} = 5.2571\).</p>
+          </div>
+          <div class="final">\[ \iint_{\partial W}\vec F\cdot d\vec S = \frac{184}{35} \approx 5.257. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Let \(W\) be the solid inside the cylinder \(x^2 + y^2 = 1\) between the plane \(z = 2 - 3x\) and the \(xy\)-plane. Let \(\vec F = \langle x^4,\ -x^3z^2,\ 4xy^2z\rangle\). Compute \(\iint_{\partial W}\vec F\cdot d\vec S\).</p>
+          <div class="work">
+<p><strong>Divergence.</strong> \(\operatorname{div}\vec F = 4x^3 + 0 + 4xy^2\).</p>
+<p><strong>Bounds.</strong> The solid lies between \(z = 0\) and \(z = 2 - 3x\), over the unit disk. The plane \(z = 2 - 3x\) dips below the \(xy\)-plane when \(x > \tfrac23\), so the solid is not always above \(z = 0\). Use the signed bounds \(\int_0^{2-3x}dz\), which account for both cases. The volume element is \(dV = dz\,dA\), so
+\[ \iiint_W \operatorname{div}\vec F\,dV = \iint_{x^2+y^2\le 1}(4x^3 + 4xy^2)(2 - 3x)\,dA. \]</p>
+<p><strong>Odd terms.</strong> The terms \(4x^3\cdot 2\) and \(4xy^2\cdot 2\) are odd in \(x\), so they integrate to \(0\) over the disk. What remains is \(-3x\,(4x^3 + 4xy^2) = -12x^4 - 12x^2y^2\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Use polar coordinates on the unit disk to compute \(\iint x^4\,dA\), noting \(\int_0^{2\pi}\cos^4\theta\,d\theta = \tfrac{3\pi}{4}\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\iint x^4\,dA = \int_0^{2\pi}\cos^4\theta\,d\theta\cdot\int_0^1 r^5\,dr = \tfrac{3\pi}{4}\cdot\tfrac16 = \tfrac{\pi}{8}\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Integrals.</strong> \(\iint x^4\,dA = \dfrac{\pi}{8}\) and \(\iint x^2y^2\,dA = \dfrac{\pi}{24}\) (since \(\int_0^{2\pi}\cos^2\theta\sin^2\theta\,d\theta = \tfrac{\pi}{4}\)). So the total is \(-12\cdot\tfrac{\pi}{8} - 12\cdot\tfrac{\pi}{24} = -\tfrac{3\pi}{2} - \tfrac{\pi}{2} = -2\pi\).</p>
+<p><strong>Note.</strong> The handwritten solution has the right divergence but uses the upper limit \(2 - 3\cos\theta\) in cylindrical coordinates, with no factor of \(r\), and gets \(-6\pi\). The correct limit is \(2 - 3r\cos\theta\), and the result is \(-2\pi\) (see errata).</p>
+          </div>
+          <div class="final">\[ \iint_{\partial W}\vec F\cdot d\vec S = \iiint_W (4x^3 + 4xy^2)\,dV = -2\pi. \]</div>
+        </div>
+
+      </section>
+
+      <section id="summary">
+        <h3 class="section-label">3 · The four theorems together</h3>
+
+        <p>The four big theorems all say the same thing: an integral of a derivative over a region equals an integral of the function over the boundary of that region.</p>
+        <ul>
+          <li><strong>Fundamental theorem of calculus:</strong> \(\displaystyle\int_a^b f'(x)\,dx = f(b) - f(a)\).</li>
+          <li><strong>Fundamental theorem for line integrals:</strong> \(\displaystyle\int_C \nabla f\cdot d\vec r = f(\text{end}) - f(\text{start})\).</li>
+          <li><strong>Green's theorem:</strong> \(\displaystyle\iint_D \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,dA = \oint_{\partial D} P\,dx + Q\,dy\).</li>
+          <li><strong>Stokes' theorem:</strong> \(\displaystyle\iint_S (\nabla\times\vec F)\cdot d\vec S = \oint_{\partial S}\vec F\cdot d\vec r\).</li>
+          <li><strong>Divergence theorem:</strong> \(\displaystyle\iiint_W (\nabla\cdot\vec F)\,dV = \iint_{\partial W}\vec F\cdot d\vec S\).</li>
+        </ul>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Use the divergence theorem to find the outward flux of \(\vec F = \langle x^2, y^2, z^2\rangle\) through the boundary of the unit cube \([0,1]^3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 3. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\operatorname{div}\vec F = 2x + 2y + 2z\). Its integral over the cube is \(3\cdot\int_0^1 2x\,dx = 3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the outward flux of \(\vec F = \langle 0, 0, z\rangle\) through the closed cylinder \(x^2 + y^2 \le 1\), \(0 \le z \le 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\operatorname{div}\vec F = 1\), so the flux is the volume of the cylinder, \(\pi\cdot 1^2\cdot 1 = \pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Evaluate \(\oint_C y^2\,dx\) where \(C\) is the unit circle \(x^2 + y^2 = 1\), counterclockwise, using Stokes' theorem.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 0. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>For \(\vec F = \langle y^2, 0, 0\rangle\), \(\nabla\times\vec F = \langle 0, 0, -2y\rangle\). Using the flat unit disk with upward normal, the flux is \(\iint -2y\,dA = 0\), by symmetry in \(y\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find the outward flux of \(\vec F = \langle x, y, z\rangle\) through the sphere of radius \(2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 32\pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\operatorname{div}\vec F = 3\), and the ball of radius \(2\) has volume \(\tfrac43\pi\cdot 8 = \tfrac{32\pi}{3}\). So the flux is \(3\cdot\tfrac{32\pi}{3} = 32\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Show that \(\displaystyle\oint_C \big(2xy\,dx + x^2\,dy\big) = 0\) for every closed curve \(C\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Because \(\vec F = \nabla(x^2 y)\) is conservative, the integral around any closed curve is \(0\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\vec F = \langle 2xy, x^2\rangle = \nabla(x^2y)\). By the fundamental theorem for line integrals, the integral around a closed curve is \(f(\text{end}) - f(\text{start}) = 0\), since the curve ends where it starts.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 9</span>
+        <span><a href="/teaching/m283/lecture-08/">← Lecture 8</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#stokes">Stokes</a></li>
+        <li><a class="plain" href="#divergence">Divergence</a></li>
+        <li><a class="plain" href="#summary">Summary</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-09-stokes-divergence-theorems.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-09.js' | relative_url }}"></script>

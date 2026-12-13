@@ -1,0 +1,305 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-01/
+title: "Coordinates and vectors in space"
+description: "Lecture 1 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 1</div>
+        <h1>Coordinates and vectors in space</h1>
+        <p class="lede">Points, spheres and vectors in three dimensions, and the componentwise arithmetic that everything later rests on.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="space">
+        <h3 class="section-label">1 · Points and spheres in space</h3>
+
+        <p>Up to now every function has taken one input, and its graph has lived in the plane. Most of what we care about lives in three dimensions, so we describe points by ordered triples
+        \[ P = (x, y, z), \qquad \mathbb{R}^3 = \{(x,y,z) : x, y, z \in \mathbb{R}\}. \]
+        The axes follow the <dfn>right hand rule</dfn>. Point the fingers of your right hand along \(x\) and curl them toward \(y\); the thumb points along \(z\).</p>
+        <p>A single equation such as \(y = 2\) describes a set of points, not a single point. In \(\mathbb{R}^2\) it is a line. In \(\mathbb{R}^3\) it is a plane, because \(x\) and \(z\) are free:
+        \[ (x, 2) \quad\text{versus}\quad (x, 2, z). \]</p>
+
+        <p>The distance between two points in \(\mathbb{R}^3\) is the same Pythagorean formula with one more term:
+        \[ |PQ| = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2 + (z_1 - z_2)^2}. \]
+        A point's distance to the coordinate planes is even simpler: the distance to the \(xy\)-plane is \(|z|\), to the \(yz\)-plane it is \(|x|\), and to the \(xz\)-plane it is \(|y|\).</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Given \(A(4,3,-1)\), \(B(1,5,2)\) and \(C(2,1,-2)\), which point is closest to the \(xy\)-plane? The \(yz\)-plane? The \(xz\)-plane?</p>
+          <div class="work">
+<p><strong>Use the distance rule.</strong> To the \(xy\)-plane, the distance is \(|z|\): the values are \(|{-1}| = 1\), \(|2| = 2\), \(|{-2}| = 2\). So \(A\) is closest.</p>
+<p><strong>The \(yz\)-plane.</strong> The distance is \(|x|\): \(4\), \(1\), \(2\). So \(B\) is closest.</p>
+<p><strong>The \(xz\)-plane.</strong> The distance is \(|y|\): \(3\), \(5\), \(1\). So \(C\) is closest.</p>
+          </div>
+          <div class="final"><p>\(A\) is closest to the \(xy\)-plane, \(B\) is closest to the \(yz\)-plane, and \(C\) is closest to the \(xz\)-plane.</p></div>
+        </div>
+
+        <figure class="demo" id="demo-point">
+          <div class="demo-head">
+            <span class="demo-title">Where the point sits</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="pt-x" type="range" min="-4" max="4" step="0.5" value="2"><output id="pt-x-out"></output></label><label>y <input id="pt-y" type="range" min="-4" max="4" step="0.5" value="3"><output id="pt-y-out"></output></label><label>z <input id="pt-z" type="range" min="-4" max="4" step="0.5" value="-1"><output id="pt-z-out"></output></label></div>
+          <canvas id="demo-point-canvas" role="img" aria-label="A point in space with dashed lines dropped to the three coordinate planes"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the point</span><span class="key" style="--k:var(--flat)">distances to the planes</span></span><span id="pt-note"></span></figcaption>
+        </figure>
+
+        <p>Drag the sliders and watch which coordinate sets the distance to each plane. The three distances are always \(|z|\), \(|x|\) and \(|y|\).</p>
+
+        <p>A sphere is the set of points at a fixed distance \(r\) from a centre \(C(a,b,c)\). Using the distance formula, the equation is
+        \[ (x-a)^2 + (y-b)^2 + (z-c)^2 = r^2. \]
+        Expanding the squares usually hides the centre and radius, so we recover them by completing the square.</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Find the equation of a sphere with radius \(2\) centred at \(C(-1,3,5)\).</p>
+          <div class="work">
+<p><strong>Substitute.</strong> The centre is \((a,b,c) = (-1,3,5)\), so \(a = -1\), \(b = 3\), \(c = 5\), and \(r^2 = 4\). Plugging into the formula gives the answer above.</p>
+          </div>
+          <div class="final">\[ (x+1)^2 + (y-3)^2 + (z-5)^2 = 4. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3a</h4>
+          <p>Show that \(x^2 + y^2 + z^2 + 8x - 6y + 2z + 17 = 0\) is a sphere, and identify its radius and centre.</p>
+          <div class="work">
+<p><strong>Group the terms.</strong></p>
+\[ (x^2 + 8x) + (y^2 - 6y) + (z^2 + 2z) = -17. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Complete the square in \(x^2 + 8x\). What number must be added, and what is the result?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Add \((8/2)^2 = 16\): \(x^2 + 8x = (x+4)^2 - 16\).</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Complete each square.</strong> Half the coefficient, squared, is what we add:</p>
+\[ x^2 + 8x = (x+4)^2 - 16, \qquad y^2 - 6y = (y-3)^2 - 9, \qquad z^2 + 2z = (z+1)^2 - 1. \]
+<p><strong>Substitute.</strong></p>
+\[ (x+4)^2 + (y-3)^2 + (z+1)^2 - 26 = -17 \quad\Longrightarrow\quad (x+4)^2 + (y-3)^2 + (z+1)^2 = 9. \]
+<p>So \(r^2 = 9\), \(r = 3\), and the centre is \((-4, 3, -1)\).</p>
+          </div>
+          <div class="final"><p>Centre \((-4, 3, -1)\) and radius \(3\).</p></div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Find the equation of the largest sphere with centre \((-2,3,5)\) that lies entirely in the second octant.</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Which coordinate plane is closest to the centre \((-2,3,5)\), and how far away is it?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The \(yz\)-plane, at distance \(|-2| = 2\).</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>The octant.</strong> The second octant has \(x \lt 0\), \(y \gt 0\), \(z \gt 0\). For the sphere to stay inside it, its radius cannot exceed the distance from the centre to any coordinate plane.</p>
+<p><strong>Find the smallest distance.</strong> From the centre \((-2,3,5)\): to the \(yz\)-plane the distance is \(|-2| = 2\), to the \(xz\)-plane it is \(3\), and to the \(xy\)-plane it is \(5\). The smallest is \(2\), so \(r = 2\).</p>
+          </div>
+          <div class="final">\[ (x+2)^2 + (y-3)^2 + (z-5)^2 = 4. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-sphere">
+          <div class="demo-head">
+            <span class="demo-title">A sphere and its centre</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>a <input id="sp-a" type="range" min="-3" max="3" step="0.5" value="-1"><output id="sp-a-out"></output></label><label>b <input id="sp-b" type="range" min="-3" max="3" step="0.5" value="3"><output id="sp-b-out"></output></label><label>c <input id="sp-c" type="range" min="-3" max="3" step="0.5" value="5"><output id="sp-c-out"></output></label><label>r <input id="sp-r" type="range" min="0.5" max="4" step="0.5" value="2"><output id="sp-r-out"></output></label></div>
+          <canvas id="demo-sphere-canvas" role="img" aria-label="A wireframe sphere drawn from three circles, centred at the chosen point"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">centre</span><span class="key" style="--k:var(--ink)">sphere</span></span><span id="sp-note"></span></figcaption>
+        </figure>
+
+        <p>Example 4 asks for the largest sphere that fits, so the figure's radius should be the distance from the centre to the nearest plane. Try \(a = -2\), \(b = 3\), \(c = 5\), \(r = 2\).</p>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Describe and sketch the surface in \(\mathbb{R}^3\) defined by \(x^2 + y = 3\).</p>
+          <div class="work">
+<p><strong>Rewrite.</strong> \(y = 3 - x^2\). In the \(xy\)-plane this is a parabola opening downward, with vertex \((0, 3)\).</p>
+<p><strong>Extend.</strong> The equation does not mention \(z\), so \(z\) is free. Every point of the parabola, moved in the \(z\)-direction, stays on the surface. The result is a cylinder with a parabolic cross-section.</p>
+          </div>
+          <div class="final"><p>A parabolic cylinder: the parabola \(y = 3 - x^2\) in the \(xy\)-plane, extended in the \(z\)-direction.</p></div>
+        </div>
+
+      </section>
+
+      <section id="vectors">
+        <h3 class="section-label">2 · Vectors</h3>
+
+        <p>A <dfn>vector</dfn> has both a magnitude and a direction: velocity, force and displacement are examples. A <em>scalar</em> has only a magnitude, like speed, mass or charge. We write a vector as \(\vec v = \langle v_1, v_2, v_3\rangle = v_1\hat\imath + v_2\hat\jmath + v_3\hat k\), where \(\hat\imath, \hat\jmath, \hat k\) are the unit basis vectors along the axes.</p>
+        <p>Vectors are added and scaled componentwise:
+        \[ \vec v + \vec u = \langle v_1 + u_1, v_2 + u_2, v_3 + u_3\rangle, \qquad a\vec v = \langle av_1, av_2, av_3\rangle. \]
+        Length is \(\|\vec v\| = \sqrt{v_1^2 + v_2^2 + v_3^2}\). There is no useful way to multiply two vectors yet; the only product so far multiplies a vector by a scalar.</p>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Given \(A(1,3,5)\) and \(B(-3,2,1)\), find the component form of \(\vec{AB}\).</p>
+          <div class="work">
+<p><strong>Subtract the initial point from the terminal point,</strong> componentwise:</p>
+\[ \vec{AB} = \langle -3 - 1,\; 2 - 3,\; 1 - 5\rangle = \langle -4, -1, -4\rangle. \]
+          </div>
+          <div class="final">\[ \vec{AB} = \langle -4, -1, -4\rangle = -4\hat\imath - \hat\jmath - 4\hat k. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8</h4>
+          <p>Let \(\vec a = \langle 0, 3, 5\rangle\) and \(\vec b = \langle 2, 3, 4\rangle\). Evaluate \(\vec a + \vec b\), \(3\vec a - (-2)\vec b\), and \(\|\vec b\|\).</p>
+          <div class="work">
+<p><strong>Sum.</strong> \(\vec a + \vec b = \langle 0+2,\, 3+3,\, 5+4\rangle = \langle 2, 6, 9\rangle\).</p>
+<p><strong>Combination.</strong> \(-(-2) = 2\), so \(3\vec a + 2\vec b = \langle 0, 9, 15\rangle + \langle 4, 6, 8\rangle = \langle 4, 15, 23\rangle\).</p>
+<p><strong>Length.</strong> \(\|\vec b\| = \sqrt{4 + 9 + 16} = \sqrt{29}\).</p>
+          </div>
+          <div class="final">\[ \vec a + \vec b = \langle 2, 6, 9\rangle, \qquad 3\vec a + 2\vec b = \langle 4, 15, 23\rangle, \qquad \|\vec b\| = \sqrt{29}. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-sum">
+          <div class="demo-head">
+            <span class="demo-title">Adding vectors tip to tail</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>a₁ <input id="vs-a1" type="range" min="-3" max="3" step="0.5" value="0"><output id="vs-a1-out"></output></label><label>a₂ <input id="vs-a2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-a2-out"></output></label><label>a₃ <input id="vs-a3" type="range" min="-3" max="3" step="0.5" value="5"><output id="vs-a3-out"></output></label><label>b₁ <input id="vs-b1" type="range" min="-3" max="3" step="0.5" value="2"><output id="vs-b1-out"></output></label><label>b₂ <input id="vs-b2" type="range" min="-3" max="3" step="0.5" value="3"><output id="vs-b2-out"></output></label><label>b₃ <input id="vs-b3" type="range" min="-3" max="3" step="0.5" value="4"><output id="vs-b3-out"></output></label></div>
+          <canvas id="demo-sum-canvas" role="img" aria-label="Vectors a and b drawn from the origin, with b placed at the tip of a and a plus b drawn from the origin"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">a</span><span class="key" style="--k:var(--rise)">b, from the tip of a</span><span class="key" style="--k:var(--ink)">a + b</span></span><span id="vs-note"></span></figcaption>
+        </figure>
+
+        <p>Placing \(\vec b\) at the tip of \(\vec a\) gives \(\vec a + \vec b\) as the diagonal of a parallelogram. This is the geometric meaning of the componentwise rule.</p>
+
+        <div class="example">
+          <h4>Example 9</h4>
+          <p>Find a vector in the same direction as \(\vec v = \langle -2, 4, 2\rangle\) with length \(6\).</p>
+          <div class="work">
+<p><strong>Unit vector first.</strong> \(\|\vec v\| = \sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt6\), so \(\hat v = \vec v / (2\sqrt6)\) has length \(1\) and points the same way.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>What is the length of \(\vec v = \langle -2, 4, 2\rangle\), and what is its unit vector?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\|\vec v\| = \sqrt{24} = 2\sqrt6\), so \(\hat v = \vec v/(2\sqrt6)\).</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Scale.</strong> To get length \(6\) we multiply the unit vector by \(6\):</p>
+\[ \vec w = \frac{6}{2\sqrt6}\,\vec v = \frac{3}{\sqrt6}\langle -2, 4, 2\rangle = \langle -\sqrt6, 2\sqrt6, \sqrt6\rangle. \]
+<p><strong>Check.</strong> \(\|\vec w\| = \sqrt{6 + 24 + 6} = 6\).</p>
+          </div>
+          <div class="final">\[ \vec w = \langle -\sqrt6,\; 2\sqrt6,\; \sqrt6\rangle. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 10</h4>
+          <p>If \(\vec r = \langle x, y, z\rangle\) and \(\vec r_0 = \langle x_0, y_0, z_0\rangle\), describe the set of points satisfying \(\|\vec r - \vec r_0\| = 1\).</p>
+          <div class="work">
+<p>The vector \(\vec r - \vec r_0\) runs from the point \(\vec r_0\) to the point \(\vec r\). Its length is the distance between them. Requiring that length to be \(1\) says the distance from \((x,y,z)\) to \((x_0,y_0,z_0)\) is \(1\), which is the sphere from the start of this lecture.</p>
+          </div>
+          <div class="final"><p>The sphere of radius \(1\) centred at \((x_0, y_0, z_0)\).</p></div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">3 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the distance between \(P(1,-2,3)\) and \(Q(4,2,-1)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ |PQ| = \sqrt{41}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The differences are \(3\), \(4\) and \(-4\), so \(|PQ| = \sqrt{9 + 16 + 16} = \sqrt{41}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Write the equation of the sphere with centre \((1, 0, -2)\) and radius \(3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ (x-1)^2 + y^2 + (z+2)^2 = 9. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Use \((x-a)^2 + (y-b)^2 + (z-c)^2 = r^2\) with \(a = 1\), \(b = 0\), \(c = -2\), \(r = 3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the unit vector in the direction of \(\langle 3, 0, -4\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \hat u = \left\langle \tfrac35,\; 0,\; -\tfrac45\right\rangle. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The length is \(\sqrt{9 + 0 + 16} = 5\). Dividing each component by \(5\) gives the unit vector.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Describe the surface \(x^2 + z^2 = 1\) in \(\mathbb{R}^3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>A circular cylinder of radius \(1\) whose axis is the \(y\)-axis. Its cross-sections perpendicular to the \(y\)-axis are circles.</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(y\) does not appear, so \(y\) is free. In the \(xz\)-plane the equation is a circle of radius \(1\), and it extends in the \(y\)-direction.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 1</span>
+        <span> · <a href="/teaching/m283/lecture-02/">Lecture 2 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#space">Space</a></li>
+        <li><a class="plain" href="#vectors">Vectors</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-01-coordinates-and-vectors.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-01.js' | relative_url }}"></script>

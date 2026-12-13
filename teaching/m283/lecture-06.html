@@ -1,0 +1,241 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-06/
+title: "Lagrange multipliers and double integrals"
+description: "Lecture 6 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 6</div>
+        <h1>Lagrange multipliers and double integrals</h1>
+        <p class="lede">Constrained extrema with Lagrange multipliers, and double integrals over rectangles and regions between curves.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="lagrange">
+        <h3 class="section-label">1 · Lagrange multipliers</h3>
+
+        <p>To maximize or minimize \(f(x,y,z)\) subject to a constraint \(g(x,y,z) = k\), solve
+        \[ \nabla f = \lambda\,\nabla g, \qquad g(x,y,z) = k \]
+        for \(x, y, z\) and the multiplier \(\lambda\). Then evaluate \(f\) at each solution and compare. The idea is that at a constrained extremum, the level surfaces of \(f\) and \(g\) must touch, so their normals are parallel. The figure below shows this in the plane: on the circle \(x^2 + y^2 = 1\), the largest value of \(x + 2y\) occurs where its level line is tangent to the circle.</p>
+
+        <figure class="demo" id="demo-lagr">
+          <div class="demo-head">
+            <span class="demo-title">Maximizing x + 2y on the unit circle</span>
+            <div class="pills"><button type="button" data-th="1.1071">maximum at (1, 2)/√5</button><button type="button" data-th="4.2487">minimum</button></div>
+          </div>
+          <div class="demo-controls"><label>angle θ <input id="lg-th" type="range" min="0" max="6.2832" step="0.01" value="0.5"><output id="lg-th-out"></output></label></div>
+          <canvas id="demo-lagr-canvas" role="img" aria-label="The unit circle with a point at angle theta, and the level line of x plus 2 y through that point"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">level line x + 2y = c</span><span class="key" style="--k:var(--ink)">constraint x² + y² = 1</span><span class="key" style="--k:var(--flat)">point on circle</span></span><span id="lg-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Use Lagrange multipliers to find the critical points of the surface area \(A = 2xy + 2yz + xz\) of a box with volume \(xyz = 4\).</p>
+          <div class="work">
+<p><strong>Gradients.</strong> \(\nabla A = \langle 2y + z,\ 2x + 2z,\ 2y + x\rangle\) and \(\nabla g = \langle yz,\ xz,\ xy\rangle\) for \(g = xyz\).</p>
+<p><strong>Equations.</strong> \(2y + z = \lambda yz\), \(2x + 2z = \lambda xz\), \(2y + x = \lambda xy\), and \(xyz = 4\). Dividing each equation by its right-hand side gives \(\lambda = \dfrac{2}{z} + \dfrac{1}{y} = \dfrac{2}{z} + \dfrac{2}{x} = \dfrac{2}{x} + \dfrac{1}{y}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>From \(\dfrac{2}{z} + \dfrac{1}{y} = \dfrac{2}{z} + \dfrac{2}{x}\), what relation do you get between \(x\) and \(y\)? Then use the last equation to get \(z\) in terms of \(x\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\dfrac{1}{y} = \dfrac{2}{x}\), so \(x = 2y\). Equating the first and third gives \(\dfrac{2}{z} = \dfrac{2}{x}\), so \(z = x = 2y\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Solve.</strong> So \(x = z = 2y\), and \(xyz = 2y\cdot y\cdot 2y = 4y^3 = 4\) gives \(y = 1\). The critical point is \((2, 1, 2)\), with \(A = 4 + 4 + 4 = 12\).</p>
+<p><strong>Type.</strong> The constraint surface is unbounded: for example, \(x = t\), \(y = 1/t\), \(z = 4/(xy) = 4/1 = 4\) gives \(A = 2 + 8/t + 4t \to \infty\) as \(t \to \infty\). So there is no maximum. The point \((2,1,2)\) is the minimum surface area.</p>
+<p><strong>Note.</strong> The handwritten notes call this point a maximum (see errata).</p>
+          </div>
+          <div class="final">The only critical point is \((x,y,z) = (2, 1, 2)\), with \(A = 12\). Since \(A\) has no upper bound on this constraint, the critical point is a minimum, not a maximum.</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Find the point on the sphere \(x^2 + y^2 + z^2 = 4\) closest to \(P(3, -1, 2)\).</p>
+          <div class="work">
+<p><strong>Minimize the squared distance.</strong> The square root does not change where the minimum occurs, so minimize \(d = (x-3)^2 + (y+1)^2 + (z-2)^2\) subject to \(g = x^2 + y^2 + z^2 = 4\).</p>
+<p><strong>Equations.</strong> \(\nabla d = \lambda\nabla g\) gives \(x - 3 = \lambda x\), \(y + 1 = \lambda y\), \(z - 2 = \lambda z\). Rearranging with \(\mu = 1 - \lambda\):
+\[ x = \frac{3}{\mu}, \qquad y = -\frac{1}{\mu}, \qquad z = \frac{2}{\mu}. \]</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Substitute into \(x^2 + y^2 + z^2 = 4\). What is \(\mu^2\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\dfrac{9 + 1 + 4}{\mu^2} = 4\), so \(\mu^2 = \dfrac{14}{4} = \dfrac72\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Solve.</strong> \(\mu = \pm\sqrt{7/2} = \pm\tfrac{\sqrt{14}}{2}\). With \(\mu = \tfrac{\sqrt{14}}{2}\) we get \(\big(\tfrac{6}{\sqrt{14}}, -\tfrac{2}{\sqrt{14}}, \tfrac{4}{\sqrt{14}}\big)\), and with \(\mu = -\tfrac{\sqrt{14}}{2}\) we get the negative of that point.</p>
+<p><strong>Compare.</strong> The first point is at distance \(\sqrt{14} - 2 \approx 1.742\) from \(P\), and the second is at distance \(\sqrt{14} + 2 \approx 5.742\). So the closest point is \(Q\). A quick check: the closest point on a sphere lies on the line from the centre through \(P\), at distance \(2\) from the centre, which gives \(2P/\|P\| = (6,-2,4)/\sqrt{14}\).</p>
+<p><strong>Note.</strong> The handwritten notes get \(\lambda = 1 \pm \tfrac{\sqrt{13}}{2}\) from the sum \(9 + 1 + 4 = 13\). The sum is \(14\), and the point \((1.664, -0.555, 1.109)\) they report is wrong (see errata).</p>
+          </div>
+          <div class="final">\[ Q = \Big(\tfrac{6}{\sqrt{14}},\ -\tfrac{2}{\sqrt{14}},\ \tfrac{4}{\sqrt{14}}\Big) \approx (1.604,\ -0.535,\ 1.069), \qquad d(Q,P) = \sqrt{14} - 2 \approx 1.742. \]</div>
+        </div>
+
+      </section>
+
+      <section id="double">
+        <h3 class="section-label">2 · Double integrals</h3>
+
+        <p>For a continuous \(f\) on a rectangle \(R = [a,b]\times[c,d]\), the double integral is \(\iint_R f\,dA = \int_c^d\!\int_a^b f\,dx\,dy\), and the order does not matter. For a general region, there are two types. A <dfn>type 1</dfn> region is \(\{a \le x \le b,\ h_1(x) \le y \le h_2(x)\}\), and then
+        \[ \iint_D f\,dA = \int_a^b\!\int_{h_1(x)}^{h_2(x)} f(x,y)\,dy\,dx. \]
+        A <dfn>type 2</dfn> region is \(\{a \le y \le b,\ g_1(y) \le x \le g_2(y)\}\), and then \(\iint_D f\,dA = \int_a^b\!\int_{g_1(y)}^{g_2(y)} f\,dx\,dy\).</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Evaluate \(\iint_D \cos x\,\sin y\,dA\) where \(D = \{0 \le x \le \tfrac{\pi}{2},\ 0 \le y \le \tfrac{\pi}{4}\}\).</p>
+          <div class="work">
+<p>Because the region is a rectangle and the integrand splits as a product, the integral factors:</p>
+\[ \int_0^{\pi/4}\sin y\,dy \cdot \int_0^{\pi/2}\cos x\,dx = \big[-\cos y\big]_0^{\pi/4}\cdot\big[\sin x\big]_0^{\pi/2} = \Big(1 - \tfrac{\sqrt2}{2}\Big)\cdot 1 = \frac{2-\sqrt2}{2}. \]
+          </div>
+          <div class="final">\[ \iint_D \cos x\sin y\,dA = \frac{2 - \sqrt2}{2}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Let \(D\) be the region bounded by \(y = 3x^2\), \(y = 4 - x^2\) and the \(y\)-axis. Compute \(\iint_D x^2 y\,dA\).</p>
+          <div class="work">
+<p><strong>Region.</strong> The curves meet where \(3x^2 = 4 - x^2\), so \(x^2 = 1\) and \(x = 1\) (with \(y = 3\)). The region is type 1, with \(0 \le x \le 1\) and \(3x^2 \le y \le 4 - x^2\).</p>
+<p><strong>Inner integral.</strong> \(\displaystyle\int_{3x^2}^{4-x^2} x^2 y\,dy = x^2\cdot\frac{(4-x^2)^2 - 9x^4}{2} = \frac{x^2}{2}\,(16 - 8x^2 - 8x^4)\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Expand \((4 - x^2)^2\) and subtract \(9x^4\). What do you get?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\((4-x^2)^2 - 9x^4 = 16 - 8x^2 + x^4 - 9x^4 = 16 - 8x^2 - 8x^4\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Outer integral.</strong> \(\displaystyle\int_0^1 (8x^2 - 4x^4 - 4x^6)\,dx = \frac83 - \frac45 - \frac47 = \frac{136}{105}\).</p>
+          </div>
+          <div class="final">\[ \iint_D x^2 y\,dA = \frac{136}{105}. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-slice">
+          <div class="demo-head">
+            <span class="demo-title">The region D and a vertical slice</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="sl-x" type="range" min="0" max="1" step="0.01" value="0.5"><output id="sl-x-out"></output></label></div>
+          <canvas id="demo-slice-canvas" role="img" aria-label="The region between y equals 3 x squared and y equals 4 minus x squared, with a vertical slice at x"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">vertical slice at x</span><span class="key" style="--k:var(--ink)">boundary curves</span></span><span id="sl-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">3 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Maximize \(f(x,y) = xy\) subject to \(x + y = 10\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Maximum \(25\), at \((5,5)\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\nabla f = \langle y, x\rangle = \lambda\langle 1, 1\rangle\), so \(x = y\). With \(x + y = 10\), \(x = y = 5\) and \(f = 25\). Along the line, \(f = x(10 - x)\) is a downward parabola, so this critical point is the maximum.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the extreme values of \(f(x,y) = x^2 + y^2\) subject to \(x + y = 2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Minimum \(2\), at \((1,1)\). There is no maximum.</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\nabla f = \langle 2x, 2y\rangle = \lambda\langle 1, 1\rangle\) gives \(x = y = 1\), with \(f = 2\). Along the line \(f\) grows without bound, so there is no maximum.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Evaluate \(\displaystyle\int_0^1\!\!\int_0^1 xy\,dx\,dy\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac14. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\int_0^1 x\,dx\cdot\int_0^1 y\,dy = \tfrac12\cdot\tfrac12 = \tfrac14\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Evaluate \(\displaystyle\iint_D 1\,dA\), where \(D\) is the triangle with vertices \((0,0)\), \((1,0)\), \((1,1)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac12. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Use the type 1 description \(0 \le x \le 1\), \(0 \le y \le x\): \(\displaystyle\int_0^1\!\int_0^x dy\,dx = \int_0^1 x\,dx = \tfrac12\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Evaluate \(\displaystyle\int_0^2\!\!\int_0^y dx\,dy\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The inner integral is \(\int_0^y dx = y\), so the total is \(\int_0^2 y\,dy = 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 6</span>
+        <span><a href="/teaching/m283/lecture-05/">← Lecture 5</a> ·  · <a href="/teaching/m283/lecture-07/">Lecture 7 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#lagrange">Lagrange</a></li>
+        <li><a class="plain" href="#double">Double integrals</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-06-lagrange-multipliers-double-integrals.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-06.js' | relative_url }}"></script>

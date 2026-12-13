@@ -1,0 +1,378 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-03/
+title: "Lines and planes, vector functions, arc length"
+description: "Lecture 3 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 3</div>
+        <h1>Lines, planes, vector functions and arc length</h1>
+        <p class="lede">Describing lines and planes in space, then differentiating and integrating vector-valued functions.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="lines">
+        <h3 class="section-label">1 · Lines in space</h3>
+
+        <p>A line is determined by a point \(\vec r_0\) on it and a <dfn>direction vector</dfn> \(\vec v\). Every point on the line is
+        \[ \vec r(t) = \vec r_0 + t\,\vec v, \qquad t \in \mathbb{R}. \]
+        Writing \(\vec v = \langle a, b, c\rangle\) gives three <dfn>parametric equations</dfn>, \(x = x_0 + at\), \(y = y_0 + bt\), \(z = z_0 + ct\). If \(a, b, c\) are all nonzero, eliminating \(t\) gives the <dfn>symmetric equations</dfn>
+        \[ \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}. \]
+        A zero in the denominator means that coordinate is constant along the line, so that fraction is dropped. Any nonzero multiple of \(\vec v\) is also a direction vector.</p>
+        <p>Given two points \(\vec r_0\) and \(\vec r_1\), take \(\vec v = \vec r_1 - \vec r_0\). The segment between them is
+        \[ \vec r(t) = \vec r_0 + t(\vec r_1 - \vec r_0) = (1-t)\,\vec r_0 + t\,\vec r_1, \qquad 0 \le t \le 1. \]</p>
+
+        <figure class="demo" id="demo-seg">
+          <div class="demo-head">
+            <span class="demo-title">The line through two points</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>x₀ <input id="sg-x0" type="range" min="-4" max="4" step="0.1" value="0"><output id="sg-x0-out"></output></label><label>y₀ <input id="sg-y0" type="range" min="-4" max="4" step="0.1" value="1"><output id="sg-y0-out"></output></label><label>z₀ <input id="sg-z0" type="range" min="-4" max="8" step="0.1" value="7"><output id="sg-z0-out"></output></label><label>x₁ <input id="sg-x1" type="range" min="-4" max="4" step="0.1" value="-3"><output id="sg-x1-out"></output></label><label>y₁ <input id="sg-y1" type="range" min="-4" max="4" step="0.1" value="4"><output id="sg-y1-out"></output></label><label>z₁ <input id="sg-z1" type="range" min="-4" max="8" step="0.1" value="5"><output id="sg-z1-out"></output></label><label>t <input id="sg-t" type="range" min="-1" max="2" step="0.01" value="0.5"><output id="sg-t-out"></output></label></div>
+          <canvas id="demo-seg-canvas" role="img" aria-label="A line in space through two marked points, with the point at parameter t highlighted"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">solid: 0 ≤ t ≤ 1</span><span class="key" style="--k:var(--ink-faint)">dashed: the rest of the line</span><span class="key" style="--k:var(--accent)">r(t)</span><span class="key" style="--k:var(--flat)">r₀ and r₁</span></span><span id="sg-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Are the following statements true or false? (a) Two lines parallel to a third line are parallel. (b) Two lines perpendicular to a third line are perpendicular.</p>
+          <div class="work">
+<p><strong>(a)</strong> Suppose \(\vec u \parallel \vec v\) and \(\vec w \parallel \vec v\). Then \(\vec u = \alpha\vec v\) and \(\vec w = \beta\vec v\) for some scalars, with \(\alpha \ne 0\) since \(\vec u\) is a direction vector. So \(\vec w = \tfrac{\beta}{\alpha}\vec u\), and \(\vec w \parallel \vec u\).</p>
+<p><strong>(b)</strong> Perpendicularity is not transitive. Take \(\vec u = \hat k\), \(\vec v = \hat\jmath\) and \(\vec w = \langle \tfrac12, \tfrac{\sqrt3}{2}, 0\rangle\). Then \(\vec u\perp\vec v\) and \(\vec u\perp\vec w\), but \(\vec v\cdot\vec w = \tfrac{\sqrt3}{2}\), so the angle between \(\vec v\) and \(\vec w\) is \(30^\circ\), and they are not perpendicular.</p>
+          </div>
+          <div class="final"><p>(a) True. (b) False.</p></div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Find the vector and parametric equations of the line through \((6, 3, -2)\) parallel to \(\langle 2, 0, 3\rangle\). Then write the symmetric equations.</p>
+          <div class="work">
+<p>Use \(\vec r_0 = \langle 6, 3, -2\rangle\) and \(\vec v = \langle 2, 0, 3\rangle\). Then \(\vec r(t) = \vec r_0 + t\vec v\), and adding componentwise gives the result. The second component is constant because the direction has \(b = 0\), so the symmetric form has no \(y\)-fraction.</p>
+          </div>
+          <div class="final">\[ \vec r(t) = \langle 6 + 2t,\ 3,\ -2 + 3t\rangle, \qquad x = 6 + 2t,\quad y = 3,\quad z = -2 + 3t. \]
+The symmetric form is \(y = 3\) together with \(\dfrac{x-6}{2} = \dfrac{z+2}{3}\).</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Find the vector and parametric equations of the line through \((-6, 0, 3)\) parallel to the line \(x = -3 + 2t,\ y = t,\ z = 4 - 6t\).</p>
+          <div class="work">
+<p>The coefficients of \(t\) in the given line are the direction \(\vec v = \langle 2, 1, -6\rangle\). A line parallel to it through \((-6,0,3)\) is \(\vec r(t) = \langle -6, 0, 3\rangle + t\langle 2, 1, -6\rangle\).</p>
+          </div>
+          <div class="final">\[ \vec r(t) = \langle -6 + 2t,\ t,\ 3 - 6t\rangle. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Find the vector, parametric and symmetric equations of the line through \((0, 1, 7)\) and \((-3, 4, 5)\).</p>
+          <div class="work">
+<p><strong>Direction.</strong> \(\vec r_1 - \vec r_0 = \langle -3, 4, 5\rangle - \langle 0, 1, 7\rangle = \langle -3, 3, -2\rangle\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Write \(\vec r(t) = (1-t)\vec r_0 + t\vec r_1\) in components. What is the \(y\)-component?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\((1-t)\cdot 1 + t\cdot 4 = 1 + 3t\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Parametric form.</strong> \(\vec r(t) = \langle 0, 1, 7\rangle + t\langle -3, 3, -2\rangle = \langle -3t, 1 + 3t, 7 - 2t\rangle\).</p>
+<p><strong>Symmetric form.</strong> Solve each equation for \(t\): \(t = \dfrac{x}{-3} = \dfrac{y-1}{3} = \dfrac{z-7}{-2}\).</p>
+<p><strong>Note.</strong> The handwritten notes have \(y = 1 + 5t\) and denominator \(5\) for \(y\). The correct value is \(3\), as above (see errata).</p>
+          </div>
+          <div class="final">\[ x = -3t,\qquad y = 1 + 3t,\qquad z = 7 - 2t, \qquad \frac{x}{-3} = \frac{y-1}{3} = \frac{z-7}{-2}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Find the vector and symmetric equations of the line through \((1, -1, 1)\) parallel to \(L_1:\ x + 2 = \tfrac12 y = z - 3\).</p>
+          <div class="work">
+<p>Rewriting \(L_1\) as \(\dfrac{x+2}{1} = \dfrac{y}{2} = \dfrac{z-3}{1}\) gives the direction \(\vec v = \langle 1, 2, 1\rangle\). So \(\vec r(t) = \langle 1, -1, 1\rangle + t\langle 1, 2, 1\rangle\). The symmetric form uses \(y + 1\), because the line passes through \(y = -1\) (see errata).</p>
+          </div>
+          <div class="final">\[ \vec r(t) = \langle 1 + t,\ -1 + 2t,\ 1 + t\rangle, \qquad x - 1 = \frac{y + 1}{2} = z - 1. \]</div>
+        </div>
+
+      </section>
+
+      <section id="planes">
+        <h3 class="section-label">2 · Planes in space</h3>
+
+        <p>A plane is determined by a <dfn>normal vector</dfn> \(\vec n = \langle a, b, c\rangle\), which is orthogonal to every direction in the plane, and one point \(\vec r_0\) in it. For any point \(\vec r\) in the plane, \(\vec r - \vec r_0\) lies in the plane, so
+        \[ \vec n\cdot(\vec r - \vec r_0) = 0 \quad\Longleftrightarrow\quad a(x - x_0) + b(y - y_0) + c(z - z_0) = 0. \]
+        Expanded, this is \(ax + by + cz + d = 0\) with \(d = -(ax_0 + by_0 + cz_0)\). Two planes are parallel exactly when their normal vectors are parallel, \(\vec n_1 = \alpha\,\vec n_2\).</p>
+
+        <figure class="demo" id="demo-plane">
+          <div class="demo-head">
+            <span class="demo-title">A plane from its normal and a point</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>a <input id="pl-a" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-a-out"></output></label><label>b <input id="pl-b" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-b-out"></output></label><label>c <input id="pl-c" type="range" min="-3" max="3" step="0.1" value="2"><output id="pl-c-out"></output></label><label>x₀ <input id="pl-x0" type="range" min="-3" max="3" step="0.1" value="1"><output id="pl-x0-out"></output></label><label>y₀ <input id="pl-y0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-y0-out"></output></label><label>z₀ <input id="pl-z0" type="range" min="-3" max="3" step="0.1" value="0"><output id="pl-z0-out"></output></label></div>
+          <canvas id="demo-plane-canvas" role="img" aria-label="A plane in space, drawn as a patch, with its normal vector and a marked point"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the plane</span><span class="key" style="--k:var(--ink)">normal n</span><span class="key" style="--k:var(--flat)">point r₀</span></span><span id="pl-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Find the equation of the plane through \(P(1,1,1)\) containing the line \(\vec r(t) = \langle 3, 4, -1\rangle + t\langle 2, -5, 1\rangle\).</p>
+          <div class="work">
+<p><strong>Two points on the line.</strong> \(A = \vec r(0) = (3, 4, -1)\) and \(B = \vec r(1) = (5, -1, 0)\). Then \(\vec{AB} = \langle 2, -5, 1\rangle\) and \(\vec{AP} = \langle -2, -3, 2\rangle\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Compute \(\vec{AB}\times\vec{AP}\). Use the determinant with \(\hat\imath, \hat\jmath, \hat k\) in the first row.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\vec{AB}\times\vec{AP} = \langle -7, -6, -16\rangle\). The third component is \(2\cdot(-3) - (-5)(-2) = -16\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Normal.</strong> \(\vec n = \vec{AB}\times\vec{AP} = \langle -7, -6, -16\rangle\). This is orthogonal to both \(\vec{AB}\) and \(\vec{AP}\), and so to the whole plane.</p>
+<p><strong>Equation.</strong> With \(\vec r_0 = \langle 1, 1, 1\rangle\): \(-7(x-1) - 6(y-1) - 16(z-1) = 0\), which expands to \(7x + 6y + 16z = 29\). Check: \(A\) gives \(21 + 24 - 16 = 29\), \(B\) gives \(35 - 6 = 29\), and \(P\) gives \(29\).</p>
+<p><strong>Note.</strong> The handwritten normal has third component \(+4\). That is wrong; the correct one is \(-16\) (see errata).</p>
+          </div>
+          <div class="final">\[ -7(x-1) - 6(y-1) - 16(z-1) = 0, \qquad\text{that is}\qquad 7x + 6y + 16z = 29. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Find the equation of the plane through \(P(2, -3, 5)\) with normal vector \(\vec n = \langle -2, -7, -1\rangle\).</p>
+          <div class="work">
+<p>Using \(\vec n\cdot(\vec r - \vec r_0) = 0\) with \(\vec r_0 = \langle 2, -3, 5\rangle\) gives \(-2(x-2) - 7(y+3) - (z-5) = 0\). Expanding: \(-2x - 7y - z - 12 = 0\). Check \(P\): \(4 - 21 + 5 = -12\).</p>
+          </div>
+          <div class="final">\[ 2x + 7y + z = -12. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8</h4>
+          <p>Find the plane perpendicular to \(P_1:\ 3x - y + 4z = 7\) that contains the line of intersection of \(P_2:\ 2x - y + z = 4\) and \(P_3:\ x + 3y - 2z = 5\).</p>
+          <div class="work">
+<p><strong>Direction of the intersection line.</strong> \(\vec d = \vec n_2\times\vec n_3 = \langle 2, -1, 1\rangle\times\langle 1, 3, -2\rangle = \langle -1, 5, 7\rangle\).</p>
+<p><strong>A point on it.</strong> Set \(z = 0\): \(2x - y = 4\) and \(x + 3y = 5\) give \(x = \tfrac{17}{7}\), \(y = \tfrac{6}{7}\). So \(\vec r_0 = \langle \tfrac{17}{7}, \tfrac{6}{7}, 0\rangle\).</p>
+<p><strong>Normal of the new plane.</strong> The new normal \(\vec n\) must be orthogonal to \(\vec n_1 = \langle 3, -1, 4\rangle\) (perpendicular planes) and to \(\vec d\) (the plane contains the line). So \(\vec n = \vec n_1\times\vec d = \langle -27, -25, 14\rangle\). Check: \(\vec n\cdot\vec n_1 = -81 + 25 + 56 = 0\) and \(\vec n\cdot\vec d = 27 - 125 + 98 = 0\).</p>
+<p><strong>Equation.</strong> \(-27(x - \tfrac{17}{7}) - 25(y - \tfrac67) + 14z = 0\), which is \(27x + 25y - 14z = 87\).</p>
+<p><strong>Note.</strong> The handwritten solution uses normal \(\langle 1, 1, -\tfrac12\rangle\). That vector is not orthogonal to \(\vec d\), so the answer is wrong (see errata).</p>
+          </div>
+          <div class="final">\[ 27x + 25y - 14z = 87. \]</div>
+        </div>
+
+        <p>The handwritten notes also ask for a plane that contains the line \(x = 3 + 4t,\ y = -2 + t,\ z = -5t\) and is parallel to \(4x + 3y - z = 7\). No such plane exists. The line's direction \(\langle 4, 1, -5\rangle\) is not orthogonal to the normal \(\langle 4, 3, -1\rangle\), since their dot product is \(24\), so the line is not parallel to that plane (see errata).</p>
+
+      </section>
+
+      <section id="vectors">
+        <h3 class="section-label">3 · Vector-valued functions</h3>
+
+        <p>A <dfn>vector-valued function</dfn> \(\vec r(t) = \langle x(t), y(t), z(t)\rangle\) sends each real number \(t\) to a vector. If the components are continuous, \(\vec r(t)\) traces out a curve in space. Limits, derivatives and integrals are taken one component at a time:
+        \[ \lim_{t\to a}\vec r(t) = \Big\langle \lim x(t), \lim y(t), \lim z(t) \Big\rangle, \qquad \vec r^{\prime}(t) = \langle x'(t), y'(t), z'(t)\rangle, \qquad \int \vec r(t)\,dt = \Big\langle \int x\,dt, \int y\,dt, \int z\,dt\Big\rangle. \]
+        The product rules keep their form, but the order of a cross product matters:
+        \[ \frac{d}{dt}[\vec u\cdot\vec v] = \vec u^{\prime}\cdot\vec v + \vec u\cdot\vec v^{\prime}, \qquad \frac{d}{dt}[\vec u\times\vec v] = \vec u^{\prime}\times\vec v + \vec u\times\vec v^{\prime}. \]
+        </p>
+
+        <figure class="demo" id="demo-curve">
+          <div class="demo-head">
+            <span class="demo-title">A curve and its tangent line</span>
+            <div class="pills"><button type="button" data-t="2">t = 2</button><button type="button" data-t="0">t = 0</button><button type="button" data-t="-1">t = −1</button></div>
+          </div>
+          <div class="demo-controls"><label>t <input id="cv-t" type="range" min="-2" max="2.5" step="0.01" value="2"><output id="cv-t-out"></output></label></div>
+          <canvas id="demo-curve-canvas" role="img" aria-label="The curve r(t) = ⟨t², 3t, t³ − t⟩ with its tangent line at the marked point"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve r(t)</span><span class="key" style="--k:var(--accent)">tangent line</span><span class="key" style="--k:var(--flat)">r(t)</span></span><span id="cv-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 9</h4>
+          <p>Calculate \(\displaystyle\lim_{t\to 1}\vec r(t)\) where \(\vec r(t) = \left\langle \dfrac{t^2 - t}{t-1},\ \sqrt{t+8},\ \dfrac{\sin(\pi t)}{\ln t}\right\rangle\).</p>
+          <div class="work">
+<p><strong>First component.</strong> \(\dfrac{t^2 - t}{t-1} = \dfrac{t(t-1)}{t-1} = t\) for \(t \ne 1\), so the limit is \(1\).</p>
+<p><strong>Second component.</strong> \(\sqrt{t+8} \to \sqrt9 = 3\).</p>
+<p><strong>Third component.</strong> \(\sin(\pi t)\to 0\) and \(\ln t \to 0\), so L'Hôpital's rule applies: \(\dfrac{\pi\cos(\pi t)}{1/t} \to \pi\cdot(-1)\cdot 1 = -\pi\).</p>
+<p><strong>Note.</strong> The notes write \(t\to 2\) for this example; the limit is at \(t \to 1\) (see errata).</p>
+          </div>
+          <div class="final">\[ \lim_{t\to1}\vec r(t) = \langle 1,\ 3,\ -\pi\rangle. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 10</h4>
+          <p>Find the equation of the line tangent to \(\vec r(t) = \langle t^2, 3t, t^3 - t\rangle\) at the point \(\vec r_0 = \langle 4, 6, 6\rangle\).</p>
+          <div class="work">
+<p><strong>Find the parameter.</strong> \(t^2 = 4\) and \(3t = 6\) both give \(t_0 = 2\), and \(2^3 - 2 = 6\) confirms it.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Differentiate \(\vec r(t)\) componentwise and evaluate at \(t = 2\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\vec r^{\prime}(t) = \langle 2t, 3, 3t^2 - 1\rangle\), so \(\vec r^{\prime}(2) = \langle 4, 3, 11\rangle\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Tangent vector.</strong> \(\vec r^{\prime}(2) = \langle 4, 3, 11\rangle\).</p>
+<p><strong>Line.</strong> \(\vec L(t) = \vec r_0 + t\,\vec r^{\prime}(t_0)\), so \(\vec L(t) = \langle 4, 6, 6\rangle + t\langle 4, 3, 11\rangle\).</p>
+          </div>
+          <div class="final">\[ \vec L(t) = \langle 4, 6, 6\rangle + t\langle 4, 3, 11\rangle. \]</div>
+        </div>
+
+      </section>
+
+      <section id="arclength">
+        <h3 class="section-label">4 · Arc length</h3>
+
+        <p>For a curve \(\vec r(t) = \langle x(t), y(t), z(t)\rangle\) on \([a,b]\), the length is
+        \[ L = \int_a^b \|\vec r^{\prime}(t)\|\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\,dt. \]
+        The <dfn>arc length function</dfn> \(s(t) = \int_a^t \|\vec r^{\prime}(\tau)\|\,d\tau\) gives the length from \(a\) to \(t\), and \(\dfrac{ds}{dt} = \|\vec r^{\prime}(t)\|\). Solving \(s = s(t)\) for \(t\) and substituting gives the curve parametrized by arc length \(s\).</p>
+
+        <figure class="demo" id="demo-arc">
+          <div class="demo-head">
+            <span class="demo-title">Arc length along a curve</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>t <input id="ar-t" type="range" min="0" max="1" step="0.01" value="0.5"><output id="ar-t-out"></output></label></div>
+          <canvas id="demo-arc-canvas" role="img" aria-label="A spiral curve r(t) = ⟨e^{2t} cos 2t, 2, e^{2t} sin 2t⟩ with the point at parameter t marked"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve r(t), 0 ≤ t ≤ 1</span><span class="key" style="--k:var(--accent)">point at t</span><span class="key" style="--k:var(--flat)">start r(0)</span></span><span id="ar-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 11</h4>
+          <p>Find the length of \(\vec r(t) = \langle \cos t,\ \sin t,\ \ln(\cos t)\rangle\) for \(0 \le t \le \tfrac{\pi}{4}\).</p>
+          <div class="work">
+<p><strong>Speed.</strong> \(\vec r^{\prime}(t) = \langle -\sin t,\ \cos t,\ -\tan t\rangle\), so \(\|\vec r^{\prime}(t)\|^2 = \sin^2 t + \cos^2 t + \tan^2 t = 1 + \tan^2 t = \sec^2 t\). Taking the square root gives \(\|\vec r^{\prime}(t)\| = \sec t\).</p>
+<p><strong>Integral.</strong> \(L = \displaystyle\int_0^{\pi/4}\sec t\,dt = \ln|\sec t + \tan t|\Big|_0^{\pi/4} = \ln(\sqrt2 + 1) - \ln 1\).</p>
+<p><strong>Note.</strong> The handwritten solution integrates \(\sec^2 t\) and gets \(1\), because the square root was dropped (see errata).</p>
+          </div>
+          <div class="final">\[ L = \ln(1 + \sqrt2) \approx 0.881. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 12</h4>
+          <p>Parametrize \(\vec r(t) = \langle e^{2t}\cos 2t,\ 2,\ e^{2t}\sin 2t\rangle\) by arc length \(s\), measured from \(t = 0\) in the direction of increasing \(t\).</p>
+          <div class="work">
+<p><strong>Speed.</strong> \(\vec r^{\prime}(t) = \langle 2e^{2t}(\cos 2t - \sin 2t),\ 0,\ 2e^{2t}(\sin 2t + \cos 2t)\rangle\). Squaring and adding, the cross terms cancel: \(\|\vec r^{\prime}(t)\|^2 = 4e^{4t}\big[(\cos 2t - \sin 2t)^2 + (\sin 2t + \cos 2t)^2\big] = 8e^{4t}\). So \(\|\vec r^{\prime}(t)\| = 2\sqrt2\,e^{2t}\).</p>
+<p><strong>Arc length.</strong> \(s(t) = \displaystyle\int_0^t 2\sqrt2\,e^{2\tau}\,d\tau = \sqrt2\,(e^{2t} - 1)\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Solve \(s = \sqrt2(e^{2t} - 1)\) for \(e^{2t}\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(e^{2t} = \dfrac{s}{\sqrt2} + 1\), so \(t = \tfrac12\ln\!\big(\tfrac{s}{\sqrt2} + 1\big)\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Substitute.</strong> With \(e^{2t} = \tfrac{s}{\sqrt2} + 1\) and \(2t = \ln\big(\tfrac{s}{\sqrt2}+1\big)\), the components become the expression above.</p>
+          </div>
+          <div class="final">\[ \vec r(s) = \Big\langle \big(\tfrac{s}{\sqrt2}+1\big)\cos\ln\big(\tfrac{s}{\sqrt2}+1\big),\ 2,\ \big(\tfrac{s}{\sqrt2}+1\big)\sin\ln\big(\tfrac{s}{\sqrt2}+1\big)\Big\rangle. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the vector and symmetric equations of the line through \((1, 2, 3)\) parallel to \(\langle 2, -1, 4\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \vec r(t) = \langle 1 + 2t,\ 2 - t,\ 3 + 4t\rangle, \qquad \frac{x-1}{2} = \frac{y-2}{-1} = \frac{z-3}{4}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Use \(\vec r_0 = \langle 1, 2, 3\rangle\) and \(\vec v = \langle 2, -1, 4\rangle\), and solve each parametric equation for \(t\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the equation of the plane through \((1, 0, 2)\) with normal vector \(\langle 3, -1, 2\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 3x - y + 2z = 7. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(3(x-1) - y + 2(z-2) = 0\), which expands to \(3x - y + 2z - 7 = 0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Are the planes \(2x - 4y + 6z = 1\) and \(x - 2y + 3z = 5\) parallel? Are they the same plane?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">They are parallel, because \(\vec n_1 = 2\vec n_2\), but they are different planes.</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\vec n_1 = \langle 2, -4, 6\rangle = 2\langle 1, -2, 3\rangle = 2\vec n_2\), so the planes are parallel. Dividing the first equation by \(2\) gives \(x - 2y + 3z = \tfrac12\), which is not \(5\), so the planes are distinct.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Calculate \(\displaystyle\lim_{t\to 0}\left\langle \frac{\sin 3t}{t},\ \frac{e^t - 1}{t},\ t^2\right\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \langle 3,\ 1,\ 0\rangle. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Each component is a standard limit: \(\dfrac{\sin 3t}{t} \to 3\), \(\dfrac{e^t - 1}{t} \to 1\) and \(t^2 \to 0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Find the length of \(\vec r(t) = \langle 3\cos t,\ 3\sin t,\ 4t\rangle\) for \(0 \le t \le 2\pi\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ L = 10\pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\vec r^{\prime}(t) = \langle -3\sin t, 3\cos t, 4\rangle\), so \(\|\vec r^{\prime}(t)\| = \sqrt{9 + 16} = 5\), a constant. Then \(L = 5\cdot 2\pi = 10\pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 3</span>
+        <span><a href="/teaching/m283/lecture-02/">← Lecture 2</a> ·  · <a href="/teaching/m283/lecture-04/">Lecture 4 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#lines">Lines</a></li>
+        <li><a class="plain" href="#planes">Planes</a></li>
+        <li><a class="plain" href="#vectors">Vector functions</a></li>
+        <li><a class="plain" href="#arclength">Arc length</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-03-lines-planes-vector-functions-arc-length.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-03.js' | relative_url }}"></script>

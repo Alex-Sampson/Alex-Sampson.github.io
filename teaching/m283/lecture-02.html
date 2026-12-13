@@ -1,0 +1,358 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-02/
+title: "Dot and cross products, lines in space"
+description: "Lecture 2 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 2</div>
+        <h1>Dot and cross products, and lines</h1>
+        <p class="lede">Measuring angles and areas with the dot and cross products, and describing lines in space.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="review">
+        <h3 class="section-label">1 · Components, and a decomposition</h3>
+
+        <p>Any vector \(\vec v\) in \(\mathbb{R}^3\) is \(\vec v = v_1\hat\imath + v_2\hat\jmath + v_3\hat k\), and two vectors add and scale componentwise. A <dfn>unit vector</dfn> has length \(1\), and every nonzero vector \(\vec v\) has a unit vector in its direction, \(\hat v = \vec v / \|\vec v\|\).</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Let \(\vec a = \langle 2, 3, 5\rangle\) and \(\vec b = \langle -1, 0, 2\rangle\). Evaluate \(\|\vec a\|\), \(\|\vec b\|\), \(\|\vec a + \vec b\|\) and \(3\vec a - 2\vec b\).</p>
+          <div class="work">
+<p><strong>Lengths.</strong> \(\|\vec a\| = \sqrt{4 + 9 + 25} = \sqrt{38}\) and \(\|\vec b\| = \sqrt{1 + 0 + 4} = \sqrt5\).</p>
+<p><strong>Sum first, then length.</strong> \(\vec a + \vec b = \langle 1, 3, 7\rangle\), so \(\|\vec a + \vec b\| = \sqrt{1 + 9 + 49} = \sqrt{59}\). Note that this is not \(\|\vec a\| + \|\vec b\|\).</p>
+<p><strong>Combination.</strong> \(3\vec a - 2\vec b = \langle 6, 9, 15\rangle - \langle -2, 0, 4\rangle = \langle 8, 9, 11\rangle\).</p>
+          </div>
+          <div class="final">\[ \|\vec a\| = \sqrt{38}, \quad \|\vec b\| = \sqrt5, \quad \|\vec a + \vec b\| = \sqrt{59}, \quad 3\vec a - 2\vec b = \langle 8, 9, 11\rangle. \]</div>
+        </div>
+
+        
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>A vector \(\vec v \in \mathbb{R}^3\) has \(\|\vec v\| = 3\). Let \(\theta = 45^\circ\) be the angle it makes with the \(xy\)-plane, and \(\phi = 30^\circ\) the angle the horizontal shadow makes with the \(x\)-axis. Write \(\vec v\) in components.</p>
+          <div class="work">
+<p><strong>Vertical part.</strong> In the blue triangle, \(\sin\theta = v_z / \|\vec v\|\), so \(v_z = 3\sin 45^\circ = \dfrac{3\sqrt2}{2}\).</p>
+<p><strong>Horizontal part.</strong> The same triangle gives the length of the shadow, \(A = 3\cos 45^\circ = \dfrac{3\sqrt2}{2}\).</p>
+<p><strong>Split the shadow.</strong> In the red triangle, \(v_x = A\sin 30^\circ = \dfrac{3\sqrt2}{4}\) and \(v_y = A\cos 30^\circ = \dfrac{3\sqrt6}{4}\).</p>
+<p><strong>Check.</strong> \(\dfrac{18}{16} + \dfrac{54}{16} + \dfrac{18}{4} = 9\), so \(\|\vec v\| = 3\).</p>
+          </div>
+          <div class="final">\[ \vec v = \frac{3\sqrt2}{4}\,\hat\imath + \frac{3\sqrt6}{4}\,\hat\jmath + \frac{3\sqrt2}{2}\,\hat k. \]</div>
+        </div>
+
+      </section>
+
+      <section id="dot">
+        <h3 class="section-label">2 · The dot product</h3>
+
+        <p>The <dfn>dot product</dfn> of \(\vec a = \langle a_1, \dots, a_n\rangle\) and \(\vec b = \langle b_1, \dots, b_n\rangle\) is
+        \[ \vec a\cdot\vec b = a_1b_1 + a_2b_2 + \cdots + a_nb_n. \]
+        Its key geometric property is
+        \[ \vec a\cdot\vec b = \|\vec a\|\,\|\vec b\|\cos\theta, \]
+        where \(\theta\) is the angle between the vectors. Two vectors are <dfn>orthogonal</dfn> exactly when \(\vec a\cdot\vec b = 0\).</p>
+        <p>The dot product gives a scalar. You cannot dot a scalar with a vector, and you cannot dot vectors of different dimensions, so expressions of those kinds are nonsense.</p>
+
+        <figure class="demo" id="demo-dot">
+          <div class="demo-head">
+            <span class="demo-title">The angle between two vectors</span>
+            <div class="pills"><button type="button" data-x="2.2247448714">x = 1 + √6/2</button><button type="button" data-x="-0.2247448714">x = 1 − √6/2</button><button type="button" data-x="-1">x = −1</button></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="dot-x" type="range" min="-4" max="4" step="0.001" value="2.2247"><output id="dot-x-out"></output></label></div>
+          <canvas id="demo-dot-canvas" role="img" aria-label="Two vectors from the origin, the fixed vector v equals 2, 1, minus 1 and u equals 1, x, 0 whose x-coordinate you choose"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">v = ⟨2, 1, −1⟩</span><span class="key" style="--k:var(--accent)">u = ⟨1, x, 0⟩</span></span><span id="dot-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Let \(\vec v = \langle 2, 1, -1\rangle\) and \(\vec u = \langle 1, x, 0\rangle\). For what value of \(x\) is the angle between them \(45^\circ\)?</p>
+          <div class="work">
+<p><strong>Set up.</strong> We have \(\vec u\cdot\vec v = 2 + x\), \(\|\vec v\| = \sqrt6\) and \(\|\vec u\| = \sqrt{1 + x^2}\). The angle condition is</p>
+\[ \frac{2 + x}{\sqrt6\,\sqrt{1 + x^2}} = \cos 45^\circ = \frac{\sqrt2}{2}. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Assume the angle is \(45^\circ\). What equation in \(x\) do you get after the lengths are substituted?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Dividing through gives \(2x^2 - 4x - 1 = 0\) once you clear the denominators.</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Square both sides.</strong> This gives \(\dfrac{(2+x)^2}{6(1+x^2)} = \dfrac12\), that is \(2(2+x)^2 = 6(1+x^2)\), so</p>
+\[ 2x^2 - 4x - 1 = 0 \quad\Longrightarrow\quad x = 1 \pm \tfrac{\sqrt6}{2}. \]
+<p><strong>Check.</strong> Squaring can add false solutions, but both values have \(2 + x \gt 0\), so both work. Try \(x = 1 + \sqrt6/2\): the dot product is \(4.22\), the lengths are \(2.45\) and \(2.44\), and \(4.22/5.98 \approx 0.707\).</p>
+<p><strong>Why not \(x = -1\)?</strong> Dropping the \(\sqrt6\) from \(\|\vec v\|\) gives a different equation with the wrong answers. At \(x = -1\) the angle is \(73.2^\circ\), not \(45^\circ\), so keep the \(\sqrt6\).</p>
+          </div>
+          <div class="final">\[ x = 1 + \tfrac{\sqrt6}{2} \quad\text{or}\quad x = 1 - \tfrac{\sqrt6}{2}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Decide whether each pair is parallel, orthogonal, or neither: (a) \(\vec u = \langle -3, 1, 5\rangle\), \(\vec v = \langle 15, -5, -25\rangle\); (b) \(\vec u = 3\hat\imath - \hat\jmath + 2\hat k\), \(\vec v = 2\hat\imath + 4\hat\jmath - \hat k\); (c) \(\vec u = \langle 2, 5, 6\rangle\), \(\vec v = \langle 1, 3, 7\rangle\).</p>
+          <div class="work">
+<p><strong>(a)</strong> \(-5\langle -3, 1, 5\rangle = \langle 15, -5, -25\rangle = \vec v\), so the vectors are parallel.</p>
+<p><strong>(b)</strong> \(\vec u\cdot\vec v = 3\cdot 2 + (-1)\cdot 4 + 2\cdot(-1) = 0\), so they are orthogonal. (They are not parallel: the components are not proportional.)</p>
+<p><strong>(c)</strong> \(\vec u\cdot\vec v = 2 + 15 + 42 = 59 \neq 0\), and the components are not proportional, so neither.</p>
+          </div>
+          <div class="final"><p>(a) parallel, \(\vec v = -5\vec u\); (b) orthogonal, \(\vec u\cdot\vec v = 0\); (c) neither.</p></div>
+        </div>
+
+      </section>
+
+      <section id="cross">
+        <h3 class="section-label">3 · The cross product</h3>
+
+        <p>For \(\vec a, \vec b \in \mathbb{R}^3\), the <dfn>cross product</dfn> is the vector
+        \[ \vec a \times \vec b = \begin{vmatrix} \hat\imath & \hat\jmath & \hat k \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2b_3 - a_3b_2)\hat\imath - (a_1b_3 - a_3b_1)\hat\jmath + (a_1b_2 - a_2b_1)\hat k. \]
+        It is orthogonal to both \(\vec a\) and \(\vec b\), and
+        \[ \|\vec a \times \vec b\| = \|\vec a\|\,\|\vec b\|\sin\theta. \]
+        So \(\|\vec a \times \vec b\|\) is the area of the parallelogram spanned by \(\vec a\) and \(\vec b\), and \(\vec a \parallel \vec b\) exactly when \(\vec a \times \vec b = \vec 0\).</p>
+        <p>The cross product is anticommutative: \(\vec a \times \vec b = -\vec b \times \vec a\). In particular it is not associative.</p>
+
+        <figure class="demo" id="demo-cross">
+          <div class="demo-head">
+            <span class="demo-title">The cross product is perpendicular to both</span>
+            <div class="pills"><button type="button" data-cr="6,-1,3,0,2,-5">Example 5</button><button type="button" data-cr="1,0,0,0,1,0">î × ĵ</button></div>
+          </div>
+          <div class="demo-controls"><label>a₁ <input id="cr-a1" type="range" min="-6" max="6" step="1" value="6"><output id="cr-a1-out"></output></label><label>a₂ <input id="cr-a2" type="range" min="-6" max="6" step="1" value="-1"><output id="cr-a2-out"></output></label><label>a₃ <input id="cr-a3" type="range" min="-6" max="6" step="1" value="3"><output id="cr-a3-out"></output></label><label>b₁ <input id="cr-b1" type="range" min="-6" max="6" step="1" value="0"><output id="cr-b1-out"></output></label><label>b₂ <input id="cr-b2" type="range" min="-6" max="6" step="1" value="2"><output id="cr-b2-out"></output></label><label>b₃ <input id="cr-b3" type="range" min="-6" max="6" step="1" value="-5"><output id="cr-b3-out"></output></label></div>
+          <canvas id="demo-cross-canvas" role="img" aria-label="Vectors a and b from the origin with their cross product, drawn at unit length to show its direction"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">a</span><span class="key" style="--k:var(--rise)">b</span><span class="key" style="--k:var(--ink)">a × b, direction only</span></span><span id="cr-note"></span></figcaption>
+        </figure>
+
+        <p>The arrow for \(\vec a \times \vec b\) is drawn at a fixed length, because only its direction matters in the picture. The readout gives the true components and the area.
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Calculate \(\vec a \times \vec b\) where \(\vec a = \langle 6, -1, 3\rangle\) and \(\vec b = \langle 0, 2, -5\rangle\).</p>
+          <div class="work">
+<p><strong>Determinant.</strong></p>
+\[ \vec a \times \vec b = \begin{vmatrix} \hat\imath & \hat\jmath & \hat k \\ 6 & -1 & 3 \\ 0 & 2 & -5 \end{vmatrix}. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Compute the \(\hat k\)-component. Which two entries of the matrix do you multiply?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(a_1b_2 - a_2b_1 = 6\cdot 2 - (-1)\cdot 0 = 12\).</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Expand along the first row.</strong></p>
+\[ = \big((-1)(-5) - (3)(2)\big)\hat\imath - \big((6)(-5) - (3)(0)\big)\hat\jmath + \big((6)(2) - (-1)(0)\big)\hat k = (5 - 6)\hat\imath + 30\hat\jmath + 12\hat k. \]
+<p><strong>Check.</strong> \(\langle -1, 30, 12\rangle \cdot \langle 6, -1, 3\rangle = -6 - 30 + 36 = 0\), and \(\langle -1, 30, 12\rangle\cdot\langle 0, 2, -5\rangle = 60 - 60 = 0\). Both dot products vanish, as they must.</p>
+          </div>
+          <div class="final">\[ \vec a \times \vec b = \langle -1,\; 30,\; 12\rangle. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Evaluate \((\hat\imath \times \hat\jmath)\times\hat k\) without computing determinants.</p>
+          <div class="work">
+<p>\(\hat\imath\times\hat\jmath = \hat k\), so the expression is \(\hat k \times \hat k\). A vector crossed with itself is \(\vec 0\), since \(\sin 0 = 0\).</p>
+          </div>
+          <div class="final">\[ (\hat\imath \times \hat\jmath)\times\hat k = \vec 0. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Given \(P(-2,3,1)\), \(Q(1,0,3)\) and \(R(1,1,1)\), find a vector orthogonal to the plane through them, and the area of triangle \(PQR\).</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Which two vectors lie in the plane, and what is their cross product?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\vec u = \vec{PR}\) and \(\vec v = \vec{PQ}\). Their cross product \(\langle -4, -6, -3\rangle\) is normal to the plane.</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Two edges.</strong> \(\vec u = \vec{PR} = \langle 3, -2, 0\rangle\) and \(\vec v = \vec{PQ} = \langle 3, -3, 2\rangle\).</p>
+<p><strong>Normal.</strong> \(\vec u \times \vec v\) is orthogonal to both edges, so it is orthogonal to the plane:</p>
+\[ \vec w = \begin{vmatrix} \hat\imath & \hat\jmath & \hat k \\ 3 & -2 & 0 \\ 3 & -3 & 2 \end{vmatrix} = \big(-4 - 0\big)\hat\imath - \big(6 - 0\big)\hat\jmath + \big(-9 + 6\big)\hat k = \langle -4, -6, -3\rangle. \]
+<p><strong>Area.</strong> The triangle is half the parallelogram, so \(A = \tfrac12\|\vec w\| = \tfrac12\sqrt{16 + 36 + 9} = \tfrac12\sqrt{61}\).</p>
+          </div>
+          <div class="final">\[ \vec w = \langle -4, -6, -3\rangle, \qquad \text{Area} = \tfrac12\sqrt{61}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="lines">
+        <h3 class="section-label">4 · Lines in space</h3>
+
+        <p>In \(\mathbb{R}^2\) a line is determined by a point and a slope. In \(\mathbb{R}^3\) a slope is not enough, because a line has many directions around it. We need a <em>direction vector</em> \(\vec v\). If \(\vec r_0\) is a known point on the line, then every point is
+        \[ \vec r(t) = \vec r_0 + t\vec v, \qquad t \in \mathbb{R}. \]
+        Writing components gives the <dfn>parametric equations</dfn>
+        \[ x = x_0 + at, \qquad y = y_0 + bt, \qquad z = z_0 + ct. \]
+        Eliminating \(t\) gives the <dfn>symmetric equations</dfn>
+        \[ \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}. \]
+        If we know two points \(\vec r_0\) and \(\vec r_1\), the segment between them is \(\vec r(t) = \vec r_0 + t(\vec r_1 - \vec r_0)\) for \(t \in [0,1]\).</p>
+
+        <figure class="demo" id="demo-line">
+          <div class="demo-head">
+            <span class="demo-title">A line in space with a point travelling along it</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>x₀ <input id="ln-x" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-x-out"></output></label><label>y₀ <input id="ln-y" type="range" min="-2" max="2" step="0.5" value="-1"><output id="ln-y-out"></output></label><label>z₀ <input id="ln-z" type="range" min="-2" max="2" step="0.5" value="1"><output id="ln-z-out"></output></label><label>a <input id="ln-a" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-a-out"></output></label><label>b <input id="ln-b" type="range" min="-3" max="3" step="0.5" value="2"><output id="ln-b-out"></output></label><label>c <input id="ln-c" type="range" min="-3" max="3" step="0.5" value="1"><output id="ln-c-out"></output></label><label>t <input id="ln-t" type="range" min="-2" max="2" step="0.05" value="0.5"><output id="ln-t-out"></output></label></div>
+          <canvas id="demo-line-canvas" role="img" aria-label="A line in space through a point with a direction vector, and a marked point at parameter t"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">point at t</span><span class="key" style="--k:var(--ink)">the line</span><span class="key" style="--k:var(--flat)">P₀</span></span><span id="ln-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 8</h4>
+          <p>Find the vector and parametric equations of the line through \((6,3,-2)\) parallel to \(\langle 2, 0, 3\rangle\).</p>
+          <div class="work">
+<p>Take \(\vec r_0 = \langle 6, 3, -2\rangle\) and \(\vec v = \langle 2, 0, 3\rangle\). Then \(\vec r(t) = \vec r_0 + t\vec v\), and the components give the parametric equations.</p>
+          </div>
+          <div class="final">\[ \vec r(t) = \langle 6 + 2t,\; 3,\; -2 + 3t\rangle, \qquad x = 6 + 2t,\; y = 3,\; z = -2 + 3t. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 9</h4>
+          <p>Find the vector and parametric equations of the line through \((-6,0,3)\) parallel to the line \(x = -3 + 2t\), \(y = t\), \(z = 4 - 6t\).</p>
+          <div class="work">
+<p><strong>Direction.</strong> The coefficients of \(t\) in the given line are \(2\), \(1\) and \(-6\), so \(\vec v = \langle 2, 1, -6\rangle\) is a direction for both lines.</p>
+<p><strong>Assemble.</strong> Starting from \((-6, 0, 3)\) gives the result above.</p>
+          </div>
+          <div class="final">\[ \vec r(t) = \langle -6 + 2t,\; t,\; 3 - 6t\rangle, \qquad x = -6 + 2t,\; y = t,\; z = 3 - 6t. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 10</h4>
+          <p>Find the parametric and symmetric equations of the line through \((0,1,7)\) and \((-3,4,5)\).</p>
+          <div class="work">
+<p><strong>Two-point form.</strong> With \(\vec r_0 = \langle 0, 1, 7\rangle\) and \(\vec r_1 = \langle -3, 4, 5\rangle\),</p>
+\[ \vec r(t) = \vec r_0 + t(\vec r_1 - \vec r_0) = \langle -3t,\; 1 + 3t,\; 7 - 2t\rangle. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Solve each parametric equation for \(t\). What do you get for \(\dfrac{x}{-3}\), \(\dfrac{y-1}{3}\) and \(\dfrac{z-7}{-2}\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(t = \dfrac{x}{-3} = \dfrac{y-1}{3} = \dfrac{z-7}{-2}\), which is the symmetric form.</p>
+<button type="button">Flip back</button></div>
+</div>
+
+<p><strong>Symmetric form.</strong> Solve each equation for \(t\). The direction \(\langle -3, 3, -2\rangle\) gives the denominators.</p>
+          </div>
+          <div class="final">\[ x = -3t,\qquad y = 1 + 3t,\qquad z = 7 - 2t; \qquad \frac{x}{-3} = \frac{y-1}{3} = \frac{z-7}{-2}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 11</h4>
+          <p>Find the parametric and symmetric equations of the line through \((1,-1,1)\) parallel to \(L_1\colon x + 2 = \tfrac12 y = z - 3\).</p>
+          <div class="work">
+<p><strong>Direction of \(L_1\).</strong> Write \(L_1\) as \(\dfrac{x+2}{1} = \dfrac{y}{2} = \dfrac{z-3}{1}\). Its direction is \(\langle 1, 2, 1\rangle\), and it passes through \((-2, 0, 3)\).</p>
+<p><strong>The new line.</strong> The parallel line through \((1,-1,1)\) has the same direction, so \(\vec r(t) = \langle 1, -1, 1\rangle + t\langle 1, 2, 1\rangle\).</p>
+<p><strong>Symmetric form.</strong> Solving each parametric equation for \(t\) gives \(x - 1 = \dfrac{y + 1}{2} = z - 1\). Note the \(+1\) in \(y + 1\): the point has \(y = -1\).</p>
+          </div>
+          <div class="final">\[ x = 1 + t,\qquad y = -1 + 2t,\qquad z = 1 + t; \qquad x - 1 = \frac{y+1}{2} = z - 1. \]</div>
+        </div>
+
+        <p>A <dfn>plane</dfn> is determined by a point \(\vec r_0\) and a normal vector \(\vec n\): every point \(\vec r\) of the plane satisfies \((\vec r - \vec r_0)\cdot\vec n = 0\). In components,
+        \[ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0. \]
+        We will use this form in the next lecture.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the angle between \(\vec a = \langle 1, -2, 3\rangle\) and \(\vec b = \langle 4, 0, -1\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \theta = \cos^{-1}\!\left(\frac{1}{\sqrt{238}}\right) \approx 86.3^\circ. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\vec a\cdot\vec b = 4 + 0 - 3 = 1\), \(\|\vec a\| = \sqrt{14}\) and \(\|\vec b\| = \sqrt{17}\). So \(\cos\theta = \dfrac{1}{\sqrt{14}\sqrt{17}} = \dfrac{1}{\sqrt{238}}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Compute \(\langle 1, 2, 0\rangle \times \langle 0, 1, 3\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \langle 6,\; -3,\; 1\rangle. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The components are \((2\cdot 3 - 0\cdot 1,\; -(1\cdot 3 - 0\cdot 0),\; 1\cdot 1 - 2\cdot 0) = (6, -3, 1)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the parametric and symmetric equations of the line through \((2,-1,0)\) parallel to \(\langle 1, -3, 4\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x = 2 + t,\qquad y = -1 - 3t,\qquad z = 4t; \qquad x - 2 = \frac{y+1}{-3} = \frac{z}{4}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Use \(\vec r_0 = \langle 2, -1, 0\rangle\) and \(\vec v = \langle 1, -3, 4\rangle\). Solve each equation for \(t\) to get the symmetric form.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find the area of the triangle with vertices \(O(0,0,0)\), \(A(1,2,0)\) and \(B(0,1,3)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Area} = \tfrac12\sqrt{46}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The triangle is half the parallelogram spanned by \(\vec{OA} = \langle 1,2,0\rangle\) and \(\vec{OB} = \langle 0,1,3\rangle\). Their cross product is \(\langle 6, -3, 1\rangle\) (Question 2), with length \(\sqrt{46}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 2</span>
+        <span><a href="/teaching/m283/lecture-01/">← Lecture 1</a> ·  · <a href="/teaching/m283/lecture-03/">Lecture 3 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#review">Review</a></li>
+        <li><a class="plain" href="#dot">Dot product</a></li>
+        <li><a class="plain" href="#cross">Cross product</a></li>
+        <li><a class="plain" href="#lines">Lines</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-02-dot-cross-products-lines.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-02.js' | relative_url }}"></script>

@@ -1,0 +1,264 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-05/
+title: "Gradients, directional derivatives, and extrema"
+description: "Lecture 5 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 5</div>
+        <h1>Gradients, directional derivatives and extrema</h1>
+        <p class="lede">The gradient as the direction of fastest change, and classifying critical points with the Hessian.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="grad">
+        <h3 class="section-label">1 · The gradient and directional derivatives</h3>
+
+        <p>For \(f : \mathbb{R}^2 \to \mathbb{R}\), the <dfn>gradient</dfn> is the vector of partial derivatives
+        \[ \nabla f(x,y) = \Big\langle \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \Big\rangle. \]
+        For \(f : \mathbb{R}^3 \to \mathbb{R}\) it is \(\nabla f = \langle f_x, f_y, f_z\rangle\).</p>
+        <p>The <dfn>directional derivative</dfn> of \(f\) in the direction of a <em>unit</em> vector \(\hat u\) is
+        \[ D_{\hat u} f = \nabla f \cdot \hat u. \]
+        If \(\vec v\) is not a unit vector, first divide: \(D_{\vec v} f = \nabla f\cdot \dfrac{\vec v}{\|\vec v\|}\). Since \(\nabla f\cdot\hat u = \|\nabla f\|\cos\theta\), the rate is largest when \(\cos\theta = 1\), that is when \(\hat u\) points along \(\nabla f\). So <em>the gradient points in the direction of fastest increase, and its length is that rate.</em></p>
+
+        <figure class="demo" id="demo-grad">
+          <div class="demo-head">
+            <span class="demo-title">The gradient and a directional derivative</span>
+            <div class="pills"><button type="button" data-th="0">θ = 0°</button><button type="button" data-th="90">θ = 90°</button></div>
+          </div>
+          <div class="demo-controls"><label>x <input id="gr-x" type="range" min="-2.5" max="2.5" step="0.05" value="1"><output id="gr-x-out"></output></label><label>y <input id="gr-y" type="range" min="-2.5" max="2.5" step="0.05" value="1"><output id="gr-y-out"></output></label><label>direction θ <input id="gr-th" type="range" min="-180" max="180" step="1" value="0"><output id="gr-th-out"></output></label></div>
+          <canvas id="demo-grad-canvas" role="img" aria-label="Level curves of x squared plus 2 y squared, with the gradient and a chosen unit direction at a marked point"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">gradient ∇f</span><span class="key" style="--k:var(--ink)">unit direction u</span><span class="key" style="--k:var(--ink-faint)">level curves</span></span><span id="gr-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Let \(f(x,y,z) = y^2 e^{xyz}\), \(P(0,1,-1)\), and \(\vec u = \langle \tfrac{3}{13}, \tfrac{4}{13}, \tfrac{12}{13}\rangle\). Find the rate of change of \(f\) at \(P\) in the direction of \(\vec u\).</p>
+          <div class="work">
+<p><strong>Unit vector.</strong> \(\|\vec u\|^2 = \tfrac{9 + 16 + 144}{169} = 1\), so \(\vec u\) is already a unit vector.</p>
+<p><strong>Partial derivatives.</strong> \(f_x = y^3 z\,e^{xyz}\), \(f_y = 2y\,e^{xyz} + xy^2 z\,e^{xyz}\), \(f_z = xy^3\,e^{xyz}\). At \(P\): \(f_x = (1)(-1)(1) = -1\), \(f_y = 2 + 0 = 2\), \(f_z = 0\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Write \(\nabla f(P)\) and dot it with \(\vec u\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\nabla f(P) = \langle -1, 2, 0\rangle\), and \(\langle -1, 2, 0\rangle\cdot\langle \tfrac{3}{13}, \tfrac{4}{13}, \tfrac{12}{13}\rangle = \tfrac{-3 + 8}{13} = \tfrac{5}{13}\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Directional derivative.</strong> \(D_{\vec u} f(P) = \nabla f(P)\cdot\vec u = \tfrac{5}{13}\).</p>
+<p><strong>Note.</strong> The handwritten notes use \(f_x(P) = +1\) and get \(\tfrac{11}{13}\). The sign is wrong (see errata).</p>
+          </div>
+          <div class="final">\[ D_{\vec u} f(P) = \frac{5}{13}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>The electric potential in a region is \(V(x,y,z) = 5x^2 - 3xy + xyz\). At \(P(3,4,5)\): (a) in which direction does \(V\) change most rapidly? (b) what is that maximum rate? (c) what is the rate of change in the direction \(\vec v = \langle 1, 1, -1\rangle\)?</p>
+          <div class="work">
+<p><strong>Gradient.</strong> \(V_x = 10x - 3y + yz\), \(V_y = -3x + xz\), \(V_z = xy\). At \(P(3,4,5)\): \(V_x = 30 - 12 + 20 = 38\), \(V_y = -9 + 15 = 6\), \(V_z = 12\).</p>
+<p><strong>(a)</strong> \(V\) increases fastest in the direction \(\nabla V(P) = \langle 38, 6, 12\rangle\). The electric field is \(\vec E = -\nabla V\), so the field points in the opposite direction: the direction of fastest decrease.</p>
+<p><strong>(b)</strong> The maximum rate is \(\|\nabla V(P)\| = \sqrt{38^2 + 6^2 + 12^2} = \sqrt{1624} \approx 40.30\). This is also the magnitude of \(\vec E\) at \(P\).</p>
+<p><strong>(c)</strong> \(\|\vec v\| = \sqrt3\), so \(\hat v = \langle \tfrac{1}{\sqrt3}, \tfrac{1}{\sqrt3}, -\tfrac{1}{\sqrt3}\rangle\). Then \(D_{\hat v}V(P) = \dfrac{38 + 6 - 12}{\sqrt3} = \dfrac{32}{\sqrt3} \approx 18.48\).</p>
+          </div>
+          <div class="final">(a) \(\nabla V(P) = \langle 38, 6, 12\rangle\). (b) \(\|\nabla V(P)\| = \sqrt{1624} \approx 40.30\). (c) \(D_{\hat v}V(P) = \dfrac{32}{\sqrt3} \approx 18.48\).</div>
+        </div>
+
+      </section>
+
+      <section id="hess">
+        <h3 class="section-label">2 · Critical points and the Hessian</h3>
+
+        <p>A point \((a,b)\) is a <dfn>critical point</dfn> of \(f\) when \(\nabla f(a,b) = \vec 0\). Critical points are candidates for extrema, but not all of them are extrema: \(f = x^2 - y^2\) has \(\nabla f(0,0) = \vec 0\) yet is a saddle. To classify a critical point, we use the <dfn>Hessian</dfn>, the matrix of second partial derivatives,
+        \[ H(f) = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{bmatrix}. \]
+        The <dfn>second derivative test</dfn> at a critical point \((a,b)\) says:</p>
+        <ol>
+          <li>If \(\det H > 0\) and \(f_{xx} > 0\), then \((a,b)\) is a local minimum.</li>
+          <li>If \(\det H > 0\) and \(f_{xx} < 0\), then \((a,b)\) is a local maximum.</li>
+          <li>If \(\det H < 0\), then \((a,b)\) is a saddle point.</li>
+          <li>If \(\det H = 0\), the test gives no information.</li>
+        </ol>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Let \(R(x,y) = 8x + 6y - x^2 - 2y^2 + 2xy\). Find and classify the critical points of \(R\).</p>
+          <div class="work">
+<p><strong>Critical point.</strong> \(\nabla R = \langle 8 - 2x + 2y,\ 6 - 4y + 2x\rangle = \vec 0\). The first equation gives \(x = y + 4\). Substituting into the second: \(6 - 4y + 2(y + 4) = 14 - 2y = 0\), so \(y = 7\) and \(x = 11\).</p>
+<p><strong>Hessian.</strong> \(R_{xx} = -2\), \(R_{yy} = -4\), \(R_{xy} = 2\). So</p>
+\[ H = \begin{bmatrix} -2 & 2 \\ 2 & -4 \end{bmatrix}, \qquad \det H = (-2)(-4) - 2^2 = 4. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Use \(\det H = 4 > 0\) and \(R_{xx} = -2 < 0\). What does the second derivative test say?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\det H > 0\) and \(R_{xx} < 0\), so \((11,7)\) is a local maximum.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Classification.</strong> \(\det H = 4 > 0\) and \(R_{xx} = -2 < 0\), so \((11,7)\) is a local maximum. The value there is \(R(11,7) = 88 + 42 - 121 - 98 + 154 = 65\).</p>
+<p><strong>Note.</strong> The handwritten Hessian has the wrong off-diagonal entries. The correct matrix is \(\begin{bmatrix} -2 & 2 \\ 2 & -4\end{bmatrix}\) (see errata). The determinant \(4\) is the same either way.</p>
+          </div>
+          <div class="final">The only critical point is \((11, 7)\), and it is a local maximum with value \(R(11,7) = 65\).</div>
+        </div>
+
+      </section>
+
+      <section id="plate">
+        <h3 class="section-label">3 · Absolute maximum and minimum</h3>
+
+        <p>On a closed and bounded set \(D\), a continuous function has an absolute maximum and an absolute minimum. To find them: (1) find the critical points of \(f\) inside \(D\); (2) find the extreme values of \(f\) on the boundary of \(D\); (3) compare all these values. The largest is the absolute maximum, and the smallest is the absolute minimum.</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>A metal plate occupies the closed unit disk \(D = \{(x,y) : x^2 + y^2 \le 1\}\). Its temperature is \(T(x,y) = 2x^2 + y^2 - y + 3\). Find the hottest and coldest points and their temperatures.</p>
+          <div class="work">
+<p><strong>Interior.</strong> \(\nabla T = \langle 4x,\ 2y - 1\rangle = \vec 0\) gives \((0, \tfrac12)\), with \(T = \tfrac14 - \tfrac12 + 3 = \tfrac{11}{4} = 2.75\).</p>
+<p><strong>Boundary.</strong> On \(x^2 + y^2 = 1\), use polar coordinates with \(r = 1\): \(T(\theta) = 2\cos^2\theta + \sin^2\theta - \sin\theta + 3\). Then
+\[ T'(\theta) = -4\cos\theta\sin\theta + 2\sin\theta\cos\theta - \cos\theta = -\cos\theta\,(2\sin\theta + 1). \]
+This is zero when \(\cos\theta = 0\) or \(\sin\theta = -\tfrac12\). So \(\theta = \tfrac{\pi}{2}, -\tfrac{\pi}{2}, -\tfrac{\pi}{6}, -\tfrac{5\pi}{6}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Evaluate \(T\) at \(\theta = -\tfrac{\pi}{6}\), using \(\cos^2\theta = \tfrac34\) and \(\sin\theta = -\tfrac12\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(2\cdot\tfrac34 + \tfrac14 + \tfrac12 + 3 = \tfrac{21}{4} = 5.25\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Values.</strong> \(\theta = \tfrac{\pi}{2}\), point \((0,1)\): \(T = 3\). \(\theta = -\tfrac{\pi}{2}\), point \((0,-1)\): \(T = 5\). \(\theta = -\tfrac{\pi}{6}\) and \(-\tfrac{5\pi}{6}\), points \((\pm\tfrac{\sqrt3}{2}, -\tfrac12)\): \(T = \tfrac{21}{4} = 5.25\).</p>
+<p><strong>Compare.</strong> The values are \(2.75\), \(3\), \(5\) and \(5.25\). So the hottest point is \((\pm\tfrac{\sqrt3}{2}, -\tfrac12)\) at \(5.25\,\text{°C}\), and the coldest is \((0,\tfrac12)\) at \(2.75\,\text{°C}\).</p>
+<p><strong>Note.</strong> The handwritten notes give \(4.25\) at the two points with \(\theta = -\tfrac{\pi}{6}, -\tfrac{5\pi}{6}\), so they miss the hottest point. The correct value is \(5.25\) (see errata).</p>
+          </div>
+          <div class="final">Hottest: \(\tfrac{21}{4} = 5.25\,\text{°C}\), at \((\pm\tfrac{\sqrt3}{2}, -\tfrac12)\). Coldest: \(\tfrac{11}{4} = 2.75\,\text{°C}\), at \((0, \tfrac12)\).</div>
+        </div>
+
+        <figure class="demo" id="demo-bdry">
+          <div class="demo-head">
+            <span class="demo-title">The temperature around the boundary circle</span>
+            <div class="pills"><button type="button" data-th="4.7124">θ = −π/2 (5 °C)</button><button type="button" data-th="5.7596">θ = −π/6 (5.25 °C)</button></div>
+          </div>
+          <div class="demo-controls"><label>θ <input id="bd-th" type="range" min="0" max="6.2832" step="0.01" value="0.5"><output id="bd-th-out"></output></label></div>
+          <canvas id="demo-bdry-canvas" role="img" aria-label="A graph of temperature against angle around the unit circle, with the critical angles marked"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">T(θ) on the boundary</span><span class="key" style="--k:var(--accent)">current θ</span><span class="key" style="--k:var(--flat)">critical angles</span></span><span id="bd-note"></span></figcaption>
+        </figure>
+
+        <p><strong>Why the boundary is separate.</strong> The gradient condition \(\nabla T = \vec 0\) only makes sense at points with a whole disk of nearby points in the domain. On the boundary the function is not defined on one side, so we cannot use the two-variable derivative there. Instead we parametrize the boundary, where \(r = 1\), and use the one-variable derivative in \(\theta\).</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the directional derivative of \(f(x,y) = x^2 y\) at \((1,2)\) in the direction of \(\langle 3, 4\rangle\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ D_{\hat u} f(1,2) = \tfrac{16}{5}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\nabla f = \langle 2xy, x^2\rangle = \langle 4, 1\rangle\) at \((1,2)\). The unit vector is \(\hat u = \langle \tfrac35, \tfrac45\rangle\), so \(D_{\hat u} f = \tfrac{12}{5} + \tfrac{4}{5} = \tfrac{16}{5}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>For \(f(x,y) = x^2 + y^2\) at \((1,2)\), in which direction does \(f\) increase fastest, and what is that rate?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Direction \(\langle 1, 2\rangle/\sqrt5\); rate \(2\sqrt5\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\nabla f(1,2) = \langle 2, 4\rangle\). Its direction is \(\langle 1,2\rangle/\sqrt5\), and its length is \(\sqrt{4 + 16} = 2\sqrt5\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find and classify the critical points of \(f(x,y) = x^2 - 4x + y^2 + 2y\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">The critical point is \((2,-1)\), a local minimum with value \(-5\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\nabla f = \langle 2x - 4,\ 2y + 2\rangle = \vec 0\) gives \((2,-1)\). Here \(H = \begin{bmatrix}2&0\\0&2\end{bmatrix}\), so \(\det H = 4 > 0\) and \(f_{xx} = 2 > 0\): a local minimum. \(f(2,-1) = 4 - 8 + 1 - 2 = -5\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Classify the critical point of \(f(x,y) = x^2 - y^2\) at the origin.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">A saddle point, since \(\det H = -4 < 0\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(H = \begin{bmatrix}2&0\\0&-2\end{bmatrix}\), so \(\det H = -4 < 0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>What does the second derivative test say about \(f(x,y) = x^4 + y^2\) at the origin?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Nothing: \(\det H = 0\). (The origin is in fact a minimum, but the test cannot show it.)</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f_{xx} = 12x^2\) is \(0\) at the origin, \(f_{yy} = 2\), and \(f_{xy} = 0\). So \(\det H = 0\), and the test is inconclusive. Checking directly: \(f \ge 0\) with \(f(0,0) = 0\), so the origin is a minimum.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 5</span>
+        <span><a href="/teaching/m283/lecture-04/">← Lecture 4</a> ·  · <a href="/teaching/m283/lecture-06/">Lecture 6 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#grad">Gradient</a></li>
+        <li><a class="plain" href="#hess">Extrema</a></li>
+        <li><a class="plain" href="#plate">Absolute extrema</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-05-gradient-directional-derivatives-extrema.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-05.js' | relative_url }}"></script>

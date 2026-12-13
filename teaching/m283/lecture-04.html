@@ -1,0 +1,263 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m283/lecture-04/
+title: "Functions of several variables, limits and continuity"
+description: "Lecture 4 of MATH 283 (Calculus III), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 283 · Lecture 4</div>
+        <h1>Functions of several variables, and limits</h1>
+        <p class="lede">Domains, level sets and graphs of functions of two variables, and limits along different paths.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="functions">
+        <h3 class="section-label">1 · Domains and level sets</h3>
+
+        <p>A function \(f : \mathbb{R}^2 \to \mathbb{R}\) takes two inputs and gives one number. Its <dfn>domain</dfn> is the set of points where \(f(x,y)\) is defined, and its graph \(z = f(x,y)\) is a surface in \(\mathbb{R}^3\). Because surfaces are hard to draw, we use <dfn>level sets</dfn>: the set of points where \(f(x,y) = k\) for a constant \(k\). Each level set is a curve in the plane (a cross-section of the graph at height \(z = k\)). For \(f : \mathbb{R}^3\to\mathbb{R}\), the level sets are <dfn>level surfaces</dfn> in \(\mathbb{R}^3\).</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Determine the domain of \(f(x,y) = \dfrac{x^2 + y^2}{\sqrt{x - y}}\), and sketch it.</p>
+          <div class="work">
+<p><strong>Two conditions.</strong> The denominator must be nonzero, and the square root must be defined. So we need \(\sqrt{x - y} \ne 0\) and \(x - y \ge 0\). Together these say \(x - y > 0\).</p>
+<p><strong>Sketch.</strong> Shade the region below the line \(y = x\), and draw the line dashed because it is not included.</p>
+          </div>
+          <div class="final">\[ D = \{(x,y) : x - y > 0\} = \{(x,y) : y < x\}. \]
+This is the open half-plane below the line \(y = x\), with the line itself excluded.</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Let \(f(x,y) = -\ln(9 - x^2 - y^2)\). Find the domain, describe the level sets, and find the height at which the bottom of the graph sits.</p>
+          <div class="work">
+<p><strong>Domain.</strong> We need \(9 - x^2 - y^2 > 0\), so the domain is the open disk of radius \(3\) centred at the origin.</p>
+<p><strong>Level sets.</strong> Setting \(f = k\) gives \(9 - x^2 - y^2 = e^{-k}\), so \(x^2 + y^2 = 9 - e^{-k}\). These are circles, and they grow as \(k\) increases.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The bottom of the graph is where the level circle shrinks to a point. Solve \(9 - e^{-k} = 0\) for \(k\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(e^{-k} = 9\), so \(k = -\ln 9\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Bottom.</strong> The circle shrinks to a point when \(9 - e^{-k} = 0\), that is \(k = -\ln 9\).</p>
+          </div>
+          <div class="final">\[ D = \{(x,y) : x^2 + y^2 < 9\}, \qquad\text{level sets: } x^2 + y^2 = 9 - e^{-k}, \qquad\text{bottom at } k = -\ln 9. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Let \(f(x,y) = x^2 - y^2\). Determine its domain and describe the graph using level sets and cross-sections.</p>
+          <div class="work">
+<p><strong>Domain.</strong> Every point is allowed, so \(D = \mathbb{R}^2\).</p>
+<p><strong>Level sets.</strong> For \(k = 0\) the level set is the two lines \(y = \pm x\). For \(k \ne 0\) they are hyperbolas, opening left and right when \(k > 0\) and up and down when \(k < 0\).</p>
+<p><strong>Cross-sections.</strong> Fix \(x = k\): then \(z = k^2 - y^2\), a downward parabola in the \(yz\)-plane, shifted up by \(k^2\). Fix \(y = k\): then \(z = x^2 - k^2\), an upward parabola in the \(xz\)-plane, shifted down by \(k^2\). Together they give the saddle shape.</p>
+<p>The figure below shows the level sets in the \(xy\)-plane. Move \(k\) to see how the level curve changes.</p>
+          </div>
+          <div class="final">\[ D = \mathbb{R}^2. \]
+The level sets \(x^2 - y^2 = k\) are hyperbolas. Cross-sections give two families of parabolas: at \(x = k\), \(z = k^2 - y^2\), and at \(y = k\), \(z = x^2 - k^2\).</div>
+        </div>
+
+        <figure class="demo" id="demo-level">
+          <div class="demo-head">
+            <span class="demo-title">Level sets of f(x,y) = x² − y²</span>
+            <div class="pills"><button type="button" data-k="0">k = 0</button><button type="button" data-k="1">k = 1</button><button type="button" data-k="-1">k = −1</button></div>
+          </div>
+          <div class="demo-controls"><label>k <input id="lv-k" type="range" min="-4" max="4" step="0.1" value="1"><output id="lv-k-out"></output></label></div>
+          <canvas id="demo-level-canvas" role="img" aria-label="Level curves of x squared minus y squared in the xy-plane, with the chosen level highlighted"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">level set f = k</span><span class="key" style="--k:var(--ink-faint)">other levels</span></span><span id="lv-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="limits">
+        <h3 class="section-label">2 · Limits and continuity</h3>
+
+        <p>Limits in \(\mathbb{R}^2\) use the same \(\varepsilon\)–\(\delta\) idea, with distance in the plane:
+        \[ \lim_{(x,y)\to(a,b)} f(x,y) = L \quad\text{if for every } \varepsilon > 0 \text{ there is } \delta > 0 \text{ with } |f(x,y) - L| < \varepsilon \text{ whenever } \sqrt{(x-a)^2 + (y-b)^2} < \delta. \]
+        A point can be approached from infinitely many directions, not just from the left and right. So the limit exists only if it agrees along <em>every</em> path to \((a,b)\). If two paths give different limits, the limit does not exist. A single path giving one value proves nothing.</p>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Show that \(\displaystyle\lim_{(x,y)\to(0,0)} \frac{xy}{x^2 + y^2}\) does not exist.</p>
+          <div class="work">
+<p><strong>Straight lines \(y = mx\).</strong> Substituting gives \(\dfrac{x\cdot mx}{x^2 + m^2x^2} = \dfrac{m}{1 + m^2}\), which depends on \(m\). Already this shows the limit cannot exist.</p>
+<p><strong>Two specific lines.</strong> Along \(y = x\) (\(m = 1\)) the value is \(\tfrac12\). Along \(y = 2x\) (\(m = 2\)) the value is \(\tfrac25\), not \(\tfrac23\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Use \(\dfrac{m}{1+m^2}\) with \(m = 2\). What is the value along \(y = 2x\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\dfrac{2}{1 + 4} = \dfrac25\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>A curved path.</strong> Along \(y = x^2\): \(\dfrac{x\cdot x^2}{x^2 + x^4} = \dfrac{x}{1 + x^2} \to 0\).</p>
+<p><strong>Conclusion.</strong> Two paths give different limits (\(\tfrac12\) and \(0\)), so the limit does not exist.</p>
+<p><strong>Note.</strong> The handwritten notes compute the line case as \(\dfrac{m}{m+1}\) and the value along \(y = 2x\) as \(\tfrac23\). The correct values are \(\dfrac{m}{1+m^2}\) and \(\tfrac25\) (see errata).</p>
+          </div>
+          <div class="final">The limit does not exist: along \(y = x\) it is \(\tfrac12\), and along \(y = x^2\) it is \(0\).</div>
+        </div>
+
+        <figure class="demo" id="demo-path">
+          <div class="demo-head">
+            <span class="demo-title">Approaching the origin along the line y = mx</span>
+            <div class="pills"></div>
+          </div>
+          <div class="demo-controls"><label>slope m <input id="pa-m" type="range" min="-3" max="3" step="0.05" value="1"><output id="pa-m-out"></output></label></div>
+          <canvas id="demo-path-canvas" role="img" aria-label="The plane with the line y equals m x through the origin, and the value of the function along it"></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the line y = mx</span><span class="key" style="--k:var(--flat)">origin</span></span><span id="pa-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 5</h4>
+          <p>Compute \(\displaystyle\lim_{(x,y)\to(-1,1)} e^{-xy}\sin\!\Big(\frac{(x-y)\pi}{4}\Big)\).</p>
+          <div class="work">
+<p>The function is continuous everywhere, so we can substitute. At \((-1, 1)\): \(xy = -1\), so \(e^{-xy} = e\). Also \(x - y = -2\), so \(\sin\!\big(\tfrac{-2\pi}{4}\big) = \sin\!\big(-\tfrac{\pi}{2}\big) = -1\). The product is \(-e\).</p>
+          </div>
+          <div class="final">\[ \lim_{(x,y)\to(-1,1)} e^{-xy}\sin\!\Big(\frac{(x-y)\pi}{4}\Big) = -e. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6</h4>
+          <p>Calculate \(\displaystyle\lim_{(x,y)\to(0,0)} \frac{e^{-x^2-y^2} - 1}{x^2 + y^2}\), if it exists.</p>
+          <div class="work">
+<p><strong>Polar coordinates.</strong> With \(r^2 = x^2 + y^2\), the function depends only on \(r\): \(f = \dfrac{e^{-r^2} - 1}{r^2}\). As \((x,y)\to(0,0)\), \(r \to 0^+\).</p>
+<p><strong>Indeterminate form.</strong> The limit \(\dfrac{e^{-r^2} - 1}{r^2}\) is \(\tfrac00\). Apply L'Hôpital's rule to the \(r\)-variable: the derivative of the top is \(-2r\,e^{-r^2}\) and of the bottom is \(2r\). So the limit is \(\lim_{r\to0} -e^{-r^2} = -1\).</p>
+          </div>
+          <div class="final">\[ \lim_{(x,y)\to(0,0)} \frac{e^{-x^2-y^2}-1}{x^2+y^2} = -1. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7</h4>
+          <p>Let \(f(x,y) = \dfrac{3xy}{x^2 + y^2}\). Show that \(\displaystyle\lim_{(x,y)\to(0,0)} f(x,y)\) does not exist.</p>
+          <div class="work">
+<p><strong>Lines \(y = mx\).</strong> Substituting gives \(\dfrac{3m}{1+m^2}\). This is \(0\) when \(m = 0\) (the \(x\)-axis) but \(\tfrac32\) when \(m = 1\) (the line \(y = x\)).</p>
+<p><strong>Conclusion.</strong> Two paths give different limits, so the limit does not exist.</p>
+<p><strong>Note.</strong> The handwritten notes say the function "seems to be approaching zero when \(y = x\)". That is wrong: on \(y = x\) the value is \(\tfrac32\) (see errata).</p>
+          </div>
+          <div class="final">The limit does not exist.</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">3 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find and sketch the domain of \(f(x,y) = \sqrt{4 - x^2 - y^2}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ D = \{(x,y) : x^2 + y^2 \le 4\}, \]
+the closed disk of radius \(2\) centred at the origin.</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>We need \(4 - x^2 - y^2 \ge 0\), which is \(x^2 + y^2 \le 4\). Here the boundary circle is included, since the square root of \(0\) is defined.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the domain of \(f(x,y) = \ln(x + y)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ D = \{(x,y) : x + y > 0\}, \]
+the open half-plane above the line \(y = -x\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The logarithm needs a positive argument, so \(x + y > 0\). The line \(x + y = 0\) is excluded.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Compute \(\displaystyle\lim_{(x,y)\to(1,2)} (x^2 y + 3)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 5. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>This is a polynomial, so we substitute: \(1^2\cdot 2 + 3 = 5\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Show that \(\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2}{x^2 + y^2}\) does not exist.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Along \(y = 0\) the limit is \(1\); along \(x = 0\) the limit is \(0\). So the limit does not exist.</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>On \(y = 0\), \(\dfrac{x^2}{x^2} = 1\) for \(x \ne 0\). On \(x = 0\), \(\dfrac{0}{y^2} = 0\) for \(y \ne 0\). Two paths disagree.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 5</h4>
+          <p>Show that \(\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^3}{x^2 + y^2} = 0\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">Squeeze: \(\left|\dfrac{x^3}{x^2+y^2}\right| \le |x| \to 0\), so the limit is \(0\).</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Because \(x^2 \le x^2 + y^2\), we get \(\left|\dfrac{x^3}{x^2+y^2}\right| = \dfrac{|x|\,x^2}{x^2+y^2} \le |x|\). Since \(|x| \to 0\), the squeeze theorem gives the limit \(0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+      <footer class="foot">
+        <span>Teaching · MATH 283 · Lecture 4</span>
+        <span><a href="/teaching/m283/lecture-03/">← Lecture 3</a> ·  · <a href="/teaching/m283/lecture-05/">Lecture 5 →</a> · <a href="/teaching/m283/">All Calc III notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#functions">Functions</a></li>
+        <li><a class="plain" href="#limits">Limits</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m283/">All Calc III notes</a><span class="date">MATH 283 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m283/m283-04-several-variables-limits-continuity.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc3-lecture-04.js' | relative_url }}"></script>
