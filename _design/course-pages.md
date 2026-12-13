@@ -10,6 +10,9 @@ Read this before writing. The finished reference is Lecture 1 of MATH 431:
 | Shared behaviour | `assets/js/course/lesson.js` |
 | Figures | `assets/js/course/ode-lecture-01.js` |
 | Source notes | `assets/teaching-materials/m431/*-01-*.pdf` |
+| Course data (lecture list, errata) | `_data/notes/m431.yml` |
+| Sidebar lecture tree | `_includes/lecture-tree.html` |
+| Errata lists | `_includes/course-notes.html` (course page), `_includes/lecture-errata.html` (lecture page) |
 
 When this guide and the reference page disagree, the page wins; then fix the guide.
 
@@ -27,8 +30,11 @@ from Alex's material and Alex reviews.
 3. Build on a new branch. One lecture at a time.
 4. Check the math (section 8) and the page (section 9).
 5. Show Alex a local preview. **Never commit, push or publish without Alex's explicit yes.**
-6. After publishing, add `web: "/teaching/<course>/lecture-NN/"` to that file's entry
-   in `_data/notes/<course>.yml`. The course page then shows "interactive version".
+6. In `_data/notes/<course>.yml`, give that lecture's entry
+   `web: "/teaching/<course>/lecture-NN/"` (the course page then shows
+   "interactive version" and the sidebar tree links the page) and make sure it
+   has a `short:` name for the tree. Add any errors you found to `errata`
+   (section 8).
 
 Keep the original PDF linked from the new page.
 
@@ -53,7 +59,9 @@ The page must feel like the rest of alex-sampson.github.io.
 - Fonts from `site.css`: serif text, mono margin labels, sans controls.
 - Wide on desktop (`92rem`, contents rail on the right); one column below `60em`.
 - Generous space around math. Cramped is the main failure to avoid.
-- Buttons are underlined text.
+- Buttons are underlined text. The one exception is a collapsed section the
+  reader must notice, such as Errata: a shaded bar with a scarlet left edge, an
+  arrow that turns when it opens, and "Show"/"Hide" at the right (section 8).
 
 ### Colour
 
@@ -91,11 +99,15 @@ extra_css: /assets/css/course.css
         <h3 class="section-label">1 · Name</h3>
         …
       </section>
+{% endraw %}
+{% include lecture-errata.html id="<course>" n="N" %}
+{% raw %}
       <footer class="foot">…</footer>
     </article>
 {% endraw %}
   </div>
   <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="<course>" n="N" %}
     <section><h4>On this page</h4>
       <ul class="lesson-toc"><li><a class="plain" href="#slug">Name</a></li></ul></section>
     <section><h4>Course</h4><ul>…course page and original PDF…</ul></section>
@@ -105,6 +117,19 @@ extra_css: /assets/css/course.css
 ```
 
 Math is `\( … \)` and `\[ … \]`. Write `\lt` and `\gt` inside math.
+
+Liquid tags (`{% include %}`) work only outside `{% raw %}`, so the errata
+include closes the raw block and reopens it. `n` is the lecture number without
+a leading zero.
+
+**Sidebar.** `lecture-tree.html` lists every lecture in the course's first
+section of `_data/notes/<course>.yml`, in order, by its `short:` name: past
+lectures darker, the current one filled scarlet, later ones faint, and lectures
+with no web page marked PDF and linked to the PDF. `lesson.js` moves the "On
+this page" list under the current lecture, so leave that list in the page; its
+links must be `#hash` links, because the highlight that follows scrolling reads
+them. The rail scrolls on its own if it is taller than the window. Below `60em`
+it sits under the article.
 
 ## 6. Examples and solutions
 
@@ -210,18 +235,65 @@ old-style vector field applets dated.
 - Animate only while on screen, and respect `prefers-reduced-motion`.
 - Canvas needs an `aria-label`; meaning must not depend on colour alone.
 
-## 8. Check the math
+All math is typeset with KaTeX, including figure titles, buttons, legends,
+slider names, captions and the labels inside 3D figures. Captions that change use
+`Lesson.rich(element, text)` with `\( \)` around the math (`g.note` does this
+for 3D figures). `g.label` and arrow labels take bare TeX. Buttons contain KaTeX
+spans, so click handlers must use `event.target.closest("button")`.
+
+## 8. Check the math, and record errors
 
 - Verify every closed-form solution numerically (or with Wolfram), and every table.
-- Do not copy errors forward. Fix them, tell Alex exactly what changed, and list
-  errors in still-posted PDFs under `errata` in `_data/notes/<course>.yml`.
-  Each entry is `text:` plus `web:` (`fixed`, `open` if the page has it too,
-  `only` if just the page does; leave it out when there is no web version), and
-  `lecture:` (the number). Each lecture page lists its own above the footer with
-  `{% include lecture-errata.html id="m283" n="2" %}` (outside `{% raw %}`).
-  In the text, a note that the PDF is wrong goes in `<details class="erratum">`.
-- Each lecture's sidebar starts with `{% include lecture-tree.html id="m283" n="2" %}`;
-  its names come from `short:` in the same file.
+- Do not copy errors forward. Fix them on the page, tell Alex exactly what
+  changed, and record each error in a still-posted PDF as errata.
+- Before saying a page is correct, search it for the wrong value too: a page can
+  carry its own error (Lecture 3 of MATH 283 once had a plane constant of 7
+  where the notes have 9).
+
+**Errata** (the name used everywhere; not "known errors") live only in
+`_data/notes/<course>.yml`, one entry per error:
+
+```yaml
+errata:
+  - text: 'Gradients, Example 1: \(f_x(0,1,-1) = -1\), not \(+1\), so \(D_{\hat u} f = \tfrac{5}{13}\), not \(\tfrac{11}{13}\).'
+    web: fixed
+    lecture: 5
+```
+
+- `text`: where it is (topic and example), the correct value, and what the PDF
+  has. Write all math in LaTeX inside `\( \)`, never as plain text
+  (`D_u f`, `[[a, b], [c, d]]` and `M_y` show up as raw symbols). Use single
+  quotes so backslashes survive, and double any apostrophe (`''`). Prefer
+  `\tfrac` and `smallmatrix` so lines stay even.
+- `web`: `fixed` when the PDF is wrong and the web page is right; `open` when
+  both are wrong; `only` when just the web page is wrong. Leave it out when the
+  lecture has no web page. The label reads "PDF, fixed online", "PDF and web
+  page", "Web page" or "PDF only".
+- `lecture`: the lecture number. Leave it out for reviews and supplements.
+- Do not start `text` with "Lecture N": the label already says it.
+
+The same entries appear in two places, so they never disagree:
+
+- the course page, collapsed at the bottom, each tagged with its lecture and
+  where the error is (`course-notes.html`; the course page front matter needs
+  `katex: true`);
+- the lecture page, collapsed above the footer, only that lecture's errors
+  (`lecture-errata.html`). It shows nothing when there are none.
+
+Both open themselves when the address ends in `#errata`.
+
+**In the lecture text**, where an example's working differs from the PDF, put
+one collapsed marker at that spot, so a student reading along with the PDF sees
+it without the explanation getting in the way:
+
+```html
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The handwritten notes use \(f_x(P) = +1\) and get \(\tfrac{11}{13}\). The sign is wrong (see <a href="#errata">errata</a>).</p></details>
+```
+
+Use it only for errors in the PDF. A caveat that is not an error (a surface
+that dips below the plane, a restriction the notes leave implicit) is ordinary
+text or a `.caution` box.
 
 ## 9. Check the page
 
@@ -231,9 +303,16 @@ Preview (no Jekyll install needed):
 python3 _tools/preview_course_page.py teaching/m431/lecture-01.html
 ```
 
-The preview serves the named page at `/` and every lecture at its permalink. If
-a preview server is refused access to `~/Documents`, copy `_tools`, `_data`,
-`teaching`, `assets/css` and `assets/js` elsewhere and run it from the copy.
+The preview serves the named page at `/` and every lecture at its permalink,
+filling in the lecture tree and the lecture's errata list from
+`_data/notes/<course>.yml`. If a preview server is refused access to
+`~/Documents`, copy `_tools`, `_data`, `_includes`, `teaching`, `assets/css` and
+`assets/js` elsewhere and run it from the copy.
+
+The previewer does not serve course pages (`/teaching/<course>/`), which need
+Jekyll. After a change to `course-notes.html` or the errata data, check the
+live course page once it is published, and say that you could not check it
+beforehand.
 
 Then confirm, on a desktop width and at 375px:
 
@@ -241,6 +320,8 @@ Then confirm, on a desktop width and at 375px:
 - no sideways page scroll, no clipped text with every `details` opened
   (grid columns need `minmax(0, 1fr)`)
 - controls work, figures draw
+- the sidebar tree marks the right lecture, and its section links follow the scroll
+- the errata bar opens and closes, `#errata` opens it, and its math is typeset
 - title and headings fade in over a second or two; a screenshot taken sooner looks blank
 
 If Alex says a change is not showing, check which browser and copy they are
@@ -251,9 +332,3 @@ viewing before redesigning anything.
 Student information of any kind, scanned student work, another instructor's or
 coordinator's course materials, or borrowed figures and problems without asking
 Alex. The repository (including this file) and the site are public.
-
-All math is typeset with KaTeX, including figure titles, buttons, legends,
-slider names, captions and the labels inside 3D figures. Captions that change use
-`Lesson.rich(element, text)` with `\( \)` around the math (`g.note` does this
-for 3D figures). `g.label` and arrow labels take bare TeX. Buttons contain KaTeX
-spans, so click handlers must use `event.target.closest("button")`.
