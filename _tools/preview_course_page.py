@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Preview one course page locally, without Jekyll.
+
+    python3 _tools/preview_course_page.py teaching/m431/lecture-01.html [port]
+
+Then open http://127.0.0.1:4173/ and reload after each edit. The page is
+rebuilt on every request and the browser is told not to keep copies.
+This imitates the site layout (top bar, styles, background); it is not Jekyll.
+"""
+import functools, http.server, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGE = ROOT / sys.argv[1]
+PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 4173
+CDN = "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/"
+FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600"
+         "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap")
+
+
+def build():
+    _, front, body = PAGE.read_text().split("---\n", 2)
+    body = re.sub(r"\{\{ '([^']*)' \| relative_url \}\}", r"\1", body)
+    body = body.replace("{% raw %}", "").replace("{% endraw %}", "")
+    if "{%" in body:
+        return "<pre>This previewer does not understand other Liquid tags.</pre>"
+    nav = re.findall(r'title: "(.*?)"\s+url: "(.*?)"', (ROOT / "_data/nav.yml").read_text())
+    links = "".join(f'<a href="#" class="plain{" current" if t == "Teaching" else ""}">{t}</a>' for t, _u in nav)
+    sheets = ["/assets/css/site.css", "/assets/css/motion.css"]
+    sheets += re.findall(r"^extra_css:\s*(\S+)", front, re.M)
+    css = "".join(f'<link rel="stylesheet" href="{s}">' for s in [FONTS, CDN + "katex.min.css", *sheets])
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">{css}</head>'
+            '<body data-motion-bg="mesh"><header class="topbar"><div class="topbar-inner">'
+            f'<a href="/" class="mono-mark plain">AS</a><nav class="topnav">{links}</nav></div></header>'
+            f'{body}<script src="/assets/js/site.js"></script><script src="/assets/js/motion.js"></script>'
+            f'<script src="{CDN}katex.min.js"></script></body></html>')
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, max-age=0")
+        super().end_headers()
+
+    def do_GET(self):
+        path = self.path.split("?")[0]
+        if path.startswith("/assets/"):
+            del self.headers["If-Modified-Since"]
+            return super().do_GET()
+        if path != "/":
+            return self.send_error(404)
+        page = build().encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
+
+
+build()  # fail early if the page is missing
+print(f"Previewing {sys.argv[1]} at http://127.0.0.1:{PORT}/")
+http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Handler, directory=str(ROOT))).serve_forever()

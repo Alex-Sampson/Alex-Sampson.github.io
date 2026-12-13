@@ -9,6 +9,7 @@ sections:
     files:
       - label: "Direction fields, Euler's method, separable equations"
         file: "m431-01-direction-fields-euler-separable.pdf"
+        web: "/teaching/m431/lecture-01/"
       - label: "Exact equations, integrating factors, Bernoulli's equation"
         file: "m431-02-exact-equations-integrating-factors-bernoulli.pdf"
       - label: "Reduction of order and characteristic equations"

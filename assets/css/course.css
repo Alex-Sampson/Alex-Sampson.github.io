@@ -1,0 +1,95 @@
+/* Course lesson pages. Follows site.css: flat, hairline rules, serif text,
+   mono margin labels, sidebar rail. */
+.lesson-page {
+  --rise: #2b6592; --fall: #a33f38; --flat: #8d877f;
+  --card: var(--paper); --grid: var(--rule-soft);
+}
+.page.lesson-page { max-width: 92rem; grid-template-columns: minmax(0, 1fr) 12rem; }
+body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
+.lesson-page .article { max-width: 100%; }
+.lesson > section > :is(p, ul, ol, details, .caution) { max-width: 54rem; }
+.lesson > section > p, .lesson > section li { font-size: 1.15rem; line-height: 1.75; }
+.lesson > section { margin-bottom: var(--s-8); scroll-margin-top: 5.5rem; }
+.lesson .section-label { margin-top: 0; }
+.lesson ul, .lesson li { font-size: var(--step-1); line-height: 1.65; }
+.lesson .katex { font-size: 1.14em; }
+.lesson .katex-display { margin: 1.5em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.lesson-side a[aria-current="true"] { color: var(--accent-ink); font-weight: 600; }
+.lesson-side .lesson-toc li { margin-bottom: var(--s-2); }
+
+/* Figures sit on the page between two rules, like a timeline entry */
+.demo { margin: var(--s-6) 0; border-top: 1px solid var(--ink-soft); border-bottom: 1px solid var(--rule); background: color-mix(in oklch, var(--paper) 82%, transparent); }
+.demo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-3) 0 var(--s-2); }
+.demo-title { font: 500 var(--step-2) var(--serif); }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); padding: var(--s-2) 0; font: 0.8rem var(--sans); color: var(--ink-soft); }
+.demo-controls label { display: flex; align-items: center; gap: var(--s-2); }
+.demo-controls output { min-width: 2.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink); }
+.demo input[type="range"] { width: 10rem; accent-color: var(--accent); }
+.demo input[type="number"] { width: 4.5rem; font: inherit; background: var(--paper); border: 0; border-bottom: 1px solid var(--rule); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.lesson button { font: 500 0.8rem var(--sans); padding: 0.15rem 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--ink); cursor: pointer; }
+.lesson button:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.lesson button[aria-pressed="true"], .lesson button.primary { color: var(--accent-ink); border-bottom: 2px solid var(--accent); }
+.demo canvas { display: block; width: 100%; height: clamp(27rem, 62vh, 40rem); touch-action: manipulation; }
+.demo canvas.short { height: clamp(21rem, 48vh, 30rem); }
+#field-canvas { cursor: crosshair; }
+.exact-point[open] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.demo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); padding: var(--s-2) 0 var(--s-3); font: 0.75rem var(--mono); color: var(--ink-faint); }
+.key::before { content: ""; display: inline-block; width: 1.1rem; height: 2px; margin-right: 0.4rem; vertical-align: middle; background: var(--k); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+
+.lesson table { border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.lesson th, .lesson td { padding: var(--s-1) var(--s-4); border-bottom: 1px solid var(--rule); text-align: right; }
+
+/* Examples and questions: mono label in the margin, as on the Teaching page */
+.example, .quiz { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); margin: var(--s-5) 0; }
+.example > *, .quiz > * { grid-column: 2; }
+.example h4, .quiz h4 { grid-column: 1; grid-row: 1 / span 6; margin: 0; font: 500 0.72rem/1.9 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.lesson summary { cursor: pointer; font: 500 0.85rem var(--sans); color: var(--accent-ink); }
+.caution { padding: var(--s-3) var(--s-4); background: var(--paper-deep); border-left: 2px solid var(--accent); }
+
+@media (max-width: 600px) {
+  .demo canvas { height: 20rem; }
+  .demo canvas.short { height: 17rem; }
+  .example, .quiz { grid-template-columns: minmax(0, 1fr); }
+  .example > *, .quiz > *, .example h4, .quiz h4 { grid-column: 1; grid-row: auto; }
+}
+@media print { .demo { display: none; } }
+
+/* Solutions: the answer first, the full explanation on request */
+.answer > summary, .how > summary { display: inline-block; list-style: none; border-bottom: 2px solid var(--accent); padding-bottom: 1px; font-size: 0.9rem; }
+.answer > summary::-webkit-details-marker, .how > summary::-webkit-details-marker { display: none; }
+.answer[open] > summary, .how[open] > summary { border-bottom-width: 1px; }
+.final { margin: var(--s-4) 0; padding: var(--s-2) var(--s-5); background: color-mix(in oklch, var(--paper-deep) 70%, transparent); border-left: 2px solid var(--accent); }
+.final p { margin: var(--s-2) 0; font-size: 1.15rem; }
+.final .katex-display { margin: 0.6em 0; }
+.work { margin-top: var(--s-4); max-width: 46rem; }
+.work p { font-size: 1.12rem; line-height: 1.8; margin: 0 0 var(--s-4); }
+.work strong { color: var(--accent-ink); font-weight: 600; }
+
+@media (max-width: 60em) { .page.lesson-page { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .demo canvas { height: 20rem; }
+  .demo canvas.short { height: 17rem; }
+  .lesson > section > p, .lesson > section li, .work p, .final p { font-size: 1.05rem; }
+  .lesson .katex { font-size: 1.05em; }
+  .final { padding-inline: var(--s-3); }
+}
+
+/* Worked solutions arriving step by step */
+.work > [hidden] { display: none !important; }
+.work > .arrive { animation: arrive 0.9s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+.stepper { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
+.stepper .count { font: 0.72rem var(--mono); color: var(--ink-faint); margin-left: auto; }
+
+/* The three stages of an Euler step */
+.lesson ol.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); list-style: none; padding: 0; margin: var(--s-2) 0; }
+.lesson ol.stages li { font: 0.75rem/1.5 var(--mono); padding-top: var(--s-2); border-top: 2px solid var(--rule); color: var(--ink-faint); min-height: 3.6rem; transition: border-color 0.3s, color 0.3s; }
+.stages b { display: block; font: 600 0.72rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.stages li.on { border-top-color: var(--accent) !important; color: var(--ink) !important; }
+.stages li.on b { color: var(--accent-ink); }
+@media (max-width: 600px) { .lesson ol.stages { grid-template-columns: minmax(0, 1fr); } .lesson ol.stages li { min-height: 2.8rem; } }
+
+/* Defined terms: the page scarlet */
+.lesson dfn { font-style: italic; font-weight: 600; color: var(--accent); }

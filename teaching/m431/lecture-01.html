@@ -1,0 +1,396 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/m431/lecture-01/
+title: "Direction fields, Euler's method, separable equations"
+description: "Lecture 1 of MATH 431 (ODEs for Engineers), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">UNLV · MATH 431 · Lecture 1</div>
+        <h1>Direction fields, Euler's method, and separable equations</h1>
+        <p class="lede">What a first-order equation tells you before you solve it, how to approximate its solutions, and the first method for solving one exactly.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+
+      <section id="fields">
+        <h3 class="section-label">1 · Direction fields</h3>
+        <p>It is often important not only to solve an ODE explicitly, but also to understand how its solutions behave. Take a general first-order equation
+        \[ \frac{dy}{dx} = f(x,y). \]
+        It says that at each point \((x,y)\) of the plane where \(f\) is defined, a solution passing through that point has slope \(f(x,y)\). Drawing a short segment with that slope at many points gives the <dfn>direction field</dfn> (or slope field). A solution is a curve that is tangent to the field at every one of its points.</p>
+
+        <div class="example">
+          <h4>Example 1</h4>
+          <p>Describe the solutions of \(y' = 2y - y^2\), in particular those through \((0,0)\), \((0,1)\), \((0,2)\) and \((0,3)\). Try it in the figure first: click anywhere to draw the solution through that point.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>The solutions through \((0,0)\) and \((0,2)\) are the constants \(y \equiv 0\) and \(y \equiv 2\). The solution through \((0,1)\) increases toward \(2\), and the one through \((0,3)\) decreases toward \(2\).</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>We can learn all of this without solving anything. The equation hands us the slope at every point, so the question is simply: where is the slope zero, where is it positive, and where is it negative?</p>
+<p><strong>Where is the slope zero?</strong> Factor the right-hand side:</p>
+\[ \frac{dy}{dx} = 2y - y^2 = y\,(2 - y). \]
+<p>This vanishes exactly when \(y = 0\) or \(y = 2\). So if a solution starts at one of these heights, its slope is zero and it stays there. These are our two constant solutions, and they take care of the points \((0,0)\) and \((0,2)\).</p>
+<p><strong>What happens in between?</strong> Pick any height between them, say \(y = 1\). The slope there is \(1 \cdot (2-1) = 1\), which is positive. So a solution starting at \((0,1)\) is increasing. It cannot cross the constant solution \(y = 2\) (solutions of this equation never cross), so it levels off as it approaches \(2\).</p>
+<p><strong>What happens above?</strong> At \(y = 3\) the slope is \(3 \cdot (2-3) = -3\), which is negative. So a solution starting at \((0,3)\) falls, and again levels off at \(2\).</p>
+<p><strong>And below zero?</strong> At \(y = -1\) the slope is \((-1)\cdot 3 = -3\). A solution starting there moves <em>away</em> from zero, and keeps going.</p></div>
+            </details>
+          </details>
+        </div>
+
+        <figure class="demo" id="demo-field">
+          <div class="demo-head">
+            <span class="demo-title">Direction field</span>
+            <div class="pills" role="group" aria-label="Equation" id="field-eq">
+              <button type="button" data-eq="logistic" aria-pressed="true">y′ = 2y − y²</button>
+              <button type="button" data-eq="gompertz" aria-pressed="false">y′ = −y ln y</button>
+              <button type="button" data-eq="shift" aria-pressed="false">y′ = (x + y − 2)²</button>
+              <button type="button" data-eq="cubic" aria-pressed="false">y′ = y(y − 1)(3 − y)</button>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <span>Hover to preview a solution, click to keep it.</span>
+            <button type="button" id="field-sweep">Draw a family</button>
+            <button type="button" id="field-clear">Clear</button>
+            <button type="button" id="field-flow" aria-pressed="true">Flow</button>
+            <details class="exact-point"><summary>Exact starting point</summary>
+            <label>x₀ <input id="field-x0" type="number" step="0.5" value="0" style="width:4.5rem"></label>
+            <label>y₀ <input id="field-y0" type="number" step="0.5" value="1" style="width:4.5rem"></label>
+            <button type="button" id="field-draw">Draw from point</button>
+            </details>
+          </div>
+          <canvas id="field-canvas" role="img" aria-label="Animated direction field with solution curves through chosen points"></canvas>
+          <figcaption>
+            <span class="legend"><span class="key" style="--k:var(--rise)">solutions rising</span><span class="key" style="--k:var(--fall)">falling</span><span class="key" style="--k:var(--ink)">your curves</span></span>
+            <span id="field-note"></span>
+          </figcaption>
+        </figure>
+
+        <details>
+          <summary>What the field shows</summary>
+          <p>The right-hand side factors as \(y(2-y)\), so \(y \equiv 0\) and \(y \equiv 2\) are constant solutions, called <dfn>equilibria</dfn>.</p>
+          <ul>
+            <li>If \(y(0) \gt 2\), the solution decreases toward 2.</li>
+            <li>If \(0 \lt y(0) \lt 2\), the solution increases toward 2.</li>
+            <li>If \(y(0) \lt 0\), the solution does <em>not</em> approach 2. It decreases without bound, and reaches \(-\infty\) at a finite value of \(x\).</li>
+          </ul>
+          <p>So \(y=2\) is a <dfn>stable</dfn> equilibrium and \(y=0\) is <dfn>unstable</dfn>: a small push away from 0 grows. This is a form of the <dfn>logistic equation</dfn> for population growth, with carrying capacity 2. For a population only \(y \ge 0\) is meaningful, and every positive starting population tends to 2.</p>
+        </details>
+      </section>
+
+      <section id="stability">
+        <h3 class="section-label">2 · Reading stability without solving</h3>
+        <p>When the right-hand side depends only on \(y\), as in \(y' = f(y)\), the equation is called <dfn>autonomous</dfn>. Every horizontal line \(y = y^*\) with \(f(y^*) = 0\) is a constant solution, and between two such lines the sign of \(f\) cannot change (for continuous \(f\)). So the whole qualitative picture fits on a single vertical line, the <dfn>phase line</dfn>, drawn at the left edge of the figure above.</p>
+        <ul>
+          <li><strong>Filled dot (stable):</strong> nearby solutions move toward it.</li>
+          <li><strong>Open dot (unstable):</strong> nearby solutions move away from it.</li>
+        </ul>
+        <div class="quiz">
+          <h4>Try it</h4>
+          <p>For \(y' = y(y-1)(3-y)\), find the equilibria and classify each one before choosing that equation in the figure.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>The equilibria are \(y = 0, 1, 3\). Here \(0\) and \(3\) are stable, and \(1\) is unstable.</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Find the equilibria.</strong> We need the right-hand side to vanish. It is already factored, so we can read off \(y = 0\), \(y = 1\) and \(y = 3\).</p>
+<p><strong>Test the sign between them.</strong> The sign cannot change except at those three points, so one test value in each region is enough:</p>
+\[ \begin{aligned}
+y = -1: &\quad (-1)(-2)(4) = 8 > 0 \\[0.6em]
+y = \tfrac12: &\quad (\tfrac12)(-\tfrac12)(\tfrac52) < 0 \\[0.6em]
+y = 2: &\quad (2)(1)(1) = 2 > 0 \\[0.6em]
+y = 4: &\quad (4)(3)(-1) = -12 < 0
+\end{aligned} \]
+<p><strong>Read off stability.</strong> Below \(0\) solutions rise toward \(0\), and just above \(0\) they fall toward \(0\). Both sides point <em>in</em>, so \(0\) is stable. The same happens at \(3\). Around \(1\) both sides point <em>away</em>, so \(1\) is unstable.</p></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      <section id="euler">
+        <h3 class="section-label">3 · Euler's method</h3>
+        <p>Euler's method builds an approximate solution by following the direction field in short straight steps. For \(y' = f(x,y)\) with \(y(x_0)=y_0\), choose a step size \(h\) and compute, for \(n = 1, 2, \dots\),
+        \[ x_n = x_0 + nh, \qquad y_n = y_{n-1} + h\, f(x_{n-1}, y_{n-1}). \]
+        How accurate it is depends on the step size and on how quickly the slopes change along the solution.</p>
+
+        <div class="example">
+          <h4>Worked steps</h4>
+          <p>Use two steps of Euler's method with \(h = 0.5\) to approximate \(y(1)\), where \(y' = 2y - y^2\) and \(y(0)=1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>\(y(1) \approx 1.875\). The exact value is about \(1.762\).</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Set up.</strong> Here \(f(x,y) = 2y - y^2\), we start at \((x_0, y_0) = (0, 1)\), and each step moves \(h = 0.5\) to the right. Two steps take us to \(x = 1\).</p>
+<p><strong>Step 1.</strong> The slope where we start is \(f(0,1) = 2 - 1 = 1\). Follow that slope for a distance \(h\):</p>
+\[ y_1 = y_0 + h\,f(x_0,y_0) = 1 + 0.5\,(1) = 1.5 . \]
+<p><strong>Step 2.</strong> Now we are at \((0.5,\, 1.5)\), where the slope is \(f = 3 - 2.25 = 0.75\). Follow this new slope:</p>
+\[ y_2 = y_1 + h\,f(x_1,y_1) = 1.5 + 0.5\,(0.75) = 1.875 . \]
+<p><strong>How did we do?</strong> The exact solution is \(y(x) = 2/(1+e^{-2x})\), so</p>
+\[ \begin{array}{c|ccc} x & \text{Euler} & \text{Exact} & \text{Error} \\ \hline 0.5 & 1.500 & 1.462 & 0.038 \\ 1.0 & 1.875 & 1.762 & 0.113 \end{array} \]
+<p>We overshoot, and there is a reason. Above \(y = 1\) the slope of this solution keeps decreasing, but each Euler step holds the slope at the value it had at the <em>start</em> of the step.</p></div>
+            </details>
+          </details>
+        </div>
+
+        <figure class="demo" id="demo-euler">
+          <div class="demo-head">
+            <span class="demo-title">Euler's method, one step at a time</span>
+            <div class="pills"><button type="button" class="primary" id="euler-play">▶ Play</button><button type="button" id="euler-step">One step</button><button type="button" id="euler-back">Back</button><button type="button" id="euler-reset">Start over</button><button type="button" id="euler-all">Show all</button></div>
+          </div>
+          <div class="demo-controls">
+            <label>Step size h <input id="euler-h" type="range" min="0.05" max="1.25" step="0.05" value="0.5"><output id="euler-h-out"></output></label>
+            <label>y(0) <input id="euler-y0" type="range" min="0.1" max="3" step="0.1" value="0.5"><output id="euler-y0-out"></output></label>
+          </div>
+          <canvas class="short" id="euler-canvas" role="img" aria-label="Euler approximation compared with the exact solution of the logistic equation"></canvas>
+          <ol class="stages">
+            <li><b>1 · Measure</b><span></span></li>
+            <li><b>2 · Move</b><span></span></li>
+            <li><b>3 · Land</b><span></span></li>
+          </ol>
+          <figcaption>
+            <span class="legend"><span class="key" style="--k:var(--rise)">exact solution</span><span class="key" style="--k:var(--fall)">Euler</span></span>
+            <span id="euler-note"></span>
+          </figcaption>
+        </figure>
+
+        <details>
+          <summary>Things to try</summary>
+          <ul>
+            <li>Halve \(h\) and watch the largest error. For small \(h\) it is roughly halved too: Euler's method is <dfn>first order</dfn>.</li>
+            <li>Push \(h\) above 1. The true solution never crosses 2, but the approximation jumps over it and keeps oscillating. Near \(y=2\) the error \(e_n = y_n - 2\) satisfies \(e_n \approx (1-2h)\,e_{n-1}\), which grows in size when \(h \gt 1\).</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="separable">
+        <h3 class="section-label">4 · Separable equations</h3>
+        <p>An equation is <dfn>separable</dfn> if it can be written as
+        \[ \frac{dy}{dx} = g(x)\,h(y), \]
+        a product of a function of \(x\) alone and a function of \(y\) alone. Where \(h(y) \neq 0\), divide by \(h(y)\) and integrate both sides with respect to \(x\), using \(\frac{dy}{dx}\,dx = dy\):
+        \[ \int \frac{1}{h(y)}\, dy = \int g(x)\, dx + C. \]
+        If \(g\) and \(1/h\) are continuous, both antiderivatives exist.</p>
+        <p class="caution"><strong>Do not lose solutions.</strong> If \(h(y^*) = 0\), then \(y \equiv y^*\) is a constant solution, and dividing by \(h(y)\) discards it. Check for these first.</p>
+
+        <div class="example">
+          <h4>Example 2</h4>
+          <p>Solve \(y' \sin(2\pi x) = \pi y \cos(2\pi x)\) using separation of variables.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = C\sqrt{|\sin(2\pi x)|}, \qquad C \in \mathbb{R}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Solve for the derivative.</strong> On any interval where \(\sin(2\pi x) \neq 0\) we can divide by it:</p>
+\[ \frac{dy}{dx} = \pi y \,\frac{\cos(2\pi x)}{\sin(2\pi x)} . \]
+<p>Now the right side is a function of \(y\) times a function of \(x\), so the equation is separable.</p>
+<p><strong>Check for constant solutions first.</strong> We are about to divide by \(y\). Notice that \(y \equiv 0\) satisfies the equation, so we set it aside and remember it.</p>
+<p><strong>Separate and integrate.</strong> For \(y \neq 0\),</p>
+\[ \int \frac{1}{y}\, dy = \pi \int \frac{\cos(2\pi x)}{\sin(2\pi x)}\, dx . \]
+<p><strong>Do the integral on the right.</strong> Let \(u = \sin(2\pi x)\), so that \(du = 2\pi \cos(2\pi x)\, dx\). Then</p>
+\[ \pi \int \frac{\cos(2\pi x)}{\sin(2\pi x)}\, dx = \frac{\pi}{2\pi} \int \frac{du}{u} = \frac12 \ln|u| + C_1 . \]
+<p>Putting the two sides together,</p>
+\[ \ln|y| = \tfrac12 \ln|\sin(2\pi x)| + C_1 . \]
+<p><strong>Solve for \(y\).</strong> Exponentiate both sides:</p>
+\[ |y| = e^{C_1}\, |\sin(2\pi x)|^{1/2} . \]
+<p>The constant \(e^{C_1}\) is positive, but dropping the absolute value on \(y\) lets the sign go either way, and \(C = 0\) recovers the constant solution we set aside. So \(C\) can be any real number:</p>
+\[ y(x) = C \sqrt{|\sin(2\pi x)|} . \]
+<p>This holds on each interval between consecutive multiples of \(\tfrac12\), where the sine does not vanish.</p></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      <section id="substitution">
+        <h3 class="section-label">5 · Substitutions</h3>
+        <p>An equation that does not look separable can sometimes be made separable by a change of variable. The standard case is
+        \[ \frac{dy}{dx} = F\!\left(\frac{y}{x}\right), \]
+        where \(u = y/x\) works. Other substitutions take some insight into the particular equation.</p>
+
+        <div class="example">
+          <h4>Example 3</h4>
+          <p>Solve \(x y' = y^2 + y\) using the substitution \(u = y/x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \frac{-x}{x + C}, \qquad \text{together with } y \equiv 0. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Translate \(y'\) into the new variable.</strong> Since \(u = y/x\), we have \(y = ux\). Both \(u\) and \(x\) depend on \(x\), so we need the product rule:</p>
+\[ y' = u + x\,u' . \]
+<p><strong>Translate the right-hand side.</strong> Dividing the equation by \(x \neq 0\),</p>
+\[ y' = \frac{y^2 + y}{x} = \frac{u^2x^2 + ux}{x} = u^2 x + u . \]
+<p><strong>Set the two expressions equal.</strong></p>
+\[ u + x\,u' = u^2 x + u \quad\Longrightarrow\quad x\,u' = u^2 x \quad\Longrightarrow\quad u' = u^2 . \]
+<p>This is the payoff of the substitution: what is left is very simple.</p>
+<p><strong>Separate and integrate.</strong> First, \(u \equiv 0\) is a solution, which gives \(y \equiv 0\). Otherwise,</p>
+\[ \int \frac{du}{u^2} = \int dx \quad\Longrightarrow\quad -\frac1u = x + C . \]
+<p><strong>Go back to \(y\).</strong> Substituting \(u = y/x\),</p>
+\[ -\frac{x}{y} = x + C \quad\Longrightarrow\quad y(x) = \frac{-x}{x+C} . \]
+<p><strong>A remark.</strong> This equation is not actually of the form \(y' = F(y/x)\), but the substitution still works. It is also separable as it stands, \(\dfrac{dy}{y(y+1)} = \dfrac{dx}{x}\), which would take partial fractions.</p></div>
+            </details>
+          </details>
+        </div>
+
+        <div class="example">
+          <h4>Example 4</h4>
+          <p>Solve the initial value problem \(y' = (x+y-2)^2\), \(y(0) = 2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \tan x - x + 2, \qquad -\tfrac{\pi}{2} < x < \tfrac{\pi}{2}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Choose the substitution.</strong> The equation is not separable, but \(x\) and \(y\) only ever appear in the combination \(x + y - 2\). So let us give that a name:</p>
+\[ u = x + y - 2 . \]
+<p><strong>Rewrite the equation.</strong> Differentiating, \(u' = 1 + y'\), so \(y' = u' - 1\). Then</p>
+\[ u' - 1 = u^2 \quad\Longrightarrow\quad u' = u^2 + 1 . \]
+<p><strong>Separate and integrate.</strong> Here \(u^2 + 1\) is never zero, so no constant solutions are lost:</p>
+\[ \int \frac{du}{u^2 + 1} = \int dx \quad\Longrightarrow\quad \arctan u = x + c . \]
+<p><strong>Back-substitute.</strong></p>
+\[ x + y - 2 = \tan(x + c) \quad\Longrightarrow\quad y = \tan(x+c) - x + 2 . \]
+<p>This is the general solution.</p>
+<p><strong>Use the initial condition.</strong></p>
+\[ y(0) = \tan(c) + 2 = 2 \quad\Longrightarrow\quad \tan c = 0 . \]
+<p>Any \(c = n\pi\) works, and they all give the same function, so take the easiest, \(c = 0\). The solution exists only until the tangent blows up. Choose the third equation in the first figure and draw from \((0,2)\) to see it.</p></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      <section id="gompertz">
+        <h3 class="section-label">6 · A tumor growth model</h3>
+        <div class="example">
+          <h4>Example 5</h4>
+          <p><strong>Gompertz growth.</strong> Let \(y(t) > 0\) be the mass of a tumor, in units where the limiting mass is \(1\), and let \(A > 0\) be a growth rate. Solve \(y' = -A\,y \ln y\), and describe what happens as \(t \to \infty\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(t) = \exp\!\left(C e^{-At}\right), \qquad C = \ln y(0). \]<p>Every solution tends to \(1\) as \(t \to \infty\).</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p><strong>Look before solving.</strong> For \(0 < y < 1\) we have \(\ln y < 0\), so \(y' > 0\) and the tumor grows. For \(y > 1\) it shrinks; one reading is that interior cells die from lack of oxygen when the tumor is too large. At \(y = 1\) nothing changes, so \(y \equiv 1\) is an equilibrium. (The equation is not defined at \(y = 0\), since \(\ln 0\) is not.)</p>
+<p><strong>Separate.</strong> For \(y \neq 1\),</p>
+\[ \int \frac{dy}{y \ln y} = -\int A \, dt . \]
+<p><strong>Integrate.</strong> Let \(u = \ln y\), so \(du = dy/y\). The left side becomes \(\int du/u = \ln|u|\), and therefore</p>
+\[ \ln |\ln y| = -At + C_0 . \]
+<p><strong>Solve for \(y\).</strong> Exponentiate once to get \(|\ln y| = e^{C_0} e^{-At}\). Absorbing the sign into the constant,</p>
+\[ \ln y = C e^{-At} . \]
+<p>Exponentiate again:</p>
+\[ y(t) = \exp\!\left(C e^{-At}\right). \]
+<p><strong>Interpret.</strong> At \(t = 0\) this says \(C = \ln y(0)\), and \(C = 0\) recovers \(y \equiv 1\). As \(t \to \infty\) the inner exponential dies off, so \(y(t) \to e^0 = 1\). The second equation in the first figure is this model with \(A = 1\).</p></div>
+            </details>
+          </details>
+        </div>
+      <figure class="demo" id="demo-gomp">
+          <div class="demo-head">
+            <span class="demo-title">Watch the tumor approach its limiting mass</span>
+            <div class="pills"><button type="button" class="primary" id="gomp-play">▶ Play</button></div>
+          </div>
+          <div class="demo-controls">
+            <label>y(0) <input id="gomp-y0" type="range" min="0.05" max="2.5" step="0.05" value="0.1"><output id="gomp-y0-out"></output></label>
+            <label>A <input id="gomp-a" type="range" min="0.3" max="2" step="0.1" value="0.8"><output id="gomp-a-out"></output></label>
+            <label>time t <input id="gomp-t" type="range" min="0" max="8" step="0.05" value="8"><output id="gomp-t-out"></output></label>
+          </div>
+          <canvas class="short" id="gomp-canvas" role="img" aria-label="A disk whose area is the tumor mass, beside the graph of the mass over time"></canvas>
+          <figcaption><span>Disk area is proportional to mass. Dashed circle: the limiting mass 1.</span><span id="gomp-note"></span></figcaption>
+        </figure>
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">7 · Practice</h3>
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>For \(y' = x + y\), \(y(0)=1\), use \(h = 0.1\) to approximate \(y(0.2)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final"><p>\(y(0.2) \approx 1.22\).</p></div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Reaching \(x = 0.2\) with \(h = 0.1\) takes two steps.</p>
+<p><strong>Step 1.</strong> The slope at \((0, 1)\) is \(0 + 1 = 1\):</p>
+\[ y_1 = 1 + 0.1\,(1) = 1.1 . \]
+<p><strong>Step 2.</strong> The slope at \((0.1, 1.1)\) is \(0.1 + 1.1 = 1.2\). Notice that both \(x\) and \(y\) have changed:</p>
+\[ y_2 = 1.1 + 0.1\,(1.2) = 1.22 . \]</div>
+            </details>
+          </details>
+        </div>
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Solve \(y' = -2xy\), \(y(0) = 3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = 3e^{-x^2}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The right side is a function of \(x\) times a function of \(y\), so we separate. The solution cannot be \(y \equiv 0\), since \(y(0) = 3\).</p>
+\[ \int \frac{dy}{y} = -\int 2x \, dx \quad\Longrightarrow\quad \ln|y| = -x^2 + C_1 . \]
+<p>Exponentiating gives \(y = Ce^{-x^2}\), and \(y(0) = 3\) gives \(C = 3\).</p></div>
+            </details>
+          </details>
+        </div>
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Solve \(y' = y^2\), \(y(0)=1\). On what interval does the solution exist?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y(x) = \frac{1}{1-x}, \qquad x < 1. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Since \(y(0) = 1 \neq 0\), we may divide by \(y^2\):</p>
+\[ \int \frac{dy}{y^2} = \int dx \quad\Longrightarrow\quad -\frac1y = x + C . \]
+<p>At \(x = 0\), \(y = 1\), so \(C = -1\). Solving for \(y\),</p>
+\[ y(x) = \frac{1}{1 - x} . \]
+<p>The denominator vanishes at \(x = 1\), and the solution must be an unbroken curve through \(x = 0\). So it lives on \(x < 1\). The equation looks harmless, yet its solution blows up in finite time.</p></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      
+
+      <footer class="foot">
+        <span>Teaching · MATH 431 · Lecture 1</span>
+        <span><a href="/teaching/m431/">← All ODE notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#fields">Direction fields</a></li>
+        <li><a class="plain" href="#stability">Stability</a></li>
+        <li><a class="plain" href="#euler">Euler's method</a></li>
+        <li><a class="plain" href="#separable">Separable</a></li>
+        <li><a class="plain" href="#substitution">Substitutions</a></li>
+        <li><a class="plain" href="#gompertz">Tumor growth</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    <section>
+      <h4>Course</h4>
+      <ul>
+        <li><a href="/teaching/m431/">All ODE notes</a><span class="date">MATH 431 · UNLV</span></li>
+        <li><a href="/assets/teaching-materials/m431/m431-01-direction-fields-euler-separable.pdf">Original notes (PDF)</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/ode-lecture-01.js' | relative_url }}"></script>

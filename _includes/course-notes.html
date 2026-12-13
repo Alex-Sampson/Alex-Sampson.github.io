@@ -31,6 +31,7 @@
             <a href="{{ '/assets/teaching-materials/' | append: include.id | append: '/' | append: f.file | relative_url }}"
                data-umami-event="Open teaching material"
                data-umami-event-material="{{ f.label | escape }}">{{ f.label }}</a> (PDF)
+            {% if f.web %} · <a href="{{ f.web | relative_url }}">interactive version</a>{% endif %}
           </li>
           {% endfor %}
         </ul>
