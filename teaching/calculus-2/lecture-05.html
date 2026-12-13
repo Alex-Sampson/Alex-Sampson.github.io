@@ -1,0 +1,328 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-05/
+title: "Volumes of revolution"
+description: "Lecture 5 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 5</div>
+        <h1>Volumes of revolution</h1>
+        <p class="lede">Two ways to slice a solid of revolution: stack disks and washers across the axis, or pack cylindrical shells around it. Then the same slicing idea measures the length of a curve, and a horn with finite volume and infinite surface area.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="disks">
+        <h3 class="section-label">1 · The disk method</h3>
+
+        <p>Broadly speaking there are two methods for computing the volume of a solid obtained by rotating a region about an axis: the <dfn>disk (or washer) method</dfn> and the <dfn>method of cylindrical shells</dfn>.</p>
+        <p>I like to think of the disk method as <em>disk stacking</em>. Picture an apple cut into horizontal slices. Each slice is roughly a flat disk, of volume about</p>
+        \[ \pi(\text{radius})^2\,\Delta y, \]
+        <p>where \(\Delta y\) is the thickness. Thinner slices give a better approximation of the apple. Cutting it into infinitely thin slices, \(\Delta y \to dy\), and adding them all up by integrating gives</p>
+        \[ \text{Volume} = \int_{\text{bottom}}^{\text{top}}\big(\text{area of the slice}\big)\,dy = \int_{\text{bottom}}^{\text{top}}\pi\big(\text{radius}\big)^2\,dy. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write the middle integral as \(\int(\text{Surface Area})\,dx\). The integrand is the area of a flat cross-section (not a surface area), and for horizontal slices the variable is \(y\) (see <a href="#errata">errata</a>).</p></details>
+        <p>Now all we need is a function that gives the radius of the solid at each height. For a solid rotated about the \(x\)-axis we slice vertically instead, and integrate in \(x\).</p>
+
+        <figure class="demo" id="demo-rev">
+          <div class="demo-head">
+            <span class="demo-title">Slicing a solid of revolution</span>
+            <div class="pills" id="rev-pre">
+              <button type="button" data-p="disk">disks</button>
+              <button type="button" data-p="washer">washers</button>
+              <button type="button" data-p="shell">shells</button>
+              <button type="button" data-p="shell3">shells, axis \(x = 3\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>slices \(n\) <input id="rev-n" type="range" min="1" max="40" step="1" value="5"><output id="rev-n-out"></output></label></div>
+          <canvas id="demo-rev-canvas" role="img" aria-label="A region, its mirror image across the axis of rotation, and n slices drawn as rectangles: disks or washers across the axis, or shells parallel to it. The note compares the sum of the slice volumes with the exact volume."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">region</span><span class="key" style="--k:var(--ink-faint)">its mirror image</span><span class="key" style="--k:var(--rise)">slices</span><span class="key" style="--k:var(--accent)">axis of rotation</span></span><span id="rev-note"></span></figcaption>
+        </figure>
+        <p>The figure is a cross-section of the solid through its axis: each rectangle together with its mirror image is a cut through one disk, washer or shell.</p>
+
+        <div class="example">
+          <h4>Example 1 · Disks about the \(y\)-axis</h4>
+          <p>Find the volume of the solid obtained by rotating the region bounded by \(y = \ln x\), \(y = 1\), \(y = 2\) and \(x = 0\) about the \(y\)-axis.</p>
+          <div class="work">
+<p>The slices are horizontal disks. At height \(y\) the radius is the distance from the axis to the curve: \(y = \ln x\) means \(x = e^y\), so the radius is \(e^y\).</p>
+\[ V = \int_1^2\pi\big(e^y\big)^2\,dy = \pi\int_1^2e^{2y}\,dy. \]
+<p>Let \(u = 2y\), \(du = 2\,dy\); the limits become \(2\) and \(4\):</p>
+\[ V = \pi\int_2^4\tfrac12e^u\,du = \frac\pi2\big(e^4 - e^2\big). \]
+          </div>
+          <div class="final">\[ V = \frac{\pi}{2}\big(e^4 - e^2\big) \approx 74.156. \]</div>
+        </div>
+
+      </section>
+
+      <section id="washers">
+        <h3 class="section-label">2 · Washers</h3>
+
+        <p>If the region does not touch the axis, each slice is a disk with a hole: a <dfn>washer</dfn>, with outer radius \(r_{\text{out}}\) and inner radius \(r_{\text{in}}\). The total volume is the outer volume minus the inner volume:</p>
+        \[ V = \int_a^b\pi r_{\text{out}}^2\,dx - \int_a^b\pi r_{\text{in}}^2\,dx = \int_a^b\pi\big[r_{\text{out}}^2 - r_{\text{in}}^2\big]\,dx. \]
+        <p class="caution">It is \(r_{\text{out}}^2 - r_{\text{in}}^2\), not \((r_{\text{out}} - r_{\text{in}})^2\). Square each radius first, then subtract.</p>
+
+        <div class="example">
+          <h4>Example 2 · Between a parabola and a line</h4>
+          <p>Find the volume of the solid obtained by rotating the region bounded by \(y_1 = 8x - 4x^2\) and \(y_2 = 4x\) about the \(x\)-axis.</p>
+          <div class="work">
+<p><strong>Draw a picture.</strong> \(y_1 = x(8 - 4x)\) has zeros at \(x = 0\) and \(x = 2\). The graphs meet where \(8x - 4x^2 = 4x\), so \(-4x^2 = -4x\) and \(x = 0\) or \(x = 1\); the second point is \((1, 4)\). Between them the parabola is on top.</p>
+<p>A vertical slice at \(x\) rotates into a washer with \(r_{\text{out}} = 8x - 4x^2\) and \(r_{\text{in}} = 4x\):</p>
+\[ V = \pi\int_0^1\big[(8x - 4x^2)^2 - (4x)^2\big]\,dx = \pi\int_0^1\big(64x^2 - 64x^3 + 16x^4 - 16x^2\big)\,dx. \]
+<p>The notes stop here. Finishing:</p>
+\[ \pi\int_0^1\big(48x^2 - 64x^3 + 16x^4\big)\,dx = \pi\Big[16x^3 - 16x^4 + \tfrac{16}{5}x^5\Big]_0^1 = \frac{16\pi}{5}. \]
+          </div>
+          <div class="final">\[ V = \frac{16\pi}{5} \approx 10.05. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · Two parabolas</h4>
+          <p>Find the volume of the solid obtained by rotating the region bounded by \(y_1 = \frac14x^2\) and \(y_2 = 5 - x^2\) about the \(x\)-axis.</p>
+          <div class="work">
+<p>They meet where \(\frac14x^2 = 5 - x^2\), so \(\frac54x^2 = 5\), \(x^2 = 4\), \(x = \pm2\), \(y = 1\). Between them \(5 - x^2\) is on top, so \(r_{\text{out}} = 5 - x^2\) and \(r_{\text{in}} = \frac14x^2\):</p>
+\[ V = \pi\int_{-2}^2\Big[(5 - x^2)^2 - \big(\tfrac14x^2\big)^2\Big]\,dx = \pi\int_{-2}^2\Big(25 - 10x^2 + x^4 - \tfrac1{16}x^4\Big)\,dx. \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The notes leave this as "some number". Evaluate it. (The integrand is even, so you may double the integral over \([0, 2]\).)</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(2\pi\Big[25x - \tfrac{10}{3}x^3 + \tfrac{15}{80}x^5\Big]_0^2 = 2\pi\Big(50 - \tfrac{80}{3} + 6\Big) = 2\pi\cdot\tfrac{88}{3} = \tfrac{176\pi}{3}.\)</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ V = \frac{176\pi}{3} \approx 184.3. \]</div>
+        </div>
+
+      </section>
+
+      <section id="shells">
+        <h3 class="section-label">3 · Cylindrical shells</h3>
+
+        <p><strong>The textbook's derivation.</strong> Consider a cylindrical tube of height \(h\), outer radius \(R\) and inner radius \(r\). Its volume is the outer cylinder minus the inner one:</p>
+        \[ V = \pi R^2h - \pi r^2h = \pi\big(R^2 - r^2\big)h = \pi(R + r)(R - r)h = 2\pi\underbrace{\Big(\frac{R + r}{2}\Big)}_{\text{average radius}}\underbrace{(R - r)}_{\text{thickness } \Delta x}h. \]
+        <p>Taking the thickness thinner and thinner, a shell contributes \(2\pi(\text{radius})\,h\,dx\), and adding up all the shells by integrating gives</p>
+        \[ V = \int_a^b2\pi\big(\text{radius}\big)\big(\text{height}\big)\,dx. \]
+
+        <p><strong>Another way to see it: cylinder packing.</strong> The average radius can seem to come out of nowhere, so here is the argument I prefer; choose whichever makes more sense to you. Think of a set of nesting boxes, or nesting dolls: the volume of the outer container is the sum of the volumes taken up by the sides of each inner one. Let the walls become infinitely thin (\(dx\) instead of \(\Delta x\)) and the sum becomes an integral of <em>surface areas</em>,</p>
+        \[ V = \int_{\text{inner}}^{\text{outer}}\big(\text{surface area}\big)\,dx, \]
+        <p>exactly like the disk method, which integrates the areas of flat slices. A cylinder of radius \(r\) and height \(h\), cut open and unrolled, is a rectangle \(2\pi r\) wide and \(h\) tall, so its side has surface area \(2\pi rh\).</p>
+        <p>So for the region under \(y = f(x) \ge 0\) on \([a, b]\), rotated about the vertical line \(x = c\) with \(c \le a\), the shell through \(x\) has radius \(x - c\), the distance from the axis, and height \(f(x)\):</p>
+        \[ V = \int_a^b2\pi\,(x - c)\,f(x)\,dx. \]
+        <p>Instead of thinking of an average radius, think of the radius as the function giving the distance from the axis of rotation to an arbitrary point \(x\) of the region. I recommend always drawing your typical rectangle at a generic point and measuring its distance from the axis; every example below does exactly that.</p>
+
+        <div class="example">
+          <h4>Example 4 · Shells about the \(y\)-axis</h4>
+          <p>Rotate the region bounded by \(y = \frac6x\), \(y = 0\), \(x = 1\) and \(x = 3\) about the \(y\)-axis.</p>
+          <div class="work">
+<p>The shell at \(x\) has radius \(x\) and height \(\frac6x - 0\):</p>
+\[ V = \int_1^32\pi x\cdot\frac6x\,dx = 12\pi\int_1^3dx = 12\pi\,[3 - 1] = 24\pi. \]
+<p>(Disks would need two different formulas here, one above \(y = 2\) and one below; shells need one.)</p>
+          </div>
+          <div class="final">\[ V = 24\pi. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · Shells about a horizontal line</h4>
+          <p>Find the volume of the solid obtained by rotating the region bounded by \(x = y^2 + 1\) and \(x = 2\) about the line \(y = -2\).</p>
+          <div class="work">
+<p>The curves meet where \(y^2 + 1 = 2\), so \(y = \pm1\). The axis is horizontal, so the shells are horizontal: a thin strip at height \(y\), thickness \(dy\), runs from \(x = y^2 + 1\) to \(x = 2\), so its length is \(2 - (y^2 + 1) = 1 - y^2\). Its distance from the axis \(y = -2\) is \(y - (-2) = y + 2\).</p>
+\[ V = \int_{-1}^12\pi\,(y + 2)\big(1 - y^2\big)\,dy = 2\pi\int_{-1}^1\big(y - y^3 + 2 - 2y^2\big)\,dy. \]
+<p>The odd terms \(y - y^3\) integrate to zero over \([-1, 1]\), leaving</p>
+\[ 2\pi\int_{-1}^1\big(2 - 2y^2\big)\,dy = 2\pi\Big[2y - \tfrac23y^3\Big]_{-1}^1 = 2\pi\cdot\tfrac83 = \frac{16\pi}{3}. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes set up the radius correctly as \(y + 2\), then continue with \(y + 1\) and get \(\frac{4\pi}{3}\). With radius \(y + 2\) the volume is \(\frac{16\pi}{3}\), which matches the notes' own check with \(x\) and \(y\) swapped (see <a href="#errata">errata</a>).</p></details>
+<p><strong>A check, by swapping \(x\) and \(y\).</strong> If rotating about a horizontal axis is confusing, swap the variables: the region between \(y = x^2 + 1\) and \(y = 2\), rotated about \(x = -2\). The shell at \(x\) has radius \(x + 2\) and height \(2 - (x^2 + 1) = 1 - x^2\), and \(\int_{-1}^12\pi(x + 2)(1 - x^2)\,dx\) is the same integral.</p>
+          </div>
+          <div class="final">\[ V = \frac{16\pi}{3}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6 · An axis to the right of the region</h4>
+          <p>Rotate the region bounded by \(y = x^2\), \(y = 0\) and \(x = 2\) about the line \(x = 3\).</p>
+          <div class="work">
+<p>The region is \(0 \le x \le 2\), \(0 \le y \le x^2\); the corner is \((2, 4)\). The axis is to the right, so the shell at \(x\) has radius \(3 - x\) (not \(x - 3\), which is negative), and height \(x^2 - 0\):</p>
+\[ V = \int_0^22\pi\,(3 - x)\,x^2\,dx = 2\pi\int_0^2\big(3x^2 - x^3\big)\,dx = 2\pi\Big[x^3 - \tfrac{x^4}{4}\Big]_0^2 = 2\pi\Big[8 - \tfrac{16}{4}\Big] = 8\pi. \]
+          </div>
+          <div class="final">\[ V = 8\pi. \]</div>
+        </div>
+
+      </section>
+
+      <section id="arc">
+        <h3 class="section-label">4 · Arc length</h3>
+
+        <p>Straight line segments are easy to measure. For a curve with more irregularity we want a general formula. We can estimate its length by joining points on the curve with straight segments. With few points the estimate is bad; with more and more points it gets better.</p>
+
+        <figure class="demo" id="demo-arc">
+          <div class="demo-head">
+            <span class="demo-title">Polygons approaching a curve</span>
+            <div class="pills" id="arc-pre">
+              <button type="button" data-c="wave">a wave</button>
+              <button type="button" data-c="lncos">\(y = \ln\cos x\)</button>
+              <button type="button" data-c="quart">\(x = \frac{y^4}{8} + \frac{1}{4y^2}\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>segments <input id="arc-n" type="range" min="1" max="40" step="1" value="2"><output id="arc-n-out"></output></label></div>
+          <canvas id="demo-arc-canvas" class="short" role="img" aria-label="A curve with an inscribed polygon of n segments; the note compares the polygon's length with the arc length."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve</span><span class="key" style="--k:var(--rise)">polygon</span></span><span id="arc-note"></span></figcaption>
+        </figure>
+
+        <p>As with volumes, we find the length of an infinitesimal piece and add infinitely many of them with an integral. Two points \(\alpha\) and \(\beta\) are a distance</p>
+        \[ \operatorname{dist}(\alpha, \beta) = \sqrt{(\Delta x)^2 + (\Delta y)^2} \]
+        <p>apart, by the Pythagorean theorem. Let the points get really close, \(\Delta x \to dx\) and \(\Delta y \to dy\):</p>
+        \[ \sqrt{(dx)^2 + (dy)^2} = \sqrt{(dx)^2\Big[1 + \frac{(dy)^2}{(dx)^2}\Big]} = \sqrt{1 + \Big(\frac{dy}{dx}\Big)^2}\,dx, \]
+        <p>factoring out \((dx)^2\) and splitting the radical (with \(dx \gt 0\)). This manipulation of differentials is a heuristic; the precise version applies the Mean Value Theorem on each segment of the polygon. Either way, the result is:</p>
+        <p><strong>Arc length.</strong> If \(f'\) is continuous on \([a, b]\), the length of the curve \(y = f(x)\) from \(x = a\) to \(x = b\) is</p>
+        \[ L = \int_a^b\sqrt{1 + \big[f'(x)\big]^2}\,dx. \]
+        <p class="caution">The curve must be differentiable along the whole interval. If it has corners, split it there and add: \(L_{\text{tot}} = L_1 + L_2\).</p>
+        <p>For a curve \(x = g(y)\), \(c \le y \le d\), swap the roles: \(L = \int_c^d\sqrt{1 + [g'(y)]^2}\,dy\).</p>
+
+        <div class="example">
+          <h4>Example 7 · A curve that makes a perfect square</h4>
+          <p>Find the length of \(x = \frac{y^4}{8} + \frac{1}{4y^2}\) for \(1 \le y \le 2\).</p>
+          <div class="work">
+<p>Here \(g'(y) = \frac12y^3 - \frac12y^{-3}\), so</p>
+\[ \big[g'(y)\big]^2 = \tfrac14y^6 - \tfrac12 + \tfrac14y^{-6}, \qquad 1 + \big[g'(y)\big]^2 = \tfrac14y^6 + \tfrac12 + \tfrac14y^{-6} = \Big(\tfrac12y^3 + \tfrac12y^{-3}\Big)^2. \]
+<p>The square root undoes the square (the quantity inside is positive):</p>
+\[ L = \int_1^2\Big(\tfrac12y^3 + \tfrac12y^{-3}\Big)\,dy = \Big[\tfrac{y^4}{8} - \tfrac{1}{4y^2}\Big]_1^2 = \Big(2 - \tfrac1{16}\Big) - \Big(\tfrac18 - \tfrac14\Big) = \frac{33}{16}. \]
+          </div>
+          <div class="final">\[ L = \frac{33}{16} = 2.0625. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · \(y = \ln\cos x\)</h4>
+          <p>Find the length of \(y = \ln(\cos x)\) for \(0 \le x \le \frac\pi3\).</p>
+          <div class="work">
+<p>\(f'(x) = \frac{1}{\cos x}\cdot(-\sin x) = -\tan x\), continuous on \([0, \frac\pi3]\). Then \(1 + \tan^2x = \sec^2x\), and \(\sec x \gt 0\) there, so</p>
+\[ L = \int_0^{\pi/3}\sqrt{1 + \tan^2x}\,dx = \int_0^{\pi/3}\sec x\,dx = \Big[\ln|\sec x + \tan x|\Big]_0^{\pi/3} = \ln\big(2 + \sqrt3\big) - \ln 1. \]
+<p>(The integral of \(\sec x\) is in the table of integrals.)</p>
+          </div>
+          <div class="final">\[ L = \ln\big(2 + \sqrt3\big) \approx 1.3170. \]</div>
+        </div>
+
+      </section>
+
+      <section id="horn">
+        <h3 class="section-label">5 · Gabriel's horn</h3>
+
+        <p>Rotating a curve \(y = f(x) \ge 0\), \(a \le x \le b\), about the \(x\)-axis sweeps out a surface. Each small piece of curve, of length \(\sqrt{1 + [f'(x)]^2}\,dx\), sweeps out a thin band of radius \(f(x)\), so the <dfn>area of the surface of revolution</dfn> is</p>
+        \[ S = \int_a^b2\pi f(x)\sqrt{1 + \big[f'(x)\big]^2}\,dx. \]
+        <p>Lecture 6 treats surface area in detail.</p>
+
+        <div class="example">
+          <h4>Example 9 · Finite volume, infinite area</h4>
+          <p>Rotate \(f(x) = \frac1x\), \(1 \le x \lt \infty\), about the \(x\)-axis. Find the volume and the surface area of the resulting horn.</p>
+          <div class="work">
+<p><strong>Volume.</strong> Disks give an improper integral:</p>
+\[ \int_1^\infty\pi\Big(\frac1x\Big)^2\,dx = \lim_{b\to\infty}\pi\Big[-\frac1x\Big]_1^b = \lim_{b\to\infty}\pi\Big[-\frac1b + 1\Big] = \pi. \]
+<p><strong>Surface area.</strong> \(f'(x) = -\frac{1}{x^2}\), so \([f'(x)]^2 = \frac{1}{x^4}\) and</p>
+\[ S = \int_1^\infty2\pi\cdot\frac1x\sqrt{1 + \frac{1}{x^4}}\,dx. \]
+<p>Since \(\sqrt{1 + \frac1{x^4}} \gt 1\), the integrand is larger than \(\frac{2\pi}{x}\), and \(\int_1^\infty\frac{2\pi}{x}\,dx\) diverges by the \(p\)-test with \(p = 1\). By the comparison theorem (Lecture 4), \(S\) diverges.</p>
+<p>So we can fill the horn with paint (finite volume), but we cannot paint its inside (infinite surface area). The paradox dissolves once you notice that a coat of paint of fixed thickness would not fit down the narrowing horn.</p>
+          </div>
+          <div class="final">\[ V = \pi, \qquad S = \infty. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">6 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Rotate the region under \(y = \sqrt x\), \(0 \le x \le 4\), about the \(x\)-axis. Find the volume.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 8\pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Disks of radius \(\sqrt x\): \(\int_0^4\pi(\sqrt x)^2\,dx = \pi\int_0^4x\,dx = \pi\cdot\frac{16}{2}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Rotate the region between \(y = x\) and \(y = x^2\) about the \(x\)-axis. Find the volume.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{2\pi}{15}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Washers on \([0, 1]\) with \(r_{\text{out}} = x\), \(r_{\text{in}} = x^2\): \(\pi\int_0^1(x^2 - x^4)\,dx = \pi\big(\frac13 - \frac15\big)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Use shells to rotate the region under \(y = x - x^2\), above \(y = 0\), about the \(y\)-axis.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{\pi}{6}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Radius \(x\), height \(x - x^2\), on \([0, 1]\): \(\int_0^12\pi x(x - x^2)\,dx = 2\pi\big(\frac13 - \frac14\big)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find the length of \(y = \frac23x^{3/2}\) for \(0 \le x \le 3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{14}{3}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f'(x) = x^{1/2}\), so \(L = \int_0^3\sqrt{1 + x}\,dx = \Big[\tfrac23(1 + x)^{3/2}\Big]_0^3 = \tfrac23(8 - 1)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="5" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 5</span>
+        <span><a href="/teaching/calculus-2/lecture-04/">← Lecture 4</a> · <a href="/teaching/calculus-2/lecture-06/">Lecture 6 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="5" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#disks">The disk method</a></li>
+        <li><a class="plain" href="#washers">Washers</a></li>
+        <li><a class="plain" href="#shells">Cylindrical shells</a></li>
+        <li><a class="plain" href="#arc">Arc length</a></li>
+        <li><a class="plain" href="#horn">Gabriel's horn</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="5" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-05.js' | relative_url }}"></script>

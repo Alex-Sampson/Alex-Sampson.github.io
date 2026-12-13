@@ -1,0 +1,338 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-04/
+title: "Improper integrals and areas between curves"
+description: "Lecture 4 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 4</div>
+        <h1>Improper integrals and areas between curves</h1>
+        <p class="lede">Integrals over infinite intervals or across infinite values, defined as limits and tested for convergence; then areas between two curves, sliced the way that keeps the height a single formula.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="improper">
+        <h3 class="section-label">1 · Improper integrals</h3>
+
+        <p>So far we have dealt with indefinite integrals \(\int f(x)\,dx\) and definite integrals \(\int_a^bf(x)\,dx\) of functions that behave nicely on a closed, bounded interval. These are <em>proper</em> integrals. We next turn our attention to <dfn>improper integrals</dfn>: definite integrals over an infinite interval, such as \(\int_{-\infty}^{\infty}f(x)\,dx\), or over an interval on which \(f\) takes on infinite values, such as \(\int_{-1}^1\frac1x\,dx\).</p>
+        <p>We want to extend our theory of integration to decide whether these integrals make sense. An improper integral <dfn>converges</dfn> if the limit that defines it exists as a finite number, and <dfn>diverges</dfn> otherwise (the limit is \(\pm\infty\) or does not exist). Broadly speaking there are two types.</p>
+
+        <p><strong>Type I: infinite intervals.</strong></p>
+        \[ \int_a^\infty f(x)\,dx = \lim_{t\to\infty}\int_a^tf(x)\,dx, \qquad \int_{-\infty}^bf(x)\,dx = \lim_{t\to-\infty}\int_t^bf(x)\,dx, \]
+        \[ \int_{-\infty}^\infty f(x)\,dx = \int_{-\infty}^cf(x)\,dx + \int_c^\infty f(x)\,dx, \]
+        <p>where in the last line \(c\) is any number, and the integral converges only if <em>both</em> pieces converge.</p>
+
+        <p><strong>Type II: infinite values.</strong> Suppose \(f\) is continuous on \([a, b)\) and has a vertical asymptote at \(x = b\). Then</p>
+        \[ \int_a^bf(x)\,dx = \lim_{t\to b^-}\int_a^tf(x)\,dx, \]
+        <p>and the direction in which \(t\) approaches \(b\) matters: we approach from inside the interval. Similarly at a left endpoint, with \(t \to a^+\). If the discontinuity is at an interior point \(c\), \(a \lt c \lt b\), we split,</p>
+        \[ \int_a^bf(x)\,dx = \int_a^cf(x)\,dx + \int_c^bf(x)\,dx, \]
+        <p>and again both pieces must converge.</p>
+
+        <p><strong>Area.</strong> If \(f \ge 0\), the integral \(\int_a^bf(x)\,dx\) is the area under the curve, and this picture still makes sense for improper integrals: the question becomes whether an unbounded region has finite area. The region under \(y = \ln x\) for \(x \ge 1\) does not. The region under \(y = \frac{1}{\sqrt x}\) for \(0 \lt x \le 1\) does, even though it is infinitely tall. But the region under \(y = \frac{1}{x^2}\) for \(0 \lt x \le 1\) does not: near \(0\), \(\frac1{x^2}\) grows too fast.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes illustrate Type II with the area under \(\frac{1}{x^2}\) around \(x = 0\) and say it is finite. It is not: \(\int_t^1\frac{dx}{x^2} = \frac1t - 1 \to \infty\) as \(t \to 0^+\). Near \(0\), \(\int_0^1\frac{dx}{x^p}\) converges only for \(p \lt 1\); for example \(\int_0^1\frac{dx}{\sqrt x} = 2\) (see <a href="#errata">errata</a>).</p></details>
+
+        <figure class="demo" id="demo-imp">
+          <div class="demo-head">
+            <span class="demo-title">Does the area settle down?</span>
+            <div class="pills" id="imp-pre">
+              <button type="button" data-f="inv">\(\frac1x\) on \([1, \infty)\)</button>
+              <button type="button" data-f="inv2">\(\frac1{x^2}\) on \([1, \infty)\)</button>
+              <button type="button" data-f="gauss">\(e^{-x^2}\) and \(e^{-x}\)</button>
+              <button type="button" data-f="root">\(\frac1{\sqrt x}\) on \((0, 1]\)</button>
+              <button type="button" data-f="inv2b">\(\frac1{x^2}\) on \((0, 1]\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(t\) <input id="imp-t" type="range" min="0" max="1" step="0.001" value="0.3"><output id="imp-t-out"></output></label><button type="button" id="imp-play" class="primary">▶ Play</button></div>
+          <canvas id="demo-imp-canvas" role="img" aria-label="Left: the graph of the chosen function with the area from the fixed endpoint to t shaded. Right: that area as a function of t, levelling off to a finite limit when the integral converges and growing without bound when it diverges."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">area up to \(t\)</span><span class="key" style="--k:var(--accent)">the area as \(t\) moves</span></span><span id="imp-note"></span></figcaption>
+        </figure>
+
+      </section>
+
+      <section id="tests">
+        <h3 class="section-label">2 · Convergence tests</h3>
+
+        <p>Luckily we have some tests that decide convergence without computing the integral.</p>
+
+        <p><strong>The \(p\)-test.</strong> \(\displaystyle\int_1^\infty\frac{dx}{x^p}\) converges if \(p \gt 1\) and diverges if \(p \le 1\).</p>
+        <p><em>Why.</em> For \(p \ne 1\), \(\int_1^tx^{-p}\,dx = \dfrac{t^{1-p} - 1}{1 - p}\). If \(p \gt 1\) the exponent \(1 - p\) is negative, so \(t^{1-p} \to 0\) and the integral tends to \(\frac{1}{p - 1}\); if \(p \lt 1\), \(t^{1-p} \to \infty\). For \(p = 1\) the integral is \(\ln t \to \infty\) (Example 1). On \((0, 1]\) the roles flip: \(\int_0^1\frac{dx}{x^p}\) converges exactly when \(p \lt 1\).</p>
+
+        <p><strong>Comparison theorem.</strong> Suppose \(f\) and \(g\) are continuous with \(f(x) \ge g(x) \ge 0\) for all \(x \ge a\).</p>
+        <ol>
+          <li>If \(\int_a^\infty f(x)\,dx\) converges, then \(\int_a^\infty g(x)\,dx\) converges.</li>
+          <li>If \(\int_a^\infty g(x)\,dx\) diverges, then \(\int_a^\infty f(x)\,dx\) diverges.</li>
+        </ol>
+        <p>In words: a region under a curve inside a region of finite area has finite area, and a region containing one of infinite area has infinite area.</p>
+        <p class="caution">The comparison theorem does <strong>not</strong> tell you anything about the value the integral converges to, just whether it converges. And it says nothing when the larger integral diverges or the smaller one converges.</p>
+
+        <div class="example">
+          <h4>Example 1 · \(\int_1^\infty\frac1x\,dx\)</h4>
+          <div class="work">
+\[ \int_1^\infty\frac1x\,dx = \lim_{t\to\infty}\int_1^t\frac1x\,dx = \lim_{t\to\infty}\Big[\ln x\Big]_1^t = \lim_{t\to\infty}\big(\ln t - \ln 1\big) = \lim_{t\to\infty}\ln t = \infty. \]
+          </div>
+          <div class="final">\[ \int_1^\infty\frac1x\,dx \text{ diverges.} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · \(\int_1^\infty\frac1{x^2}\,dx\)</h4>
+          <div class="work">
+\[ \int_1^\infty\frac{1}{x^2}\,dx = \lim_{t\to\infty}\Big[-\frac1x\Big]_1^t = \lim_{t\to\infty}\Big(-\frac1t + 1\Big) = 1. \]
+<p>Compare Example 1: the graphs of \(\frac1x\) and \(\frac{1}{x^2}\) look alike, but the second decays fast enough for its area to be finite.</p>
+          </div>
+          <div class="final">\[ \int_1^\infty\frac1{x^2}\,dx = 1 \quad\text{(converges).} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · An infinite interval to the left</h4>
+          <p>Evaluate \(\displaystyle\int_{-\infty}^0xe^{9x}\,dx\).</p>
+          <div class="work">
+<p>By definition this is \(\lim_{t\to-\infty}\int_t^0xe^{9x}\,dx\). Integrate by parts with \(u = x\), \(dv = e^{9x}\,dx\), so \(du = dx\), \(v = \frac19e^{9x}\):</p>
+\[ \int_t^0xe^{9x}\,dx = \Big[\tfrac19xe^{9x}\Big]_t^0 - \int_t^0\tfrac19e^{9x}\,dx = \Big(0 - \tfrac19te^{9t}\Big) - \tfrac{1}{81}\big(1 - e^{9t}\big). \]
+<p>As \(t \to -\infty\), \(e^{9t} \to 0\), and so does \(te^{9t}\) (the exponential wins; by L'Hôpital, \(\lim\frac{t}{e^{-9t}} = \lim\frac{1}{-9e^{-9t}} = 0\)). So the limit is \(-\frac{1}{81}\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write the boundary term as \(te^{9t}\); it is \(\tfrac19te^{9t}\). It tends to \(0\) either way, so the answer is unchanged (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ \int_{-\infty}^0xe^{9x}\,dx = -\frac{1}{81} \quad\text{(converges).} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · An asymptote inside the interval</h4>
+          <p>Does \(\displaystyle\int_0^3\frac{1}{x - 1}\,dx\) converge?</p>
+          <div class="work">
+<p>The integrand has a vertical asymptote at \(x = 1\), inside \([0, 3]\), so we must split:</p>
+\[ \int_0^3\frac{dx}{x - 1} = \int_0^1\frac{dx}{x - 1} + \int_1^3\frac{dx}{x - 1}. \]
+<p>Look at the first piece:</p>
+\[ \int_0^1\frac{dx}{x - 1} = \lim_{t\to1^-}\Big[\ln|x - 1|\Big]_0^t = \lim_{t\to1^-}\big(\ln|t - 1| - \ln 1\big) = -\infty, \]
+<p>since \(|t - 1| \to 0^+\) and \(\ln\) of a small positive number is a large negative number. One piece diverges, so the whole integral diverges; we need not look at the second piece.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes switch to \(\int_0^1\frac{dx}{1 - x}\) but use the antiderivative \(\ln|1 - x|\); the antiderivative of \(\frac{1}{1 - x}\) is \(-\ln|1 - x|\). Working with \(\frac{1}{x - 1}\) directly, as above, avoids the sign slip. The conclusion, divergence, is right (see <a href="#errata">errata</a>).</p></details>
+<p class="caution">Ignoring the asymptote and computing \(\big[\ln|x - 1|\big]_0^3 = \ln 2\) gives a wrong, finite answer. Always check for points where the integrand blows up.</p>
+          </div>
+          <div class="final">\[ \int_0^3\frac{dx}{x - 1} \text{ diverges.} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · A comparison</h4>
+          <p>Does \(\displaystyle\int_0^\infty e^{-x^2}\,dx\) converge or diverge?</p>
+          <div class="work">
+<p>We cannot find an antiderivative of \(e^{-x^2}\), so we compare. First consider</p>
+\[ \int_1^\infty e^{-x}\,dx = \lim_{t\to\infty}\big[-e^{-t} + e^{-1}\big] = e^{-1}, \]
+<p>which converges. For \(x \ge 1\) we have \(x^2 \ge x\), so \(-x^2 \le -x\) and \(e^{-x^2} \le e^{-x}\): the function \(e^{-x}\) bounds \(e^{-x^2}\). By the comparison theorem, \(\int_1^\infty e^{-x^2}\,dx\) converges.</p>
+<p>That handles \([1, \infty)\). On \([0, 1]\), \(e^{-x^2}\) is continuous, so \(\int_0^1e^{-x^2}\,dx\) is an ordinary proper integral, clearly finite (at most \(1\)). Adding the two pieces, the whole integral converges.</p>
+<p>(Its value, \(\frac{\sqrt\pi}{2}\), takes a trick from multivariable calculus; the comparison gives only convergence, and the bound \(1 + e^{-1}\).)</p>
+          </div>
+          <div class="final">\[ \int_0^\infty e^{-x^2}\,dx \text{ converges.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="areas">
+        <h3 class="section-label">3 · Areas between curves</h3>
+
+        <p>Given two curves \(y = f(x)\) and \(y = g(x)\) with \(f(x) \ge g(x)\) on \([a, b]\), the region between them is made of thin vertical strips of width \(dx\) and height \(h(x) = f(x) - g(x)\), so its area is</p>
+        \[ A = \int_a^bh(x)\,dx = \int_a^b\big[f(x) - g(x)\big]\,dx. \]
+        <p>Usually \(a\) and \(b\) are where the curves cross, found by solving \(f(x) = g(x)\). If the curves cross inside \([a, b]\), the top and bottom swap there, and we split the integral (or integrate \(|f - g|\)).</p>
+        <p class="caution"><strong>Be careful</strong> when the region's boundary curves back on itself, as with a sideways parabola. Then a vertical strip may run from one branch of the boundary to another, and the height is no longer a single formula \(f(x) - g(x)\). When this happens, either break the region into pieces, or slice it sideways: treat \(x\) as a function of \(y\) and integrate \(\int_c^d\big[x_{\text{right}}(y) - x_{\text{left}}(y)\big]\,dy\). (Equivalently, swap the roles of \(x\) and \(y\), which reflects the picture across \(y = x\).)</p>
+
+        <figure class="demo" id="demo-slice">
+          <div class="demo-head">
+            <span class="demo-title">The region between \(4x + y^2 = 12\) and \(x = y\)</span>
+            <div class="pills" id="slice-dir">
+              <button type="button" data-d="v">vertical strips, \(dx\)</button>
+              <button type="button" data-d="h" aria-pressed="true">horizontal strips, \(dy\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>strip position <input id="slice-s" type="range" min="0.01" max="0.99" step="0.005" value="0.6"><output id="slice-s-out"></output></label></div>
+          <canvas id="demo-slice-canvas" role="img" aria-label="The region between the sideways parabola x equals 3 minus y squared over 4 and the line y equals x, from (minus 6, minus 6) to (2, 2), with one strip drawn across it."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--fall)">\(x = 3 - \tfrac{y^2}{4}\)</span><span class="key" style="--k:var(--rise)">\(y = x\)</span><span class="key" style="--k:var(--accent)">one strip</span></span><span id="slice-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 6 · Between \(\cos x\) and \(2 - \cos x\)</h4>
+          <p>Find the area between \(y = \cos x\) and \(y = 2 - \cos x\) for \(0 \le x \le \pi\).</p>
+          <div class="work">
+<p>Since \(\cos x \le 1\), we have \(2 - \cos x \ge 1 \ge \cos x\): the top curve is \(2 - \cos x\) throughout.</p>
+\[ \int_0^\pi\big[(2 - \cos x) - \cos x\big]\,dx = \int_0^\pi\big(2 - 2\cos x\big)\,dx = 2\pi - 2\Big[\sin x\Big]_0^\pi = 2\pi - 2(\sin\pi - \sin 0) = 2\pi. \]
+          </div>
+          <div class="final">\[ A = 2\pi. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · A sideways parabola</h4>
+          <p>Find the area of the region enclosed by \(4x + y^2 = 12\) and \(x = y\).</p>
+          <div class="work">
+<p><strong>Plot.</strong> The first curve is a parabola opening to the left, \(x = 3 - \frac{y^2}{4}\), with vertex \((3, 0)\). It meets \(x = y\) where \(4y + y^2 = 12\), that is \((y + 6)(y - 2) = 0\): at \((2, 2)\) and \((-6, -6)\).</p>
+<p><strong>Vertical strips are tough.</strong> For \(-6 \le x \le 2\) a vertical strip runs from the lower branch \(y = -\sqrt{12 - 4x}\) up to the line, but for \(2 \le x \le 3\) it runs between the two branches. That is two integrals (the figure's "vertical strips"), each with a square root.</p>
+<p><strong>Horizontal strips are easy.</strong> For each \(y\) between \(-6\) and \(2\), the strip runs from the line on the left, \(x = y\), to the parabola on the right, \(x = 3 - \frac{y^2}{4}\):</p>
+\[ A = \int_{-6}^{2}\Big[\Big(3 - \frac{y^2}{4}\Big) - y\Big]\,dy = 3\big[2 + 6\big] - \frac14\Big[\frac{2^3}{3} - \frac{(-6)^3}{3}\Big] - \Big[\frac{2^2}{2} - \frac{(-6)^2}{2}\Big]. \]
+<p>This is \(24 - \frac{56}{3} + 16 = \frac{64}{3}\).</p>
+<p>(The notes do the same computation after swapping the names of \(x\) and \(y\), which turns the parabola into \(y = 3 - \frac{x^2}{4}\), opening downward; the integral is identical.)</p>
+          </div>
+          <div class="final">\[ A = \frac{64}{3} \approx 21.33. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · Two curves and two vertical lines</h4>
+          <p>Find the area between \(y = \sqrt{x + 2}\) and \(y = \frac{1}{x + 1}\) for \(0 \le x \le 2\).</p>
+          <div class="work">
+<p>At \(x = 0\), \(\sqrt2 \gt 1\); the square root increases and \(\frac{1}{x + 1}\) decreases, so \(\sqrt{x + 2}\) is on top throughout.</p>
+\[ \int_0^2\Big[\sqrt{x + 2} - \frac{1}{x + 1}\Big]\,dx = \Big[\tfrac23(x + 2)^{3/2}\Big]_0^2 - \Big[\ln|x + 1|\Big]_0^2 = \tfrac23\big(8 - 2\sqrt2\big) - \ln 3. \]
+          </div>
+          <div class="final">\[ A = \tfrac{16 - 4\sqrt2}{3} - \ln 3 \approx 2.349. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 9 · A parabola and a line</h4>
+          <p>Find the area between \(y_1 = 8x - 4x^2\) and \(y_2 = 4x\).</p>
+          <div class="work">
+<p>The parabola \(y_1 = x(8 - 4x)\) is zero at \(x = 0\) and \(x = 2\). The curves meet where \(8x - 4x^2 = 4x\), that is \(4x(1 - x) = 0\): at \(x = 0\) and \(x = 1\), the points \((0, 0)\) and \((1, 4)\). Between them the parabola is on top (at \(x = \tfrac12\): \(3 \gt 2\)).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Set up and evaluate the area integral.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\int_0^1\big[(8x - 4x^2) - 4x\big]\,dx = \int_0^1(4x - 4x^2)\,dx = \Big[2x^2 - \tfrac43x^3\Big]_0^1 = 2 - \tfrac43 = \tfrac23.\)</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ A = \frac23. \]</div>
+        </div>
+
+      </section>
+
+      <section id="volumes">
+        <h3 class="section-label">4 · A first look at volumes</h3>
+
+        <p>For volumes the method is similar: instead of adding up strips, we stack disks (or washers). A solid of revolution about the \(y\)-axis, sliced perpendicular to the axis, is a stack of thin disks of radius \(r(y)\) and thickness \(dy\), each of volume \(\pi r(y)^2\,dy\):</p>
+        \[ V = \int_c^d\pi\,r(y)^2\,dy. \]
+        <p>Lecture 5 develops this fully, with washers and shells.</p>
+
+        <div class="example">
+          <h4>Example 10 · Around the \(y\)-axis</h4>
+          <p>Find the volume of the solid obtained by rotating the region bounded by \(y = \ln x\), \(y = 1\), \(y = 2\) and \(x = 0\) about the \(y\)-axis.</p>
+          <div class="work">
+<p>Slice horizontally. At height \(y\), the region runs from \(x = 0\) to the curve, where \(x = e^y\); rotating gives a disk of radius \(e^y\). So</p>
+\[ V = \int_1^2\pi\big(e^y\big)^2\,dy = \pi\int_1^2e^{2y}\,dy = \pi\Big[\tfrac12e^{2y}\Big]_1^2 = \frac\pi2\big(e^4 - e^2\big). \]
+          </div>
+          <div class="final">\[ V = \frac{\pi}{2}\big(e^4 - e^2\big) \approx 74.156. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 11 · An egg-shaped solid</h4>
+          <p>Find the volume of the solid obtained by rotating the region between \(x = -12y^2 + 6y\) and \(x = 0\) about the \(y\)-axis.</p>
+          <div class="work">
+<p>\(x = y(6 - 12y)\) crosses \(x = 0\) at \(y = 0\) and \(y = \tfrac12\), and is positive in between. Each horizontal slice is a disk of radius \(r = x(y) = -12y^2 + 6y\):</p>
+\[ V = \int_0^{1/2}\pi\big(-12y^2 + 6y\big)^2\,dy = \pi\int_0^{1/2}\big(144y^4 - 144y^3 + 36y^2\big)\,dy = \pi\Big[\tfrac{144}{5}y^5 - 36y^4 + 12y^3\Big]_0^{1/2}. \]
+<p>At \(y = \tfrac12\): \(\tfrac{144}{160} - \tfrac{36}{16} + \tfrac{12}{8} = 0.9 - 2.25 + 1.5 = 0.15\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write the curve once as \(-12y^2 + 6x\) and give the limits as \(0\) to \(2\); the curve is \(-12y^2 + 6y\) and the limits are \(0\) to \(\tfrac12\). The value \(\tfrac{3\pi}{20}\) uses the correct limits (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ V = \frac{3\pi}{20} \approx 0.471. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Evaluate \(\displaystyle\int_0^1\frac{dx}{\sqrt x}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\lim_{t\to0^+}\big[2\sqrt x\big]_t^1 = \lim_{t\to0^+}(2 - 2\sqrt t) = 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Does \(\displaystyle\int_1^\infty\frac{dx}{x^2 + x}\) converge? If so, find its value.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{It converges, to } \ln 2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Convergence by comparison: \(0 \lt \frac{1}{x^2 + x} \le \frac{1}{x^2}\) for \(x \ge 1\), and \(\int_1^\infty\frac{dx}{x^2}\) converges.</p>
+<p>Value by partial fractions: \(\frac{1}{x(x + 1)} = \frac1x - \frac{1}{x + 1}\), so \(\int_1^t = \ln\frac{t}{t + 1} - \ln\frac12 \to 0 + \ln 2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>For which \(p\) does \(\displaystyle\int_0^1\frac{dx}{x^p}\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ p \lt 1, \text{ with value } \frac{1}{1 - p}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>For \(p \ne 1\), \(\int_t^1x^{-p}\,dx = \dfrac{1 - t^{1-p}}{1 - p}\). As \(t \to 0^+\), \(t^{1-p} \to 0\) if \(p \lt 1\) and \(\to\infty\) if \(p \gt 1\). For \(p = 1\) it is \(-\ln t \to \infty\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find the area between \(y = x\) and \(y = x^2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac16. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>They meet at \(x = 0\) and \(x = 1\), and \(x \ge x^2\) between: \(\int_0^1(x - x^2)\,dx = \tfrac12 - \tfrac13\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="4" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 4</span>
+        <span><a href="/teaching/calculus-2/lecture-03/">← Lecture 3</a> · <a href="/teaching/calculus-2/lecture-05/">Lecture 5 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="4" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#improper">Improper integrals</a></li>
+        <li><a class="plain" href="#tests">Convergence tests</a></li>
+        <li><a class="plain" href="#areas">Areas between curves</a></li>
+        <li><a class="plain" href="#volumes">A first look at volumes</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="4" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-04.js' | relative_url }}"></script>

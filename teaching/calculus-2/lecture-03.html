@@ -1,0 +1,245 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-03/
+title: "Partial fractions and the midpoint rule"
+description: "Lecture 3 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 3</div>
+        <h1>Partial fractions and the midpoint rule</h1>
+        <p class="lede">Finishing the partial fraction method (long division first, then completing the square for irreducible quadratics) and estimating integrals we cannot do exactly.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <p>The notes for this lecture repeat the four cases of the partial fraction decomposition and the first example, \(\int\frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)}\,dx\); both are in <a href="/teaching/calculus-2/lecture-02/#partial">Lecture 2</a>. Here we handle the two situations that example avoided: a numerator that is too big, and a quadratic factor that does not factor.</p>
+
+      <section id="division">
+        <h3 class="section-label">1 · Divide first</h3>
+
+        <p>Partial fractions only work for a <dfn>proper</dfn> rational function \(\frac{R(x)}{Q(x)}\), one where \(\deg R \lt \deg Q\). If \(\deg R \ge \deg Q\), we first perform polynomial long division, which writes</p>
+        \[ \frac{R(x)}{Q(x)} = S(x) + \frac{T(x)}{Q(x)}, \qquad \deg T \lt \deg Q, \]
+        <p>with \(S\) a polynomial (easy to integrate) and \(\frac{T}{Q}\) proper (ready for partial fractions).</p>
+
+        <div class="example">
+          <h4>Example 1 · Long division, then partial fractions</h4>
+          <p>Evaluate \(\displaystyle\int\frac{x^3 - 4x - 10}{x^2 - x - 6}\,dx\).</p>
+          <div class="work">
+<p><strong>Divide.</strong> \(\deg R = 3 \gt 2 = \deg Q\), so we perform polynomial long division. Writing the missing \(x^2\) term as \(0x^2\):</p>
+\[ \begin{array}{r} x + 1 \phantom{\,- 4x - 10} \\ x^2 - x - 6\ \big)\ \overline{x^3 + 0x^2 - 4x - 10} \\ -\big(x^3 - x^2 - 6x\big)\phantom{\,- 10} \\ \hline x^2 + 2x - 10 \\ -\big(x^2 - x - 6\big) \\ \hline 3x - 4 \end{array} \]
+<p>So</p>
+\[ \frac{x^3 - 4x - 10}{x^2 - x - 6} = x + 1 + \frac{3x - 4}{x^2 - x - 6}, \qquad \int\frac{x^3 - 4x - 10}{x^2 - x - 6}\,dx = \tfrac12x^2 + x + \int\frac{3x - 4}{x^2 - x - 6}\,dx. \]
+<p><strong>Partial fractions on the remainder.</strong> The denominator factors as \(x^2 - x - 6 = (x - 3)(x + 2)\), distinct linear factors, so</p>
+\[ \frac{3x - 4}{(x - 3)(x + 2)} = \frac{A}{x - 3} + \frac{B}{x + 2} \quad\Longrightarrow\quad 3x - 4 = A(x + 2) + B(x - 3). \]
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Find \(A\) and \(B\), either by equating coefficients or by plugging in \(x = 3\) and \(x = -2\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Coefficients: \(A + B = 3\) and \(2A - 3B = -4\), so \(A = 1\), \(B = 2\). Or: \(x = 3\) gives \(5 = 5A\), and \(x = -2\) gives \(-10 = -5B\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p>Hence</p>
+\[ \int\frac{3x - 4}{x^2 - x - 6}\,dx = \int\frac{1}{x - 3}\,dx + 2\int\frac{1}{x + 2}\,dx = \ln|x - 3| + 2\ln|x + 2| + C. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>Two lines of the notes write \(\frac{1}{x - 2}\) and \(2\ln|x - 2|\); the factor is \(x + 2\). The boxed final answer has \(x + 2\) correctly (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ \int\frac{x^3 - 4x - 10}{x^2 - x - 6}\,dx = \tfrac12x^2 + x + \ln|x - 3| + 2\ln|x + 2| + C. \]</div>
+        </div>
+
+      </section>
+
+      <section id="quadratic">
+        <h3 class="section-label">2 · Irreducible quadratics</h3>
+
+        <p>A quadratic \(ax^2 + bx + c\) with \(b^2 - 4ac \lt 0\) has no real roots, so it is <dfn>irreducible</dfn>: it does not factor into real linear factors. Such a factor gives a term \(\frac{Ax + B}{ax^2 + bx + c}\) (Case 3), and to integrate it we <dfn>complete the square</dfn>, turning the denominator into \((x + h)^2 + k^2\). Two integrals then finish the job:</p>
+        \[ \int\frac{u}{u^2 + k^2}\,du = \tfrac12\ln(u^2 + k^2) + C, \qquad \int\frac{1}{u^2 + k^2}\,du = \frac1k\arctan\Big(\frac uk\Big) + C. \]
+        <p>The first is the substitution \(w = u^2 + k^2\). The second is a tangent substitution from Lecture 2: with \(u = k\tan\theta\), \(du = k\sec^2\theta\,d\theta\) and \(u^2 + k^2 = k^2\sec^2\theta\), so the integral is \(\int\frac1k\,d\theta = \frac{\theta}{k} + C\), and \(\theta = \arctan(u/k)\).</p>
+
+        <h4 id="square">Completing the square</h4>
+        <p>We want the denominator in the form \((x + h)^2 + \text{something}\). Since \((x + h)^2 = x^2 + 2hx + h^2\), matching \(x^2 + ax\) needs \(2h = a\), so \(h = \frac a2\), and</p>
+        \[ x^2 + ax = \Big(x + \frac a2\Big)^2 - \Big(\frac a2\Big)^2. \]
+        <p>Or draw a picture: cut the strip \(ax\) in half and move one half to the side of the square. What is left over is a square of side \(x + \frac a2\) with a small corner of area \(\big(\frac a2\big)^2\) missing.</p>
+
+        <figure class="demo" id="demo-square">
+          <div class="demo-head">
+            <span class="demo-title">\(x^2 + ax = \big(x + \tfrac a2\big)^2 - \big(\tfrac a2\big)^2\)</span>
+            <div class="pills"><button type="button" id="square-move" class="primary">Move half the strip</button></div>
+          </div>
+          <div class="demo-controls">
+            <label>\(x\) <input id="square-x" type="range" min="1" max="4" step="0.05" value="3"><output id="square-x-out"></output></label>
+            <label>\(a\) <input id="square-a" type="range" min="0.4" max="3" step="0.05" value="1.6"><output id="square-a-out"></output></label>
+          </div>
+          <canvas id="demo-square-canvas" class="short" role="img" aria-label="A square of side x and a strip of width a along its bottom. Half the strip slides to the right side, leaving a small corner square of side a over 2 missing from a larger square of side x plus a over 2."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-soft)">\(x^2\)</span><span class="key" style="--k:var(--rise)">the strip \(ax\), in two halves</span><span class="key" style="--k:var(--accent)">the missing corner \(\big(\tfrac a2\big)^2\)</span></span><span id="square-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 2 · Completing the square</h4>
+          <p>Evaluate \(\displaystyle\int\frac{x}{x^2 + 4x + 13}\,dx\).</p>
+          <div class="work">
+<p>The discriminant is \(16 - 52 \lt 0\), so the denominator is irreducible: complete the square. With \(a = 4\), \(\frac a2 = 2\) and \(\big(\frac a2\big)^2 = 4\), so we add and subtract \(4\):</p>
+\[ x^2 + 4x + 13 = (x^2 + 4x + 4) - 4 + 13 = (x + 2)^2 + 9. \]
+<p>Let \(u = x + 2\), so \(du = dx\) and \(x = u - 2\):</p>
+\[ \int\frac{x}{(x + 2)^2 + 9}\,dx = \int\frac{u - 2}{u^2 + 9}\,du = \int\frac{u}{u^2 + 9}\,du - 2\int\frac{1}{u^2 + 3^2}\,du. \]
+<p>The first is \(\frac12\ln(u^2 + 9)\) (let \(w = u^2 + 9\), \(dw = 2u\,du\)). The second is the arctangent integral with \(k = 3\): \(2\cdot\frac13\arctan\big(\frac u3\big)\). No absolute value is needed in the logarithm, since \(u^2 + 9 \gt 0\).</p>
+          </div>
+          <div class="final">\[ \int\frac{x}{x^2 + 4x + 13}\,dx = \tfrac12\ln\big((x + 2)^2 + 9\big) - \tfrac23\arctan\Big(\frac{x + 2}{3}\Big) + C. \]</div>
+        </div>
+
+      </section>
+
+      <section id="midpoint">
+        <h3 class="section-label">3 · The midpoint rule</h3>
+
+        <p>Many integrals, like \(\int_1^2\frac{\ln x}{x + 1}\,dx\), have no antiderivative we can write down. We can still estimate them. Given a function \(f\) on \([a, b]\), divide the interval into \(n\) pieces of width \(\Delta x = \frac{b - a}{n}\), with endpoints \(x_0 = a, x_1, \dots, x_n = b\), and let \(\bar x_i = \frac12(x_{i-1} + x_i)\) be the midpoint of the \(i\)-th piece. The <dfn>midpoint rule</dfn> is</p>
+        \[ \int_a^bf(x)\,dx \approx M_n = \Delta x\big[f(\bar x_1) + f(\bar x_2) + \cdots + f(\bar x_n)\big]. \]
+        <p>It is a Riemann sum: \(n\) rectangles, each as tall as the function at the middle of its base.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write the sum as \(f(\bar x_2) + f(\bar x_2) + \cdots + f(x_n)\); it is \(f(\bar x_1) + f(\bar x_2) + \cdots + f(\bar x_n)\) (see <a href="#errata">errata</a>).</p></details>
+
+        <figure class="demo" id="demo-mid">
+          <div class="demo-head">
+            <span class="demo-title">\(M_n\) against the exact integral</span>
+            <div class="pills" id="mid-pre">
+              <button type="button" data-f="ln">\(\frac{\ln x}{x + 1}\) on \([1, 2]\)</button>
+              <button type="button" data-f="sq">\(x^2 + 1\) on \([0, 4]\)</button>
+              <button type="button" data-f="wave">\(2 + \sin 2x\) on \([0, 4]\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(n\) <input id="mid-n" type="range" min="1" max="40" step="1" value="5"><output id="mid-n-out"></output></label></div>
+          <canvas id="demo-mid-canvas" role="img" aria-label="The graph of the chosen function over the interval, with n rectangles whose heights are the function's values at the midpoints of their bases."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">midpoint rectangles</span><span class="key" style="--k:var(--accent)">\(f(\bar x_i)\)</span></span><span id="mid-note"></span></figcaption>
+        </figure>
+        <p>Watch the error as \(n\) grows: doubling \(n\) cuts it by about a factor of four. (For a function with a continuous second derivative, the error is at most \(\frac{K(b - a)^3}{24n^2}\), where \(|f''| \le K\) on \([a, b]\).)</p>
+
+        <div class="example">
+          <h4>Example 3 · An integral with no elementary antiderivative</h4>
+          <p>Estimate \(\displaystyle\int_1^2\frac{\ln x}{x + 1}\,dx\) using the midpoint rule with \(n = 5\).</p>
+          <div class="work">
+<p>Here \(\Delta x = \frac{2 - 1}{5} = \frac15\). The five subintervals have endpoints \(x_0 = 1,\ x_1 = 1.2,\ x_2 = 1.4,\ x_3 = 1.6,\ x_4 = 1.8,\ x_5 = 2\), so the midpoints are</p>
+\[ \bar x_1 = 1.1,\quad \bar x_2 = 1.3,\quad \bar x_3 = 1.5,\quad \bar x_4 = 1.7,\quad \bar x_5 = 1.9. \]
+<p>Then</p>
+\[ M_5 = \tfrac15\big[f(1.1) + f(1.3) + f(1.5) + f(1.7) + f(1.9)\big] \approx \tfrac15\big[0.0454 + 0.1141 + 0.1622 + 0.1965 + 0.2213\big]. \]
+          </div>
+          <div class="final">\[ \int_1^2\frac{\ln x}{x + 1}\,dx \approx M_5 \approx 0.148. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · Checking against an exact answer</h4>
+          <p>Estimate \(\displaystyle\int_0^4(x^2 + 1)\,dx\) using the midpoint rule with \(n = 4\), and compare with the exact value.</p>
+          <div class="work">
+<p>Here \(\Delta x = \frac{4 - 0}{4} = 1\) and the midpoints are \(\bar x_1 = \frac12,\ \bar x_2 = \frac32,\ \bar x_3 = \frac52,\ \bar x_4 = \frac72\). So</p>
+\[ f(\bar x_1) = \tfrac14 + 1 = \tfrac54,\quad f(\bar x_2) = \tfrac94 + 1 = \tfrac{13}4,\quad f(\bar x_3) = \tfrac{25}4 + 1 = \tfrac{29}4,\quad f(\bar x_4) = \tfrac{49}4 + 1 = \tfrac{53}4, \]
+\[ M_4 = 1\cdot\Big[\tfrac54 + \tfrac{13}4 + \tfrac{29}4 + \tfrac{53}4\Big] = \tfrac{100}{4} = 25. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes give \(f(\bar x_4) = \tfrac{43}{4}\); it is \(\tfrac{53}{4}\), which is the value the sum then uses (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Compare.</strong> Exactly, \(\int_0^4(x^2 + 1)\,dx = \big[\tfrac{x^3}{3} + x\big]_0^4 = \tfrac{64}{3} + 4 = \tfrac{76}{3} \approx 25.33\). The error is \(\tfrac13\), and in fact the bound above is exact here: \(f'' = 2\), so \(\frac{2\cdot 4^3}{24\cdot 4^2} = \frac13\). The midpoint rule underestimates because the parabola curves upward.</p>
+          </div>
+          <div class="final">\[ M_4 = 25, \qquad \int_0^4(x^2 + 1)\,dx = \tfrac{76}{3}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find \(\displaystyle\int\frac{x^2}{x + 1}\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac12x^2 - x + \ln|x + 1| + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Divide first: \(\dfrac{x^2}{x + 1} = x - 1 + \dfrac{1}{x + 1}\). Check: \((x - 1)(x + 1) + 1 = x^2\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find \(\displaystyle\int\frac{dx}{x^2 + 2x + 5}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \tfrac12\arctan\Big(\frac{x + 1}{2}\Big) + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(x^2 + 2x + 5 = (x + 1)^2 + 4\). With \(u = x + 1\) and \(k = 2\), \(\int\frac{du}{u^2 + 2^2} = \frac12\arctan\frac u2 + C\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find \(\displaystyle\int\frac{dx}{x(x - 1)^2}\). (Case 2: a repeated linear factor.)</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \ln|x| - \ln|x - 1| - \frac{1}{x - 1} + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Write \(\dfrac{1}{x(x - 1)^2} = \dfrac Ax + \dfrac{B}{x - 1} + \dfrac{C}{(x - 1)^2}\), so \(1 = A(x - 1)^2 + Bx(x - 1) + Cx\).</p>
+<p>At \(x = 0\): \(A = 1\). At \(x = 1\): \(C = 1\). The \(x^2\) coefficients give \(A + B = 0\), so \(B = -1\).</p>
+<p>Integrating, \(\int\frac{dx}{(x - 1)^2} = -\frac{1}{x - 1}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Use the midpoint rule with \(n = 2\) to estimate \(\displaystyle\int_0^2 x^3\,dx\). What is the error?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ M_2 = 3.5, \quad\text{exact } 4, \quad\text{error } 0.5. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\Delta x = 1\), midpoints \(\tfrac12\) and \(\tfrac32\): \(M_2 = \tfrac18 + \tfrac{27}{8} = \tfrac{28}{8} = 3.5\). Exactly, \(\int_0^2x^3\,dx = \tfrac{16}{4} = 4\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="3" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 3</span>
+        <span><a href="/teaching/calculus-2/lecture-02/">← Lecture 2</a> · <a href="/teaching/calculus-2/lecture-04/">Lecture 4 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="3" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#division">Divide first</a></li>
+        <li><a class="plain" href="#quadratic">Irreducible quadratics</a></li>
+        <li><a class="plain" href="#midpoint">The midpoint rule</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="3" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-03.js' | relative_url }}"></script>

@@ -9,7 +9,8 @@
         {% assign web = 0 %}{% for s in c.sections %}{% for f in s.files %}{% if f.web %}{% assign web = web | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
         <p class="lede">
           The PDFs are posted as written, so they are rough in places{% if c.errata.size > 0 %} and contain the errors listed under <a href="#errata">Errata</a> at the bottom of this page{% endif %}.
-          {% if web > 0 %}The interactive versions already include the corrections; more lectures will be converted over time.{% else %}Revised and interactive versions will replace them over time.{% endif %}
+          {% assign lec = c.sections[0].files %}{% assign lecweb = 0 %}{% for f in lec %}{% if f.web %}{% assign lecweb = lecweb | plus: 1 %}{% endif %}{% endfor %}
+          {% if web > 0 and lecweb == lec.size %}Every lecture also has an interactive version, which already includes the corrections.{% elsif web > 0 %}The interactive versions already include the corrections; more lectures will be converted over time.{% else %}Revised and interactive versions will replace them over time.{% endif %}
         </p>
       </div>
     </header>

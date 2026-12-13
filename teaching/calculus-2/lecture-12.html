@@ -1,0 +1,276 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-12/
+title: "Parametric equations and polar coordinates"
+description: "Lecture 12 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 12</div>
+        <h1>Parametric equations and polar coordinates</h1>
+        <p class="lede">A short review of parametric calculus, then a new way to name points in the plane: by distance and angle. Converting between the two systems, and plotting polar curves by reading \(r\) off a graph of \(r(\theta)\).</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="review">
+        <h3 class="section-label">1 · Parametric equations, reviewed (§9.1–9.2)</h3>
+
+        <p>This lecture opens with the material of <a href="/teaching/calculus-2/lecture-11/">Lecture 11</a>: parametric equations \(x(t), y(t)\), \(a \le t \le b\), plotting them and eliminating the parameter, and the formulas</p>
+        \[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt}, \qquad \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\big(\frac{dy}{dx}\big)}{dx/dt}, \qquad L = \int_a^b\sqrt{\Big(\frac{dx}{dt}\Big)^2 + \Big(\frac{dy}{dt}\Big)^2}\,dt. \]
+        <p>The examples are the same as there (the table for \(x = t^2 + t\), \(y = t^2 - t\); the half circle \(x = \sin\frac\theta2\), \(y = \cos\frac\theta2\); the tangents of \(x = t^3 - 3t\), \(y = t^2 - 3\); the concavity of \(x = t^2 + 1\), \(y = t^2 + t\)), so they are worked there.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>This version of the notes has a few slips in those examples, all fixed on the Lecture 11 page: in the table for \(x = t^2 + t\), \(y = t^2 - t\), the last two rows are \(t = 3\) and \(t = 5\) (not \(-3\), \(-5\)), \(t = -5\) gives \((20, 30)\) and \(t = 5\) gives \((30, 20)\); \(x = \sin\frac\theta2\), \(y = \cos\frac\theta2\) for \(-\pi \le \theta \le \pi\) traces only the upper half of the circle (since \(y = \cos\frac\theta2 \ge 0\)), not the whole circle; and \(\frac{dx}{dt} = 3t^2 - 3\), not \(3t - 3\) (see <a href="#errata">errata</a>).</p></details>
+        <p>One example is new: the same spiral as Lecture 11's Example 7, over a shorter interval.</p>
+
+        <div class="example">
+          <h4>Example 1 · Arc length on \(0 \le t \le 1\)</h4>
+          <p>Find the arc length of \(x = t\sin t\), \(y = t\cos t\), \(0 \le t \le 1\).</p>
+          <div class="work">
+<p>As in Lecture 11, \(\big(\frac{dx}{dt}\big)^2 + \big(\frac{dy}{dt}\big)^2 = 1 + t^2\). By formula 21 of the table of integrals,</p>
+\[ L = \int_0^1\sqrt{1 + t^2}\,dt = \Big[\frac t2\sqrt{1 + t^2} + \frac12\ln\big(t + \sqrt{1 + t^2}\big)\Big]_0^1 = \frac12\sqrt2 + \frac12\ln\big(1 + \sqrt2\big) - \frac12\ln 1. \]
+          </div>
+          <div class="final">\[ L = \frac{\sqrt2}{2} + \frac12\ln\big(1 + \sqrt2\big) \approx 1.1478. \]</div>
+        </div>
+
+      </section>
+
+      <section id="polar">
+        <h3 class="section-label">2 · Polar coordinates (§9.3)</h3>
+
+        <p>Polar coordinates expand our mathematical toolbox: they give us more ways to represent points, lines and functions. So far this semester we have worked solely in <dfn>Cartesian</dfn> (or rectangular) coordinates. Polar coordinates may seem confusing at first, but they are often a very natural way of looking at the world.</p>
+        <p>A point \(P\) in the plane has two representations:</p>
+        <ul>
+          <li><strong>Cartesian:</strong> \(P = (x, y)\), specifying its \(x\) and \(y\) coordinates independently;</li>
+          <li><strong>Polar:</strong> \(P = (r, \theta)\), where \(r\) is the (signed) <strong>distance</strong> of the point from the origin, and \(\theta\) is the <strong>angle</strong> from the positive \(x\)-axis, measured counterclockwise.</li>
+        </ul>
+        <p>Think about asking for directions. Lost in a city, you would be annoyed to be told "head 1 mile south-southwest"; you want "go down this road 3 blocks, turn left, and walk another 2" (Cartesian: along a grid). Lost in the woods, "walk a mile straight, take a left and walk three quarters of a mile" is correct but not as useful as someone pointing and saying "walk that way for about a mile and a half" (polar: a direction and a distance).</p>
+
+        <p><strong>Plotting a point \((r, \theta)\).</strong> Turn to face the angle \(\theta\), then walk \(r\) units. If \(r \lt 0\), walk backwards: \(|r|\) units in the direction opposite to \(\theta\). For example, \((1, \frac\pi2)\) is \((0, 1)\) on the positive \(y\)-axis; \((4, \frac\pi3)\) is \(4\) units out along the \(60^\circ\) ray; \((-1, \frac\pi2)\) is \((0, -1)\); \((3, 0)\) is \((3, 0)\).</p>
+
+        <p><strong>Representations are not unique.</strong> Adding any multiple of \(2\pi\) to \(\theta\) gives the same point, and so does adding \(\pi\) to \(\theta\) while flipping the sign of \(r\). Formally, the point with polar coordinates \((r, \theta)\) is also represented by</p>
+        \[ (r, \theta + 2n\pi) \quad\text{and}\quad (-r, \theta + 2n\pi + \pi) \qquad\text{for all integers } n. \]
+        <p>The origin is \((0, \theta)\) for <em>every</em> \(\theta\).</p>
+
+        <figure class="demo" id="demo-pt">
+          <div class="demo-head">
+            <span class="demo-title">Polar coordinates of a point</span>
+            <div class="pills" id="pt-pre">
+              <button type="button" data-p="1,0.6667">\((1, \frac{2\pi}3)\)</button>
+              <button type="button" data-p="-7,0.1667">\((-7, \frac\pi6)\)</button>
+              <button type="button" data-p="-3,1.3333">\((-3, \frac{4\pi}3)\)</button>
+              <button type="button" data-p="0,0.5">\((0, \frac\pi2)\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(r\) <input id="pt-r" type="range" min="-8" max="8" step="0.1" value="1"><output id="pt-r-out"></output></label><label>\(\theta\) <input id="pt-th" type="range" min="0" max="2" step="0.01" value="0.67"><output id="pt-th-out"></output></label></div>
+          <canvas id="demo-pt-canvas" class="short" role="img" aria-label="A polar grid with a ray at angle theta and the point at signed distance r along it; for negative r the point lies on the opposite ray."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the ray at angle \(\theta\)</span><span class="key" style="--k:var(--rise)">the point</span></span><span id="pt-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 2 · Other names for a point</h4>
+          <p>Give alternative representations of \(P = (1, \frac{2\pi}{3})\).</p>
+          <div class="work">
+<p>Switch the sign of \(r\): \(P = \big(-1, \frac{2\pi}3 + \pi\big) = \big(-1, \frac{5\pi}3\big)\).</p>
+<p>Add multiples of \(2\pi\) to \(\theta\): \(P = \big(1, \frac{2\pi}3 + 8\pi\big) = \big(1, \frac{26\pi}3\big)\).</p>
+<p>Or combine the two: \(P = \big(-1, \frac{2\pi}3 + \pi + 4\pi\big) = \big(-1, \frac{17\pi}3\big)\).</p>
+          </div>
+          <div class="final">\[ \big(1, \tfrac{2\pi}3\big) = \big(-1, \tfrac{5\pi}3\big) = \big(1, \tfrac{26\pi}3\big) = \big(-1, \tfrac{17\pi}3\big). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · Your turn</h4>
+          <p>Plot each point and give two alternative representations: (a) \((1, 0)\); (b) \((-7, \frac\pi6)\); (c) \((0, \frac\pi2)\); (d) \((-3, \frac{4\pi}3)\).</p>
+          <div class="work">
+<p>(a) \((1, 0)\) is the Cartesian point \((1, 0)\); also \((1, 2\pi)\) and \((-1, \pi)\).</p>
+<p>(b) Face \(\frac\pi6\) and walk \(7\) units backwards: the point is in the third quadrant, \(7\) units out along the ray at \(\frac{7\pi}6\). Also \((7, \frac{7\pi}6)\) and \((-7, \frac{13\pi}6)\).</p>
+<p>(c) \(r = 0\): the origin, whatever the angle. Also \((0, 0)\) and \((0, \pi)\).</p>
+<p>(d) Face \(\frac{4\pi}3\) (third quadrant) and walk \(3\) backwards: the point is in the first quadrant, on the ray at \(\frac\pi3\). Also \((3, \frac\pi3)\) and \((-3, -\frac{2\pi}3)\).</p>
+<p>Try each one in the figure.</p>
+          </div>
+        </div>
+
+        <p><strong>Converting between Cartesian and polar.</strong> From the right triangle with hypotenuse \(r\) and angle \(\theta\):</p>
+        \[ \text{polar} \to \text{Cartesian:}\quad x = r\cos\theta, \quad y = r\sin\theta; \qquad \text{Cartesian} \to \text{polar:}\quad r^2 = x^2 + y^2, \quad \tan\theta = \frac yx. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The theorem in the notes labels the two directions the other way round: \(x = r\cos\theta\), \(y = r\sin\theta\) compute the Cartesian coordinates from the polar ones, and \(r^2 = x^2 + y^2\), \(\tan\theta = \frac yx\) compute the polar ones from the Cartesian (see <a href="#errata">errata</a>).</p></details>
+        <p class="caution">\(\tan\theta = \frac yx\) does not determine \(\theta\) by itself: \(\arctan\frac yx\) lies in \(\big(-\frac\pi2, \frac\pi2\big)\), so for a point with \(x \lt 0\) add \(\pi\). Check the quadrant.</p>
+
+        <div class="example">
+          <h4>Example 4 · Converting</h4>
+          <div class="work">
+<p>(a) Polar \((2, \frac{2\pi}3)\) to Cartesian: \(x = 2\cos\frac{2\pi}3 = -1\), \(y = 2\sin\frac{2\pi}3 = \sqrt3\). So \((-1, \sqrt3)\).</p>
+<p>(b) Cartesian \((3, 4)\) to polar: \(r = \sqrt{9 + 16} = 5\), \(\tan\theta = \frac43\) with the point in the first quadrant, so \(\theta = \arctan\frac43 \approx 0.927\). So \((5, \arctan\frac43)\).</p>
+<p>(c) Cartesian \((0, 12)\) to polar: \(r = 12\), and \(x = 0\) (so \(\tan\theta\) is undefined) with \(y \gt 0\): \(\theta = \frac\pi2\). So \((12, \frac\pi2)\).</p>
+          </div>
+        </div>
+
+        <p>Notice: a polar curve \(r = f(\theta)\) gives \(x = f(\theta)\cos\theta\), \(y = f(\theta)\sin\theta\), which looks a lot like the parametric equations of §9.1–9.2, with \(\theta\) as the parameter. So we can use all of our calculus tools:</p>
+        \[ \frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}, \qquad \frac{d^2y}{dx^2} = \frac{\frac{d}{d\theta}\big(\frac{dy}{dx}\big)}{dx/d\theta}, \qquad L = \int_a^b\sqrt{\Big(\frac{dx}{d\theta}\Big)^2 + \Big(\frac{dy}{d\theta}\Big)^2}\,d\theta. \]
+        <p>The arc length formula is covered in §9.4 (<a href="/teaching/calculus-2/lecture-13/">Lecture 13</a>).</p>
+
+      </section>
+
+      <section id="curves">
+        <h3 class="section-label">3 · Plotting polar curves</h3>
+
+        <p>The reliable method: first graph \(r = f(\theta)\) as an ordinary function on Cartesian axes (\(\theta\) across, \(r\) up). Break \([0, 2\pi]\) into pieces at the zeros and the extremes of \(f\). Then, piece by piece, sweep the ray around and read off how far out the point is, remembering that negative \(r\) puts the point on the opposite side.</p>
+
+        <figure class="demo" id="demo-polar">
+          <div class="demo-head">
+            <span class="demo-title">From \(r(\theta)\) to a polar curve</span>
+            <div class="pills" id="polar-pre">
+              <button type="button" data-c="circ">\(r = -2\sin\theta\)</button>
+              <button type="button" data-c="rose">\(r = 4\sin3\theta\)</button>
+              <button type="button" data-c="card">\(r = 1 + \cos\theta\)</button>
+              <button type="button" data-c="lima">\(r = 1 + 2\cos\theta\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(\theta\) <input id="polar-th" type="range" min="0" max="1" step="0.001" value="0.3"><output id="polar-th-out"></output></label><button type="button" id="polar-play" class="primary">▶ Play</button></div>
+          <canvas id="demo-polar-canvas" role="img" aria-label="Left: the graph of r against theta on Cartesian axes, with the current theta marked. Right: the polar curve traced so far, the ray at angle theta, and the current point, drawn in a different color when r is negative."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(r \ge 0\)</span><span class="key" style="--k:var(--fall)">\(r \lt 0\)</span><span class="key" style="--k:var(--accent)">the ray at angle \(\theta\)</span></span><span id="polar-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 5 · \(r = -2\sin\theta\)</h4>
+          <div class="work">
+<p>\(\sin\theta\) completes one period on \(0 \le \theta \le 2\pi\). Break it at the quarter periods:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>\(\theta\)</th><th>\(\sin\theta\)</th><th>\(r = -2\sin\theta\)</th><th>where the point is</th></tr></thead>
+<tbody>
+<tr><td>\(0 \to \frac\pi2\)</td><td>\(0 \to 1\)</td><td>\(0 \to -2\)</td><td>\(r \lt 0\): opposite the first quadrant, so in the third; ends at \((0, -2)\)</td></tr>
+<tr><td>\(\frac\pi2 \to \pi\)</td><td>\(1 \to 0\)</td><td>\(-2 \to 0\)</td><td>opposite the second quadrant: the fourth; back to the origin</td></tr>
+<tr><td>\(\pi \to \frac{3\pi}2\)</td><td>\(0 \to -1\)</td><td>\(0 \to 2\)</td><td>\(r \gt 0\), third quadrant, out to \((0, -2)\)</td></tr>
+<tr><td>\(\frac{3\pi}2 \to 2\pi\)</td><td>\(-1 \to 0\)</td><td>\(2 \to 0\)</td><td>fourth quadrant, back to the origin</td></tr>
+</tbody>
+</table>
+</div>
+<p>The point goes around the same circle twice. (In Cartesian form: multiply by \(r\), \(r^2 = -2r\sin\theta\), so \(x^2 + y^2 = -2y\), that is \(x^2 + (y + 1)^2 = 1\): the circle of radius \(1\) centered at \((0, -1)\). We are below the axis even for \(0 \lt \theta \lt \pi\) because \(r\) is negative there.)</p>
+          </div>
+          <div class="final">\[ \text{The circle } x^2 + (y + 1)^2 = 1, \text{ traced twice on } [0, 2\pi]. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6 · \(r = 4\sin3\theta\)</h4>
+          <div class="work">
+<p>\(\sin3\theta\) completes one period where \(0 \le 3\theta \le 2\pi\), that is \(0 \le \theta \le \frac{2\pi}3\). So it has zeros every \(\frac\pi3\) and peaks at \(\frac\pi6, \frac\pi2, \frac{5\pi}6, \ldots\) (half of half a period, then fill in the rest):</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>\(\theta\)</th><th>\(r = 4\sin3\theta\)</th><th>petal</th></tr></thead>
+<tbody>
+<tr><td>\(0 \to \frac\pi6 \to \frac\pi3\)</td><td>\(0 \to 4 \to 0\)</td><td>along \(\frac\pi6\)</td></tr>
+<tr><td>\(\frac\pi3 \to \frac\pi2 \to \frac{2\pi}3\)</td><td>\(0 \to -4 \to 0\)</td><td>\(r \lt 0\): along \(\frac\pi2 + \pi = \frac{3\pi}2\)</td></tr>
+<tr><td>\(\frac{2\pi}3 \to \frac{5\pi}6 \to \pi\)</td><td>\(0 \to 4 \to 0\)</td><td>along \(\frac{5\pi}6\)</td></tr>
+<tr><td>\(\pi \to \frac{7\pi}6 \to \frac{4\pi}3\)</td><td>\(0 \to -4 \to 0\)</td><td>along \(\frac{\pi}6\) again</td></tr>
+<tr><td>\(\frac{4\pi}3 \to \frac{3\pi}2 \to \frac{5\pi}3\)</td><td>\(0 \to 4 \to 0\)</td><td>along \(\frac{3\pi}2\) again</td></tr>
+<tr><td>\(\frac{5\pi}3 \to \frac{11\pi}6 \to 2\pi\)</td><td>\(0 \to -4 \to 0\)</td><td>along \(\frac{5\pi}6\) again</td></tr>
+</tbody>
+</table>
+</div>
+<p>Once \(\theta\) reaches \(2\pi\) you can stop. The result is a three-petal rose, each petal of length \(4\), pointing along \(\frac\pi6\), \(\frac{5\pi}6\) and \(\frac{3\pi}2\). Again the petals overlap: the whole rose is drawn by \(0 \le \theta \le \pi\) and then drawn again. Be careful of the sign of \(r\) in each angular region.</p>
+          </div>
+          <div class="final">\[ \text{A three-petal rose of radius } 4, \text{ traced twice on } [0, 2\pi]. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Convert the polar point \(\big(-2, \frac{3\pi}4\big)\) to Cartesian coordinates.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \big(\sqrt2, -\sqrt2\big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(x = -2\cos\frac{3\pi}4 = -2\cdot\big(-\frac{\sqrt2}2\big) = \sqrt2\), \(y = -2\sin\frac{3\pi}4 = -\sqrt2\). (The angle points into the second quadrant; \(r \lt 0\) sends the point to the fourth.)</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Convert the Cartesian point \(\big(-1, -\sqrt3\big)\) to polar coordinates with \(r \gt 0\) and \(0 \le \theta \lt 2\pi\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \big(2, \tfrac{4\pi}3\big). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(r = \sqrt{1 + 3} = 2\); \(\tan\theta = \sqrt3\), and \(\arctan\sqrt3 = \frac\pi3\), but the point is in the third quadrant, so \(\theta = \frac\pi3 + \pi\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Write the polar curve \(r = 4\cos\theta\) in Cartesian form. What curve is it?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ (x - 2)^2 + y^2 = 4, \text{ the circle of radius } 2 \text{ centered at } (2, 0). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Multiply by \(r\): \(r^2 = 4r\cos\theta\), so \(x^2 + y^2 = 4x\); complete the square in \(x\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>How many petals does \(r = \cos2\theta\) have? (Compare \(r = 4\sin3\theta\), which has three.)</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 4. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>On \([0, 2\pi]\), \(\cos2\theta\) has four arches, alternately positive and negative, centered at \(0\) (and \(2\pi\)), \(\frac\pi2\), \(\pi\), \(\frac{3\pi}2\). The positive ones give petals along \(0\) and \(\pi\); the negative ones are plotted on the opposite rays, along \(\frac{3\pi}2\) and \(\frac\pi2\). All four are different, unlike for \(4\sin3\theta\), where the negative petals land on top of positive ones. In general \(r = \cos n\theta\) or \(\sin n\theta\) has \(n\) petals for odd \(n\) and \(2n\) for even \(n\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="12" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 12</span>
+        <span><a href="/teaching/calculus-2/lecture-11/">← Lecture 11</a> · <a href="/teaching/calculus-2/lecture-13/">Lecture 13 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="12" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#review">Parametric equations, reviewed</a></li>
+        <li><a class="plain" href="#polar">Polar coordinates</a></li>
+        <li><a class="plain" href="#curves">Plotting polar curves</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="12" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-12.js' | relative_url }}"></script>

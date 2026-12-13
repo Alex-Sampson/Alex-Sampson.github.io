@@ -1,0 +1,195 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-06/
+title: "Arc length and surface area"
+description: "Lecture 6 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 6</div>
+        <h1>Arc length and surface area</h1>
+        <p class="lede">The length of a curve, built from tiny hypotenuses, and the area of the surface it sweeps out when rotated, built from thin bands.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="arc">
+        <h3 class="section-label">1 · Arc length</h3>
+
+        <p>We measure a curve by joining points on it with straight segments; with more and more points the polygon's length approaches the curve's. In the limit, each tiny segment is the hypotenuse of a triangle with legs \(dx\) and \(dy\), of length</p>
+        \[ \sqrt{(dx)^2 + (dy)^2} = \sqrt{1 + \Big(\frac{dy}{dx}\Big)^2}\,dx. \]
+        <p>(<a href="/teaching/calculus-2/lecture-05/#arc">Lecture 5</a> has the full derivation and a figure of the polygons.) Adding these up:</p>
+        <p><strong>Arc length.</strong> If \(f'\) is continuous on \([a, b]\), the length of \(y = f(x)\) from \(a\) to \(b\) is</p>
+        \[ L = \int_a^b\sqrt{1 + \big[f'(x)\big]^2}\,dx, \qquad\text{and for } x = g(y),\ c \le y \le d: \quad L = \int_c^d\sqrt{1 + \big[g'(y)\big]^2}\,dy. \]
+        <p class="caution">The curve must be differentiable along the whole interval. If it is not, split it at the bad points and add the pieces: \(L_{\text{tot}} = L_1 + L_2\).</p>
+
+        <p>The square root makes most arc length integrals impossible to do by hand. The examples that work out are built so that \(1 + [f']^2\) is a perfect square.</p>
+
+        <div class="example">
+          <h4>Example 1 · \(x = \frac{y^4}{8} + \frac{1}{4y^2}\), \(1 \le y \le 2\)</h4>
+          <div class="work">
+<p>\(g'(y) = \frac12y^3 - \frac12y^{-3}\), so \(1 + [g'(y)]^2 = \frac14y^6 + \frac12 + \frac14y^{-6} = \big(\frac12y^3 + \frac12y^{-3}\big)^2\) and</p>
+\[ L = \int_1^2\Big(\tfrac12y^3 + \tfrac12y^{-3}\Big)\,dy = \Big[\tfrac{y^4}{8} - \tfrac{1}{4y^2}\Big]_1^2 = \frac{33}{16}. \]
+<p>(This is Example 7 of Lecture 5, worked there in full.)</p>
+          </div>
+          <div class="final">\[ L = \frac{33}{16} = 2.0625. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · \(y = \frac14x^2 - \frac12\ln x\), \(1 \le x \le 2\)</h4>
+          <div class="work">
+<p>Step by step:</p>
+\[ f'(x) = \tfrac12x - \tfrac{1}{2x}, \qquad \big[f'(x)\big]^2 = \tfrac14x^2 - \tfrac12 + \tfrac{1}{4x^2}, \]
+\[ 1 + \big[f'(x)\big]^2 = \tfrac14x^2 + \tfrac12 + \tfrac{1}{4x^2} = \Big(\tfrac12x + \tfrac{1}{2x}\Big)^2, \qquad \sqrt{1 + [f'(x)]^2} = \tfrac12x + \tfrac{1}{2x}, \]
+<p>the last because \(\frac12x + \frac1{2x} \gt 0\) for \(x \gt 0\). Notice the pattern: squaring a difference \(A - B\) with \(AB = \frac14\) gives a middle term \(-\frac12\); adding \(1\) flips its sign and makes the square of \(A + B\).</p>
+\[ L = \int_1^2\Big(\tfrac12x + \tfrac{1}{2x}\Big)\,dx = \Big[\tfrac14x^2 + \tfrac12\ln x\Big]_1^2 = 1 + \tfrac12\ln 2 - \tfrac14 - \tfrac12\ln 1 = \tfrac34 + \tfrac12\ln 2. \]
+          </div>
+          <div class="final">\[ L = \tfrac34 + \tfrac12\ln 2 \approx 1.0966. \]</div>
+        </div>
+
+      </section>
+
+      <section id="surface">
+        <h3 class="section-label">2 · Surface area</h3>
+
+        <p>The surface area of a surface of revolution is nearly identical to arc length. Cut the curve into tiny pieces of length \(dL = \sqrt{1 + [f'(x)]^2}\,dx\). Rotating one piece about the axis sweeps out a thin band, of circumference \(2\pi r\) and width \(dL\), where \(r\) is the piece's distance from the axis. Its area is about \(2\pi r\,dL\), and adding up the bands:</p>
+        \[ S = \int_a^b2\pi\,r\,\sqrt{1 + \big[f'(x)\big]^2}\,dx. \]
+        <p>For rotation about the \(x\)-axis, \(r = f(x)\). For rotation about the \(y\)-axis, \(r = x\); or, for a curve \(x = g(y)\), use \(r = g(y)\) and \(\sqrt{1 + [g'(y)]^2}\,dy\).</p>
+        <p>To make this precise, each band is a <dfn>frustum</dfn>: a slice of a cone. A frustum with end radii \(r_1, r_2\) and slant length \(\ell\) has lateral area \(\pi(r_1 + r_2)\,\ell\) (unroll it into a piece of an annulus to check). With \(\ell\) the length of a polygon segment, the sum of frustum areas is a Riemann sum for the integral above.</p>
+        <p class="caution">Use the arc length element \(\sqrt{1 + [f']^2}\,dx\), not \(dx\). Using \(2\pi f(x)\,dx\) gives the area of a stack of cylinders, which is too small wherever the curve is slanted.</p>
+
+        <figure class="demo" id="demo-band">
+          <div class="demo-head">
+            <span class="demo-title">Frustums approaching a surface</span>
+            <div class="pills" id="band-pre">
+              <button type="button" data-s="cup">\(y = x^2\) about the \(y\)-axis</button>
+              <button type="button" data-s="cubic">\(y = x^3\) about the \(x\)-axis</button>
+              <button type="button" data-s="sphere">a sphere</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>bands <input id="band-n" type="range" min="1" max="30" step="1" value="3"><output id="band-n-out"></output></label></div>
+          <canvas id="demo-band-canvas" role="img" aria-label="The silhouette of a surface of revolution with n frustum bands; the note compares the sum of the frustum areas with the exact surface area and with the too-small cylinder sum."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">surface</span><span class="key" style="--k:var(--rise)">frustum bands</span><span class="key" style="--k:var(--accent)">axis</span></span><span id="band-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 3 · A cup</h4>
+          <p>Rotate the part of \(y = x^2\) between \(y = 1\) and \(y = 4\) about the \(y\)-axis. Find the surface area.</p>
+          <div class="work">
+<p>Write the curve as \(x = g(y) = \sqrt y = y^{1/2}\), \(1 \le y \le 4\). The radius is \(r = \sqrt y\), and \(g'(y) = \frac12y^{-1/2} = \frac{1}{2\sqrt y}\), so \([g'(y)]^2 = \frac{1}{4y}\) and</p>
+\[ r\sqrt{1 + [g'(y)]^2} = \sqrt y\sqrt{1 + \tfrac{1}{4y}} = \sqrt{y\Big(1 + \tfrac{1}{4y}\Big)} = \sqrt{y + \tfrac14} = \tfrac12\sqrt{4y + 1}. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write \(\sqrt{y + \frac14} = \sqrt{4y + 1}\), dropping the factor \(\frac12\), and later write \(\frac\pi2\cdot\frac23 = \frac\pi6\). The two slips cancel, so the final answer \(\frac\pi6\big(17\sqrt{17} - 5\sqrt5\big)\) is right (see <a href="#errata">errata</a>).</p></details>
+<p>So \(S = 2\pi\int_1^4\tfrac12\sqrt{4y + 1}\,dy = \pi\int_1^4\sqrt{4y + 1}\,dy\). Let \(u = 4y + 1\), \(du = 4\,dy\); the limits become \(5\) and \(17\):</p>
+\[ S = \frac\pi4\int_5^{17}\sqrt u\,du = \frac\pi4\cdot\frac23\Big[u^{3/2}\Big]_5^{17} = \frac\pi6\Big[17\sqrt{17} - 5\sqrt5\Big]. \]
+          </div>
+          <div class="final">\[ S = \frac{\pi}{6}\big(17\sqrt{17} - 5\sqrt5\big) \approx 30.85. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · \(y = x^3\) about the \(x\)-axis</h4>
+          <p>Find the area of the surface obtained by rotating \(y = x^3\), \(0 \le x \le 2\), about the \(x\)-axis.</p>
+          <div class="work">
+<p>\(r = x^3\) and \(f'(x) = 3x^2\), so \([f'(x)]^2 = 9x^4\):</p>
+\[ S = 2\pi\int_0^2x^3\sqrt{1 + 9x^4}\,dx. \]
+<p>Let \(u = 1 + 9x^4\), \(du = 36x^3\,dx\); the limits become \(1\) and \(145\):</p>
+\[ S = 2\pi\int_1^{145}\frac{1}{36}\sqrt u\,du = \frac{2\pi}{36}\Big[\frac{u^{3/2}}{3/2}\Big]_1^{145} = \frac{4\pi}{108}\Big[u^{3/2}\Big]_1^{145} = \frac{\pi}{27}\big(145\sqrt{145} - 1\big). \]
+<p>(The notes stop at the last bracket.)</p>
+          </div>
+          <div class="final">\[ S = \frac{\pi}{27}\big(145\sqrt{145} - 1\big) \approx 203.0. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · Gabriel's horn</h4>
+          <p>Rotate \(y = \frac1x\), \(x \ge 1\), about the \(x\)-axis.</p>
+          <div class="work">
+<p>The volume is \(\int_1^\infty\pi x^{-2}\,dx = \pi\), but the surface area \(\int_1^\infty\frac{2\pi}{x}\sqrt{1 + x^{-4}}\,dx\) is larger than \(\int_1^\infty\frac{2\pi}{x}\,dx = \infty\), so it diverges. (This is Example 9 of <a href="/teaching/calculus-2/lecture-05/#horn">Lecture 5</a>, worked there in full.)</p>
+          </div>
+          <div class="final">\[ V = \pi, \qquad S = \infty. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">3 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the length of \(y = \frac12x^2 - \frac14\ln x\) for \(1 \le x \le e\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{e^2 - 1}{2} + \frac14 = \frac{2e^2 - 1}{4} \approx 3.444. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f'(x) = x - \frac{1}{4x}\), and \(1 + [f']^2 = x^2 + \frac12 + \frac{1}{16x^2} = \big(x + \frac{1}{4x}\big)^2\). So \(L = \int_1^e\big(x + \frac{1}{4x}\big)\,dx = \frac{e^2 - 1}{2} + \frac14\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the area of the surface obtained by rotating \(y = \sqrt x\), \(0 \le x \le 4\), about the \(x\)-axis.</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{\pi}{6}\big(17\sqrt{17} - 1\big) \approx 36.18. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f\sqrt{1 + [f']^2} = \sqrt x\sqrt{1 + \frac{1}{4x}} = \sqrt{x + \frac14}\). Then \(S = 2\pi\int_0^4\big(x + \frac14\big)^{1/2}\,dx = \frac{4\pi}{3}\Big[\big(\tfrac{17}{4}\big)^{3/2} - \big(\tfrac14\big)^{3/2}\Big] = \frac{4\pi}{3}\cdot\frac{17\sqrt{17} - 1}{8}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Rotate \(y = \sqrt{R^2 - x^2}\), \(-R \le x \le R\), about the \(x\)-axis to show that a sphere of radius \(R\) has surface area \(4\pi R^2\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ S = 4\pi R^2. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f'(x) = \frac{-x}{\sqrt{R^2 - x^2}}\), so \(1 + [f']^2 = \frac{R^2}{R^2 - x^2}\) and \(f\sqrt{1 + [f']^2} = R\). Then \(S = \int_{-R}^R2\pi R\,dx = 4\pi R^2\). (The integrand blows up at \(x = \pm R\) before simplifying, but the product is the constant \(R\).)</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="6" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 6</span>
+        <span><a href="/teaching/calculus-2/lecture-05/">← Lecture 5</a> · <a href="/teaching/calculus-2/lecture-07/">Lecture 7 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="6" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#arc">Arc length</a></li>
+        <li><a class="plain" href="#surface">Surface area</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="6" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-06.js' | relative_url }}"></script>

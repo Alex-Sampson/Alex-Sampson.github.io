@@ -1,47 +1,176 @@
 title: "Calculus II"
 slug: "calculus-2"
 summary: "Integral calculus and applications: techniques of integration, sequences and series, and an introduction to differential equations."
-updated: 2026-12-12
+updated: 2026-12-13
 origin:
   - place: "UNLV"
     course: "MATH 182"
     role: "teaching assistant"
-errata: []
+errata:
+  - text: 'Trigonometric substitution, area of a circle: with \(x = r\sin\theta\), \(\theta\) must run from \(-\tfrac\pi2\) to \(\tfrac\pi2\), not \(0\) to \(\pi\); and \(\int_{-r}^r\sqrt{r^2 - x^2}\,dx = \tfrac{\pi r^2}{2}\) is the half-disc, so \(A = 2\cdot\tfrac{\pi r^2}{2}\). The final \(\pi r^2\) is right only because the errors cancel.'
+    web: fixed
+    lecture: 2
+  - text: 'Trigonometric substitution, \(\int\sqrt{z^2 + 16}/z^4\,dz\): one line has \(4^3\tan\theta\) where it should be \(4^3\tan^4\theta\), and the answer is missing \(+\,C\).'
+    web: fixed
+    lecture: 2
+  - text: 'Long division example, \(\int\frac{x^3 - 4x - 10}{x^2 - x - 6}\,dx\): two middle lines have \(\frac{1}{x - 2}\) and \(2\ln|x - 2|\); the factor is \(x + 2\), as in the boxed answer.'
+    web: fixed
+    lecture: 3
+  - text: 'Midpoint rule: the sum is \(f(\bar x_1) + f(\bar x_2) + \cdots + f(\bar x_n)\), not \(f(\bar x_2) + f(\bar x_2) + \cdots + f(x_n)\).'
+    web: fixed
+    lecture: 3
+  - text: 'Midpoint rule, \(\int_0^4(x^2 + 1)\,dx\): \(f(\bar x_4) = \tfrac{53}{4}\), not \(\tfrac{43}{4}\). The sum uses the correct value.'
+    web: fixed
+    lecture: 3
+  - text: 'Type II picture: the area under \(\frac{1}{x^2}\) near \(x = 0\) is not finite, since \(\int_t^1\frac{dx}{x^2} = \frac1t - 1 \to \infty\). Near \(0\), \(\int_0^1 x^{-p}\,dx\) converges only for \(p \lt 1\) (for example \(\frac{1}{\sqrt x}\)).'
+    web: fixed
+    lecture: 4
+  - text: '\(\int_{-\infty}^0 xe^{9x}\,dx\): the boundary term is \(\tfrac19 te^{9t}\), not \(te^{9t}\). It tends to \(0\) either way; the answer \(-\tfrac{1}{81}\) is right.'
+    web: fixed
+    lecture: 4
+  - text: '\(\int_0^3\frac{dx}{x - 1}\): after switching to \(\frac{1}{1 - x}\), the antiderivative should be \(-\ln|1 - x|\), not \(\ln|1 - x|\). The conclusion (divergence) is right.'
+    web: fixed
+    lecture: 4
+  - text: 'Volume about the \(y\)-axis: the curve is \(x = -12y^2 + 6y\) (written once as \(6x\)) and the limits are \(0\) to \(\tfrac12\), not \(0\) to \(2\). The value \(\tfrac{3\pi}{20}\) is right.'
+    web: fixed
+    lecture: 4
+  - text: 'Disk method: the volume is \(\int(\text{area of a cross-section})\,dy\); the notes write \(\int(\text{Surface Area})\,dx\) before switching to \(\int\pi(\text{radius})^2\,dy\).'
+    web: fixed
+    lecture: 5
+  - text: 'Shells about \(y = -2\) for \(x = y^2 + 1\), \(x = 2\): after setting up the radius \(y + 2\), the computation continues with \(y + 1\) and gets \(\frac{4\pi}{3}\). With radius \(y + 2\) the volume is \(\frac{16\pi}{3}\), matching the swapped-variable check on the same page.'
+    web: fixed
+    lecture: 5
+  - text: 'Surface area of \(y = x^2\), \(1 \le y \le 4\), about the \(y\)-axis: \(\sqrt{y + \frac14} = \frac12\sqrt{4y + 1}\), not \(\sqrt{4y + 1}\), and \(\frac\pi2\cdot\frac23 = \frac\pi3\), not \(\frac\pi6\). The two slips cancel; the answer \(\frac\pi6\big(17\sqrt{17} - 5\sqrt5\big)\) is right.'
+    web: fixed
+    lecture: 6
+  - text: 'Partial sums of \(\sum n^2\): the limit is \(\sum_{j=1}^\infty j^2\), not \(\sum_{j=1}^\infty j^n\).'
+    web: fixed
+    lecture: 7
+  - text: '\(\sum\frac{(-1)^n}{4^n}\): the general term is \(\big(-\frac14\big)\big(-\frac14\big)^{n-1}\), not \(\big(-\frac14\big)\big(\frac14\big)^{n-1}\). The value \(-\frac15\) is right.'
+    web: fixed
+    lecture: 7
+  - text: 'Geometric partial sums: \(S_n(1 - r) = a - ar^n\), not \(a - r^n\).'
+    web: fixed
+    lecture: 8
+  - text: '\(\sum\frac{\ln k}{k}\): after \(u = \ln x\) the upper limit is \(\ln t\), so the integral is \(\frac{(\ln t)^2}{2}\), not \(\frac{t^2}{2}\) (it still diverges). Also \(\frac{\ln x}{x}\) is decreasing only for \(x \ge e\).'
+    web: fixed
+    lecture: 9
+  - text: '\(\sum(-1)^{n-1}\frac{n}{n^2 + 4}\): convergence cannot come from a term-by-term comparison with the alternating harmonic series, since the comparison test needs positive terms. The alternating series test gives it (\(b_n\) decreases for \(n \ge 2\)). The conclusion, conditional convergence, is right.'
+    web: fixed
+    lecture: 9
+  - text: 'Limit comparison test: the condition is \(0 \lt c \lt \infty\), not just \(c \lt \infty\).'
+    web: fixed
+    lecture: 9
+  - text: '\(\sum\frac{(x - 3)^n}{n}\): the endpoints were not tested. At \(x = 2\) the series is the alternating harmonic series, which converges, so the interval of convergence is \([2, 4)\), not \((2, 4)\).'
+    web: fixed
+    lecture: 10
+  - text: '\(\int e^{-x^2}\,dx\): \(\int x^{2n}\,dx = \frac{x^{2n+1}}{2n + 1}\), not \(\frac{x^{2n+1}}{n + 1}\). The series is \(C + \sum\frac{(-1)^nx^{2n+1}}{n!(2n + 1)}\).'
+    web: fixed
+    lecture: 10
+  - text: 'The last example is titled \(\int x^3\sin\frac x2\), but the work is for \(\int x\sin\frac x2\).'
+    web: fixed
+    lecture: 10
+  - text: '\(x = e^{3t}\), \(y = t + 2\): \(\frac13\ln x + 2 = 0\) gives \(\ln x = -6\), so the zero is at \(x = e^{-6} \approx 0.0025\), not \(e^{-2/3} \approx 0.513\).'
+    web: fixed
+    lecture: 11
+  - text: 'Vertical tangents of \(x = t^3 - 3t\), \(y = t^2 - 3\): \(3t^2 - 3 = 0\) gives \(3t^2 = 3\), \(t^2 = 1\) (the notes write \(3t^2 = -3\), \(t^2 = -1\)). The values \(t = \pm1\) and the points are right.'
+    web: fixed
+    lecture: 11
+  - text: 'Arc length of \(x = t\sin t\), \(y = t\cos t\): the limits of integration are \(-2\pi\) and \(2\pi\), not \(0\) and \(1\). The value \(42.513\) is right.'
+    web: fixed
+    lecture: 11
+  - text: 'Table for \(x = t^2 + t\), \(y = t^2 - t\): the last two rows are \(t = 3\) and \(t = 5\), not \(-3\) and \(-5\); and \(t = -5\) gives \((20, 30)\), \(t = 5\) gives \((30, 20)\) (the notes have \(25\) in each).'
+    web: fixed
+    lecture: 12
+  - text: '\(x = \sin\frac\theta2\), \(y = \cos\frac\theta2\), \(-\pi \le \theta \le \pi\): since \(y = \cos\frac\theta2 \ge 0\), this traces only the upper half of the circle, clockwise from \((-1, 0)\) to \((1, 0)\), not the whole circle.'
+    web: fixed
+    lecture: 12
+  - text: 'Tangents of \(x = t^3 - 3t\): \(\frac{dx}{dt} = 3t^2 - 3\), not \(3t - 3\) (the next line uses the right one).'
+    web: fixed
+    lecture: 12
+  - text: 'Conversion theorem: \(x = r\cos\theta\), \(y = r\sin\theta\) convert polar to Cartesian, and \(r^2 = x^2 + y^2\), \(\tan\theta = \frac yx\) convert Cartesian to polar. The notes label the two directions the other way round.'
+    web: fixed
+    lecture: 12
+  - text: 'One petal of \(r = \cos2\theta\): line (2.4) should read \(\int_0^{\pi/4}\cos^2(2\theta)\,d\theta\); the square is missing. The answer \(\frac\pi8\) is right.'
+    web: fixed
+    lecture: 13
+  - text: 'Inside \(r = 2 + \sin\theta\), outside \(r = 3\sin\theta\): on \([0, 2\pi]\) the circle is traced twice, so it must be subtracted over \([0, \pi]\) only, and the antiderivative of \(8\sin^2\theta\) is \(4\theta - 2\sin2\theta\). The area is \(\frac{9\pi}2 - \frac{9\pi}4 = \frac{9\pi}4\), not \(\frac12(7\pi - 8)\).'
+    web: fixed
+    lecture: 13
+  - text: '\(r = \theta^2\) is a spiral, not a cardioid, and \(r^2 + \big(\frac{dr}{d\theta}\big)^2 = \theta^4 + 4\theta^2 = \theta^2(\theta^2 + 4)\), not \(17\theta^2\). The length on \([0, 2\pi]\) is \(\frac83\big[(\pi^2 + 1)^{3/2} - 1\big] \approx 92.90\), not \(81.39\).'
+    web: fixed
+    lecture: 13
+  - text: '\(r = e^{2\theta}\): with \(u = 2\theta\), \(d\theta = \frac12du\), so the length is \(\frac{\sqrt5}{2}\big[e^{4\pi} - 1\big]\), not \(\sqrt5\big[e^{4\pi} - 1\big]\).'
+    web: fixed
+    lecture: 13
 sections:
-  - name: "Techniques of integration"
+  - name: "Lecture notes"
     files:
       - label: "Integration by parts and trigonometric integrals"
+        short: "Parts, trig integrals"
         file: "m182-01-integration-by-parts-trig-integrals.pdf"
+        web: "/teaching/calculus-2/lecture-01/"
+        updated: 2026-12-13
       - label: "Trigonometric substitution and partial fractions"
+        short: "Trig substitution"
         file: "m182-02-trig-substitution-partial-fractions.pdf"
+        web: "/teaching/calculus-2/lecture-02/"
+        updated: 2026-12-13
       - label: "Partial fractions and the midpoint rule"
+        short: "Partial fractions, midpoint"
         file: "m182-03-partial-fractions-midpoint-rule.pdf"
+        web: "/teaching/calculus-2/lecture-03/"
+        updated: 2026-12-13
       - label: "Improper integrals and areas between curves"
+        short: "Improper integrals, areas"
         file: "m182-04-improper-integrals-areas.pdf"
-  - name: "Applications of integration"
-    files:
+        web: "/teaching/calculus-2/lecture-04/"
+        updated: 2026-12-13
       - label: "Volumes of revolution"
+        short: "Volumes of revolution"
         file: "m182-05-volumes-of-revolution.pdf"
+        web: "/teaching/calculus-2/lecture-05/"
+        updated: 2026-12-13
       - label: "Arc length and surface area"
+        short: "Arc length, surface area"
         file: "m182-06-arc-length-surface-area.pdf"
-  - name: "Sequences and series"
-    files:
+        web: "/teaching/calculus-2/lecture-06/"
+        updated: 2026-12-13
       - label: "Surface area, sequences, and introduction to series"
+        short: "Sequences, series"
         file: "m182-07-sequences-intro-to-series.pdf"
+        web: "/teaching/calculus-2/lecture-07/"
+        updated: 2026-12-13
       - label: "Overview of sequences, series, and convergence tests"
+        short: "Convergence tests overview"
         file: "m182-08-convergence-tests-overview.pdf"
+        web: "/teaching/calculus-2/lecture-08/"
+        updated: 2026-12-13
       - label: "Series and convergence tests"
+        short: "Convergence tests"
         file: "m182-09-series-convergence-tests.pdf"
+        web: "/teaching/calculus-2/lecture-09/"
+        updated: 2026-12-13
       - label: "Power series and Taylor series"
+        short: "Power and Taylor series"
         file: "m182-10-power-taylor-series.pdf"
-  - name: "Parametric and polar curves"
-    files:
+        web: "/teaching/calculus-2/lecture-10/"
+        updated: 2026-12-13
       - label: "Parametric curves (typeset, with worked examples)"
+        short: "Parametric curves"
         file: "m182-11-parametric-curves.pdf"
+        web: "/teaching/calculus-2/lecture-11/"
+        updated: 2026-12-13
       - label: "Parametric equations and polar coordinates"
+        short: "Parametric and polar"
         file: "m182-12-parametric-equations-polar-coordinates.pdf"
+        web: "/teaching/calculus-2/lecture-12/"
+        updated: 2026-12-13
       - label: "Areas and lengths in polar coordinates"
+        short: "Polar areas and lengths"
         file: "m182-13-polar-areas-lengths.pdf"
+        web: "/teaching/calculus-2/lecture-13/"
+        updated: 2026-12-13
   - name: "Reference"
     files:
       - label: "Trigonometric values table"

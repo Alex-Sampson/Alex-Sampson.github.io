@@ -1,0 +1,248 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-11/
+title: "Parametric curves"
+description: "Lecture 11 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 11</div>
+        <h1>Parametric curves</h1>
+        <p class="lede">Curves traced by a moving point, \(x = f(t)\), \(y = g(t)\): how to plot them, how to eliminate the parameter, and how to find slopes, concavity and arc length without ever writing \(y\) as a function of \(x\).</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="intro">
+        <h3 class="section-label">1 · Parametric equations (§9.1)</h3>
+
+        <p>A <dfn>parametric equation</dfn> describes a curve by giving \(x\) and \(y\) each as a function of a third variable, the <dfn>parameter</dfn> (often \(t\)), instead of tying \(y\) directly to \(x\):</p>
+        \[ x = f(t), \qquad y = g(t); \qquad a \le t \le b. \]
+        <p>Think of \(t\) as time and \((f(t), g(t))\) as the position of a moving particle. While \(t\) is the most common parameter, it can be any variable we want. Another common choice is \(\theta\), which will be important when we compare Cartesian and polar coordinates (Lecture 12).</p>
+
+        <p><strong>A motivating example (skip it if you like).</strong> In physics, the Lorentz force \(\vec F = q\big(\vec E + \vec v\times\vec B\big)\) acts on a particle of charge \(q\) moving with velocity \(\vec v\) through an electric field \(\vec E\) and magnetic field \(\vec B\). An electron in a uniform magnetic field (and no electric field) spirals up in a corkscrew, a helix. Writing that motion as one equation \(z(x, y)\) is hopeless, since it is not even a function. But split into components it becomes three very simple equations:</p>
+        \[ x(t) = r\cos(\omega t), \qquad y(t) = r\sin(\omega t), \qquad z(t) = v_\parallel t, \]
+        <p>where \(r = \frac{mv_\perp}{|q|B}\) (the <em>Larmor radius</em>) and \(\omega = \frac{|q|B}{m}\) (the <em>cyclotron frequency</em>) are just constants. The \(\cos\) and \(\sin\) produce the circular motion; \(z\) climbs steadily. Parameterizing by time makes the motion easy to study, and to do calculus on.</p>
+
+      </section>
+
+      <section id="plotting">
+        <h3 class="section-label">2 · Plotting parametric equations</h3>
+
+        <p>Since a parametric equation says how \(x\) and \(y\) vary as \(t\) runs over \(a \le t \le b\), its picture can be hard to visualize. Broadly there are three ways to help ourselves:</p>
+        <ul>
+          <li><strong>direct plotting:</strong> pick enough values of \(t\), compute the points, and connect them;</li>
+          <li><strong>eliminating the parameter:</strong> use algebra to get back to an equation in \(x\) and \(y\) only, like \(y = x^2\);</li>
+          <li><strong>technology:</strong> when both fail, let a computer plot it (the textbook draws several on p. 504; the figure below is one).</li>
+        </ul>
+        <p class="caution">A parametric curve has a <strong>direction</strong>: the way the point moves as \(t\) increases. Always mark it with an arrow. Eliminating the parameter throws this information away, so recover it from \(x(t)\) and \(y(t)\).</p>
+
+        <figure class="demo" id="demo-param">
+          <div class="demo-head">
+            <span class="demo-title">Tracing a parametric curve</span>
+            <div class="pills" id="param-pre">
+              <button type="button" data-c="par">Ex. 1</button>
+              <button type="button" data-c="half">Ex. 2</button>
+              <button type="button" data-c="loop">Ex. 5</button>
+              <button type="button" data-c="spiral">Ex. 7</button>
+              <button type="button" data-c="log">\(x = e^{3t}\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(t\) <input id="param-t" type="range" min="0" max="1" step="0.001" value="0.6"><output id="param-t-out"></output></label><button type="button" id="param-play" class="primary">▶ Play</button></div>
+          <canvas id="demo-param-canvas" role="img" aria-label="A parametric curve with the point at the current parameter value, its velocity vector and its tangent line. The note gives the point, the slope dy/dx, and the distance travelled so far."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">the whole curve</span><span class="key" style="--k:var(--ink)">traced so far</span><span class="key" style="--k:var(--rise)">velocity \((x'(t), y'(t))\)</span><span class="key" style="--k:var(--accent)">tangent line</span></span><span id="param-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1 · Direct plotting</h4>
+          <p>Plot \(x(t) = t^2 + t\), \(y(t) = t^2 - t\).</p>
+          <div class="work">
+<p>Make a table, plot each point, and connect them in order of \(t\):</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>\(t\)</th><th>−5</th><th>−3</th><th>−2</th><th>0</th><th>2</th><th>3</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>\(x = t^2 + t\)</td><td>20</td><td>6</td><td>2</td><td>0</td><td>6</td><td>12</td><td>30</td></tr>
+<tr><td>\(y = t^2 - t\)</td><td>30</td><td>12</td><td>6</td><td>0</td><td>2</td><td>6</td><td>20</td></tr>
+</tbody>
+</table>
+</div>
+<p>The points trace a rotated parabola: coming in from the upper left branch as \(t\) increases to \(0\), through the origin, and out along the lower right branch. (Indeed \(x + y = 2t^2\) and \(x - y = 2t\), so \(x + y = \frac12(x - y)^2\): a parabola whose axis is the line \(y = x\).)</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · Eliminating the parameter</h4>
+          <p>Eliminate the parameter from \(x(\theta) = \sin\frac\theta2\), \(y(\theta) = \cos\frac\theta2\), \(-\pi \le \theta \le \pi\).</p>
+          <div class="work">
+<p>One thing you might try first is to isolate \(\theta\), which is often the best method. Here: \(x = \sin\frac\theta2\) gives \(\arcsin x = \frac\theta2\), so \(\theta = 2\arcsin x\), and \(y = \cos\frac\theta2 = \cos(\arcsin x)\). That is correct, but does not tell us much about the plot.</p>
+<p>Instead, recall the Pythagorean identity \(\sin^2\phi + \cos^2\phi = 1\):</p>
+\[ x^2 + y^2 = \sin^2\frac\theta2 + \cos^2\frac\theta2 = 1, \]
+<p>a circle of radius \(1\). Which part, and in which direction? As \(\theta\) runs from \(-\pi\) to \(\pi\), \(\frac\theta2\) runs from \(-\frac\pi2\) to \(\frac\pi2\): \(x = \sin\frac\theta2\) increases from \(-1\) through \(0\) to \(1\), while \(y = \cos\frac\theta2\) starts at \(0\), increases to \(1\) and decreases back to \(0\). So \(y \ge 0\) throughout. (This also shows \(\cos(\arcsin x) = \sqrt{1 - x^2}\).)</p>
+          </div>
+          <div class="final">\[ \text{The upper half of } x^2 + y^2 = 1, \text{ traced clockwise from } (-1, 0) \text{ to } (1, 0). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · Your turn</h4>
+          <p>Eliminate the parameter and sketch, with direction: \(x(t) = 5t\), \(y(t) = 2t^2 + 6\).</p>
+          <div class="work">
+<p>Solve \(x\) for \(t\): \(t = \frac15x\). Plugging into \(y\): \(y = 2\big(\frac15x\big)^2 + 6 = \frac{2}{25}x^2 + 6\). Since \(\frac{2}{25} \lt 1\), this is a wider ("elongated") parabola than \(y = x^2\), shifted up \(6\). Because \(x = 5t\) increases with \(t\), it is traced from left to right.</p>
+          </div>
+          <div class="final">\[ y = \tfrac{2}{25}x^2 + 6, \text{ traced left to right.} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · Your turn</h4>
+          <p>Eliminate the parameter and sketch, with direction: \(x(t) = e^{3t}\), \(y(t) = t + 2\).</p>
+          <div class="work">
+<p>Solve \(x\) for \(t\): \(\ln x = 3t\), so \(t = \frac13\ln x\). Plugging into \(y\): \(y = \frac13\ln x + 2\), for \(x \gt 0\). This is a vertically compressed \(\ln\) curve shifted up \(2\). Its zero is where \(\frac13\ln x + 2 = 0\): \(\ln x = -6\), \(x = e^{-6} \approx 0.0025\). Both \(x\) and \(y\) increase with \(t\), so it is traced from the bottom left (near the \(y\)-axis, which is an asymptote) upward to the right.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes solve \(\frac13\ln x + 2 = 0\) as \(\ln x = -\frac23\), \(x = e^{-2/3} \approx 0.513\). Multiplying by \(3\) gives \(\ln x = -6\), so the zero is at \(x = e^{-6} \approx 0.0025\), very close to the \(y\)-axis (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ y = \tfrac13\ln x + 2, \quad x \gt 0, \text{ traced upward to the right.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="calculus">
+        <h3 class="section-label">3 · Calculus with parametric curves</h3>
+
+        <p>Now we develop calculus on parametric curves: the <strong>derivative</strong> (rates of change, how fast the particle moves and in what direction) and the <strong>arc length</strong> (the distance the particle travels).</p>
+
+        <p><strong>Derivatives.</strong> If we could eliminate the parameter, we would solve for \(t\) in terms of \(x\), giving \(t(x)\), and plug it into \(y(t)\), giving \(y(t(x))\). The chain rule then says \(\frac{dy}{dx} = \frac{dy}{dt}\cdot\frac{dt}{dx}\). That is not convenient, so we write it instead as</p>
+        \[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} \qquad\Big(\text{where } \frac{dx}{dt} \ne 0\Big). \]
+        <p>You can think of \(\frac{dt}{dx}\) as a fraction (\(1\) over \(\frac{dx}{dt}\)). It is not really one, but it helps to visualize what is going on. Geometrically, \((x'(t), y'(t))\) is the velocity vector, tangent to the curve, and \(\frac{dy}{dx}\) is its slope, rise over run.</p>
+        <p class="caution">The second derivative does <strong>not</strong> follow the same pattern: \(\frac{d^2y}{dx^2} \ne \frac{d^2y/dt^2}{d^2x/dt^2}\). Instead, differentiate \(\frac{dy}{dx}\) (a function of \(t\)) with respect to \(t\), and divide by \(\frac{dx}{dt}\) again:</p>
+        \[ \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\Big(\frac{dy}{dx}\Big)}{dx/dt}. \]
+        <p>Horizontal tangents occur where \(\frac{dy}{dt} = 0\) (and \(\frac{dx}{dt} \ne 0\)); vertical tangents where \(\frac{dx}{dt} = 0\) (and \(\frac{dy}{dt} \ne 0\)).</p>
+
+        <div class="example">
+          <h4>Example 5 · Horizontal and vertical tangents</h4>
+          <p>Find the points on the curve \(x = t^3 - 3t\), \(y = t^2 - 3\) where the tangent line is horizontal or vertical.</p>
+          <div class="work">
+<p>\(\frac{dx}{dt} = 3t^2 - 3\) and \(\frac{dy}{dt} = 2t\), so \(\frac{dy}{dx} = \frac{2t}{3t^2 - 3}\).</p>
+<p><strong>Horizontal:</strong> \(\frac{dy}{dx} = 0\) when \(2t = 0\), \(t = 0\), where \(\frac{dx}{dt} = -3 \ne 0\). The point is \(x = 0^3 - 3(0) = 0\), \(y = 0^2 - 3 = -3\): \((0, -3)\).</p>
+<p><strong>Vertical:</strong> the derivative is undefined where \(3t^2 - 3 = 0\), so \(3t^2 = 3\), \(t^2 = 1\), \(t = \pm1\) (and there \(\frac{dy}{dt} = \pm2 \ne 0\)). At \(t = 1\): \((1 - 3, 1 - 3) = (-2, -2)\). At \(t = -1\): \((-1 + 3, 1 - 3) = (2, -2)\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes solve \(3t^2 - 3 = 0\) as \(3t^2 = -3\), \(t^2 = -1\), and then write \(t = \pm1\). The sign slipped: \(3t^2 = 3\), \(t^2 = 1\). The values \(t = \pm1\) and the points are right (see <a href="#errata">errata</a>).</p></details>
+<p>(The curve crosses itself at the origin, at \(t = \pm\sqrt3\); select "Ex. 5" in the figure to watch it.)</p>
+          </div>
+          <div class="final">\[ \text{Horizontal at } (0, -3); \quad\text{vertical at } (-2, -2) \text{ and } (2, -2). \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6 · Concavity</h4>
+          <p>Find the first and second derivatives of \(x = t^2 + 1\), \(y = t^2 + t\). When is the curve concave up? Concave down?</p>
+          <div class="work">
+\[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{2t + 1}{2t} = 1 + \frac{1}{2t}, \qquad \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\big[1 + \frac{1}{2t}\big]}{2t} = \frac{-\frac{1}{2t^2}}{2t} = -\frac{1}{4t^3}. \]
+<p>The curve is concave up where \(\frac{d^2y}{dx^2} \gt 0\): \(-\frac{1}{4t^3} \gt 0\), true for \(t \lt 0\). It is concave down where \(-\frac{1}{4t^3} \lt 0\), for \(t \gt 0\).</p>
+          </div>
+          <div class="final">\[ \text{Concave up for } t \lt 0, \text{ concave down for } t \gt 0. \]</div>
+        </div>
+
+        <p><strong>Arc length.</strong> The same tiny-hypotenuse argument as in Lecture 5, with \(dx = f'(t)\,dt\) and \(dy = g'(t)\,dt\), gives the length of \(x = f(t)\), \(y = g(t)\), \(a \le t \le b\) (traced once):</p>
+        \[ L = \int_a^b\sqrt{\Big(\frac{dx}{dt}\Big)^2 + \Big(\frac{dy}{dt}\Big)^2}\,dt. \]
+        <p>The integrand is the particle's speed, so \(L\) is the distance travelled.</p>
+
+        <div class="example">
+          <h4>Example 7 · A double spiral</h4>
+          <p>Find the arc length of \(x = t\sin t\), \(y = t\cos t\), \(-2\pi \le t \le 2\pi\).</p>
+          <div class="work">
+<p>By the product rule, \(\frac{dx}{dt} = \sin t + t\cos t\) and \(\frac{dy}{dt} = \cos t - t\sin t\). Squaring, the cross terms \(\pm2t\sin t\cos t\) cancel:</p>
+\[ \Big(\frac{dx}{dt}\Big)^2 + \Big(\frac{dy}{dt}\Big)^2 = \sin^2t + \cos^2t + t^2\sin^2t + t^2\cos^2t = 1 + t^2. \]
+<p>So, using formula 21 of the table of integrals (or the substitution \(t = \tan\theta\) of Lecture 2),</p>
+\[ L = \int_{-2\pi}^{2\pi}\sqrt{1 + t^2}\,dt = \Big[\frac t2\sqrt{1 + t^2} + \frac12\ln\big(t + \sqrt{1 + t^2}\big)\Big]_{-2\pi}^{2\pi} = 2\Big[\pi\sqrt{1 + 4\pi^2} + \frac12\ln\big(2\pi + \sqrt{1 + 4\pi^2}\big)\Big]. \]
+<p>(The bracket is an odd function of \(t\), so its value at \(-2\pi\) is minus its value at \(2\pi\).)</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write the integral with limits \(0\) and \(1\) (carried over from a version of this example on \(0 \le t \le 1\)); for \(-2\pi \le t \le 2\pi\) it is \(\int_{-2\pi}^{2\pi}\sqrt{1 + t^2}\,dt\), as the next line uses (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ L = 2\pi\sqrt{1 + 4\pi^2} + \ln\big(2\pi + \sqrt{1 + 4\pi^2}\big) \approx 42.513. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Eliminate the parameter: \(x = 3\cos t\), \(y = 2\sin t\), \(0 \le t \le 2\pi\). What curve is it, and in which direction is it traced?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{x^2}{9} + \frac{y^2}{4} = 1, \text{ an ellipse traced once counterclockwise from } (3, 0). \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\big(\frac x3\big)^2 + \big(\frac y2\big)^2 = \cos^2t + \sin^2t = 1\). At \(t = 0\) the point is \((3, 0)\); at \(t = \frac\pi2\) it is \((0, 2)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the tangent line to \(x = t^2\), \(y = t^3\) at \(t = 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ y = \tfrac32x - \tfrac12. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\frac{dy}{dx} = \frac{3t^2}{2t} = \frac32t\), which is \(\frac32\) at \(t = 1\), where the point is \((1, 1)\). So \(y - 1 = \frac32(x - 1)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the length of one arch of the cycloid \(x = t - \sin t\), \(y = 1 - \cos t\), \(0 \le t \le 2\pi\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 8. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\((1 - \cos t)^2 + \sin^2t = 2 - 2\cos t = 4\sin^2\frac t2\), so the speed is \(2\sin\frac t2 \ge 0\) on \([0, 2\pi]\), and \(\int_0^{2\pi}2\sin\frac t2\,dt = \big[-4\cos\frac t2\big]_0^{2\pi} = 8\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="11" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 11</span>
+        <span><a href="/teaching/calculus-2/lecture-10/">← Lecture 10</a> · <a href="/teaching/calculus-2/lecture-12/">Lecture 12 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="11" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#intro">Parametric equations</a></li>
+        <li><a class="plain" href="#plotting">Plotting</a></li>
+        <li><a class="plain" href="#calculus">Calculus with parametric curves</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="11" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-11.js' | relative_url }}"></script>

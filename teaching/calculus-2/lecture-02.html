@@ -1,0 +1,282 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-02/
+title: "Trigonometric substitution and partial fractions"
+description: "Lecture 2 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 2</div>
+        <h1>Trigonometric substitution and partial fractions</h1>
+        <p class="lede">Square roots of quadratics turned into trigonometric integrals by a well-chosen triangle, and rational functions broken into pieces we already know how to integrate.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <p>The notes for this lecture open with the trigonometric integrals of <a href="/teaching/calculus-2/lecture-01/#trig">Lecture 1</a> (\(\int\cos^5\theta\,d\theta\), \(\int\cos^3\theta\sin^5\theta\,d\theta\), \(\int\tan^{13}x\sec^8x\,dx\)); they are worked there. We need them here, because a trigonometric substitution turns an algebraic integral into exactly that kind of integral.</p>
+
+      <section id="circle">
+        <h3 class="section-label">1 · The area of a circle</h3>
+
+        <p>Consider the circle of radius \(r\) centred at the origin, \(x^2 + y^2 = r^2\). We are told its area is \(\pi r^2\); let us use calculus to show this.</p>
+        <p>The upper half of the circle is the graph of \(y = \sqrt{r^2 - x^2}\) for \(-r \le x \le r\), and an integral gives the area under a curve, so</p>
+        \[ A = 2\int_{-r}^{r}\sqrt{r^2 - x^2}\,dx, \]
+        <p>where the factor \(2\) accounts for the lower half. How do we evaluate this?</p>
+        <ul>
+          <li><strong>Integrate by parts?</strong> With \(f(x) = \sqrt{r^2 - x^2}\) and \(g'(x) = 1\) we get \(x\sqrt{r^2 - x^2} + \int\dfrac{x^2}{\sqrt{r^2 - x^2}}\,dx\), which is still messy.</li>
+          <li><strong>A \(u\)-substitution?</strong> There is no clear choice: \(u = r^2 - x^2\) would need a factor of \(x\) in the integrand.</li>
+        </ul>
+        <p><strong>Let us instead substitute \(x = r\sin\theta\).</strong> The point is the Pythagorean identity: under the root,</p>
+        \[ \sqrt{r^2 - x^2} = \sqrt{r^2 - r^2\sin^2\theta} = \sqrt{r^2(1 - \sin^2\theta)} = \sqrt{r^2\cos^2\theta} = r|\cos\theta|. \]
+        <p>To cover \(-r \le x \le r\) we let \(\theta\) run over \(-\tfrac\pi2 \le \theta \le \tfrac\pi2\). On that interval \(\cos\theta \ge 0\), so \(|\cos\theta| = \cos\theta\) and the absolute value disappears. This is why we always take \(\theta\) in the range of \(\arcsin\): the substitution is then one-to-one, \(\theta = \arcsin(x/r)\).</p>
+        <p>We must not forget the differential: \(x = r\sin\theta\) gives \(dx = r\cos\theta\,d\theta\). So</p>
+        \[ \int_{-r}^{r}\sqrt{r^2 - x^2}\,dx = \int_{-\pi/2}^{\pi/2} r\cos\theta\cdot r\cos\theta\,d\theta = r^2\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta. \]
+        <p>An even power of cosine: use \(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\),</p>
+        \[ r^2\int_{-\pi/2}^{\pi/2}\tfrac12(1 + \cos 2\theta)\,d\theta = \frac{r^2}{2}\Big[\theta + \tfrac12\sin 2\theta\Big]_{-\pi/2}^{\pi/2} = \frac{r^2}{2}\cdot\pi = \frac{\pi r^2}{2}. \]
+        <p>That is the area of the upper half-disc, and so \(A = 2\cdot\dfrac{\pi r^2}{2} = \pi r^2\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes let \(\theta\) run from \(0\) to \(\pi\). But \(x = r\sin\theta\) does not cover \([-r, r]\) on that interval (it goes from \(0\) up to \(r\) and back), and \(\int_0^\pi|\cos\theta|\cos\theta\,d\theta = 0\), not \(2\int_0^\pi\cos^2\theta\,d\theta\). Also, \(\int_{-r}^r\sqrt{r^2 - x^2}\,dx\) is the area of the <em>half</em>-disc, \(\tfrac{\pi r^2}{2}\). The final \(\pi r^2\) is right only because these errors cancel (see <a href="#errata">errata</a>).</p></details>
+
+        <figure class="demo" id="demo-circle">
+          <div class="demo-head">
+            <span class="demo-title">Sweeping out the half-disc with \(x = r\sin\theta\)</span>
+            <div class="pills"><button type="button" id="circle-play" class="primary">▶ Play</button></div>
+          </div>
+          <div class="demo-controls"><label>\(\theta\) <input id="circle-t" type="range" min="-1.5708" max="1.5708" step="0.001" value="0.6"><output id="circle-t-out"></output></label></div>
+          <canvas id="demo-circle-canvas" role="img" aria-label="A half-disc of radius 2. The area under the semicircle from x equals minus r up to x equals r sine theta is shaded, and the right triangle with hypotenuse r, angle theta, opposite side x and adjacent side the square root of r squared minus x squared is drawn."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">\(\int_{-r}^{x}\sqrt{r^2 - s^2}\,ds\)</span><span class="key" style="--k:var(--rise)">the triangle: hypotenuse \(r\), opposite \(x\)</span></span><span id="circle-note"></span></figcaption>
+        </figure>
+        <p>As \(\theta\) runs from \(-\tfrac\pi2\) to \(\tfrac\pi2\), the point \(x = r\sin\theta\) runs across the whole diameter exactly once. The shaded area up to \(x\) is \(\frac{r^2}{2}\big(\theta + \sin\theta\cos\theta\big) + \frac{\pi r^2}{4}\), the antiderivative above evaluated from \(-\tfrac\pi2\) to \(\theta\).</p>
+
+      </section>
+
+      <section id="substitutions">
+        <h3 class="section-label">2 · The three substitutions</h3>
+
+        <p>What did we just do? We made the substitution \(x = g(\theta)\), so \(dx = g'(\theta)\,d\theta\), and</p>
+        \[ \int f(x)\,dx = \int f\big(g(\theta)\big)\,g'(\theta)\,d\theta. \]
+        <p>This is the substitution rule read backwards: instead of spotting \(u = g(x)\) inside the integrand, we replace \(x\) itself by a function of a new variable. For it to be undone at the end, \(g\) must be one-to-one on the interval we use. Three substitutions cover the square roots of quadratics, each paired with an identity that removes the root:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Expression</th><th>Substitution</th><th>Identity</th><th>Range of \(\theta\)</th></tr></thead>
+            <tbody>
+              <tr><td>\(\sqrt{a^2 - x^2}\)</td><td>\(x = a\sin\theta\)</td><td>\(1 - \sin^2\theta = \cos^2\theta\)</td><td>\(-\tfrac\pi2 \le \theta \le \tfrac\pi2\)</td></tr>
+              <tr><td>\(\sqrt{a^2 + x^2}\)</td><td>\(x = a\tan\theta\)</td><td>\(1 + \tan^2\theta = \sec^2\theta\)</td><td>\(-\tfrac\pi2 \lt \theta \lt \tfrac\pi2\)</td></tr>
+              <tr><td>\(\sqrt{x^2 - a^2}\)</td><td>\(x = a\sec\theta\)</td><td>\(\sec^2\theta - 1 = \tan^2\theta\)</td><td>\(0 \le \theta \lt \tfrac\pi2\) (for \(x \ge a\))</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>At the end we must return to \(x\). The quickest way is the <dfn>reference triangle</dfn>: the substitution says which two sides of a right triangle are \(x\) and \(a\), the Pythagorean theorem gives the third, and SOH CAH TOA reads off any trigonometric function of \(\theta\).</p>
+
+        <figure class="demo" id="demo-tri">
+          <div class="demo-head">
+            <span class="demo-title">The reference triangle for each substitution</span>
+            <div class="pills" id="tri-pre">
+              <button type="button" data-s="sin">\(x = a\sin\theta\)</button>
+              <button type="button" data-s="tan">\(x = a\tan\theta\)</button>
+              <button type="button" data-s="sec">\(x = a\sec\theta\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(\theta\) <input id="tri-t" type="range" min="0.1" max="1.35" step="0.005" value="0.6"><output id="tri-t-out"></output></label></div>
+          <canvas id="demo-tri-canvas" class="short" role="img" aria-label="A right triangle with angle theta. Its sides are labelled with x, a, and the square root expression that the chosen substitution removes."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the side equal to \(x\)</span><span class="key" style="--k:var(--ink)">the side equal to \(a = 2\)</span><span class="key" style="--k:var(--rise)">the square root</span></span><span id="tri-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1 · A tangent substitution</h4>
+          <p>Find \(\displaystyle\int\frac{\sqrt{z^2 + 16}}{z^4}\,dz\).</p>
+          <div class="work">
+<p>The root has the form \(\sqrt{z^2 + a^2}\) with \(a = 4\), so make the substitution \(z = 4\tan\theta\), \(dz = 4\sec^2\theta\,d\theta\):</p>
+\[ \int\frac{\sqrt{16\tan^2\theta + 16}}{4^4\tan^4\theta}\,4\sec^2\theta\,d\theta = \int\frac{\sqrt{4^2(\tan^2\theta + 1)}}{4^3\tan^4\theta}\sec^2\theta\,d\theta. \]
+<p>Substitute \(\tan^2\theta + 1 = \sec^2\theta\). Since \(\sec\theta \gt 0\) for \(-\tfrac\pi2 \lt \theta \lt \tfrac\pi2\), \(\sqrt{\sec^2\theta} = \sec\theta\), and</p>
+\[ \int\frac{4\sec\theta}{4^3\tan^4\theta}\sec^2\theta\,d\theta = \frac{1}{16}\int\frac{\sec^3\theta}{\tan^4\theta}\,d\theta. \]
+<p>Write everything in sines and cosines, \(\sec\theta = \dfrac{1}{\cos\theta}\) and \(\tan\theta = \dfrac{\sin\theta}{\cos\theta}\):</p>
+\[ \frac{1}{16}\int\frac{1}{\cos^3\theta}\cdot\frac{\cos^4\theta}{\sin^4\theta}\,d\theta = \frac{1}{16}\int\frac{\cos\theta}{\sin^4\theta}\,d\theta. \]
+<p>Now let \(u = \sin\theta\), \(du = \cos\theta\,d\theta\):</p>
+\[ \frac{1}{16}\int u^{-4}\,du = \frac{1}{16}\Big(-\frac13u^{-3}\Big) + C = -\frac{1}{48\sin^3\theta} + C. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>One line of the notes has \(4^3\tan\theta\) in the denominator; it should be \(4^3\tan^4\theta\), as the next line has it. The notes also leave off the \(+\,C\) (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Back to \(z\).</strong> We want the answer in terms of \(z\), not \(\theta\). From \(\tan\theta = \dfrac{z}{4} = \dfrac{\text{opp}}{\text{adj}}\), the reference triangle has opposite side \(z\), adjacent side \(4\), and hypotenuse \(\sqrt{z^2 + 16}\). So</p>
+\[ \sin\theta = \frac{\text{opp}}{\text{hyp}} = \frac{z}{\sqrt{z^2 + 16}}, \qquad -\frac{1}{48\sin^3\theta} = -\frac{1}{48}\cdot\frac{\big(\sqrt{z^2 + 16}\big)^3}{z^3}. \]
+          </div>
+          <div class="final">\[ \int\frac{\sqrt{z^2 + 16}}{z^4}\,dz = -\frac{(z^2 + 16)^{3/2}}{48z^3} + C. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · A sine substitution</h4>
+          <p>Find \(\displaystyle\int\frac{dx}{\sqrt{2 - x^2}}\).</p>
+          <div class="work">
+<p>The root has the form \(\sqrt{a^2 - x^2}\) with \(a = \sqrt2\), so we use \(x = a\sin\theta\) along with \(\sin^2\theta + \cos^2\theta = 1\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Substitute \(x = \sqrt2\sin\theta\), \(dx = \sqrt2\cos\theta\,d\theta\), and simplify the integrand.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\displaystyle\int\frac{\sqrt2\cos\theta}{\sqrt{2 - 2\sin^2\theta}}\,d\theta = \int\frac{\sqrt2\cos\theta}{\sqrt2\sqrt{\cos^2\theta}}\,d\theta = \int d\theta = \theta + C,\) since \(\cos\theta \ge 0\) for \(-\tfrac\pi2 \le \theta \le \tfrac\pi2\).</p>
+<button type="button">Flip back</button></div>
+</div>
+<p><strong>Rewrite in terms of \(x\).</strong> From \(x = \sqrt2\sin\theta\), \(\sin\theta = \dfrac{x}{\sqrt2} = \dfrac{\text{opp}}{\text{hyp}}\), so \(\theta = \arcsin\Big(\dfrac{x}{\sqrt2}\Big)\). (The triangle's third side is \(\sqrt{2 - x^2}\) by the Pythagorean theorem; we do not need it here.)</p>
+          </div>
+          <div class="final">\[ \int\frac{dx}{\sqrt{2 - x^2}} = \arcsin\Big(\frac{x}{\sqrt2}\Big) + C. \]</div>
+        </div>
+
+      </section>
+
+      <section id="partial">
+        <h3 class="section-label">3 · Partial fractions</h3>
+
+        <p>Our goal now is a method for integrating <em>any</em> rational function. A <dfn>rational function</dfn> is a ratio of two polynomials, \(\dfrac{R(x)}{Q(x)}\). We do it by breaking the ratio into <dfn>partial fractions</dfn>, which are easier to integrate. (We assume the degree of \(R\) is less than the degree of \(Q\); otherwise divide first, as in Lecture 3.) The form of the decomposition depends on how \(Q\) factors:</p>
+
+        <p><strong>Case 1: distinct linear factors.</strong> If \(Q(x) = (a_1x + b_1)(a_2x + b_2)(a_3x + b_3)\cdots\) with no factor repeated, then</p>
+        \[ \frac{R(x)}{Q(x)} = \frac{A}{a_1x + b_1} + \frac{B}{a_2x + b_2} + \frac{C}{a_3x + b_3} + \cdots \]
+        <p><strong>Case 2: repeated linear factors.</strong> A factor \((a_1x + b_1)^k\) contributes \(k\) terms,</p>
+        \[ \frac{A_1}{a_1x + b_1} + \frac{A_2}{(a_1x + b_1)^2} + \cdots + \frac{A_k}{(a_1x + b_1)^k}. \]
+        <p><strong>Case 3: irreducible quadratic factors, not repeated.</strong> If \(ax^2 + bx + c\) is irreducible (\(b^2 - 4ac \lt 0\)), it contributes a term</p>
+        \[ \frac{Ax + B}{ax^2 + bx + c}. \]
+        <p><strong>Case 4: repeated irreducible quadratic factors.</strong> A factor \((ax^2 + bx + c)^k\) contributes</p>
+        \[ \frac{A_1x + B_1}{ax^2 + bx + c} + \frac{A_2x + B_2}{(ax^2 + bx + c)^2} + \cdots + \frac{A_kx + B_k}{(ax^2 + bx + c)^k}. \]
+        <p>This lecture works Case 1; the other cases are in Lecture 3.</p>
+
+        <div class="example">
+          <h4>Example 3 · Distinct linear factors</h4>
+          <p>Find \(\displaystyle\int\frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)}\,dx\).</p>
+          <div class="work">
+<p>Let us drop the integral for now and focus on simplifying the integrand. The denominator is a product of distinct linear factors, so by Case 1 we write</p>
+\[ \frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)} = \frac{A}{x} + \frac{B}{x + 2} + \frac{C}{x - 3}. \]
+<p><strong>Clear the denominators.</strong> Multiplying both sides by \(x(x + 2)(x - 3)\) (one factor at a time, if you like, watching each cancel):</p>
+\[ 4x^2 - 7x - 12 = A(x + 2)(x - 3) + Bx(x - 3) + Cx(x + 2). \]
+<p><strong>Group like terms.</strong> Expanding the right side,</p>
+\[ 4x^2 - 7x - 12 = (A + B + C)x^2 + (-A - 3B + 2C)x - 6A. \]
+<p><strong>Equate coefficients.</strong> Two polynomials are equal for all \(x\) exactly when their coefficients match:</p>
+\[ A + B + C = 4, \qquad -A - 3B + 2C = -7, \qquad -6A = -12. \]
+<p>The last gives \(A = 2\); then \(B + C = 2\) and \(-3B + 2C = -5\), so \(B = \tfrac95\) and \(C = \tfrac15\).</p>
+<p><strong>A shortcut.</strong> The identity holds for every \(x\), so we may plug in the roots of the factors. At \(x = 0\): \(-12 = -6A\). At \(x = -2\): \(18 = 10B\). At \(x = 3\): \(3 = 15C\). Same answers, no system to solve.</p>
+<p>So</p>
+\[ \int\frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)}\,dx = \int\frac2x\,dx + \int\frac{9}{5(x + 2)}\,dx + \int\frac{1}{5(x - 3)}\,dx: \]
+<p>one hard integral has become three easy ones, each a logarithm.</p>
+          </div>
+          <div class="final">\[ \int\frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)}\,dx = 2\ln|x| + \tfrac95\ln|x + 2| + \tfrac15\ln|x - 3| + C. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-pf">
+          <div class="demo-head">
+            <span class="demo-title">\(\dfrac{4x^2 - 7x - 12}{x(x + 2)(x - 3)}\) as a sum of three simple pieces</span>
+            <div class="pills" id="pf-terms">
+              <button type="button" data-k="0" aria-pressed="true">\(\tfrac2x\)</button>
+              <button type="button" data-k="1" aria-pressed="true">\(\tfrac{9/5}{x + 2}\)</button>
+              <button type="button" data-k="2" aria-pressed="true">\(\tfrac{1/5}{x - 3}\)</button>
+            </div>
+          </div>
+          <canvas id="demo-pf-canvas" role="img" aria-label="The rational function, with vertical asymptotes at minus 2, 0 and 3, drawn together with the sum of the selected partial fractions. With all three selected the two curves coincide."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the rational function</span><span class="key" style="--k:var(--accent)">the sum of the selected pieces</span><span class="key" style="--k:var(--flat)">each selected piece</span></span><span id="pf-note"></span></figcaption>
+        </figure>
+        <p>Turn pieces off and on. Near each asymptote one piece dominates, and its coefficient (\(2\), \(\tfrac95\), \(\tfrac15\)) says how strongly the function blows up there; only the sum of all three matches the function everywhere.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Evaluate \(\displaystyle\int_0^3\sqrt{9 - x^2}\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{9\pi}{4}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>With \(x = 3\sin\theta\), \(x = 0\) gives \(\theta = 0\) and \(x = 3\) gives \(\theta = \tfrac\pi2\): \(\int_0^{\pi/2}9\cos^2\theta\,d\theta = \tfrac92\big[\theta + \tfrac12\sin 2\theta\big]_0^{\pi/2} = \tfrac{9\pi}{4}\).</p>
+<p>Check: this is a quarter of a disc of radius \(3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find \(\displaystyle\int\frac{dx}{x^2\sqrt{x^2 + 4}}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ -\frac{\sqrt{x^2 + 4}}{4x} + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Let \(x = 2\tan\theta\), \(dx = 2\sec^2\theta\,d\theta\), \(\sqrt{x^2 + 4} = 2\sec\theta\): the integral becomes \(\int\dfrac{2\sec^2\theta}{4\tan^2\theta\cdot 2\sec\theta}\,d\theta = \tfrac14\int\dfrac{\cos\theta}{\sin^2\theta}\,d\theta = -\dfrac{1}{4\sin\theta} + C\).</p>
+<p>The triangle has opposite \(x\), adjacent \(2\), hypotenuse \(\sqrt{x^2 + 4}\), so \(\sin\theta = x/\sqrt{x^2 + 4}\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find \(\displaystyle\int\frac{\sqrt{x^2 - 9}}{x}\,dx\) for \(x \gt 3\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \sqrt{x^2 - 9} - 3\operatorname{arcsec}\Big(\frac x3\Big) + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Let \(x = 3\sec\theta\) with \(0 \le \theta \lt \tfrac\pi2\), so \(dx = 3\sec\theta\tan\theta\,d\theta\) and \(\sqrt{x^2 - 9} = 3\tan\theta\) (positive there).</p>
+<p>The integral becomes \(\int\dfrac{3\tan\theta}{3\sec\theta}\,3\sec\theta\tan\theta\,d\theta = 3\int\tan^2\theta\,d\theta = 3\int(\sec^2\theta - 1)\,d\theta = 3\tan\theta - 3\theta + C\).</p>
+<p>Back in \(x\): \(3\tan\theta = \sqrt{x^2 - 9}\) and \(\theta = \operatorname{arcsec}(x/3)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find \(\displaystyle\int\frac{5x + 1}{(x - 1)(x + 2)}\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 2\ln|x - 1| + 3\ln|x + 2| + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Write \(\dfrac{5x + 1}{(x - 1)(x + 2)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 2}\), so \(5x + 1 = A(x + 2) + B(x - 1)\).</p>
+<p>At \(x = 1\): \(6 = 3A\), so \(A = 2\). At \(x = -2\): \(-9 = -3B\), so \(B = 3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="2" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 2</span>
+        <span><a href="/teaching/calculus-2/lecture-01/">← Lecture 1</a> · <a href="/teaching/calculus-2/lecture-03/">Lecture 3 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="2" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#circle">The area of a circle</a></li>
+        <li><a class="plain" href="#substitutions">The three substitutions</a></li>
+        <li><a class="plain" href="#partial">Partial fractions</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="2" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-02.js' | relative_url }}"></script>

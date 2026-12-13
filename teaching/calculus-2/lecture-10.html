@@ -1,0 +1,305 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-10/
+title: "Power series and Taylor series"
+description: "Lecture 10 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 10</div>
+        <h1>Power series and Taylor series</h1>
+        <p class="lede">Series with an \(x\) inside: where they converge, how to build them from the geometric series, how to differentiate and integrate them term by term, and how Taylor's formula produces one for any smooth function.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="power">
+        <h3 class="section-label">1 · Power series (§8.5)</h3>
+
+        <p>A <dfn>power series</dfn> is a series of the form</p>
+        \[ \sum_{n=0}^\infty a_nx^n = a_0 + a_1x + a_2x^2 + \cdots \quad\text{(centered at } x = 0\text{)}, \]
+        \[ \sum_{n=0}^\infty a_n(x - b)^n = a_0 + a_1(x - b) + a_2(x - b)^2 + \cdots \quad\text{(centered at } x = b\text{)}. \]
+        <p>This series now has an \(x\) inside, so it becomes important to ask: <em>for which values of \(x\) does it converge?</em> Clearly \(\sum a_n(x - b)^n\) converges at \(x = b\), where every term but the first is \(0\). But is that the best we can do?</p>
+
+        <div class="example">
+          <h4>Example 1 · \(\sum\frac{(x - 3)^n}{n}\)</h4>
+          <p>For what values of \(x\) does \(\displaystyle\sum_{n=1}^\infty\frac{(x - 3)^n}{n}\) converge?</p>
+          <div class="work">
+<p>Use the ratio test, treating \(x\) as fixed:</p>
+\[ \Big|\frac{a_{n+1}}{a_n}\Big| = \Big|\frac{(x - 3)^{n+1}}{n + 1}\cdot\frac{n}{(x - 3)^n}\Big| = |x - 3|\,\frac{n}{n + 1} = |x - 3|\,\frac{1}{1 + 1/n} \longrightarrow |x - 3|. \]
+<p>So the series converges absolutely when \(|x - 3| \lt 1\), that is for \(2 \lt x \lt 4\), and diverges when \(|x - 3| \gt 1\). The ratio test says nothing at the endpoints, where the limit is \(1\), so test them separately:</p>
+<p>At \(x = 4\): \(\sum\frac{1^n}{n} = \sum\frac1n\), the harmonic series, which diverges.</p>
+<p>At \(x = 2\): \(\sum\frac{(-1)^n}{n}\), the alternating harmonic series, which converges by the alternating series test.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes give the interval of convergence as \((2, 4)\) without testing the endpoints. Testing them, as the next theorem says we must, adds \(x = 2\): the interval is \([2, 4)\) (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ \text{Interval of convergence } [2, 4), \quad\text{radius of convergence } R = 1. \]</div>
+        </div>
+
+        <p><strong>Theorem.</strong> For a power series \(\sum_{n=0}^\infty c_n(x - a)^n\), exactly one of the following is true:</p>
+        <ol>
+          <li>the series converges only when \(x = a\) (\(R = 0\));</li>
+          <li>the series converges for all \(x \in \mathbb R\) (\(R = \infty\));</li>
+          <li>there is a positive number \(R\), the <dfn>radius of convergence</dfn>, such that the series converges if \(|x - a| \lt R\) and diverges if \(|x - a| \gt R\).</li>
+        </ol>
+        <p class="caution">This theorem tells us nothing about \(|x - a| = R\), the endpoints of the interval. <strong>You must test these</strong> separately. The interval of convergence can be open, closed, or half-open.</p>
+
+        <div class="example">
+          <h4>Example 2 · A half-open interval</h4>
+          <p>Find the interval of convergence of \(\displaystyle\sum_{n=0}^\infty\frac{(-3)^nx^n}{\sqrt{n + 1}}\).</p>
+          <div class="work">
+\[ \Big|\frac{a_{n+1}}{a_n}\Big| = \frac{3^{n+1}|x|^{n+1}}{\sqrt{n + 2}}\cdot\frac{\sqrt{n + 1}}{3^n|x|^n} = 3|x|\sqrt{\frac{n + 1}{n + 2}} = 3|x|\sqrt{\frac{1 + 1/n}{1 + 2/n}} \longrightarrow 3|x|. \]
+<p>So it converges for \(3|x| \lt 1\), \(|x| \lt \frac13\). Testing the endpoints:</p>
+<p>At \(x = -\frac13\): \((-3)^n\big(-\frac13\big)^n = 1\), giving \(\sum\frac{1}{\sqrt{n + 1}}\). By the integral test with \(u = x + 1\), \(\int\frac{du}{u^{1/2}}\) diverges since \(p = \frac12 \lt 1\). Diverges.</p>
+<p>At \(x = \frac13\): \((-3)^n\big(\frac13\big)^n = (-1)^n\), giving \(\sum\frac{(-1)^n}{\sqrt{n + 1}}\), which converges by the alternating series test.</p>
+          </div>
+          <div class="final">\[ \text{Interval of convergence } \big(-\tfrac13, \tfrac13\big], \quad R = \tfrac13. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 3 · The Bessel function \(J_0\)</h4>
+          <p>Find the radius of convergence of \(\displaystyle J_0(x) = \sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{2^{2n}(n!)^2}\), the Bessel function of the first kind.</p>
+          <div class="work">
+<p>Using \(2^{2(n+1)} = 2^{2n}\cdot4\) and \((n + 1)! = (n + 1)\,n!\):</p>
+\[ \Big|\frac{a_{n+1}}{a_n}\Big| = \frac{x^{2n+2}}{2^{2n+2}\big((n + 1)!\big)^2}\cdot\frac{2^{2n}(n!)^2}{x^{2n}} = \frac{x^2}{4(n + 1)^2} = \frac{x^2}{4n^2 + 8n + 4} \longrightarrow 0 \lt 1 \]
+<p>for every \(x\). So the series converges everywhere. (\(J_0\) describes, for example, the vibrations of a circular drum.)</p>
+          </div>
+          <div class="final">\[ R = \infty; \quad\text{interval of convergence } (-\infty, \infty) = \mathbb R. \]</div>
+        </div>
+
+      </section>
+
+      <section id="represent">
+        <h3 class="section-label">2 · Representing functions as power series (§8.6)</h3>
+
+        <p>We know that</p>
+        \[ \frac{1}{1 - x} = \sum_{n=0}^\infty x^n \quad\text{for } |x| \lt 1. \]
+        <p><em>Why?</em> It is a geometric series with \(a = 1\) and \(r = x\), so its sum is \(\frac{a}{1 - r} = \frac{1}{1 - x}\). This series (called the Neumann series, after its generalization to operators) is incredibly useful, because many other functions can be massaged into the form \(\frac{1}{1 - \text{something}}\).</p>
+
+        <div class="example">
+          <h4>Example 4 · \(\frac{x^3}{x + 2}\)</h4>
+          <div class="work">
+<p>Our goal is to make the function look like \(\frac{1}{1 - \text{something}}\). Pull out the \(x^3\), turn the denominator around, factor out a \(2\), and write the \(+\) as \(-(-)\):</p>
+\[ \frac{x^3}{x + 2} = x^3\Big[\frac{1}{2 + x}\Big] = \frac{x^3}{2}\Big[\frac{1}{1 + \frac x2}\Big] = \frac{x^3}{2}\Big[\frac{1}{1 - \big(-\frac x2\big)}\Big]. \]
+<p>Now use the geometric series with \(r = -\frac x2\), valid for \(\big|\frac x2\big| \lt 1\):</p>
+\[ \frac{x^3}{x + 2} = \frac{x^3}{2}\sum_{n=0}^\infty\Big(-\frac x2\Big)^n = \frac{x^3}{2}\sum_{n=0}^\infty\frac{(-1)^nx^n}{2^n} = \sum_{n=0}^\infty\frac{(-1)^nx^{n+3}}{2^{n+1}}. \]
+          </div>
+          <div class="final">\[ \frac{x^3}{x + 2} = \sum_{n=0}^\infty\frac{(-1)^nx^{n+3}}{2^{n+1}}, \qquad |x| \lt 2. \]</div>
+        </div>
+
+        <p>The usefulness of a power series representation comes from the linearity of the derivative and the integral.</p>
+        <p><strong>Theorem (term-by-term calculus).</strong> If \(f(x) = \sum_{n=0}^\infty c_n(x - a)^n\) has radius of convergence \(R \gt 0\), then \(f\) is differentiable (and integrable) on \((a - R, a + R)\), and</p>
+        \[ f'(x) = \sum_{n=1}^\infty c_n\,n(x - a)^{n-1}, \qquad \int f(x)\,dx = C + \sum_{n=0}^\infty c_n\frac{(x - a)^{n+1}}{n + 1}, \]
+        <p>both with the same radius of convergence \(R\). (The endpoints can change.) It may be hard to integrate \(f(x)\), but \(\int(x - a)^n\,dx\) is always easy.</p>
+
+        <div class="example">
+          <h4>Example 5 · Integrating term by term</h4>
+          <p>Find a power series for \(\displaystyle\int\frac{x^3}{x + 2}\,dx\).</p>
+          <div class="work">
+<p>From Example 4, integrating each term:</p>
+\[ \int\frac{x^3}{x + 2}\,dx = \sum_{n=0}^\infty\frac{(-1)^n}{2^{n+1}}\int x^{n+3}\,dx = C + \sum_{n=0}^\infty\frac{(-1)^n}{2^{n+1}}\cdot\frac{x^{n+4}}{n + 4}. \]
+          </div>
+          <div class="final">\[ \int\frac{x^3}{x + 2}\,dx = C + \sum_{n=0}^\infty\frac{(-1)^nx^{n+4}}{2^{n+1}(n + 4)}, \qquad |x| \lt 2. \]</div>
+        </div>
+
+      </section>
+
+      <section id="taylor">
+        <h3 class="section-label">3 · Taylor and Maclaurin series (§8.7)</h3>
+
+        <p>In §8.6 we manipulated functions algebraically to look like \(\frac{1}{1 - x}\). Now we want to expand the class of functions we can represent. Suppose \(f\) <em>has</em> a power series representation,</p>
+        \[ f(x) = \sum_{n=0}^\infty a_n(x - b)^n = a_0 + a_1(x - b) + a_2(x - b)^2 + a_3(x - b)^3 + \cdots. \]
+        <p>The unknowns are the coefficients, and we can isolate them by taking derivatives and setting \(x = b\), which kills every term still containing a factor \((x - b)\):</p>
+        \[ f(b) = a_0, \quad f'(b) = a_1, \quad f''(b) = 2a_2, \quad f'''(b) = 3\cdot2\,a_3, \quad\ldots,\quad f^{(n)}(b) = n!\,a_n. \]
+        <p>Solving \(f^{(n)}(b) = n!\,a_n\) for \(a_n\):</p>
+        \[ a_n = \frac{f^{(n)}(b)}{n!}, \qquad f(x) = \sum_{n=0}^\infty\frac{f^{(n)}(b)}{n!}(x - b)^n. \]
+        <p>This is the <dfn>Taylor series</dfn> of \(f\) centered at \(x = b\). Centered at \(b = 0\) it is called the <dfn>Maclaurin series</dfn>, \(f(x) = \sum\frac{f^{(n)}(0)}{n!}x^n\). Its partial sums are the <dfn>Taylor polynomials</dfn> \(T_N(x) = \sum_{n=0}^N\frac{f^{(n)}(b)}{n!}(x - b)^n\).</p>
+        <p class="caution">None of this works unless \(f\) is infinitely differentiable (often just called <em>smooth</em>). And even then, the computation shows only that <em>if</em> \(f\) has a power series, this is it; that the series actually equals \(f\) has to be checked (for instance with Taylor's inequality for the remainder). For every function in the table below it does, on the interval shown.</p>
+
+        <figure class="demo" id="demo-taylor">
+          <div class="demo-head">
+            <span class="demo-title">Taylor polynomials \(T_N\) approaching \(f\)</span>
+            <div class="pills" id="taylor-pre">
+              <button type="button" data-f="exp">\(e^x\)</button>
+              <button type="button" data-f="sin">\(\sin x\)</button>
+              <button type="button" data-f="cos2">\(\cos(\sqrt2x)\)</button>
+              <button type="button" data-f="geo">\(\frac{1}{1 - x}\)</button>
+              <button type="button" data-f="log">\(\sum\frac{(x - 3)^n}{n}\)</button>
+              <button type="button" data-f="bessel">\(J_0(x)\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>degree \(N\) <input id="taylor-n" type="range" min="0" max="30" step="1" value="3"><output id="taylor-n-out"></output></label></div>
+          <canvas id="demo-taylor-canvas" role="img" aria-label="The graph of a function together with its Taylor polynomial of degree N; the interval of convergence is shaded."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">\(T_N\)</span><span class="key" style="--k:var(--accent)">interval of convergence</span></span><span id="taylor-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 6 · \(e^x\)</h4>
+          <p>Construct the Maclaurin series of \(f(x) = e^x\) and find its radius of convergence.</p>
+          <div class="work">
+<p>Every derivative of \(e^x\) is \(e^x\), so \(f^{(n)}(0) = e^0 = 1\) and \(a_n = \frac{1}{n!}\):</p>
+\[ e^x = \sum_{n=0}^\infty\frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots. \]
+<p>Ratio test: \(\Big|\frac{x^{n+1}}{(n + 1)!}\cdot\frac{n!}{x^n}\Big| = \frac{|x|}{n + 1} \to 0 \lt 1\) for every \(x\), so the series converges on all of \(\mathbb R\).</p>
+<p>This is how we can calculate \(e\) itself: \(e = e^1 = \sum_{n=0}^\infty\frac{1}{n!} = 1 + 1 + \frac12 + \frac16 + \cdots\). The more terms you calculate, the more accurate you get; ten terms give \(2.7182815\), against \(e = 2.7182818\ldots\).</p>
+          </div>
+          <div class="final">\[ e^x = \sum_{n=0}^\infty\frac{x^n}{n!}, \qquad R = \infty. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · \(\cos(\sqrt2x)\), two ways</h4>
+          <p>Find the Maclaurin series of \(f(x) = \cos(\sqrt2x)\).</p>
+          <div class="work">
+<p><strong>From the derivatives.</strong> Each derivative brings out a factor \(\sqrt2\) by the chain rule:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>\(n\)</th><th>\(f^{(n)}(x)\)</th><th>\(f^{(n)}(0)\)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>\(\cos(\sqrt2x)\)</td><td>\(1\)</td></tr>
+<tr><td>1</td><td>\(-\sqrt2\sin(\sqrt2x)\)</td><td>\(0\)</td></tr>
+<tr><td>2</td><td>\(-2\cos(\sqrt2x)\)</td><td>\(-2\)</td></tr>
+<tr><td>3</td><td>\(2\sqrt2\sin(\sqrt2x)\)</td><td>\(0\)</td></tr>
+<tr><td>4</td><td>\(4\cos(\sqrt2x)\)</td><td>\(4\)</td></tr>
+<tr><td>5</td><td>\(-4\sqrt2\sin(\sqrt2x)\)</td><td>\(0\)</td></tr>
+<tr><td>6</td><td>\(-8\cos(\sqrt2x)\)</td><td>\(-8\)</td></tr>
+</tbody>
+</table>
+</div>
+<p>So the series is \(1 - \frac{2x^2}{2!} + \frac{4x^4}{4!} - \frac{8x^6}{6!} + \cdots\): the signs alternate, the numerators are powers of \(2\), and only even powers of \(x\) appear, over \((2n)!\).</p>
+<p><strong>Another way.</strong> Recall \(\cos x = \sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!}\), and substitute \(\sqrt2x\) for \(x\): \((\sqrt2x)^{2n} = \big(2^{1/2}x\big)^{2n} = 2^nx^{2n}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Use the same substitution idea to write the Maclaurin series of \(e^{-x^2}\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Substitute \(-x^2\) into \(e^x = \sum\frac{x^n}{n!}\): \(e^{-x^2} = \sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{n!}\). It is used in Example 8.</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ \cos(\sqrt2x) = \sum_{n=0}^\infty\frac{(-1)^n\,2^n\,x^{2n}}{(2n)!}. \]</div>
+        </div>
+
+        <p><strong>Important series expansions to remember</strong> (more are in the textbook, p. 484):</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>function</th><th>series</th><th>valid for</th></tr></thead>
+            <tbody>
+              <tr><td>\(\frac{1}{1 - x}\)</td><td>\(\sum_{n=0}^\infty x^n\)</td><td>\(|x| \lt 1\)</td></tr>
+              <tr><td>\(e^x\)</td><td>\(\sum_{n=0}^\infty\frac{x^n}{n!}\)</td><td>all \(x\)</td></tr>
+              <tr><td>\(\sin x\)</td><td>\(\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n + 1)!}\)</td><td>all \(x\)</td></tr>
+              <tr><td>\(\cos x\)</td><td>\(\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!}\)</td><td>all \(x\)</td></tr>
+              <tr><td>\((1 + x)^k\)</td><td>\(\sum_{n=0}^\infty\binom kn x^n\), \(\binom kn = \frac{k(k - 1)\cdots(k - n + 1)}{n!}\)</td><td>\(|x| \lt 1\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="example">
+          <h4>Example 8 · An integral with no elementary antiderivative</h4>
+          <p>Find \(\displaystyle\int e^{-x^2}\,dx\) as a power series.</p>
+          <div class="work">
+<p>\(e^{-x^2}\) has no elementary antiderivative, so integrate its power series instead (valid for all \(x\)):</p>
+\[ \int e^{-x^2}\,dx = \int\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{n!}\,dx = \sum_{n=0}^\infty\frac{(-1)^n}{n!}\int x^{2n}\,dx = C + \sum_{n=0}^\infty\frac{(-1)^n}{n!}\cdot\frac{x^{2n+1}}{2n + 1}. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes integrate \(x^{2n}\) to \(\frac{x^{2n+1}}{n + 1}\); it is \(\frac{x^{2n+1}}{2n + 1}\) (see <a href="#errata">errata</a>).</p></details>
+<p>For example, \(\int_0^1e^{-x^2}\,dx = 1 - \frac13 + \frac{1}{10} - \frac{1}{42} + \frac{1}{216} - \cdots \approx 0.7468\), an alternating series, so the estimation theorem of Lecture 8 bounds the error.</p>
+          </div>
+          <div class="final">\[ \int e^{-x^2}\,dx = C + \sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{n!\,(2n + 1)}. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 9 · \(\int x\sin\frac x2\,dx\)</h4>
+          <div class="work">
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes title this example \(\int x^3\sin\frac x2\), but the work is for \(\int x\sin\frac x2\). The page follows the work (see <a href="#errata">errata</a>).</p></details>
+<p>Substitute \(\frac x2\) into the series for \(\sin\):</p>
+\[ \sin\frac x2 = \sum_{n=0}^\infty(-1)^n\frac{(x/2)^{2n+1}}{(2n + 1)!} = \sum_{n=0}^\infty(-1)^n\Big(\frac12\Big)^{2n+1}\frac{x^{2n+1}}{(2n + 1)!}, \]
+<p>so \(x\sin\frac x2 = \sum_{n=0}^\infty(-1)^n\big(\frac12\big)^{2n+1}\frac{x^{2n+2}}{(2n + 1)!}\), and integrating term by term,</p>
+          </div>
+          <div class="final">\[ \int x\sin\frac x2\,dx = C + \sum_{n=0}^\infty\frac{(-1)^n\big(\frac12\big)^{2n+1}}{(2n + 1)!}\cdot\frac{x^{2n+3}}{2n + 3}. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the interval of convergence of \(\displaystyle\sum_{n=1}^\infty\frac{x^n}{n^2}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ [-1, 1]. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Ratio: \(|x|\frac{n^2}{(n + 1)^2} \to |x|\), so \(R = 1\). At \(x = \pm1\), \(\sum\big|\frac{(\pm1)^n}{n^2}\big| = \sum\frac1{n^2}\) converges, so both endpoints are included.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find a power series for \(\dfrac{1}{1 + x^2}\), and use it to find one for \(\arctan x\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac{1}{1 + x^2} = \sum_{n=0}^\infty(-1)^nx^{2n}, \qquad \arctan x = \sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n + 1}, \quad |x| \lt 1. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Geometric with \(r = -x^2\). Integrate term by term; \(C = 0\) since \(\arctan 0 = 0\). (At \(x = 1\) this gives \(\frac\pi4 = 1 - \frac13 + \frac15 - \cdots\).)</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find the Taylor series of \(f(x) = \ln x\) centered at \(b = 1\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \ln x = \sum_{n=1}^\infty\frac{(-1)^{n-1}(x - 1)^n}{n}. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(f^{(n)}(x) = (-1)^{n-1}(n - 1)!\,x^{-n}\) for \(n \ge 1\), so \(f^{(n)}(1) = (-1)^{n-1}(n - 1)!\) and \(\frac{f^{(n)}(1)}{n!} = \frac{(-1)^{n-1}}{n}\); also \(f(1) = 0\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="10" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 10</span>
+        <span><a href="/teaching/calculus-2/lecture-09/">← Lecture 9</a> · <a href="/teaching/calculus-2/lecture-11/">Lecture 11 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="10" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#power">Power series</a></li>
+        <li><a class="plain" href="#represent">Functions as power series</a></li>
+        <li><a class="plain" href="#taylor">Taylor and Maclaurin series</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="10" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-10.js' | relative_url }}"></script>

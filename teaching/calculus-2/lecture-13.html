@@ -1,0 +1,218 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-13/
+title: "Areas and lengths in polar coordinates"
+description: "Lecture 13 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 13</div>
+        <h1>Areas and lengths in polar coordinates</h1>
+        <p class="lede">Areas built from thin circular sectors instead of rectangles, the area between two polar curves, and the length of a polar curve, treated as a parametric curve with parameter \(\theta\).</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="area">
+        <h3 class="section-label">1 · Area (§9.4)</h3>
+
+        <p>We know from basic geometry that the area of a circle of radius \(r\) is \(A = \pi r^2\). In precalculus we learn that a <em>sector</em> of that circle with angle \(\theta\) has area</p>
+        \[ A = \frac12r^2\theta. \]
+        <p>Since a whole circle sweeps out \(2\pi\) radians, this may seem almost obvious: the sector is the fraction \(\frac{\theta}{2\pi}\) of \(\pi r^2\). Now we want a formula for the region swept out by a general curve \(r = f(\theta)\), between the rays \(\theta = a\) and \(\theta = b\).</p>
+        <p>Cut the region into thin wedges of angle \(d\theta\). Each is nearly a circular sector of radius \(f(\theta)\), with area \(\frac12[f(\theta)]^2\,d\theta\). Adding them up, as we did with area and volume integrals in Lectures 4–5:</p>
+        \[ A = \int_a^b\frac12\big[f(\theta)\big]^2\,d\theta = \int_a^b\frac12r^2\,d\theta. \]
+        <p class="caution">The polar area formula adds up <em>sectors</em>, not rectangles: there is no \(dx\), and the integrand is \(\frac12r^2\), not \(r\). Choose \(a\) and \(b\) so the rays sweep the region exactly once.</p>
+
+        <figure class="demo" id="demo-sector">
+          <div class="demo-head">
+            <span class="demo-title">Sectors approaching a polar area</span>
+            <div class="pills" id="sector-pre">
+              <button type="button" data-c="rose">one petal of \(r = \cos2\theta\)</button>
+              <button type="button" data-c="card">\(r = 2(1 + \cos\theta)\)</button>
+              <button type="button" data-c="lima">\(r = 2 + \sin\theta\)</button>
+              <button type="button" data-c="circ">\(r = 3\sin\theta\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>sectors \(n\) <input id="sector-n" type="range" min="1" max="60" step="1" value="6"><output id="sector-n-out"></output></label></div>
+          <canvas id="demo-sector-canvas" role="img" aria-label="A polar curve with the region it bounds approximated by n circular sectors, each with radius f at the middle of its angle; the note compares the sum of the sector areas with the exact area."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the curve</span><span class="key" style="--k:var(--rise)">sectors \(\frac12 f(\theta_i^*)^2\,\Delta\theta\)</span></span><span id="sector-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 1 · One petal of a rose</h4>
+          <p>Find the area enclosed by one loop of the four-leaved rose \(r = \cos2\theta\).</p>
+          <div class="work">
+<p>The loop along the positive \(x\)-axis starts and ends at the origin, where \(\cos2\theta = 0\): \(\theta\) runs from \(-\frac\pi4\) to \(\frac\pi4\) to sweep out one complete loop. So</p>
+\[ A = \int_{-\pi/4}^{\pi/4}\frac12\big[\cos2\theta\big]^2\,d\theta = \int_0^{\pi/4}\cos^2(2\theta)\,d\theta, \]
+<p>since \(\cos^2(2\theta)\) is an even function: the area from \(-\frac\pi4\) to \(0\) equals the area from \(0\) to \(\frac\pi4\), so we may integrate over half and double (the \(2\) cancels the \(\frac12\)).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The second line of the notes reads \(\int_0^{\pi/4}\cos(2\theta)\,d\theta\); the square is missing: it is \(\int_0^{\pi/4}\cos^2(2\theta)\,d\theta\). The next line, \(\frac12(1 + \cos4\theta)\), uses the square, and the answer is right (see <a href="#errata">errata</a>).</p></details>
+<p>By the half-angle identity \(\cos^2u = \frac12(1 + \cos2u)\),</p>
+\[ A = \int_0^{\pi/4}\frac12\big(1 + \cos4\theta\big)\,d\theta = \frac12\Big[\theta + \frac14\sin4\theta\Big]_0^{\pi/4} = \frac12\cdot\frac\pi4 = \frac\pi8. \]
+          </div>
+          <div class="final">\[ A = \frac\pi8. \]</div>
+        </div>
+
+        <p><strong>Area between two polar curves.</strong> If the region lies between an outer curve \(r_{\text{out}}\) and an inner curve \(r_{\text{in}}\) as \(\theta\) runs from \(a\) to \(b\),</p>
+        \[ A = A_{\text{out}} - A_{\text{in}} = \int_a^b\frac12r_{\text{out}}^2\,d\theta - \int_a^b\frac12r_{\text{in}}^2\,d\theta = \int_a^b\frac12\big(r_{\text{out}}^2 - r_{\text{in}}^2\big)\,d\theta. \]
+        <p class="caution">Like washers, it is \(r_{\text{out}}^2 - r_{\text{in}}^2\), not \((r_{\text{out}} - r_{\text{in}})^2\). And each curve's \(\theta\)-range must sweep it exactly once: a curve traced twice on \([a, b]\) has its area counted twice.</p>
+
+        <div class="example">
+          <h4>Example 2 · Inside a limaçon, outside a circle</h4>
+          <p>Find the area of the region that lies inside \(r = 2 + \sin\theta\) and outside \(r = 3\sin\theta\).</p>
+          <div class="work">
+<p><strong>The curves.</strong> \(r = 3\sin\theta\) is a circle: \(r^2 = 3r\sin\theta\) gives \(x^2 + y^2 = 3y\), the circle of radius \(\frac32\) centered at \((0, \frac32)\). It is traced once for \(0 \le \theta \le \pi\), and <em>again</em> for \(\pi \le \theta \le 2\pi\), where \(r \lt 0\). The limaçon \(r = 2 + \sin\theta\) is traced once on \([0, 2\pi]\). They meet where \(2 + \sin\theta = 3\sin\theta\), so \(\sin\theta = 1\): only at \(\theta = \frac\pi2\), the point \((0, 3)\), where they touch. So the circle lies inside the limaçon, and the region is the limaçon with the disc removed.</p>
+<p><strong>Limaçon.</strong></p>
+\[ \int_0^{2\pi}\frac12(2 + \sin\theta)^2\,d\theta = \frac12\int_0^{2\pi}\big(4 + 4\sin\theta + \sin^2\theta\big)\,d\theta = \frac12\big(8\pi + 0 + \pi\big) = \frac{9\pi}2, \]
+<p>using \(\int_0^{2\pi}\sin\theta\,d\theta = 0\) and \(\int_0^{2\pi}\sin^2\theta\,d\theta = \pi\) (half-angle identity, or table of integrals #63).</p>
+<p><strong>Circle,</strong> over \([0, \pi]\) only: \(\int_0^\pi\frac12\cdot9\sin^2\theta\,d\theta = \frac92\cdot\frac\pi2 = \frac{9\pi}{4}\), which matches \(\pi\big(\frac32\big)^2\).</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes integrate \(\frac12\big[(2 + \sin\theta)^2 - 9\sin^2\theta\big]\) over \([0, 2\pi]\) and get \(\frac12(7\pi - 8)\). Two things go wrong. On \([0, 2\pi]\) the circle \(r = 3\sin\theta\) is traced twice, so its area would be subtracted twice; and the antiderivative of \(8\sin^2\theta\) is \(4\theta - 2\sin2\theta\), not \(\frac12\theta - \frac14\sin2\theta\) (with it, the notes' integral would come out to \(0\)). Subtracting the circle once gives \(\frac{9\pi}{4}\) (see <a href="#errata">errata</a>).</p></details>
+          </div>
+          <div class="final">\[ A = \frac{9\pi}{2} - \frac{9\pi}{4} = \frac{9\pi}{4} \approx 7.069. \]</div>
+        </div>
+
+      </section>
+
+      <section id="length">
+        <h3 class="section-label">2 · Arc length</h3>
+
+        <p>Recall from §9.3 (Lecture 12) that polar coordinates convert to Cartesian by \(x = r\cos\theta\), \(y = r\sin\theta\). Our polar functions are \(r = f(\theta)\), so</p>
+        \[ x = f(\theta)\cos\theta, \qquad y = f(\theta)\sin\theta. \]
+        <p>This looks <em>very</em> similar to §9.1–9.2: we have parameterized \(x\) and \(y\) by the parameter \(\theta\), so all our parametric tools apply. By the product rule,</p>
+        \[ \frac{dx}{d\theta} = f'(\theta)\cos\theta - f(\theta)\sin\theta, \qquad \frac{dy}{d\theta} = f'(\theta)\sin\theta + f(\theta)\cos\theta, \]
+        <p>and the arc length is</p>
+        \[ L = \int_a^b\sqrt{\Big(\frac{dx}{d\theta}\Big)^2 + \Big(\frac{dy}{d\theta}\Big)^2}\,d\theta = \int_a^b\sqrt{r^2 + \Big(\frac{dr}{d\theta}\Big)^2}\,d\theta. \]
+        <p>(Expanding the squares, the cross terms \(\mp2ff'\sin\theta\cos\theta\) cancel and \(\cos^2 + \sin^2 = 1\), leaving \((f')^2 + f^2\).)</p>
+
+        <div class="example">
+          <h4>Example 3 · A cardioid (tricky)</h4>
+          <p>Find the exact length of the cardioid \(r = 2(1 + \cos\theta)\).</p>
+          <div class="work">
+<p>The curve is traced once for \(0 \le \theta \le 2\pi\) (try it in the figure above). First,</p>
+\[ r^2 = 4\big(1 + 2\cos\theta + \cos^2\theta\big), \qquad \frac{dr}{d\theta} = -2\sin\theta, \qquad \Big(\frac{dr}{d\theta}\Big)^2 = 4\sin^2\theta. \]
+<p>Adding, and using \(\cos^2\theta + \sin^2\theta = 1\) and then the half-angle identity \(1 + \cos\theta = 2\cos^2\frac\theta2\):</p>
+\[ r^2 + \Big(\frac{dr}{d\theta}\Big)^2 = 4 + 8\cos\theta + 4 = 8(1 + \cos\theta) = 16\cos^2\frac\theta2. \]
+<p>Recall \(\sqrt{x^2} = |x|\), not \(x\). So</p>
+\[ L = \int_0^{2\pi}4\Big|\cos\frac\theta2\Big|\,d\theta = 8\int_0^\pi|\cos u|\,du \qquad\Big(u = \frac\theta2,\ d\theta = 2\,du\Big). \]
+<p>On \([0, \pi]\), \(\cos u\) is positive on the first half and negative on the second, and the two pieces have the same area; so the integral of \(|\cos u|\) is twice the integral over \([0, \frac\pi2]\):</p>
+\[ 8\int_0^\pi|\cos u|\,du = 16\int_0^{\pi/2}\cos u\,du = 16\Big[\sin u\Big]_0^{\pi/2} = 16. \]
+<p class="caution">Dropping the absolute value gives \(8\int_0^\pi\cos u\,du = 0\), an absurd length. Whenever you take a square root of a square, check the sign.</p>
+          </div>
+          <div class="final">\[ L = 16. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · A spiral \(r = \theta^2\)</h4>
+          <p>Find the length of the curve \(r = \theta^2\), \(0 \le \theta \le 2\pi\).</p>
+          <div class="work">
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes call this curve a cardioid; it is a spiral. They also add \(r^2 + \big(\frac{dr}{d\theta}\big)^2 = \theta^4 + 4\theta^2\) as \(17\theta^2\), which gives \(\sqrt{17}\cdot2\pi^2 \approx 81.39\). The correct sum is \(\theta^2(\theta^2 + 4)\), and the length is about \(92.90\) (see <a href="#errata">errata</a>).</p></details>
+<p>\(r^2 = (\theta^2)^2 = \theta^4\) and \(\frac{dr}{d\theta} = 2\theta\), so \(\big(\frac{dr}{d\theta}\big)^2 = 4\theta^2\) and</p>
+\[ \sqrt{r^2 + \Big(\frac{dr}{d\theta}\Big)^2} = \sqrt{\theta^4 + 4\theta^2} = \sqrt{\theta^2(\theta^2 + 4)} = \theta\sqrt{\theta^2 + 4} \qquad(\theta \ge 0). \]
+<p>Substitute \(u = \theta^2 + 4\), \(du = 2\theta\,d\theta\); the limits become \(4\) and \(4\pi^2 + 4\):</p>
+\[ L = \int_0^{2\pi}\theta\sqrt{\theta^2 + 4}\,d\theta = \frac12\int_4^{4\pi^2 + 4}u^{1/2}\,du = \frac13\Big[(4\pi^2 + 4)^{3/2} - 8\Big] = \frac83\Big[(\pi^2 + 1)^{3/2} - 1\Big]. \]
+          </div>
+          <div class="final">\[ L = \frac83\Big[(\pi^2 + 1)^{3/2} - 1\Big] \approx 92.90. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · An exponential spiral</h4>
+          <p>Find the exact length of \(r = e^{2\theta}\), \(0 \le \theta \le 2\pi\).</p>
+          <div class="work">
+<p>\(r^2 = (e^{2\theta})^2 = e^{4\theta}\) and \(\frac{dr}{d\theta} = 2e^{2\theta}\), so \(\big(\frac{dr}{d\theta}\big)^2 = 4e^{4\theta}\), and</p>
+\[ \sqrt{r^2 + \Big(\frac{dr}{d\theta}\Big)^2} = \sqrt{5e^{4\theta}} = \sqrt5\big[e^{4\theta}\big]^{1/2} = \sqrt5\,e^{2\theta}. \]
+<p>Let \(u = 2\theta\), \(du = 2\,d\theta\), so \(d\theta = \frac12du\); the limits become \(0\) and \(4\pi\):</p>
+\[ L = \int_0^{2\pi}\sqrt5\,e^{2\theta}\,d\theta = \frac{\sqrt5}{2}\int_0^{4\pi}e^u\,du = \frac{\sqrt5}{2}\big[e^{4\pi} - 1\big]. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes substitute \(u = 2\theta\), \(du = 2\,d\theta\), but drop the factor \(\frac12\), getting \(\sqrt5\big[e^{4\pi} - 1\big]\); the length is half that (see <a href="#errata">errata</a>).</p></details>
+<p>(The spiral grows fast: \(e^{4\pi} \approx 286{,}751\), so almost all of the length comes from the last turn.)</p>
+          </div>
+          <div class="final">\[ L = \frac{\sqrt5}{2}\big(e^{4\pi} - 1\big) \approx 320{,}597. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">3 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find the area enclosed by the cardioid \(r = 2(1 + \cos\theta)\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 6\pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\int_0^{2\pi}\frac12\cdot4(1 + \cos\theta)^2\,d\theta = 2\int_0^{2\pi}\big(1 + 2\cos\theta + \cos^2\theta\big)\,d\theta = 2(2\pi + 0 + \pi)\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Find the area of the region inside the circle \(r = 3\cos\theta\) and outside the cardioid \(r = 1 + \cos\theta\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>They meet where \(3\cos\theta = 1 + \cos\theta\), \(\cos\theta = \frac12\), \(\theta = \pm\frac\pi3\). Between, the circle is outside: \(\int_{-\pi/3}^{\pi/3}\frac12\big(9\cos^2\theta - (1 + \cos\theta)^2\big)\,d\theta = \int_0^{\pi/3}\big(8\cos^2\theta - 2\cos\theta - 1\big)\,d\theta = \big[3\theta + 2\sin2\theta - 2\sin\theta\big]_0^{\pi/3} = \pi + \sqrt3 - \sqrt3\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Use the polar arc length formula to find the circumference of the circle \(r = 3\sin\theta\), \(0 \le \theta \le \pi\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 3\pi. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(r^2 + (r')^2 = 9\sin^2\theta + 9\cos^2\theta = 9\), so \(L = \int_0^\pi3\,d\theta = 3\pi\): a circle of diameter \(3\). (Over \([0, 2\pi]\) you would get \(6\pi\), going around twice.)</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="13" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 13</span>
+        <span><a href="/teaching/calculus-2/lecture-12/">← Lecture 12</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="13" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#area">Area</a></li>
+        <li><a class="plain" href="#length">Arc length</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="13" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-13.js' | relative_url }}"></script>

@@ -1,0 +1,301 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-01/
+title: "Integration by parts and trigonometric integrals"
+description: "Lecture 1 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 1</div>
+        <h1>Integration by parts and trigonometric integrals</h1>
+        <p class="lede">Undoing the product rule to move a derivative onto an easier factor, and using trigonometric identities to turn powers of sine, cosine, tangent and secant into a simple substitution.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="parts">
+        <h3 class="section-label">1 · Integration by parts</h3>
+
+        <p>Integration by parts is to the product rule as the substitution rule is to the chain rule. So let us start from the product rule. Given two differentiable functions \(f\) and \(g\), we know</p>
+        \[ \frac{d}{dx}\big[f(x)g(x)\big] = f'(x)g(x) + f(x)g'(x). \]
+        <p>Integrating both sides (the left side is a derivative, so its antiderivative is \(fg\) itself):</p>
+        \[ f(x)g(x) = \int f'(x)g(x)\,dx + \int f(x)g'(x)\,dx, \]
+        <p>and rearranging gives the <dfn>integration by parts</dfn> formula</p>
+        \[ \boxed{\ \int f'(x)g(x)\,dx = f(x)g(x) - \int f(x)g'(x)\,dx.\ } \]
+        <p><strong>Why is this useful?</strong> The derivative moves from one factor to the other. On the left, \(g\) is the factor we would have to integrate around; on the right we differentiate \(g\) instead. When differentiating \(g\) makes it simpler (as with \(\ln x\), \(x^n\), or \(\arctan x\)), the new integral is easier than the old one.</p>
+
+        <h4 id="udv">The \(u\,dv\) notation</h4>
+        <p>Many people prefer the following notation. Let \(u = g(x)\) and \(v = f(x)\); then \(du = g'(x)\,dx\) and \(dv = f'(x)\,dx\), and the formula reads</p>
+        \[ \boxed{\ \int u\,dv = uv - \int v\,du.\ } \]
+        <p>Here we have moved the differential from \(v\) onto \(u\). A similar formula holds for definite integrals:</p>
+        \[ \int_a^b f(x)g'(x)\,dx = f(x)g(x)\Big|_a^b - \int_a^b f'(x)g(x)\,dx, \qquad\text{or}\qquad \int_a^b u\,dv = uv\Big|_a^b - \int_a^b v\,du. \]
+        <p class="caution"><strong>Choosing \(u\).</strong> Pick for \(u\) a factor that gets simpler when you differentiate it, and for \(dv\) a factor you can integrate. Logarithms and inverse trigonometric functions almost always go in \(u\), since we cannot easily integrate them but their derivatives are algebraic.</p>
+
+        <figure class="demo" id="demo-parts">
+          <div class="demo-head">
+            <span class="demo-title">\(\int u\,dv + \int v\,du = uv\), as areas</span>
+            <div class="pills" id="parts-pre">
+              <button type="button" data-p="ln">\(u = \ln x,\ v = x\)</button>
+              <button type="button" data-p="xe">\(u = x,\ v = e^x\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(b\) <input id="parts-b" type="range" min="0" max="1" step="0.001" value="0.7"><output id="parts-b-out"></output></label></div>
+          <canvas id="demo-parts-canvas" role="img" aria-label="The curve traced by the point (u, v) as x runs from a to b. The area below the curve is the integral of v du, the area to its left is the integral of u dv, and together they fill the rectangle of area u v at the endpoint."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(\int v\,du\): below the curve</span><span class="key" style="--k:var(--accent)">\(\int u\,dv\): left of the curve</span><span class="key" style="--k:var(--ink)">the curve \((u(x), v(x))\)</span></span><span id="parts-note"></span></figcaption>
+        </figure>
+        <p>The figure plots the point \((u, v)\) as \(x\) runs from \(a\) to \(b\). Both presets start on the \(v\)-axis, where \(u = 0\), so \(uv\big|_a\) is zero, and the two shaded areas fill the rectangle with corner \((u(b), v(b))\): one area is \(uv\big|_a^b\) minus the other. (This picture needs \(u\) and \(v\) to be increasing; the formula does not.)</p>
+
+      </section>
+
+      <section id="parts-examples">
+        <h3 class="section-label">2 · Two examples</h3>
+
+        <div class="example">
+          <h4>Example 1 · \(\int \ln x\,dx\)</h4>
+          <p>Find \(\displaystyle\int \ln x\,dx\).</p>
+          <div class="work">
+<p>There is only one factor, so write the integrand as \(\ln x\cdot 1\). We cannot integrate \(\ln x\) directly, but its derivative is simple, so we let</p>
+\[ u = \ln x,\quad dv = dx \qquad\Longrightarrow\qquad du = \frac1x\,dx,\quad v = \int dx = x. \]
+<p>Then</p>
+\[ \int \ln x\cdot 1\,dx = (\ln x)\,x - \int x\cdot\frac1x\,dx = x\ln x - \int dx = x\ln x - x + C. \]
+<p>Check: \(\frac{d}{dx}(x\ln x - x) = \ln x + x\cdot\frac1x - 1 = \ln x\).</p>
+          </div>
+          <div class="final">\[ \int \ln x\,dx = x\ln x - x + C. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · Going in circles</h4>
+          <p>Find \(\displaystyle\int e^x\sin x\,dx\).</p>
+          <div class="work">
+<p><strong>First pass.</strong> Let \(u = e^x\), \(dv = \sin x\,dx\), so \(du = e^x\,dx\) and \(v = \int\sin x\,dx = -\cos x\). This gives</p>
+\[ \int e^x\sin x\,dx = -e^x\cos x + \int e^x\cos x\,dx. \]
+<p>The new integral is just as hard as the old one. That does not seem to help, but let us try the same thing one more time.</p>
+<p><strong>Second pass.</strong> For \(\int e^x\cos x\,dx\), let \(\tilde u = e^x\), \(d\tilde v = \cos x\,dx\), so \(d\tilde u = e^x\,dx\) and \(\tilde v = \sin x\):</p>
+\[ \int e^x\cos x\,dx = e^x\sin x - \int e^x\sin x\,dx. \]
+<p>It feels like we are going in circles. But wait: substituting this into the first pass,</p>
+\[ \int e^x\sin x\,dx = -e^x\cos x + e^x\sin x - \int e^x\sin x\,dx. \]
+<p>The integral we want appears on both sides, with opposite signs.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Treat \(I = \int e^x\sin x\,dx\) as the unknown and solve for it.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(I = -e^x\cos x + e^x\sin x - I\), so \(2I = e^x(\sin x - \cos x)\) and \(I = \tfrac12e^x(\sin x - \cos x)\), plus a constant.</p>
+<button type="button">Flip back</button></div>
+</div>
+<p>Solving like a simple algebra problem, as on the card, gives the answer. Notice that we chose \(u = e^x\) both times: had we switched to \(u = \cos x\) in the second pass, we would have undone the first pass and arrived back at \(I = I\).</p>
+          </div>
+          <div class="final">\[ \int e^x\sin x\,dx = \frac{e^x(\sin x - \cos x)}{2} + C. \]</div>
+        </div>
+
+      </section>
+
+      <section id="trig">
+        <h3 class="section-label">3 · Trigonometric integrals</h3>
+
+        <p>Here our goal is to use the trigonometric identities we know to make useful substitutions. There is not as much theory here as there is a need to practise. The identities we use:</p>
+        <p><strong>Pythagorean identities.</strong></p>
+        \[ \sin^2\theta + \cos^2\theta = 1, \qquad \tan^2\theta + 1 = \sec^2\theta, \qquad 1 + \cot^2\theta = \csc^2\theta. \]
+        <p><strong>Double-angle and half-angle identities.</strong></p>
+        \[ \cos 2\theta = \cos^2\theta - \sin^2\theta = 1 - 2\sin^2\theta = 2\cos^2\theta - 1, \]
+        <p>which, solved for the squares, give the forms we actually integrate with:</p>
+        \[ \cos^2\theta = \tfrac12(1 + \cos 2\theta), \qquad \sin^2\theta = \tfrac12(1 - \cos 2\theta). \]
+
+        <p><strong>The strategy</strong> for \(\int\sin^m\theta\cos^n\theta\,d\theta\). The idea is to save one factor to be the \(du\) of a substitution and to rewrite everything else in terms of a single function.</p>
+        <ul>
+          <li>If the power of <strong>cosine is odd</strong>, save one \(\cos\theta\), write the rest (an even power) in terms of sine with \(\cos^2\theta = 1 - \sin^2\theta\), and let \(u = \sin\theta\).</li>
+          <li>If the power of <strong>sine is odd</strong>, save one \(\sin\theta\), write the rest in terms of cosine with \(\sin^2\theta = 1 - \cos^2\theta\), and let \(u = \cos\theta\).</li>
+          <li>If <strong>both powers are even</strong>, no factor can be saved; use the half-angle identities to lower the powers.</li>
+        </ul>
+        <p>For \(\int\tan^m x\sec^n x\,dx\) the same idea works with \(\tan^2 x + 1 = \sec^2 x\): if the power of secant is even, save \(\sec^2 x\) and let \(u = \tan x\); if the power of tangent is odd, save \(\sec x\tan x\) and let \(u = \sec x\).</p>
+
+      </section>
+
+      <section id="trig-examples">
+        <h3 class="section-label">4 · Worked examples</h3>
+
+        <div class="example">
+          <h4>Example 3 · An odd power of cosine</h4>
+          <p>Find \(\displaystyle\int\cos^5\theta\,d\theta\).</p>
+          <div class="work">
+<p>Our goal is to factor out one trigonometric function, so that it can be the \(du\) of a substitution, leaving an even power behind:</p>
+\[ \int\cos^5\theta\,d\theta = \int\cos^4\theta\,\cos\theta\,d\theta. \]
+<p>If we rewrite \(\cos^4\theta\) in terms of sine, a simple \(u\)-substitution finishes the job. By the Pythagorean identity, \(\cos^2\theta = 1 - \sin^2\theta\), so \(\cos^4\theta = (\cos^2\theta)^2 = (1 - \sin^2\theta)^2\) and</p>
+\[ \int\cos^5\theta\,d\theta = \int(1 - \sin^2\theta)^2\cos\theta\,d\theta. \]
+<p>Let \(u = \sin\theta\), so \(du = \cos\theta\,d\theta\):</p>
+\[ \int(1 - u^2)^2\,du = \int\big(1 - 2u^2 + u^4\big)\,du = u - \frac{2u^3}{3} + \frac{u^5}{5} + C. \]
+          </div>
+          <div class="final">\[ \int\cos^5\theta\,d\theta = \sin\theta - \tfrac23\sin^3\theta + \tfrac15\sin^5\theta + C. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · Both powers even</h4>
+          <p>Find \(\displaystyle\int\cos^4\theta\,d\theta\).</p>
+          <div class="work">
+<p>Think of this as \(\int\cos^4\theta\sin^0\theta\,d\theta\): both exponents are even, so there is no odd factor to save, and we use a half-angle formula instead.</p>
+\[ \int\big[\cos^2\theta\big]^2\,d\theta = \int\Big[\tfrac12(1 + \cos 2\theta)\Big]^2\,d\theta = \int\tfrac14\big(1 + 2\cos 2\theta + \cos^2 2\theta\big)\,d\theta. \]
+<p>The last term is again an even power, so apply the identity once more, now with angle \(2\theta\): \(\cos^2 2\theta = \tfrac12(1 + \cos 4\theta)\). Then</p>
+\[ \int\tfrac14\Big(1 + 2\cos 2\theta + \tfrac12 + \tfrac12\cos 4\theta\Big)\,d\theta = \tfrac14\int\Big(\tfrac32 + 2\cos 2\theta + \tfrac12\cos 4\theta\Big)\,d\theta. \]
+<p>Each integral is now simple: \(\int 2\cos 2\theta\,d\theta = \sin 2\theta\) and \(\int\tfrac12\cos 4\theta\,d\theta = \tfrac18\sin 4\theta\). So</p>
+\[ \int\cos^4\theta\,d\theta = \tfrac14\Big[\tfrac32\theta + \sin 2\theta + \tfrac18\sin 4\theta\Big] + C. \]
+          </div>
+          <div class="final">\[ \int\cos^4\theta\,d\theta = \frac{3\theta}{8} + \frac{\sin 2\theta}{4} + \frac{\sin 4\theta}{32} + C. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 5 · Two odd powers, two answers?</h4>
+          <p>Find \(\displaystyle\int\cos^3\theta\sin^5\theta\,d\theta\).</p>
+          <div class="work">
+<p>Both powers are odd, so we may save either factor. Let us do it both ways.</p>
+<p><strong>Save a sine.</strong> Write \(\cos^3\theta\sin^4\theta\,[\sin\theta]\) and rewrite \(\sin^4\theta = (1 - \cos^2\theta)^2\). With \(u = \cos\theta\), \(du = -\sin\theta\,d\theta\):</p>
+\[ \int\cos^3\theta(1 - \cos^2\theta)^2\sin\theta\,d\theta = -\int u^3(1 - 2u^2 + u^4)\,du = \int\big(-u^3 + 2u^5 - u^7\big)\,du = -\tfrac14u^4 + \tfrac13u^6 - \tfrac18u^8 + C, \]
+<p>that is, \(-\tfrac14\cos^4\theta + \tfrac13\cos^6\theta - \tfrac18\cos^8\theta + C\).</p>
+<p><strong>Save a cosine.</strong> Write \(\cos^2\theta\sin^5\theta\,[\cos\theta]\) and rewrite \(\cos^2\theta = 1 - \sin^2\theta\). With \(u = \sin\theta\), \(du = \cos\theta\,d\theta\):</p>
+\[ \int(1 - u^2)u^5\,du = \int\big(u^5 - u^7\big)\,du = \tfrac16u^6 - \tfrac18u^8 + C, \]
+<p>that is, \(\tfrac16\sin^6\theta - \tfrac18\sin^8\theta + C\).</p>
+<p><strong>Why are they different?</strong> They are not, really. Two antiderivatives of the same function on an interval differ by a constant (their difference has derivative zero). At \(\theta = 0\) the first is \(-\tfrac14 + \tfrac13 - \tfrac18 = -\tfrac{1}{24}\) and the second is \(0\), so</p>
+\[ \Big(-\tfrac14\cos^4\theta + \tfrac13\cos^6\theta - \tfrac18\cos^8\theta\Big) - \Big(\tfrac16\sin^6\theta - \tfrac18\sin^8\theta\Big) = -\tfrac{1}{24} \quad\text{for every } \theta. \]
+<p>The "\(+\,C\)" absorbs the difference. The figure below plots both.</p>
+          </div>
+          <div class="final">\[ \int\cos^3\theta\sin^5\theta\,d\theta = \tfrac16\sin^6\theta - \tfrac18\sin^8\theta + C = -\tfrac14\cos^4\theta + \tfrac13\cos^6\theta - \tfrac18\cos^8\theta + C. \]</div>
+        </div>
+
+        <figure class="demo" id="demo-two">
+          <div class="demo-head">
+            <span class="demo-title">Two antiderivatives of \(\cos^3\theta\sin^5\theta\)</span>
+          </div>
+          <div class="demo-controls"><label>\(\theta\) <input id="two-t" type="range" min="0" max="6.2832" step="0.01" value="1.2"><output id="two-t-out"></output></label></div>
+          <canvas id="demo-two-canvas" class="short" role="img" aria-label="Two curves with the same shape, one a constant distance of one twenty-fourth below the other, with a marker showing the gap at the chosen angle."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(\tfrac16\sin^6\theta - \tfrac18\sin^8\theta\)</span><span class="key" style="--k:var(--fall)">\(-\tfrac14\cos^4\theta + \tfrac13\cos^6\theta - \tfrac18\cos^8\theta\)</span></span><span id="two-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 6 · Tangent and secant</h4>
+          <p>Find \(\displaystyle\int\tan^{13}x\sec^8x\,dx\).</p>
+          <div class="work">
+<p>The power of tangent is odd, so we save \(\sec x\tan x\) (the derivative of \(\sec x\)) and write the remaining even power of tangent in terms of secant, \(\tan^{12}x = (\tan^2x)^6 = (\sec^2x - 1)^6\):</p>
+\[ \int\tan^{12}x\sec^7x\,[\sec x\tan x]\,dx = \int(\sec^2x - 1)^6\sec^7x\,[\sec x\tan x]\,dx. \]
+<p>Let \(u = \sec x\), so \(du = \sec x\tan x\,dx\). Expanding with the binomial coefficients \(1, 6, 15, 20, 15, 6, 1\):</p>
+\[ \int(u^2 - 1)^6u^7\,du = \int\big(u^{19} - 6u^{17} + 15u^{15} - 20u^{13} + 15u^{11} - 6u^9 + u^7\big)\,du. \]
+<p>This is simple polynomial integration, and then we substitute back \(u = \sec x\).</p>
+<p>(Saving \(\sec^2x\) and letting \(u = \tan x\) also works, since the power of secant is even: it gives \(\int u^{13}(1 + u^2)^3\,du\), a shorter computation. Both answers are correct; they differ by a constant.)</p>
+          </div>
+          <div class="final">\[ \frac{\sec^{20}x}{20} - \frac{\sec^{18}x}{3} + \frac{15\sec^{16}x}{16} - \frac{10\sec^{14}x}{7} + \frac{5\sec^{12}x}{4} - \frac{3\sec^{10}x}{5} + \frac{\sec^8x}{8} + C. \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 7 · \(\int\tan x\,dx\)</h4>
+          <p>Derive \(\displaystyle\int\tan x\,dx = \ln|\sec x| + C\).</p>
+          <div class="work">
+<p>Write \(\tan x = \dfrac{\sin x}{\cos x}\) and let \(u = \cos x\), so \(du = -\sin x\,dx\):</p>
+\[ \int\frac{\sin x}{\cos x}\,dx = \int\frac{-1}{u}\,du = -\ln|u| + C = -\ln|\cos x| + C. \]
+<p>Since \(\ln(a^b) = b\ln a\), we have \(-\ln|\cos x| = \ln|\cos x|^{-1} = \ln|\sec x|\). The formula holds on any interval where \(\cos x \ne 0\).</p>
+          </div>
+          <div class="final">\[ \int\tan x\,dx = \ln|\sec x| + C. \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Find \(\displaystyle\int x\cos x\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ x\sin x + \cos x + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Let \(u = x\) (it gets simpler when differentiated) and \(dv = \cos x\,dx\), so \(du = dx\) and \(v = \sin x\).</p>
+<p>Then \(\int x\cos x\,dx = x\sin x - \int\sin x\,dx = x\sin x + \cos x + C\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Evaluate \(\displaystyle\int_0^1 xe^x\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ 1. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>With \(u = x\), \(dv = e^x\,dx\): \(\int_0^1 xe^x\,dx = xe^x\Big|_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1\).</p>
+<p>This is the second preset of the first figure with \(b = 1\): the rectangle has area \(1\cdot e\), and the area below the curve is \(e - 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Find \(\displaystyle\int\sin^3x\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ -\cos x + \tfrac13\cos^3x + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>The power of sine is odd: save one \(\sin x\) and write \(\sin^2x = 1 - \cos^2x\). With \(u = \cos x\), \(du = -\sin x\,dx\):</p>
+<p>\(\int(1 - \cos^2x)\sin x\,dx = -\int(1 - u^2)\,du = -u + \tfrac13u^3 + C\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Find \(\displaystyle\int\sin^2x\,dx\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \frac x2 - \frac{\sin 2x}{4} + C. \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>An even power with nothing to save, so use the half-angle identity: \(\int\tfrac12(1 - \cos 2x)\,dx = \tfrac12x - \tfrac14\sin 2x + C\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="1" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 1</span>
+        <span><a href="/teaching/calculus-2/lecture-02/">Lecture 2 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="1" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#parts">Integration by parts</a></li>
+        <li><a class="plain" href="#parts-examples">Two examples</a></li>
+        <li><a class="plain" href="#trig">Trigonometric integrals</a></li>
+        <li><a class="plain" href="#trig-examples">Worked examples</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="1" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-01.js' | relative_url }}"></script>

@@ -1,0 +1,270 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-08/
+title: "Convergence tests: an overview"
+description: "Lecture 8 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 8</div>
+        <h1>Convergence tests: an overview</h1>
+        <p class="lede">A summary of §8.1–8.4: limit laws for sequences, the geometric series, and the full toolkit for deciding whether a series converges: divergence, integral, comparison, limit comparison, alternating series, ratio and root tests.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <section id="recap">
+        <h3 class="section-label">1 · Sequences and series, recapped (§8.1–8.2)</h3>
+
+        <p>A sequence \(\{a_n\}_{n=1}^\infty = \{a_1, a_2, a_3, \ldots\}\) is a function of the natural numbers: \(n \mapsto a_n\). Usually you are given its formula, or the pattern is simple enough to notice. For example, \(\big\{\frac12, \frac23, \frac34, \frac45, \ldots\big\}\) is \(a_n = \frac{n}{n + 1}\), \(n \ge 1\). If \(\lim a_n = L\) the sequence converges to \(L\); if \(\lim a_n = \infty\) it diverges. (<a href="/teaching/calculus-2/lecture-07/">Lecture 7</a> has the precise definition and a figure.)</p>
+
+        <p><strong>Limit laws.</strong> If \(\{a_n\}\) and \(\{b_n\}\) converge and \(c\) is a constant, then</p>
+        \[ \lim(a_n \pm b_n) = \lim a_n \pm \lim b_n, \qquad \lim ca_n = c\lim a_n, \qquad \lim a_nb_n = \lim a_n\cdot\lim b_n, \]
+        \[ \lim\frac{a_n}{b_n} = \frac{\lim a_n}{\lim b_n}\ \ \big(\text{if } \lim b_n \ne 0\big), \qquad \lim a_n^p = \big[\lim a_n\big]^p\ \ (p \gt 0,\ a_n \gt 0). \]
+        <p>And if \(a_n \to L\) and \(f\) is continuous at \(L\), then \(f(a_n) \to f(L)\).</p>
+
+        <p><strong>Series.</strong> \(\sum_{n=1}^\infty a_n = S\) means the partial sums \(S_n = \sum_{i=1}^na_i\) converge to \(S\). In general it is nearly impossible to find a formula for \(S_n\), so instead we learn a few sums we can compute and a set of rules that decide convergence without computing the sum.</p>
+        <p><strong>Geometric series.</strong> From \(S_n - rS_n = a - ar^n\), we get \(S_n = \frac{a(1 - r^n)}{1 - r}\) for \(r \ne 1\), so</p>
+        \[ \sum_{n=1}^\infty ar^{n-1} = \frac{a}{1 - r}\ \ \text{for } |r| \lt 1, \qquad\text{divergent for } |r| \ge 1. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes write \(S_n(1 - r) = a - r^n\); it is \(a - ar^n\), as in the next expression \(S_n = \frac{a(1 - r^n)}{1 - r}\) (see <a href="#errata">errata</a>).</p></details>
+        <p><strong>Divergence test.</strong> If \(\sum a_n\) converges then \(a_n \to 0\). The converse is <em>not</em> true. So: if \(\lim a_n \ne 0\) (or it does not exist), the series diverges; if \(\lim a_n = 0\), the test says nothing.</p>
+
+      </section>
+
+      <section id="integral">
+        <h3 class="section-label">2 · Integral and comparison tests (§8.3)</h3>
+
+        <p><strong>Integral test.</strong> Let \(f\) be continuous, positive and decreasing on \([1, \infty)\), and let \(a_n = f(n)\). Then \(\sum_{n=1}^\infty a_n\) converges if and only if \(\int_1^\infty f(x)\,dx\) converges:</p>
+        <ol>
+          <li>if \(\int_1^\infty f(x)\,dx\) converges, then \(\sum a_n\) converges;</li>
+          <li>if \(\int_1^\infty f(x)\,dx\) diverges, then \(\sum a_n\) diverges.</li>
+        </ol>
+        <p><em>Why.</em> Draw a box of width \(1\) and height \(a_n\) over each interval. Boxes standing on \([n, n + 1]\) lie above the graph, since \(f\) is decreasing, so \(S_N \ge \int_1^{N+1}f\); boxes on \([n - 1, n]\) lie below it, so \(S_N - a_1 \le \int_1^Nf\). The sum is trapped by the integral on both sides.</p>
+
+        <figure class="demo" id="demo-int">
+          <div class="demo-head">
+            <span class="demo-title">The integral test: boxes above and below</span>
+            <div class="pills" id="int-side">
+              <button type="button" data-s="up" aria-pressed="true">boxes on \([n, n + 1]\)</button>
+              <button type="button" data-s="down">boxes on \([n - 1, n]\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(p\) <input id="int-p" type="range" min="0.5" max="3" step="0.05" value="2"><output id="int-p-out"></output></label></div>
+          <canvas id="demo-int-canvas" role="img" aria-label="The graph of 1 over x to the p for x from 1 to 12, with boxes of height a_n either above the curve or below it."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f(x) = x^{-p}\)</span><span class="key" style="--k:var(--rise)">boxes of height \(a_n = n^{-p}\)</span></span><span id="int-note"></span></figcaption>
+        </figure>
+
+        <p><strong>\(p\)-series test (free from the integral test).</strong> \(\int_1^\infty\frac{dx}{x^p}\) converges iff \(p \gt 1\) (Lecture 4), and \(\frac{1}{x^p}\) is continuous, positive and decreasing for \(p \gt 0\), so</p>
+        \[ \sum_{n=1}^\infty\frac{1}{n^p} \text{ converges if and only if } p \gt 1. \]
+        <p>(For \(p \le 0\) the terms do not go to \(0\), so the series diverges by the divergence test.) In particular the <dfn>harmonic series</dfn> \(\sum\frac1n\) diverges.</p>
+
+        <div class="example">
+          <h4>Example 1 · Integral test</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty ne^{-n^2}\) converge?</p>
+          <div class="work">
+<p>\(f(x) = xe^{-x^2}\) is continuous and positive on \([1, \infty)\), and decreasing there: \(f'(x) = (1 - 2x^2)e^{-x^2} \lt 0\) for \(x \ge 1\). With \(u = x^2\),</p>
+\[ \int_1^\infty xe^{-x^2}\,dx = \lim_{t\to\infty}\Big[-\tfrac12e^{-x^2}\Big]_1^t = \frac{1}{2e}, \]
+<p>which converges, so the series converges. (Its sum is <em>not</em> \(\frac{1}{2e}\); the test gives convergence only.)</p>
+          </div>
+          <div class="final">\[ \text{Converges.} \]</div>
+        </div>
+
+        <p><strong>Comparison test.</strong> Suppose \(\sum a_n\) and \(\sum b_n\) have positive terms.</p>
+        <ul>
+          <li>If \(\sum b_n\) converges and \(a_n \le b_n\) for all \(n\), then \(\sum a_n\) converges.</li>
+          <li>If \(\sum b_n\) diverges and \(a_n \ge b_n\) for all \(n\), then \(\sum a_n\) diverges.</li>
+        </ul>
+        <p>This is almost identical to the comparison theorem for integrals (Lecture 4).</p>
+
+        <p><strong>Limit comparison test.</strong> Suppose \(\sum a_n\) and \(\sum b_n\) have positive terms. If</p>
+        \[ \lim_{n\to\infty}\frac{a_n}{b_n} = c \quad\text{with } 0 \lt c \lt \infty, \]
+        <p>then either both series converge or both diverge. This is the practical version: you do not need an inequality, only the same rate of growth. Choose \(b_n\) by keeping the dominant term of the top and of the bottom.</p>
+
+        <div class="example">
+          <h4>Example 2 · Comparison and limit comparison</h4>
+          <div class="work">
+<p>(a) \(\sum\frac{1}{2^n + 1}\): since \(\frac{1}{2^n + 1} \lt \frac{1}{2^n}\) and \(\sum\big(\frac12\big)^n\) is a convergent geometric series, it converges by comparison.</p>
+<p>(b) \(\sum\frac{1}{2^n - 1}\): now the inequality goes the wrong way for a direct comparison with \(\frac1{2^n}\), but \(\frac{1/(2^n - 1)}{1/2^n} = \frac{2^n}{2^n - 1} \to 1\), so it converges by limit comparison.</p>
+<p>(c) \(\sum\frac{2n^2 + 3n}{\sqrt{5 + n^5}}\): the dominant terms give \(b_n = \frac{n^2}{n^{5/2}} = \frac{1}{\sqrt n}\), and \(\frac{a_n}{b_n} = \frac{2n^2 + 3n}{n^2}\cdot\frac{n^{5/2}}{\sqrt{5 + n^5}} \to 2\cdot1 = 2\). Since \(\sum\frac1{\sqrt n}\) diverges (\(p = \frac12\)), so does the series.</p>
+          </div>
+          <div class="final">\[ \text{(a), (b) converge; (c) diverges.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="other">
+        <h3 class="section-label">3 · Other convergence tests (§8.4)</h3>
+
+        <p><strong>Alternating series test.</strong> If \(\sum_{n=1}^\infty(-1)^{n-1}b_n\), with \(b_n \gt 0\), satisfies</p>
+        <ol>
+          <li>\(b_{n+1} \le b_n\) for all \(n \ge 1\), and</li>
+          <li>\(\lim_{n\to\infty}b_n = 0\),</li>
+        </ol>
+        <p>then the series converges.</p>
+        <p><strong>Estimation theorem.</strong> Under the same two conditions, the error after \(n\) terms is at most the first term left out:</p>
+        \[ |R_n| = |S - S_n| \le b_{n+1}. \]
+        <p>This gives a way to estimate a convergent alternating series as closely as we want. The reason: the partial sums step alternately up and down, each step shorter than the last, so they zigzag in on \(S\) and \(S\) always lies between two consecutive partial sums.</p>
+
+        <figure class="demo" id="demo-alt">
+          <div class="demo-head">
+            <span class="demo-title">Alternating partial sums close in</span>
+            <div class="pills" id="alt-pre">
+              <button type="button" data-a="harm">\(\sum\frac{(-1)^{n-1}}{n} = \ln 2\)</button>
+              <button type="button" data-a="sq">\(\sum\frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}\)</button>
+              <button type="button" data-a="fact">\(\sum\frac{(-1)^{n-1}}{n!} = 1 - \frac1e\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(n\) <input id="alt-n" type="range" min="1" max="30" step="1" value="6"><output id="alt-n-out"></output></label></div>
+          <canvas id="demo-alt-canvas" role="img" aria-label="Partial sums of an alternating series zigzagging around the sum, with the error bound b_(n+1) drawn as a bar around the current partial sum."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">partial sums \(S_k\)</span><span class="key" style="--k:var(--accent)">the sum \(S\)</span><span class="key" style="--k:var(--fall)">\(S_n \pm b_{n+1}\)</span></span><span id="alt-note"></span></figcaption>
+        </figure>
+
+        <p>A series \(\sum a_n\) is <dfn>absolutely convergent</dfn> if \(\sum|a_n|\) converges. If \(\sum a_n\) converges but \(\sum|a_n|\) does not, it is <dfn>conditionally convergent</dfn>.</p>
+        <p><strong>Theorem.</strong> If \(\sum|a_n|\) converges, then \(\sum a_n\) converges. (Absolute convergence implies convergence.)</p>
+
+        <div class="example">
+          <h4>Example 3 · The alternating harmonic series</h4>
+          <p>Show that \(\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}\) converges conditionally, and find how many terms guarantee an error below \(0.01\).</p>
+          <div class="work">
+<p>\(b_n = \frac1n\) decreases to \(0\), so the series converges by the alternating series test. But \(\sum\big|\frac{(-1)^{n-1}}{n}\big| = \sum\frac1n\) diverges, so the convergence is conditional.</p>
+<p>For the estimate we need \(b_{n+1} = \frac{1}{n + 1} \le 0.01\), that is \(n \ge 99\). (In fact the sum is \(\ln 2\); the figure shows \(S_n\) closing in on it.)</p>
+          </div>
+          <div class="final">\[ \text{Conditionally convergent; } n = 99 \text{ terms suffice.} \]</div>
+        </div>
+
+        <p><strong>Ratio test.</strong></p>
+        <ol>
+          <li>If \(\displaystyle\lim_{n\to\infty}\frac{|a_{n+1}|}{|a_n|} = L \lt 1\), then \(\sum a_n\) is absolutely convergent.</li>
+          <li>If the limit is \(L \gt 1\) or \(\infty\), then \(\sum a_n\) diverges.</li>
+          <li>If the limit is \(1\), the test is inconclusive.</li>
+        </ol>
+        <p><strong>Root test.</strong> The same three cases, with \(\lim_{n\to\infty}\sqrt[n]{|a_n|}\) in place of the ratio.</p>
+        <p>Both tests compare the series with a geometric series of ratio \(L\). They are inconclusive for every \(p\)-series (the limit is \(1\)), so use them for series with factorials and exponentials (ratio), or with everything raised to the \(n\)th power (root).</p>
+
+        <div class="example">
+          <h4>Example 4 · Ratio and root</h4>
+          <div class="work">
+<p>(a) \(\sum\frac{n^3}{3^n}\): \(\frac{|a_{n+1}|}{|a_n|} = \frac{(n + 1)^3}{3^{n+1}}\cdot\frac{3^n}{n^3} = \frac13\Big(1 + \frac1n\Big)^3 \to \frac13 \lt 1\). Absolutely convergent.</p>
+<p>(b) \(\sum\Big(\frac{2n + 3}{3n + 2}\Big)^n\): \(\sqrt[n]{|a_n|} = \frac{2n + 3}{3n + 2} \to \frac23 \lt 1\). Absolutely convergent.</p>
+          </div>
+          <div class="final">\[ \text{Both converge absolutely.} \]</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>If the series looks like…</th><th>try</th></tr></thead>
+            <tbody>
+              <tr><td>terms not tending to \(0\)</td><td>divergence test</td></tr>
+              <tr><td>\(\sum ar^{n-1}\) or \(\sum\frac1{n^p}\)</td><td>geometric or \(p\)-series, directly</td></tr>
+              <tr><td>a rational or algebraic function of \(n\)</td><td>(limit) comparison with a \(p\)-series</td></tr>
+              <tr><td>\(f(n)\) with \(f\) easy to integrate</td><td>integral test</td></tr>
+              <tr><td>\((-1)^{n}b_n\)</td><td>alternating series test; check \(\sum b_n\) for absolute convergence</td></tr>
+              <tr><td>factorials, or \(c^n\) next to powers of \(n\)</td><td>ratio test</td></tr>
+              <tr><td>\((\ldots)^n\)</td><td>root test</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="/teaching/calculus-2/lecture-09/">Lecture 9</a> works through each test in detail.</p>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">4 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{n + 1}{n^3 + 2}\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Converges.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Limit comparison with \(\frac{1}{n^2}\): \(\frac{(n + 1)n^2}{n^3 + 2} \to 1\), and \(\sum\frac1{n^2}\) converges.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{n!}{10^n}\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Diverges.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Ratio: \(\frac{(n + 1)!}{10^{n+1}}\cdot\frac{10^n}{n!} = \frac{n + 1}{10} \to \infty\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Is \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{\sqrt n}\) absolutely convergent, conditionally convergent, or divergent?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Conditionally convergent.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\frac{1}{\sqrt n}\) decreases to \(0\), so it converges by the alternating series test; but \(\sum\frac{1}{\sqrt n}\) is a \(p\)-series with \(p = \frac12\), which diverges.</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Does \(\displaystyle\sum_{n=2}^\infty\frac{1}{n\ln n}\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Diverges.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Integral test with \(u = \ln x\): \(\int_2^t\frac{dx}{x\ln x} = \ln(\ln t) - \ln(\ln 2) \to \infty\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="8" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 8</span>
+        <span><a href="/teaching/calculus-2/lecture-07/">← Lecture 7</a> · <a href="/teaching/calculus-2/lecture-09/">Lecture 9 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="8" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#recap">Sequences and series</a></li>
+        <li><a class="plain" href="#integral">Integral and comparison tests</a></li>
+        <li><a class="plain" href="#other">Other convergence tests</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="8" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-08.js' | relative_url }}"></script>

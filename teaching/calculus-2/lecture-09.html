@@ -1,0 +1,257 @@
+---
+layout: default
+section: teaching
+permalink: /teaching/calculus-2/lecture-09/
+title: "Convergence tests"
+description: "Lecture 9 of MATH 182 (Calculus II), with interactive figures and worked examples."
+katex: true
+extra_css: /assets/css/course.css
+---
+<main class="page lesson-page">
+  <div class="content">
+    <header class="page-head">
+      <div class="title-block">
+        <div class="eyebrow">Calculus II · Lecture 9</div>
+        <h1>Convergence tests</h1>
+        <p class="lede">The tests of §8.3–8.4 with worked examples: the integral test and \(p\)-series, comparison and limit comparison, the alternating series test and conditional convergence, and the ratio and root tests.</p>
+      </div>
+    </header>
+{% raw %}
+    <article class="article wide lesson">
+
+      <p>(The notes for this lecture open with a review of §8.2, series, partial sums and the geometric and telescoping examples. That material is in <a href="/teaching/calculus-2/lecture-07/#series">Lecture 7</a>.)</p>
+
+      <section id="integral">
+        <h3 class="section-label">1 · The integral test (§8.3)</h3>
+
+        <p>Our first theorem lets us use what we learned about improper integrals (Lecture 4) to decide whether a series converges.</p>
+        <p><strong>Integral test.</strong> Suppose \(f\) is continuous, positive and decreasing on \([1, \infty)\), and let \(a_n = f(n)\). Then \(\sum_{n=1}^\infty a_n\) converges if and only if \(\int_1^\infty f(x)\,dx\) converges (and so diverges if and only if the integral diverges).</p>
+        <p>(<a href="/teaching/calculus-2/lecture-08/#integral">Lecture 8</a> has a figure showing why.) The hypotheses only need to hold eventually, for \(x \ge\) some \(N\): the first finitely many terms never affect convergence.</p>
+        <p>From this theorem and the \(p\)-test for improper integrals (\(\int_1^\infty\frac{dx}{x^p}\) converges if \(p \gt 1\) and diverges if \(p \le 1\)) we get:</p>
+        <p><strong>\(p\)-series.</strong> \(\displaystyle\sum_{n=1}^\infty\frac{1}{n^p}\) converges for \(p \gt 1\), and diverges otherwise.</p>
+
+        <div class="example">
+          <h4>Example 1 · Two \(p\)-series</h4>
+          <div class="work">
+<p>The harmonic series \(\sum_{n=1}^\infty\frac1n\), the classic divergent series from Lecture 7, diverges since here \(p = 1\). Similarly \(\sum_{n=1}^\infty\frac{1}{n^2}\) converges, since \(p = 2 \gt 1\).</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h4>Example 2 · \(\sum\frac{\ln k}{k}\)</h4>
+          <p>Does \(\displaystyle\sum_{k=1}^\infty\frac{\ln k}{k}\) converge?</p>
+          <div class="work">
+<p>\(f(x) = \frac{\ln x}{x}\) is continuous and positive for \(x \gt 1\). Is it decreasing? \(f'(x) = \frac{1 - \ln x}{x^2} \lt 0\) once \(x \gt e\), so it is decreasing on \([3, \infty)\), which is enough. Now, with \(u = \ln x\), \(du = \frac1x\,dx\),</p>
+\[ \int_1^\infty\frac{\ln x}{x}\,dx = \lim_{t\to\infty}\int_0^{\ln t}u\,du = \lim_{t\to\infty}\frac{(\ln t)^2}{2} = \infty. \]
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>After the substitution \(u = \ln x\) the upper limit is \(\ln t\), not \(t\), so the integral is \(\frac{(\ln t)^2}{2}\), not \(\frac{t^2}{2}\). It still diverges. Also, \(\frac{\ln x}{x}\) is decreasing only for \(x \ge e\), not on all of \([1, \infty)\) (see <a href="#errata">errata</a>).</p></details>
+<p>The integral diverges, so the series diverges. (Or compare: \(\frac{\ln k}{k} \ge \frac1k\) for \(k \ge 3\).)</p>
+          </div>
+          <div class="final">\[ \text{Diverges.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="comparison">
+        <h3 class="section-label">2 · Comparison tests</h3>
+
+        <p><strong>Comparison test.</strong> Suppose \(\sum a_n\) and \(\sum b_n\) are series with positive terms.</p>
+        <ol>
+          <li>If \(a_n \le b_n\) for all \(n\) and \(\sum b_n\) converges, then \(\sum a_n\) converges.</li>
+          <li>If \(a_n \ge b_n\) for all \(n\) and \(\sum b_n\) diverges, then \(\sum a_n\) diverges.</li>
+        </ol>
+        <p><strong>Integral comparison theorem.</strong> If \(f\) and \(g\) are continuous and positive for \(x \ge a\), and \(f(x) \ge g(x)\) there, then: if \(\int_a^\infty f\) converges, so does \(\int_a^\infty g\); if \(\int_a^\infty g\) diverges, so does \(\int_a^\infty f\).</p>
+        <p class="caution">Both comparison tests need <strong>positive</strong> terms. For a series with signs, compare \(\sum|a_n|\), or use the alternating series test below.</p>
+
+        <p><strong>Limit comparison test.</strong> Suppose \(\sum a_n\) and \(\sum b_n\) are series with positive terms. If</p>
+        \[ \lim_{n\to\infty}\frac{a_n}{b_n} = c \quad\text{with } 0 \lt c \lt \infty, \]
+        <p>then either both series converge or both diverge.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes state the condition as \(c \lt \infty\); it must be \(0 \lt c \lt \infty\). With \(c = 0\) the test fails: \(\frac{1/n^2}{1/n} \to 0\), yet \(\sum\frac1{n^2}\) converges and \(\sum\frac1n\) diverges (see <a href="#errata">errata</a>).</p></details>
+        <p>(Examples of both comparison tests are in <a href="/teaching/calculus-2/lecture-08/#integral">Lecture 8</a>, Example 2.)</p>
+
+      </section>
+
+      <section id="alternating">
+        <h3 class="section-label">3 · Alternating series and absolute convergence (§8.4)</h3>
+
+        <p><strong>Alternating series test.</strong> If the alternating series \(\sum_{n=1}^\infty(-1)^{n-1}b_n\), with \(b_n \gt 0\), satisfies</p>
+        <ol>
+          <li>\(b_{n+1} \le b_n\) (from some point on), and</li>
+          <li>\(\lim_{n\to\infty}b_n = 0\),</li>
+        </ol>
+        <p>then the series converges.</p>
+        <p class="caution">If a series fails these conditions, that does <strong>not</strong> by itself mean it diverges. If it fails condition 2, though, the divergence test (Lecture 7) does show divergence.</p>
+
+        <p>A series \(\sum a_n\) is <dfn>absolutely convergent</dfn> if \(\sum|a_n|\) converges, and <dfn>conditionally convergent</dfn> if \(\sum a_n\) converges but \(\sum|a_n|\) does not. <strong>Theorem:</strong> if \(\sum|a_n|\) converges, then \(\sum a_n\) converges.</p>
+
+        <div class="example">
+          <h4>Example 3 · Terms that do not shrink</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{(-2)^n}{n^2}\) converge?</p>
+          <div class="work">
+<p>Rewrite it as \(\sum(-1)^n\frac{2^n}{n^2}\), so \(b_n = \frac{2^n}{n^2}\). Then \(\lim_{n\to\infty}\frac{2^n}{n^2} = \infty\) (L'Hôpital twice on \(\frac{2^x}{x^2}\)). The alternating series test does not apply, but the terms \((-1)^nb_n\) do not tend to \(0\), so the series diverges by the divergence test.</p>
+          </div>
+          <div class="final">\[ \text{Diverges.} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 4 · Absolutely, conditionally, or not at all</h4>
+          <p>Determine whether \(\displaystyle\sum_{n=1}^\infty(-1)^{n-1}\frac{n}{n^2 + 4}\) converges absolutely, converges conditionally, or diverges.</p>
+          <div class="work">
+<p><strong>Convergence.</strong> Use the alternating series test with \(b_n = \frac{n}{n^2 + 4}\). Clearly \(b_n \to 0\). For decreasing, let \(f(x) = \frac{x}{x^2 + 4}\): \(f'(x) = \frac{4 - x^2}{(x^2 + 4)^2} \lt 0\) for \(x \gt 2\), so \(b_n\) decreases from \(n = 2\) on. (Not before: \(b_1 = \frac15 \lt b_2 = \frac14\). That is fine, since the first term does not affect convergence.) So the series converges.</p>
+<details class="erratum"><summary>Error in the PDF here</summary>
+<p>The notes show convergence by comparing with the alternating harmonic series term by term. The comparison test does not apply to series with negative terms (an inequality \(a_n \le b_n\) between terms of mixed sign says nothing about convergence); the alternating series test, as above, is the right tool. The conclusion is right (see <a href="#errata">errata</a>).</p></details>
+<p><strong>Absolute convergence.</strong> \(\sum\big|(-1)^{n-1}\frac{n}{n^2 + 4}\big| = \sum\frac{n}{n^2 + 4}\). The function \(f\) is continuous, positive and (for \(x \ge 2\)) decreasing, and with \(u = x^2 + 4\), \(du = 2x\,dx\),</p>
+\[ \int_1^\infty\frac{x}{x^2 + 4}\,dx = \lim_{b\to\infty}\int_5^{b^2+4}\frac{1}{2u}\,du = \lim_{b\to\infty}\tfrac12\Big[\ln(x^2 + 4)\Big]_1^b = \infty. \]
+<p>So \(\sum\frac{n}{n^2 + 4}\) diverges by the integral test. (Limit comparison with \(\frac1n\) works too: the ratio tends to \(1\).)</p>
+          </div>
+          <div class="final">\[ \sum_{n=1}^\infty(-1)^{n-1}\frac{n}{n^2 + 4} \text{ is conditionally convergent.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="ratio">
+        <h3 class="section-label">4 · The ratio and root tests</h3>
+
+        <p><strong>Ratio test.</strong></p>
+        <ol>
+          <li>If \(\displaystyle\lim_{n\to\infty}\Big|\frac{a_{n+1}}{a_n}\Big| = L \lt 1\), then \(\sum a_n\) is absolutely convergent.</li>
+          <li>If the limit is \(L \gt 1\) (or \(\infty\)), then \(\sum a_n\) diverges.</li>
+          <li>If the limit is \(1\), we know <em>nothing</em>.</li>
+        </ol>
+        <p><strong>Root test.</strong> The same three conclusions, with \(\lim_{n\to\infty}\sqrt[n]{|a_n|} = L\).</p>
+        <p><em>Why they work.</em> If the ratios settle below some \(r \lt 1\), then from some point on each term is at most \(r\) times the one before, so the tail is bounded by a convergent geometric series. The root test says the same thing about \(|a_n| \le r^n\). And when \(L = 1\) they cannot decide: \(\sum\frac1n\) and \(\sum\frac1{n^2}\) both give \(L = 1\), but one diverges and one converges.</p>
+
+        <figure class="demo" id="demo-ratio">
+          <div class="demo-head">
+            <span class="demo-title">Ratios and roots settling down</span>
+            <div class="pills" id="ratio-pre">
+              <button type="button" data-s="nn">\(\frac{n^n}{n!}\)</button>
+              <button type="button" data-s="cube">\(\frac{n^3}{3^n}\)</button>
+              <button type="button" data-s="sin">\(\frac{1 + \sin n}{10^n}\)</button>
+              <button type="button" data-s="p2">\(\frac1{n^2}\)</button>
+              <button type="button" data-s="p1">\(\frac1n\)</button>
+            </div>
+          </div>
+          <canvas id="demo-ratio-canvas" role="img" aria-label="For n from 1 to 40, the ratio of consecutive terms and the n-th root of the n-th term, plotted with the line at 1 that separates convergence from divergence."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(\big|\frac{a_{n+1}}{a_n}\big|\)</span><span class="key" style="--k:var(--fall)">\(\sqrt[n]{|a_n|}\)</span><span class="key" style="--k:var(--accent)">the line \(L = 1\)</span></span><span id="ratio-note"></span></figcaption>
+        </figure>
+
+        <div class="example">
+          <h4>Example 5 · Ratio test</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{n^n}{n!}\) converge?</p>
+          <div class="work">
+<p>The terms are positive, so we do not need absolute values. Using \((n + 1)! = (n + 1)\,n!\) and \((n + 1)^{n+1} = (n + 1)(n + 1)^n\):</p>
+\[ \frac{a_{n+1}}{a_n} = \frac{(n + 1)^{n+1}}{(n + 1)!}\cdot\frac{n!}{n^n} = \frac{(n + 1)(n + 1)^n}{(n + 1)\,n!}\cdot\frac{n!}{n^n} = \frac{(n + 1)^n}{n^n} = \Big(1 + \frac1n\Big)^n \longrightarrow e. \]
+<p>Since \(e \gt 1\), the series diverges.</p>
+          </div>
+          <div class="final">\[ \text{Diverges (} L = e\text{).} \]</div>
+        </div>
+
+        <div class="example">
+          <h4>Example 6 · Root test</h4>
+          <p>Does \(\displaystyle\sum_{n=0}^\infty\frac{1 + \sin n}{10^n}\) converge?</p>
+          <div class="work">
+<p>Since \(0 \le 1 + \sin n \le 2\),</p>
+\[ \sqrt[n]{\Big|\frac{1 + \sin n}{10^n}\Big|} = \frac{\sqrt[n]{1 + \sin n}}{10} \le \frac{\sqrt[n]2}{10} \longrightarrow \frac{1}{10} \lt 1. \]
+<p>The roots are eventually below, say, \(\frac15\), so the series converges absolutely. (Strictly, \(\sqrt[n]{1 + \sin n}\) need not have a limit, since \(1 + \sin n\) comes very close to \(0\) for some \(n\); the bound is what the argument uses. The comparison \(0 \le a_n \le \frac{2}{10^n}\) with a geometric series gives the same conclusion even more simply.)</p>
+          </div>
+          <div class="final">\[ \text{Converges absolutely.} \]</div>
+        </div>
+
+      </section>
+
+      <section id="practice">
+        <h3 class="section-label">5 · Practice</h3>
+
+        <div class="quiz">
+          <h4>Question 1</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{1}{n^2 + 1}\) converge? Which test?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Converges.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Comparison with \(\frac1{n^2}\) (\(p = 2\)); or the integral test, \(\int_1^\infty\frac{dx}{x^2 + 1} = \frac\pi2 - \frac\pi4 = \frac\pi4\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 2</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{2^n}{n!}\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Converges absolutely (its sum is } e^2 - 1\text{).} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Ratio: \(\frac{2^{n+1}}{(n + 1)!}\cdot\frac{n!}{2^n} = \frac{2}{n + 1} \to 0 \lt 1\). (The sum comes from the series for \(e^x\), Lecture 10.)</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 3</h4>
+          <p>Classify \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n^{3/2}}\).</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Absolutely convergent.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>\(\sum\big|\frac{(-1)^n}{n^{3/2}}\big| = \sum\frac{1}{n^{3/2}}\) is a \(p\)-series with \(p = \frac32 \gt 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+        <div class="quiz">
+          <h4>Question 4</h4>
+          <p>Does \(\displaystyle\sum_{n=1}^\infty\Big(\frac{n}{2n + 1}\Big)^n\) converge?</p>
+          <details class="answer">
+            <summary>Solution</summary>
+            <div class="final">\[ \text{Converges absolutely.} \]</div>
+            <details class="how">
+              <summary>Show me how</summary>
+              <div class="work">
+<p>Root: \(\sqrt[n]{a_n} = \frac{n}{2n + 1} \to \frac12 \lt 1\).</p>
+              </div>
+            </details>
+          </details>
+        </div>
+
+      </section>
+
+{% endraw %}
+{% include lecture-errata.html id="m182" n="9" %}
+{% raw %}
+      <footer class="foot">
+        <span>Calculus II · Lecture 9</span>
+        <span><a href="/teaching/calculus-2/lecture-08/">← Lecture 8</a> · <a href="/teaching/calculus-2/lecture-10/">Lecture 10 →</a> · <a href="/teaching/calculus-2/">All Calc II notes</a></span>
+      </footer>
+    </article>
+{% endraw %}
+  </div>
+
+  <aside class="meta-side lesson-side">
+    {% include lecture-tree.html id="m182" n="9" %}
+    <section>
+      <h4>On this page</h4>
+      <ul class="lesson-toc">
+        <li><a class="plain" href="#integral">The integral test</a></li>
+        <li><a class="plain" href="#comparison">Comparison tests</a></li>
+        <li><a class="plain" href="#alternating">Alternating series</a></li>
+        <li><a class="plain" href="#ratio">Ratio and root tests</a></li>
+        <li><a class="plain" href="#practice">Practice</a></li>
+      </ul>
+    </section>
+    {% include lecture-course.html id="m182" n="9" %}
+  </aside>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/calc2-lecture-09.js' | relative_url }}"></script>
