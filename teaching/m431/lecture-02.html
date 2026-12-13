@@ -27,12 +27,7 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 1</h4>
           <p>Solve \(2x + y^2 + 2xy\,y' = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ x^2 + xy^2 = c. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p>This equation is neither linear nor separable, so we need a new idea.</p>
 <p><strong>Notice something.</strong> Consider the function \(\psi(x,y) = x^2 + xy^2\). Its partial derivatives are</p>
 \[ \frac{\partial \psi}{\partial x} = 2x + y^2, \qquad \frac{\partial \psi}{\partial y} = 2xy. \]
@@ -41,9 +36,8 @@ extra_css: /assets/css/course.css
 \[ \frac{\partial \psi}{\partial x} + \frac{\partial \psi}{\partial y}\frac{dy}{dx} = \frac{d}{dx}\,\psi\big(x, y(x)\big) = 0. \]
 <p><strong>Integrate.</strong> A function of \(x\) with zero derivative is constant, so \(x^2 + xy^2 = c\).</p>
 <p>We call \(\psi(x,y) = c\) an <em>implicit solution</em>. If you recall from Calculus III, these are the level sets of \(\psi\), and the different values of \(c\) give the whole family of solutions.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ x^2 + xy^2 = c. \]</div>
         </div>
 
         <p>The key was finding \(\psi\). Write a general equation of this type as
@@ -58,25 +52,24 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 2</h4>
           <p>Is \([2x\cos y + 1]\,dx - [x^2 \sin y + 1]\,dy = 0\) exact? If so, find its general solution.</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final"><p>Yes, it is exact.</p>\[ x^2\cos y + x - y = c. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Read off \(M\) and \(N\).</strong> Watch the sign on the second bracket:</p>
 \[ M = 2x\cos y + 1, \qquad N = -x^2 \sin y - 1. \]
-<p><strong>Test for exactness.</strong></p>
-\[ M_y = -2x\sin y = N_x, \]
-<p>so the equation is exact.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Is the equation exact? Compute \(M_y\) and \(N_x\) and compare.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(M_y = -2x\sin y\) and \(N_x = -2x\sin y\). They agree, so the equation is exact.</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Integrate \(M\) in \(x\).</strong> We treat \(y\) as a constant, so the "constant of integration" may depend on \(y\):</p>
 \[ \psi(x,y) = \int (2x\cos y + 1)\,dx = x^2\cos y + x + k(y). \]
 <p><strong>Match the other partial.</strong> We also need \(\psi_y = N\):</p>
 \[ -x^2\sin y + k'(y) = -x^2\sin y - 1 \quad\Longrightarrow\quad k'(y) = -1. \]
 <p>So \(k(y) = -y\), and we may absorb any constant into \(c\). The implicit solution is \(x^2\cos y + x - y = c\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final"><p>Yes, it is exact.</p>\[ x^2\cos y + x - y = c. \]</div>
         </div>
 
         <figure class="demo" id="demo-levels">
@@ -117,18 +110,19 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 3</h4>
           <p>Find an integrating factor for \(2\cosh x\cos y\,dx - \sinh x \sin y\,dy = 0\) and solve.</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final"><p>\(\mu(x) = \sinh x\), and</p>\[ \sinh^2 x\,\cos y = c. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Check exactness.</strong> Here \(M = 2\cosh x\cos y\) and \(N = -\sinh x\sin y\), so</p>
 \[ M_y = -2\cosh x\sin y, \qquad N_x = -\cosh x\sin y. \]
 <p>These differ, so the equation is not exact.</p>
-<p><strong>Try \(\mu = \mu(x)\).</strong></p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Try \(\mu = \mu(x)\). Simplify \((M_y - N_x)/N\). Does it depend on \(x\) alone?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Yes, the \(y\)'s cancel:</p>
 \[ \frac{M_y - N_x}{N} = \frac{-\cosh x\sin y}{-\sinh x\sin y} = \coth x. \]
-<p>The \(y\)'s cancel, which is what we hoped for.</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Integrate.</strong></p>
 \[ \mu(x) = \exp\left( \int \coth x\,dx \right) = e^{\ln|\sinh x|} = |\sinh x|. \]
 <p>Any constant multiple of an integrating factor works just as well, so we take \(\mu = \sinh x\).</p>
@@ -137,9 +131,8 @@ extra_css: /assets/css/course.css
 <p>Integrating the first piece in \(x\), using \(\tfrac{d}{dx}\sinh^2 x = 2\sinh x\cosh x\),</p>
 \[ \psi = \sinh^2 x\cos y + k(y). \]
 <p>Then \(\psi_y = -\sinh^2 x\sin y + k'(y)\) must equal \(-\sinh^2 x\sin y\), so \(k'(y) = 0\). Hence \(\sinh^2 x\cos y = c\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final"><p>\(\mu(x) = \sinh x\), and</p>\[ \sinh^2 x\,\cos y = c. \]</div>
         </div>
 
       </section>
@@ -158,23 +151,23 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 4</h4>
           <p>Solve \(y' + y\sin x = e^{\cos x}\), \(y(0) = -2.5\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = e^{\cos x}\left( x - \frac{5}{2e} \right). \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Identify the pieces.</strong> \(P(x) = \sin x\) and \(Q(x) = e^{\cos x}\).</p>
-<p><strong>Integrating factor.</strong></p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Find the integrating factor \(\mu(x)\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
 \[ \mu(x) = e^{\int \sin x\,dx} = e^{-\cos x}. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Use it.</strong> The left side becomes a derivative, and the right side simplifies beautifully:</p>
 \[ \left( e^{-\cos x}\,y \right)' = e^{-\cos x}\,e^{\cos x} = 1. \]
 <p>So \(e^{-\cos x} y = x + C\), that is, \(y = e^{\cos x}(x + C)\).</p>
 <p><strong>Initial condition.</strong> At \(x = 0\) we have \(\cos 0 = 1\), so</p>
 \[ y(0) = e\,(0 + C) = -\tfrac52 \quad\Longrightarrow\quad C = -\frac{5}{2e}. \]
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(x) = e^{\cos x}\left( x - \frac{5}{2e} \right). \]</div>
         </div>
 
       </section>
@@ -193,24 +186,24 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 5</h4>
           <p>Solve \(y' + xy = x y^{-1}\), \(y(0) = 3\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = \sqrt{1 + 8e^{-x^2}}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Recognise the form.</strong> This is Bernoulli's equation with \(P = x\), \(Q = x\) and \(a = -1\). So \(u = y^{1-a} = y^2\).</p>
-<p><strong>The linear equation.</strong> With \(1 - a = 2\),</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>What kind of equation is this? Choose the substitution \(u\) and write the linear equation that \(u\) satisfies.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Bernoulli with \(P = x\), \(Q = x\), \(a = -1\), so \(u = y^{1-a} = y^2\). Since \(1 - a = 2\),</p>
 \[ u' + 2x\,u = 2x. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Integrating factor.</strong> \(\mu = e^{\int 2x\,dx} = e^{x^2}\), so</p>
 \[ \left( e^{x^2} u \right)' = 2x\,e^{x^2}. \]
 <p><strong>Integrate.</strong> Let \(w = x^2\), so \(dw = 2x\,dx\), and \(\int 2x e^{x^2}dx = e^{x^2} + C\). Therefore</p>
 \[ u = 1 + C e^{-x^2}. \]
 <p><strong>But remember!</strong> \(u = y^2\), so \(y = \pm\sqrt{u}\). Since \(y(0) = 3\) is positive we take the positive root.</p>
 <p><strong>Initial condition.</strong> \(\sqrt{1 + C} = 3\) gives \(C = 8\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(x) = \sqrt{1 + 8e^{-x^2}}. \]</div>
         </div>
 
         <figure class="demo" id="demo-bern">

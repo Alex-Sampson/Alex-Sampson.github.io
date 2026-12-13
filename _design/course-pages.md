@@ -108,31 +108,60 @@ Math is `\( … \)` and `\[ … \]`. Write `\lt` and `\gt` inside math.
 
 ## 6. Examples and solutions
 
-Every example and practice question has two layers: **Solution** (final answer
-only) and, inside it, **Show me how** (the full explanation).
+There are two kinds, and they behave differently.
+
+**Instructional examples** are written out in full. Nothing is hidden: problem,
+explanation, then the final answer boxed. Alex found click-to-fill working
+tiresome on these.
 
 ```html
-<div class="example">            <!-- or class="quiz" -->
+<div class="example">
   <h4>Example 1</h4>
+  <p>The problem.</p>
+  <div class="work">
+<p><strong>What we do first.</strong> Why we do it:</p>
+\[ … \]
+<p><strong>Next move.</strong> …</p>
+  </div>
+  <div class="final">\[ \text{answer} \]</div>
+</div>
+```
+
+**"Your turn" cards** go inside an instructional example, at a step where the
+student has a real choice or computation (exactness test, choice of guess or
+substitution). The front asks, the back shows the step, and the card replaces
+that step in the text. At most one per example; not every example needs one.
+
+```html
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The question.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The step.</p>
+<button type="button">Flip back</button></div>
+</div>
+```
+
+**Practice questions** (`class="quiz"`), which students do on their own, keep two
+layers: **Solution** (final answer only) and, inside it, **Show me how**. The
+working opens all at once, unrolling smoothly while its steps fade in. A step
+starts at each `<p>`. No Next, Pause or Replay buttons.
+
+```html
+<div class="quiz">
+  <h4>Question 1</h4>
   <p>The problem.</p>
   <details class="answer">
     <summary>Solution</summary>
     <div class="final">\[ \text{answer} \]</div>
     <details class="how">
       <summary>Show me how</summary>
-      <div class="work">
-<p><strong>What we do first.</strong> Why we do it:</p>
-\[ … \]
-<p><strong>Next move.</strong> …</p>
-      </div>
+      <div class="work">…</div>
     </details>
   </details>
 </div>
 ```
-
-**Show me how** reveals itself one step at a time. A step starts at each `<p>` in
-`.work` and includes the equations after it. Next step, Pause, Show all and
-Replay are added by the script; it waits when scrolled off screen.
 
 That behaviour, KaTeX rendering, the contents rail and the canvas helpers live
 in `assets/js/course/lesson.js`. Load it before the page's own script, which

@@ -1,4 +1,4 @@
-// Shared behaviour for the course lesson pages: math rendering, stepped solutions,
+// Shared behaviour for the course lesson pages: math rendering, worked solutions, flip cards,
 // the contents rail, and small canvas helpers for the figures.
 window.Lesson = (() => {
   const lesson = document.querySelector(".lesson");
@@ -15,53 +15,37 @@ window.Lesson = (() => {
   for (const k of ["rise", "fall", "flat", "card", "grid", "ink", "ink-soft", "ink-faint", "accent"]) C[k] = css("--" + k);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // "Show me how" fills in one step at a time. A step is a paragraph and the equations under it.
-  document.querySelectorAll(".how").forEach(how => {
-    const work = how.querySelector(".work"), steps = [];
-    for (const el of [...work.children]) {
-      if (el.tagName === "P" || !steps.length) steps.push([]);
-      steps[steps.length - 1].push(el);
-    }
-    if (reduced || steps.length < 2) return;
-    const bar = document.createElement("div"); bar.className = "stepper";
-    bar.innerHTML = '<button type="button" class="primary">Next step</button><button type="button">Pause</button><button type="button">Show all</button><button type="button">Replay</button><span class="count" aria-live="polite"></span>';
-    const [next, pause, all, replay] = bar.querySelectorAll("button"), count = bar.querySelector(".count");
-    work.after(bar);
-    let n = 0, timer = null, auto = true;
-    const update = () => {
-      const done = n >= steps.length;
-      next.hidden = pause.hidden = all.hidden = done; replay.hidden = !done;
-      pause.textContent = auto ? "Pause" : "Auto-play";
-      count.textContent = done ? `${n} steps` : `step ${n} of ${steps.length}`;
-    };
-    // wait long enough to read what just appeared
-    const wait = () => Math.min(7000, 1800 + steps[n - 1].reduce((t, el) => t + (el.tagName === "P" ? el.textContent.length * 22 : 1200), 0));
-    function show(follow) {
-      steps[n].forEach((el, i) => { el.hidden = false; el.style.animationDelay = `${i * 0.55}s`; el.classList.add("arrive"); });
-      const last = steps[n][steps[n].length - 1];
-      n++; update();
-      if (follow && last.getBoundingClientRect().bottom > innerHeight - 40) scrollBy({ top: last.getBoundingClientRect().bottom - innerHeight + 90, behavior: "smooth" });
-    }
-    function schedule() {
-      clearTimeout(timer);
-      if (auto && how.open && n < steps.length) timer = setTimeout(() => {
-        // only carry on while the reader is still looking at the end of the explanation
-        const r = bar.getBoundingClientRect();
-        if (r.top < innerHeight + 40 && r.bottom > 80) show(true);
-        schedule();
-      }, wait());
-    }
-    function restart() {
-      clearTimeout(timer); n = 0; auto = true;
-      steps.flat().forEach(el => { el.hidden = true; el.classList.remove("arrive"); });
-      show(false); schedule();
-    }
-    how.addEventListener("toggle", () => { if (how.open && n === 0) restart(); else schedule(); });
-    how.closest(".answer").addEventListener("toggle", e => { if (!e.currentTarget.open) clearTimeout(timer); });
-    next.addEventListener("click", () => { show(true); schedule(); });
-    pause.addEventListener("click", () => { auto = !auto; update(); schedule(); });
-    all.addEventListener("click", () => { clearTimeout(timer); while (n < steps.length) show(false); });
-    replay.addEventListener("click", restart);
+  // "Show me how" unrolls the working, and each step fades in as the page opens past it.
+  if (!reduced) document.querySelectorAll(".how").forEach(how => {
+    const work = how.querySelector(".work");
+    how.querySelector("summary").addEventListener("click", e => {
+      work.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      work.style.overflow = "";
+      if (how.open) return;
+      e.preventDefault();
+      how.open = true;
+      const height = work.offsetHeight, top = work.getBoundingClientRect().top;
+      const ms = Math.min(2200, 900 + height);
+      const offsets = [...work.children].map(el => el.getBoundingClientRect().top - top);
+      work.style.overflow = "hidden";
+      work.animate([{ height: "0px" }, { height: `${height}px` }], { duration: ms, easing: "cubic-bezier(0.45, 0, 0.25, 1)" })
+        .onfinish = () => (work.style.overflow = "");
+      [...work.children].forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: 900, delay: (offsets[i] / height) * ms * 0.75, easing: "ease-in-out", fill: "backwards" }));
+    });
+  });
+
+  // "Your turn" cards: try the step, then flip to check it.
+  document.querySelectorAll(".flip").forEach(card => {
+    const faces = [...card.querySelectorAll(":scope > .face")];
+    card.classList.add("ready");
+    faces[1].inert = true;
+    faces.forEach((face, i) => face.querySelector("button").addEventListener("click", () => {
+      card.classList.toggle("turned", i === 0);
+      faces[i].inert = true;
+      faces[1 - i].inert = false;
+      faces[1 - i].querySelector("button").focus({ preventScroll: true });
+    }));
   });
 
   // Highlight the current section in the contents bar

@@ -63,7 +63,7 @@ body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
 .final { margin: var(--s-4) 0; padding: var(--s-2) var(--s-5); background: color-mix(in oklch, var(--paper-deep) 70%, transparent); border-left: 2px solid var(--accent); }
 .final p { margin: var(--s-2) 0; font-size: 1.15rem; }
 .final .katex-display { margin: 0.6em 0; }
-.work { margin-top: var(--s-4); max-width: 46rem; }
+.work { display: flow-root; margin-top: var(--s-4); max-width: 46rem; }
 .work p { font-size: 1.12rem; line-height: 1.8; margin: 0 0 var(--s-4); }
 .work strong { color: var(--accent-ink); font-weight: 600; }
 
@@ -76,12 +76,19 @@ body:has(.lesson-page) .topbar-inner { max-width: 92rem; }
   .final { padding-inline: var(--s-3); }
 }
 
-/* Worked solutions arriving step by step */
-.work > [hidden] { display: none !important; }
-.work > .arrive { animation: arrive 0.9s ease-out both; }
-@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
-.stepper { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
-.stepper .count { font: 0.72rem var(--mono); color: var(--ink-faint); margin-left: auto; }
+/* "Your turn" cards: both faces share one cell, so flipping never moves the page */
+.flip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin: var(--s-5) 0; perspective: 70rem; }
+.flip > .face { padding: var(--s-4) var(--s-5); border: 1px solid var(--rule); border-top: 2px solid var(--accent); background: var(--paper); }
+.flip .tag { display: block; margin-bottom: var(--s-2); font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.flip .face p { margin: 0 0 var(--s-3); }
+.flip button { display: none; padding: 0; border: 0; border-bottom: 2px solid var(--accent); background: none; font: 500 0.85rem var(--sans); color: var(--accent-ink); cursor: pointer; }
+.flip.ready > .face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.6s ease, visibility 0.6s; }
+.flip.ready button { display: inline-block; }
+.flip.ready > .back { transform: rotateY(-180deg); visibility: hidden; background: color-mix(in oklch, var(--paper-deep) 70%, var(--paper)); }
+.flip.turned > .front { transform: rotateY(180deg); visibility: hidden; }
+.flip.turned > .back { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .flip.ready > .face { transition: none; } }
+@media print { .flip.ready > .face { grid-area: auto; transform: none; visibility: visible; } .flip button { display: none !important; } }
 
 /* The three stages of an Euler step */
 .lesson ol.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); list-style: none; padding: 0; margin: var(--s-2) 0; }

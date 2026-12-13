@@ -43,51 +43,53 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 1</h4>
           <p>Find the general solution of \(y'' + 4y' + 5y = e^{3x}\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac{1}{26}e^{3x}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Homogeneous part.</strong> \(\lambda^2 + 4\lambda + 5 = 0\) gives \(\lambda = -2 \pm i\), so</p>
 \[ y_h = e^{-2x}(c_1\cos x + c_2\sin x). \]
-<p><strong>Choose the guess.</strong> The function \(e^{3x}\) keeps showing up no matter how many times we differentiate it. So let us match it: \(y_p = Ae^{3x}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The right side is \(e^{3x}\). What would you try for \(y_p\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(e^{3x}\) keeps showing up no matter how many times we differentiate it, so we match it: \(y_p = Ae^{3x}\).</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Plug in.</strong> We have \(y_p' = 3Ae^{3x}\) and \(y_p'' = 9Ae^{3x}\), so</p>
 \[ (9A + 12A + 5A)\,e^{3x} = e^{3x}. \]
 <p><strong>Determine the coefficient.</strong> \(26A = 1\), so \(A = \tfrac{1}{26}\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac{1}{26}e^{3x}. \]</div>
         </div>
 
         <div class="example">
           <h4>Example 2</h4>
           <p>Find the general solution of \(y'' + 4y' + 5y = 2\sin x\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac14\sin x - \tfrac14\cos x. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p>The homogeneous part is the same as in Example 1, so we only need \(y_p\).</p>
 <p><strong>A first attempt that fails.</strong> Mimicking Example 1, try \(y_p = A\sin x\). Then</p>
 \[ -A\sin x + 4A\cos x + 5A\sin x = 2\sin x, \]
 <p>that is,</p>
 \[ (4A - 2)\sin x + 4A\cos x = 0. \]
 <p>Sine and cosine are linearly independent, so both coefficients must vanish: \(A = \tfrac12\) <em>and</em> \(A = 0\). That is a contradiction, so something must have gone wrong. Differentiating a sine produces a cosine, and our guess had no room for one.</p>
-<p><strong>The better guess.</strong> Take \(y_p = A\sin x + B\cos x\). Then</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>How should we change the guess? Write down the new \(y_p\) and its first two derivatives.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Take \(y_p = A\sin x + B\cos x\). Then</p>
 \[ y_p' = A\cos x - B\sin x, \qquad y_p'' = -A\sin x - B\cos x. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Plug in and group.</strong></p>
 \[ (4A - 4B - 2)\sin x + (4A + 4B)\cos x = 0. \]
 <p><strong>Solve.</strong> The second bracket gives \(B = -A\), and the first then gives \(8A = 2\). So \(A = \tfrac14\), \(B = -\tfrac14\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y = e^{-2x}(c_1\cos x + c_2\sin x) + \tfrac14\sin x - \tfrac14\cos x. \]</div>
         </div>
 
         <figure class="demo" id="demo-guess">
           <div class="demo-head">
-            <span class="demo-title">Determine the coefficients yourself</span>
+            <span class="demo-title">See why only one pair works</span>
             <div class="pills"><button type="button" id="guess-solve" class="primary">Solve it</button></div>
           </div>
           <div class="demo-controls"><label>A <input id="guess-a" type="range" min="-1" max="1" step="0.05" value="0.6"><output id="guess-a-out"></output></label><label>B <input id="guess-b" type="range" min="-1" max="1" step="0.05" value="0.3"><output id="guess-b-out"></output></label></div>
@@ -98,21 +100,22 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 3</h4>
           <p>Find a particular solution of \(y'' + 4y' + 5y = 4x^2 - 1\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y_p = \tfrac45x^2 - \tfrac{32}{25}x + \tfrac{63}{125}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Choose the guess.</strong> The right side is a polynomial of degree \(2\), so we take a full polynomial of degree \(2\): \(y_p = Ax^2 + Bx + C\).</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>What guess matches \(4x^2 - 1\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>A polynomial of degree \(2\), so we take a full one: \(y_p = Ax^2 + Bx + C\). The \(x\) term is needed too.</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Plug in.</strong> With \(y_p' = 2Ax + B\) and \(y_p'' = 2A\),</p>
 \[ 5A\,x^2 + (8A + 5B)\,x + (2A + 4B + 5C) = 4x^2 - 1. \]
 <p><strong>Match powers of \(x\).</strong></p>
 \[ 5A = 4, \qquad 8A + 5B = 0, \qquad 2A + 4B + 5C = -1. \]
 <p><strong>Solve in order.</strong> First \(A = \tfrac45\), then \(B = -\tfrac{32}{25}\). The last equation reads \(\tfrac85 - \tfrac{128}{25} + 5C = -1\), so \(5C = \tfrac{63}{25}\) and \(C = \tfrac{63}{125}\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y_p = \tfrac45x^2 - \tfrac{32}{25}x + \tfrac{63}{125}. \]</div>
         </div>
 
       </section>
@@ -125,22 +128,23 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 4</h4>
           <p>Find a particular solution of \(y'' - 3y' - 4y = -8e^x\cos 2x\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y_p = \tfrac{10}{13}e^x\cos 2x + \tfrac{2}{13}e^x\sin 2x. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Choose the guess.</strong> An exponential times a cosine calls for \(y_p = e^x(A\cos 2x + B\sin 2x)\).</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The right side is an exponential times a cosine. What is your guess?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(y_p = e^x(A\cos 2x + B\sin 2x)\). The sine is needed even though \(r\) has none.</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Differentiate.</strong></p>
 \[ y_p' = e^x\big[ (A + 2B)\cos 2x + (B - 2A)\sin 2x \big], \]
 \[ y_p'' = e^x\big[ (4B - 3A)\cos 2x - (4A + 3B)\sin 2x \big]. \]
 <p><strong>Plug in and match.</strong> Collecting the cosine and sine terms of \(y_p'' - 3y_p' - 4y_p\),</p>
 \[ -10A - 2B = -8, \qquad 2A - 10B = 0. \]
 <p><strong>Solve.</strong> The second gives \(A = 5B\). Then \(52B = 8\), so \(B = \tfrac{2}{13}\) and \(A = \tfrac{10}{13}\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y_p = \tfrac{10}{13}e^x\cos 2x + \tfrac{2}{13}e^x\sin 2x. \]</div>
         </div>
 
         <p>And if \(r = g_1 + g_2\) is a <em>sum</em>? Then solve \(y'' + ay' + by = g_1\) and \(y'' + ay' + by = g_2\) separately. By linearity, \(y_p = y_{p1} + y_{p2}\) solves the original equation. Two easier problems instead of one harder one. This is often called <dfn>superposition</dfn>.</p>
@@ -148,22 +152,24 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 5</h4>
           <p>Find the general solution of \(y'' - 4y' + 4y = x + 1 + \sin 2x\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y = c_1e^{2x} + c_2xe^{2x} + \tfrac14x + \tfrac12 + \tfrac18\cos 2x. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Homogeneous part.</strong> \(\lambda^2 - 4\lambda + 4 = 0\) has the repeated root \(2\), so \(y_h = c_1e^{2x} + c_2xe^{2x}\).</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>The right side is a sum. What guess would you make for each piece, \(x + 1\) and \(\sin 2x\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(y_{p1} = Ax + B\) and \(y_{p2} = A\sin 2x + B\cos 2x\).</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>First piece,</strong> \(r = x + 1\). Try \(y_{p1} = Ax + B\):</p>
 \[ 4Ax + (4B - 4A) = x + 1 \quad\Longrightarrow\quad A = \tfrac14, \;\; B = \tfrac12. \]
 <p><strong>Second piece,</strong> \(r = \sin 2x\). Try \(y_{p2} = A\sin 2x + B\cos 2x\). The \(4y\) term cancels against the \(y''\) term, leaving</p>
 \[ 8B\sin 2x - 8A\cos 2x = \sin 2x. \]
 <p>So \(A = 0\) and \(B = \tfrac18\).</p>
 <p><strong>Assemble.</strong> \(y = y_h + y_{p1} + y_{p2}\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y = c_1e^{2x} + c_2xe^{2x} + \tfrac14x + \tfrac12 + \tfrac18\cos 2x. \]</div>
         </div>
 
       </section>
@@ -177,38 +183,33 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 6</h4>
           <p>Find a particular solution of \(y'' - 2y' - 3y = e^{3x}\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y_p = \tfrac14xe^{3x}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Homogeneous part first.</strong> The roots are \(-1\) and \(3\), so \(e^{3x}\) already solves the homogeneous equation. The guess \(Ae^{3x}\) cannot work.</p>
-<p><strong>Multiply by \(x\).</strong> Take \(y_p = Axe^{3x}\). Then</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>What should we guess instead? Find \(y_p'\) and \(y_p''\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>Multiply by \(x\): \(y_p = Axe^{3x}\). Then</p>
 \[ y_p' = A(1 + 3x)e^{3x}, \qquad y_p'' = A(6 + 9x)e^{3x}. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Plug in.</strong> The terms with \(x\) cancel, as they must, and we are left with</p>
 \[ 4Ae^{3x} = e^{3x} \quad\Longrightarrow\quad A = \tfrac14. \]
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y_p = \tfrac14xe^{3x}. \]</div>
         </div>
 
         <div class="example">
           <h4>Example 7</h4>
           <p>Find a particular solution of \(y'' - 4y' + 4y = e^{2x}\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y_p = \tfrac12x^2e^{2x}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>A repeated root.</strong> Here both \(e^{2x}\) and \(xe^{2x}\) solve the homogeneous equation, so neither \(Ae^{2x}\) nor \(Axe^{2x}\) can work.</p>
 <p><strong>Multiply by \(x^2\).</strong> With \(y_p = Ax^2e^{2x}\),</p>
 \[ y_p' = A(2x + 2x^2)e^{2x}, \qquad y_p'' = A(2 + 8x + 4x^2)e^{2x}. \]
 <p><strong>Plug in.</strong> Everything cancels except \(2Ae^{2x} = e^{2x}\), so \(A = \tfrac12\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y_p = \tfrac12x^2e^{2x}. \]</div>
         </div>
 
       </section>

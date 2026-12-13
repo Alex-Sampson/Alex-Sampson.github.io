@@ -67,56 +67,59 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example A</h4>
           <p>Solve \(x^2y'' + xy' - 4y = 0\), \(y(1) = -1\), \(y'(1) = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = -\tfrac12x^2 - \tfrac12x^{-2}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Indicial equation.</strong> Trying \(y = x^r\),</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Try \(y = x^r\). What is the indicial equation, and what are its roots?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
 \[ r(r-1) + r - 4 = r^2 - 4 = 0 \quad\Longrightarrow\quad r = \pm 2. \]
+<button type="button">Flip back</button></div>
+</div>
 <p>Two distinct real roots, so \(y = C_1x^2 + C_2x^{-2}\).</p>
 <p><strong>Initial conditions.</strong> Differentiating, \(y' = 2C_1x - 2C_2x^{-3}\). At \(x = 1\),</p>
 \[ C_1 + C_2 = -1, \qquad 2C_1 - 2C_2 = 0. \]
 <p>So \(C_1 = C_2 = -\tfrac12\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(x) = -\tfrac12x^2 - \tfrac12x^{-2}. \]</div>
         </div>
 
         <div class="example">
           <h4>Example B</h4>
           <p>Find the general solution of \(x^2y'' - 3xy' + 4y = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = C_1x^2 + C_2x^2\ln x. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Indicial equation.</strong></p>
 \[ r(r-1) - 3r + 4 = r^2 - 4r + 4 = (r-2)^2 = 0. \]
-<p><strong>A repeated root</strong> \(r = 2\), so the second solution carries a logarithm.</p>
-              </div>
-            </details>
-          </details>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>What is the second solution, and so the general solution?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The root \(r = 2\) is repeated, so the second solution carries a logarithm: \(y = C_1x^2 + C_2x^2\ln x\).</p>
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ y(x) = C_1x^2 + C_2x^2\ln x. \]</div>
         </div>
 
         <div class="example">
           <h4>Example C</h4>
           <p>Find the general solution of \(x^2y'' - xy' + 10y = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = x\big( C_1\cos(3\ln x) + C_2\sin(3\ln x) \big). \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Indicial equation.</strong></p>
 \[ r(r-1) - r + 10 = r^2 - 2r + 10 = 0. \]
 <p><strong>Solve.</strong> The discriminant is \(4 - 40 = -36\), so \(r = 1 \pm 3i\).</p>
-<p><strong>Read off</strong> \(\alpha = 1\) and \(\beta = 3\).</p>
-              </div>
-            </details>
-          </details>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Read off \(\alpha\) and \(\beta\), then write the general solution.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\alpha = 1\) and \(\beta = 3\), so</p>
+\[ y = x\big( C_1\cos(3\ln x) + C_2\sin(3\ln x) \big). \]
+<button type="button">Flip back</button></div>
+</div>
+          </div>
+          <div class="final">\[ y(x) = x\big( C_1\cos(3\ln x) + C_2\sin(3\ln x) \big). \]</div>
         </div>
 
       </section>

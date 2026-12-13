@@ -50,23 +50,23 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 1</h4>
           <p>Solve \(x^2y'' - 5xy' + 9y = 0\) for \(x > 0\), given that \(y_1 = x^3\) is a solution.</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = c_1x^3 + c_2x^3\ln x. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Standard form first.</strong> Divide by \(x^2\):</p>
 \[ y'' - \frac5x\,y' + \frac{9}{x^2}\,y = 0, \]
 <p>so \(P(x) = -5/x\).</p>
-<p><strong>The exponential factor.</strong></p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>With \(P(x) = -5/x\), what is \(e^{-\int P\,dx}\)?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
 \[ e^{-\int P\,dx} = e^{\int 5/x\,dx} = e^{5\ln x} = x^5. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Apply the formula.</strong></p>
 \[ y_2 = x^3\int \frac{x^5}{x^6}\,dx = x^3 \int \frac{dx}{x} = x^3 \ln x. \]
 <p><strong>Independence.</strong> The ratio \(y_2/y_1 = \ln x\) is not constant, so we have a basis of solutions.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(x) = c_1x^3 + c_2x^3\ln x. \]</div>
         </div>
 
       </section>
@@ -82,15 +82,17 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 2</h4>
           <p>Solve \(y\,y'' = 3(y')^2\) by reducing it to first order.</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y = \pm\frac{1}{\sqrt{C_1x + C_2}}, \qquad \text{together with } y \equiv 0. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Substitute.</strong> The equation does not involve \(x\), so let \(u = y'\) with \(u = u(y)\). It becomes</p>
 \[ y\,u\,\frac{du}{dy} = 3u^2. \]
-<p><strong>Look for lost solutions.</strong> We are about to divide by \(u\) and by \(y\). If \(u = 0\) then \(y\) is constant, and every constant satisfies the original equation. Keep these in mind.</p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>We are about to divide by \(u\) and by \(y\). Which solutions could we lose?</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>If \(u = 0\) then \(y\) is constant, and every constant satisfies the original equation. Keep these in mind.</p>
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Separate and integrate.</strong> For \(u \neq 0\), \(y \neq 0\),</p>
 \[ \int \frac{du}{u} = 3\int \frac{dy}{y} \quad\Longrightarrow\quad \ln|u| = 3\ln|y| + c \quad\Longrightarrow\quad u = K y^3. \]
 <p><strong>A second first order equation.</strong> Since \(u = y'\),</p>
@@ -98,9 +100,8 @@ extra_css: /assets/css/course.css
 <p><strong>Solve for \(y\).</strong> Renaming the constants,</p>
 \[ y^2 = \frac{1}{C_1x + C_2}, \qquad y = \pm\frac{1}{\sqrt{C_1x + C_2}}. \]
 <p>Taking \(C_1 = 0\) recovers the nonzero constant solutions, and \(y \equiv 0\) is listed separately.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y = \pm\frac{1}{\sqrt{C_1x + C_2}}, \qquad \text{together with } y \equiv 0. \]</div>
         </div>
 
         <p><strong>Case 3.</strong> \(G(x, y', y'') = 0\): the function \(y\) itself does not appear. Set \(u = y'\) and \(u' = y''\) directly. Here we do not need the chain rule.</p>
@@ -108,23 +109,24 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 3</h4>
           <p>Solve \(2x\,y'' = 3y'\) for \(x > 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(x) = c_1x^{5/2} + c_2. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Substitute.</strong> With \(u = y'\),</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Which variable is missing from this equation? Write down the first order equation you would solve.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>The function \(y\) itself is missing, so set \(u = y'\) and \(u' = y''\):</p>
 \[ 2x\,\frac{du}{dx} = 3u. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>Separate.</strong></p>
 \[ \int \frac{du}{u} = \int \frac{3}{2x}\,dx \quad\Longrightarrow\quad \ln|u| = \tfrac32 \ln x + c \quad\Longrightarrow\quad u = K x^{3/2}. \]
 <p>The case \(u = 0\) is included by allowing \(K = 0\).</p>
 <p><strong>Integrate once more.</strong></p>
 \[ y = \int K x^{3/2}\,dx = \tfrac25 K x^{5/2} + c_2. \]
 <p>Writing \(c_1 = \tfrac25 K\) gives the result.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(x) = c_1x^{5/2} + c_2. \]</div>
         </div>
 
       </section>
@@ -168,59 +170,54 @@ extra_css: /assets/css/course.css
         <div class="example">
           <h4>Example 4</h4>
           <p>Solve \(y'' - 2y' - 3y = 0\), \(y(0) = 1\), \(y'(0) = -1\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(t) = e^{-t}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Characteristic equation.</strong></p>
 \[ \lambda^2 - 2\lambda - 3 = 0 \quad\Longrightarrow\quad \lambda_1 = -1, \;\; \lambda_2 = 3. \]
 <p>So the general solution is \(y = c_1e^{-t} + c_2e^{3t}\).</p>
-<p><strong>Impose the initial conditions.</strong></p>
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Use the initial conditions to find \(c_1\) and \(c_2\).</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
 \[ y(0) = c_1 + c_2 = 1, \qquad y'(0) = -c_1 + 3c_2 = -1. \]
 <p>Adding the two equations gives \(4c_2 = 0\). So \(c_2 = 0\), \(c_1 = 1\).</p>
+<button type="button">Flip back</button></div>
+</div>
 <p>Notice that the growing exponential is switched off exactly. Nudge \(y'(0)\) in the figure and it comes right back.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(t) = e^{-t}. \]</div>
         </div>
 
         <div class="example">
           <h4>Example 5</h4>
           <p>Find the general solution of \(y'' - 4y' + 4y = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(t) = c_1e^{2t} + c_2\,te^{2t}. \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
+          <div class="work">
 <p><strong>Characteristic equation.</strong></p>
 \[ \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0. \]
 <p><strong>A repeated root</strong> \(\lambda = 2\). One solution is \(e^{2t}\), and the second is \(te^{2t}\).</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(t) = c_1e^{2t} + c_2\,te^{2t}. \]</div>
         </div>
 
         <div class="example">
           <h4>Example 6</h4>
           <p>Find the general real solution of \(y'' + 2y' + 10y = 0\).</p>
-          <details class="answer">
-            <summary>Solution</summary>
-            <div class="final">\[ y(t) = e^{-t}\big(C_1\cos 3t + C_2\sin 3t\big). \]</div>
-            <details class="how">
-              <summary>Show me how</summary>
-              <div class="work">
-<p><strong>Characteristic equation.</strong> \(\lambda^2 + 2\lambda + 10 = 0\), so</p>
+          <div class="work">
+<div class="flip">
+<div class="face front"><span class="tag">Your turn</span>
+<p>Write down the characteristic equation and find its roots.</p>
+<button type="button">Flip to check</button></div>
+<div class="face back"><span class="tag">Check</span>
+<p>\(\lambda^2 + 2\lambda + 10 = 0\), so</p>
 \[ \lambda = \frac{-2 \pm \sqrt{4 - 40}}{2} = \frac{-2 \pm 6i}{2} = -1 \pm 3i. \]
+<button type="button">Flip back</button></div>
+</div>
 <p><strong>The complex form.</strong> We could stop at \(y = c_1e^{(-1+3i)t} + c_2 e^{(-1-3i)t}\). But we usually want real functions.</p>
 <p><strong>Euler's identity</strong> \(e^{i\theta} = \cos\theta + i\sin\theta\), with cosine even and sine odd, gives</p>
 \[ y = e^{-t}\Big( (c_1 + c_2)\cos 3t + i\,(c_1 - c_2)\sin 3t \Big). \]
 <p><strong>Read off two real solutions.</strong> Choosing \(c_1, c_2\) suitably shows that \(e^{-t}\cos 3t\) and \(e^{-t}\sin 3t\) each solve the equation. They are linearly independent, so they form a basis, and we can skip all that algebra next time.</p>
-              </div>
-            </details>
-          </details>
+          </div>
+          <div class="final">\[ y(t) = e^{-t}\big(C_1\cos 3t + C_2\sin 3t\big). \]</div>
         </div>
 
       </section>
