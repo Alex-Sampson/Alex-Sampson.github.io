@@ -114,14 +114,22 @@
       const pts=[torus(u,w),torus(u+du,w),torus(u+du,w+dv),torus(u,w+dv)].map(project);
       const shade=.5+.5*(.77*sin(w)-.47*sin(u)*cos(w)-.4*cos(u)*cos(w));
       const color=heat?(cos(w+dv/2)>0?'164,29%':'348,48%'):'39,48%';
-      patches.push({pts,depth:pts.reduce((a,p)=>a+p[2],0)/4,fill:'hsl('+color+','+(32+shade*53)+'%)',line:mesh&&(i%3===0||j%3===0)});
+      patches.push({pts,depth:pts.reduce((a,p)=>a+p[2],0)/4,fill:'hsl('+color+','+(32+shade*53)+'%)',meridian:mesh&&i%3===0,parallel:mesh&&j%3===0});
     }
     patches.sort((a,b)=>a.depth-b.depth);
     function poly(pts,fill,stroke,width){
       ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
       ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
     }
-    for(const p of patches)poly(p.pts,p.fill,p.line?'rgba(51,35,22,.36)':p.fill,1.2);
+    for(const p of patches){
+      poly(p.pts,p.fill,p.fill,1.2);
+      if(!p.meridian && !p.parallel)continue;
+      const [a,b,,d]=p.pts;
+      ctx.beginPath();
+      if(p.meridian){ctx.moveTo(a[0],a[1]);ctx.lineTo(d[0],d[1]);}
+      if(p.parallel){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
+      ctx.strokeStyle='rgba(51,35,22,.54)';ctx.lineWidth=1.65;ctx.stroke();
+    }
     const P=torus(-PI/2,v);
     const local=(x,y,z)=>project([P[0]+x,P[1]+y*sin(v)-z*cos(v),P[2]+y*cos(v)+z*sin(v)]);
     const [x,y]=project(P),[ex,ey]=local(0,0,1.04);
@@ -133,7 +141,7 @@
       if(Math.hypot(ey-y,ex-x)>15)poly([[ex,ey],...[a-.4,a+.4].map(k=>[ex-18*cos(k),ey-18*sin(k)])],ink,ink,2);
     }
     ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,9,0,tau);ctx.fill();
-    caption(r,'Gaussian curvature K = '+Number(curvature(v).toFixed(3))+(heat?' · Green positive, garnet negative.':'')+' Marker shown through the surface.');
+    caption(r,'Gaussian curvature K = '+Number(curvature(v).toFixed(3))+(heat?' · Green positive, garnet negative.':'.')+' Marker shown through the surface.');
   });
   if(redraw)new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
