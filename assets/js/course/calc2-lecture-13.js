@@ -126,3 +126,96 @@
   $("sector-pre").querySelector("button").setAttribute("aria-pressed", "true");
   S.sync();
 })();
+
+// Area between two polar curves: inside the limaçon, outside the circle, which is traced twice on [0, 2π]
+(() => {
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const PI = Math.PI;
+  const canvas = $("demo-between-canvas");
+  const lima = q => 2 + Math.sin(q), circ = q => 3 * Math.sin(q);
+  // area swept from 0 to q: the integrals of r^2 / 2
+  const aL = q => 2.25 * q + 2 - 2 * Math.cos(q) - Math.sin(2 * q) / 8;
+  const aC = q => 2.25 * q - (9 / 8) * Math.sin(2 * q);
+  const S = steps($("demo-between"), { names: ["The limaçon", "The circle, once", "The circle, again", "Subtract once"], dur: [3.4, 2.8, 2.8, 2], formula: true, redraw: () => redraw() });
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, e = ease(t);
+    c.clearRect(0, 0, w, h);
+    const narrow = w < 640;
+    const box = narrow ? [8, 8, w - 16, h * 0.54 - 8] : [8, 8, w * 0.48 - 8, h - 16];
+    const rr = narrow ? [34, h * 0.54 + 34, w - 46, h * 0.46 - 62] : [w * 0.48 + 40, 30, w * 0.52 - 52, h - 66];
+
+    // ---- left: the two curves; the window is x in [-2.6, 2.6], y in [-1.45, 3.45] ----
+    const k = Math.min(box[2] / 5.2, box[3] / 4.9), ox = box[0] + box[2] / 2, oy = box[1] + box[3] / 2 + k * 1.0;
+    const X = x => ox + k * x, Y = y => oy - k * y, at = (f, q) => [f(q) * Math.cos(q), f(q) * Math.sin(q)];
+    const pts = (f, a, b, n = 300) => Array.from({ length: n }, (_, i) => at(f, a + (b - a) * i / (n - 1)));
+    const trace = list => list.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))));
+    const swept = (f, a, b, col, alpha) => { c.beginPath(); c.moveTo(ox, oy); pts(f, a, b).forEach(([x, y]) => c.lineTo(X(x), Y(y))); c.closePath(); c.globalAlpha = alpha; c.fillStyle = col; c.fill(); c.globalAlpha = 1; };
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; line(c, X(-2.55), oy, X(2.55), oy); line(c, ox, Y(-1.35), ox, Y(3.35));
+
+    const qL = st === 0 ? 2 * PI * e : 2 * PI;                        // how far each curve has been swept
+    const qC = st === 0 ? 0 : st === 1 ? PI * e : st === 2 ? PI + PI * e : 2 * PI;
+    if (st < 3) {
+      if (qL > 0.01) swept(lima, 0, qL, C.rise, 0.2);
+      if (qC > 0.01) swept(circ, 0, Math.min(qC, PI), C.accent, 0.28);
+      if (st === 2 && qC > PI + 0.01) swept(circ, PI, qC, C.accent, 0.38);   // painted a second time
+    } else {                                                          // the limaçon with the disc removed
+      c.beginPath(); trace(pts(lima, 0, 2 * PI)); c.closePath(); trace(pts(circ, 0, PI)); c.closePath();
+      c.globalAlpha = 0.2 + 0.18 * e; c.fillStyle = C.rise; c.fill("evenodd"); c.globalAlpha = 1;
+    }
+    c.lineWidth = 2.4; c.strokeStyle = C.rise; path(c, { X, Y }, pts(lima, 0, Math.max(qL, 0.01)));
+    if (qC > 0.01) { c.strokeStyle = C.accent; path(c, { X, Y }, pts(circ, 0, Math.min(qC, PI))); }
+    // the moving ray; when r < 0 it points one way and the curve is on the other
+    const moving = (st === 0 && t < 1) || (st === 1 && t < 1) || st === 2;
+    if (moving) {
+      const q = st === 0 ? qL : qC, f = st === 0 ? lima : circ, [x, y] = at(f, q), back = f(q) < -0.05;
+      if (back) {
+        c.strokeStyle = C["ink-soft"]; c.lineWidth = 1.3; c.setLineDash([4, 4]); line(c, ox, oy, X(1.3 * Math.cos(q)), Y(1.3 * Math.sin(q))); c.setLineDash([]);
+        mtext(c, "\\theta", X(1.45 * Math.cos(q)), Y(1.45 * Math.sin(q)) + 4, C["ink-soft"], "center", 14);
+      }
+      c.strokeStyle = C.ink; c.lineWidth = 1.5; line(c, ox, oy, X(x), Y(y)); dot(c, X(x), Y(y), 5, st === 0 ? C.rise : C.accent);
+    }
+    mtext(c, "r = 2 + \\sin\\theta", X(1.25), Y(-1.12), C.rise, "left", 14);
+    if (st >= 1) mtext(c, "r = 3\\sin\\theta", ox, Y(1.55), st === 2 ? C.ink : C.accent, "center", 14);
+    if (st === 2 && t > 0.5) mtext(c, "\\text{lap 2}", ox, Y(1.05), C.ink, "center", 13);
+    if (st === 3) mtext(c, "A", X(-1.55), Y(0.2), C.ink, "center", 18);
+
+    // ---- right: the area swept so far, against theta ----
+    const v = axes(c, rr, [0, 2 * PI, 0, 15.5], "θ", [PI / 2, 5]);
+    mtext(c, "\\text{area swept by angle }\\theta", v.l, v.t - 13, C["ink-soft"], "left", 14);
+    [[9 * PI / 4, "\\tfrac{9\\pi}{4}"], [9 * PI / 2, "\\tfrac{9\\pi}{2}"]].forEach(([a, tx]) => {
+      c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.setLineDash([3, 5]); line(c, v.l, v.Y(a), v.l + v.w, v.Y(a)); c.setLineDash([]);
+      mtext(c, tx, v.l + 8, v.Y(a) - 11, C["ink-soft"], "left", 14);
+    });
+    const graph = (fn, a, b, col, dash) => { if (b - a < 0.02) return; c.strokeStyle = col; c.lineWidth = 2.4; c.setLineDash(dash || []); path(c, v, Array.from({ length: 200 }, (_, i) => { const q = a + (b - a) * i / 199; return [q, fn(q)]; })); c.setLineDash([]); };
+    graph(aL, 0, qL, C.rise);
+    graph(aC, 0, Math.min(qC, PI), C.accent);
+    if (st >= 2) graph(aC, PI, qC, C.accent, [7, 5]);
+    if (st === 3) { c.strokeStyle = C["ink-faint"]; c.setLineDash([2, 4]); line(c, v.X(PI), v.Y(aC(PI)), v.X(2 * PI), v.Y(aC(PI))); c.setLineDash([]); }
+    if (qL > 0.01) dot(c, v.X(qL), v.Y(aL(qL)), 4.5, C.rise);
+    if (qC > 0.01) dot(c, v.X(st === 3 ? PI : qC), v.Y(aC(st === 3 ? PI : qC)), 4.5, C.accent);
+    if (qL > 2.6) mtext(c, "\\text{limaçon}", v.X(2.55), v.Y(aL(2.55)) - 10, C.rise, "right", 14);
+    if (qC >= PI - 0.01) mtext(c, "\\text{circle}", v.X(2.4), v.Y(aC(2.4)) + 22, C.accent, "left", 14);
+    if (st === 3) {                                                   // the answer is the gap between them
+      const x = v.X(2 * PI) - 7, a = v.Y(aL(2 * PI)), b = v.Y(aC(PI));
+      c.strokeStyle = C.ink; c.lineWidth = 2; line(c, x, a, x, a + (b - a) * e); line(c, x - 5, a, x + 5, a); if (t >= 1) line(c, x - 5, b, x + 5, b);
+      mtext(c, "A", x - 10, (a + b) / 2 + 6, C.ink, "right", 17);
+    }
+
+    const num = x => x.toFixed(3);
+    rich($("between-note"), [
+      `The limaçon is traced exactly once as \\(\\theta\\) runs from \\(0\\) to \\(2\\pi\\). Area swept so far: \\(${num(aL(qL))}\\).`,
+      `The circle is finished already at \\(\\theta = \\pi\\). Area swept so far: \\(${num(aC(qC))}\\), heading for \\(\\pi\\big(\\tfrac32\\big)^2\\).`,
+      `For \\(\\theta \\gt \\pi\\), \\(r = 3\\sin\\theta\\) is negative, so the point goes round the same circle again. Run to \\(2\\pi\\), the integral counts the disc twice, and limaçon minus circle would be \\(\\tfrac{9\\pi}2 - \\tfrac{9\\pi}2 = 0\\): no area at all.`,
+      `Sweep each curve once, over its own range: the limaçon over \\([0, 2\\pi]\\), the circle over \\([0, \\pi]\\). The shaded region has area \\(A = \\tfrac{9\\pi}4 \\approx ${num(9 * PI / 4)}\\).`
+    ][st]);
+    S.labels(["\\(0 \\le \\theta \\le 2\\pi\\)", "\\(0 \\le \\theta \\le \\pi\\)", "\\(\\pi \\le \\theta \\le 2\\pi\\): the trap", "limaçon minus disc"]);
+    S.formula([
+      `A_{\\text{out}} = \\int_0^{2\\pi}\\tfrac12(2 + \\sin\\theta)^2\\,d\\theta = ${hot("\\tfrac{9\\pi}{2}")}`,
+      `A_{\\text{in}} = \\int_0^{\\pi}\\tfrac12(3\\sin\\theta)^2\\,d\\theta = ${hot("\\tfrac{9\\pi}{4}")}`,
+      `\\int_0^{${hot("2\\pi")}}\\tfrac12(3\\sin\\theta)^2\\,d\\theta = ${hot("\\tfrac{9\\pi}{2}")} = 2A_{\\text{in}}`,
+      `A = \\tfrac{9\\pi}{2} - \\tfrac{9\\pi}{4} = ${hot("\\tfrac{9\\pi}{4}")}`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();
