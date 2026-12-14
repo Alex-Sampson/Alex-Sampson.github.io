@@ -30,6 +30,25 @@ extra_css: /assets/css/course.css
         \[ x(t) = r\cos(\omega t), \qquad y(t) = r\sin(\omega t), \qquad z(t) = v_\parallel t, \]
         <p>where \(r = \frac{mv_\perp}{|q|B}\) (the <em>Larmor radius</em>) and \(\omega = \frac{|q|B}{m}\) (the <em>cyclotron frequency</em>) are just constants. The \(\cos\) and \(\sin\) produce the circular motion; \(z\) climbs steadily. Parameterizing by time makes the motion easy to study, and to do calculus on.</p>
 
+        <figure class="demo" id="demo-helix">
+          <div class="demo-head">
+            <span class="demo-title">An electron in a magnetic field</span>
+            <div class="pills">
+              <button type="button" data-view="32,20" aria-pressed="true">in space</button>
+              <button type="button" data-view="-90,88">from above</button>
+              <button type="button" data-view="-90,0">from the side</button>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <label>\(t\) <input type="range" id="helix-t" min="0" max="12" step="0.02" value="7.5"><output id="helix-t-out"></output></label>
+            <label>field \(B\) <input type="range" id="helix-B" min="1" max="2.5" step="0.1" value="1.5"><output id="helix-B-out"></output></label>
+            <label>\(v_\perp\) <input type="range" id="helix-vp" min="0.5" max="2.5" step="0.1" value="2"><output id="helix-vp-out"></output></label>
+            <label>\(v_\parallel\) <input type="range" id="helix-vz" min="0" max="0.5" step="0.01" value="0.35"><output id="helix-vz-out"></output></label>
+          </div>
+          <canvas id="demo-helix-canvas" role="img" aria-label="A three-dimensional picture, which can be rotated by dragging. A charged particle circles about a vertical magnetic field while drifting upward, tracing a helix. Its shadow on the floor moves round a circle. Seen from above the path is a circle; seen from the side it is a wave."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">path, \(v_\parallel\)</span><span class="key" style="--k:var(--accent)">the circle seen from above, \(v_\perp\)</span></span><span id="helix-note"></span></figcaption>
+        </figure>
+
       </section>
 
       <section id="plotting">
@@ -253,4 +272,5 @@ extra_css: /assets/css/course.css
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/course/calc2-lecture-11.js' | relative_url }}"></script>

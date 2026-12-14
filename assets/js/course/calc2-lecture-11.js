@@ -176,3 +176,34 @@
   });
   S.st = 0; S.sync();
 })();
+
+// The opening example: an electron in a uniform magnetic field, in units where its mass and charge size are 1
+(() => {
+  const { stage } = window.Space;
+  const PI = Math.PI;
+  stage("demo-helix", {
+    inputs: ["helix-t", "helix-B", "helix-vp", "helix-vz"], az: 32, el: 20, extent: 4.1, center: [0, 0, 2.6],
+    note: "helix-note", play: { sweep: "helix-t", seconds: 9, hold: 1.5 }
+  }, (g, [T, B, vp, vz]) => {
+    const r = vp / B, P = t => [r * Math.cos(B * t), r * Math.sin(B * t), vz * t], END = 12;
+    const path = (to, z) => Array.from({ length: 241 }, (_, i) => { const p = P(to * i / 240); return z === undefined ? p : [p[0], p[1], z]; });
+    g.floor(0, 3, { alpha: 0.22 });
+    g.axes({ length: 3, zLength: 6.4, negative: false, ticks: false });
+    for (const [x, y] of [[-2.7, -2.7], [-2.7, 2.7], [2.7, -2.7]]) g.arrow([x, y, 0.3], [x, y, 2.3], { color: "ink-faint", width: 1.4 });
+    g.label([2.7, -2.7, 2.3], "\\vec B", { color: "ink-soft", dx: 0, dy: -10, align: "center" });
+
+    g.curve(Array.from({ length: 97 }, (_, i) => [r * Math.cos(2 * PI * i / 96), r * Math.sin(2 * PI * i / 96), 0]), { color: "accent", width: 1.8 });
+    g.curve(path(END), { color: "ink-faint", width: 1, alpha: 0.55 });
+    g.curve(path(T), { color: "rise", width: 2.8 });
+
+    const p = P(T), shadow = [p[0], p[1], 0];
+    g.line(shadow, p, { color: "ink-faint", width: 1, dash: [4, 4] });
+    g.dot(shadow, { color: "accent", r: 4 });
+    // the velocity, split into the part that goes round and the part that goes up
+    g.arrow(p, [p[0] - vp * Math.sin(B * T) * 0.8, p[1] + vp * Math.cos(B * T) * 0.8, p[2]], { color: "accent", label: "v_\\perp" });
+    if (vz > 0.02) g.arrow(p, [p[0], p[1], p[2] + vz * 2.4], { color: "rise", label: "v_\\parallel" });
+    g.dot(p, { color: "ink", r: 5 });
+
+    g.note(`Round: radius \\(r = v_\\perp / B = ${r.toFixed(2)}\\), angular speed \\(\\omega = B = ${B.toFixed(1)}\\). Up: \\(z = v_\\parallel t = ${p[2].toFixed(2)}\\). The speed \\(\\sqrt{v_\\perp^2 + v_\\parallel^2} = ${Math.hypot(vp, vz).toFixed(2)}\\) never changes: a magnetic force turns the particle but does no work.`);
+  });
+})();
