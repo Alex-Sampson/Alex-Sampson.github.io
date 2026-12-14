@@ -33,19 +33,35 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-rev">
           <div class="demo-head">
-            <span class="demo-title">Slicing a solid of revolution</span>
+            <span class="demo-title">Turning a region into a solid</span>
             <div class="pills" id="rev-pre">
-              <button type="button" data-p="disk">disks</button>
-              <button type="button" data-p="washer">washers</button>
-              <button type="button" data-p="shell">shells</button>
-              <button type="button" data-p="shell3">shells, axis \(x = 3\)</button>
+              <button type="button" data-p="disk" data-view="30,22">disks</button>
+              <button type="button" data-p="washer" data-view="-26,20">washers</button>
+              <button type="button" data-p="shell" data-view="30,18">shells</button>
+              <button type="button" data-p="shell3" data-view="24,18">shells, axis \(x = 3\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>slices \(n\) <input id="rev-n" type="range" min="1" max="40" step="1" value="5"><output id="rev-n-out"></output></label></div>
-          <canvas id="demo-rev-canvas" role="img" aria-label="A region, its mirror image across the axis of rotation, and n slices drawn as rectangles: disks or washers across the axis, or shells parallel to it. The note compares the sum of the slice volumes with the exact volume."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">region</span><span class="key" style="--k:var(--ink-faint)">its mirror image</span><span class="key" style="--k:var(--rise)">slices</span><span class="key" style="--k:var(--accent)">axis of rotation</span></span><span id="rev-note"></span></figcaption>
+          <div class="stepper">
+            <button type="button" class="play" id="rev-play">▶ Play</button>
+            <span class="step-nav"><button type="button" class="step-btn" id="rev-back" aria-label="Back one stage">◀ Back</button><span class="step-count" id="rev-count" aria-live="polite">Stage 1 of 4</span><button type="button" class="step-btn" id="rev-step" aria-label="Next stage">Next ▶</button></span>
+            <span class="step-gap"></span>
+            <button type="button" class="step-btn quiet" id="rev-reset">↺ Start over</button>
+            <button type="button" class="step-btn quiet" id="rev-all">Jump to end</button>
+          </div>
+          <div class="demo-controls">
+            <label>number of slices \(n\) <input id="rev-n" type="range" min="1" max="30" step="1" value="6"><output id="rev-n-out"></output></label>
+          </div>
+          <div class="build" id="rev-build" aria-live="polite"></div>
+          <canvas id="demo-rev-canvas" role="img" aria-label="A three-dimensional picture, which can be rotated by dragging. One thin strip of a flat region is measured, then turns about an axis into a disk, washer or shell; n such slices fill the solid, and as n grows they become the smooth solid. The formula above the picture and the caption give the matching volumes."></canvas>
+          <ol class="stages four pick">
+            <li><button type="button"><b>1 · Radius</b><span></span></button></li>
+            <li><button type="button"><b>2 · Turn</b><span></span></button></li>
+            <li><button type="button"><b>3 · Add up</b><span></span></button></li>
+            <li><button type="button"><b>4 · Limit</b><span></span></button></li>
+          </ol>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">region</span><span class="key" style="--k:var(--accent)">one strip and its slice; axis (dashed)</span><span class="key" style="--k:var(--rise)">all \(n\) slices, then the solid</span></span><span id="rev-note"></span></figcaption>
         </figure>
-        <p>The figure is a cross-section of the solid through its axis: each rectangle together with its mirror image is a cut through one disk, washer or shell.</p>
+        <p>The formula above the picture is built one piece at a time, in step with the figure: first the radius of one thin strip, then the volume of the single slice it sweeps out, then the sum of \(n\) slices, and finally the integral as \(n \to \infty\). Press Play to watch all four stages, or use Next and Back to go one stage at a time; you can also click a stage below the picture to jump to it. Drag the picture to look at it from any side.</p>
 
         <div class="example">
           <h4>Example 1 · Disks about the \(y\)-axis</h4>
@@ -325,4 +341,5 @@ extra_css: /assets/css/course.css
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/course/calc2-lecture-05.js' | relative_url }}"></script>

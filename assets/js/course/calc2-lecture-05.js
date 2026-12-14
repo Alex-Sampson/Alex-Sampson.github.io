@@ -1,76 +1,305 @@
-// Calculus II, Lecture 5: slicing solids of revolution; polygons approaching a curve
+// Calculus II, Lecture 5: a solid of revolution in 3D, cut into disks, washers or shells; polygons approaching a curve
 (() => {
   const { $, C, fit, axes, line, path, view, rich } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const PI = Math.PI;
 
-  // ======== Figure 1: disks, washers, shells ========
-  // Everything is described in axis coordinates (u along the axis, r distance from it),
-  // then placed on the page on either side of the axis.
+  // ======== Figure 1: a region turned about an axis, then cut into disks, washers or shells ========
+  // A point of the region is described by (u, ρ): u along the axis of rotation and ρ its signed
+  // distance from the axis, in the plane of the region. Turning by φ sends (u, ρ) to
+  // u·A + ρ(cos φ·N + sin φ·B), where A runs along the axis and N, B span the plane across it.
+  // The figure plays in four stages: Radius, Turn, Add up, Limit.
   (() => {
-    const canvas = $("demo-rev-canvas"), nIn = $("rev-n");
+    const { V, stage } = window.Space, Space = window.Space;
+    const { reduced } = window.Lesson;
+    const nIn = $("rev-n"), ease = t => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2);
+    const clamp = t => Math.max(0, Math.min(1, t));
+    const up = [0, 0, 1], right = [0, 1, 0], toward = [1, 0, 0];
+
+    // Each preset: the region in the xy-plane, the axis, the slicing interval, and one slice
+    // [a, b] of that interval as a box {u: [u0, u1], q: [q0, q1]} in distance from the axis.
     const pre = {
-      disk: { axis: "v", c: 0, box: [-8, 8, 0, 2.4], step: [2, 0.5], kind: "disk", lo: 1, hi: 2,
-              out: u => Math.exp(u), inn: () => 0, exact: PI / 2 * (Math.exp(4) - Math.exp(2)), exTex: "\\tfrac\\pi2(e^4 - e^2)",
-              region: () => [[1, 0], ...sample(u => [u, Math.exp(u)], 1, 2, 60), [2, 0]] },
-      washer: { axis: "h", c: 0, box: [-0.25, 1.4, -4.8, 4.8], step: [0.5, 2], kind: "disk", lo: 0, hi: 1,
-              out: u => 8 * u - 4 * u * u, inn: u => 4 * u, exact: 16 * PI / 5, exTex: "\\tfrac{16\\pi}{5}",
-              region: () => [...sample(u => [u, 4 * u], 0, 1, 2), ...sample(u => [u, 8 * u - 4 * u * u], 1, 0, 60)] },
-      shell: { axis: "v", c: 0, box: [-4, 4, 0, 6.6], step: [1, 1], kind: "shell", lo: 1, hi: 3,
-              h: r => 6 / r, exact: 24 * PI, exTex: "24\\pi",
-              region: () => [...sample(r => [6 / r, r], 1, 3, 60), [0, 3], [0, 1]] },
-      shell3: { axis: "v", c: 3, box: [-0.6, 6.6, 0, 4.6], step: [1, 1], kind: "shell", lo: 1, hi: 3,
-              h: r => (3 - r) ** 2, exact: 8 * PI, exTex: "8\\pi",
-              region: () => [...sample(r => [(3 - r) ** 2, r], 1, 3, 60), [0, 3], [0, 1]] },
-    };
-    let cur = pre.disk;
-    // (u, r, side) -> page coordinates
-    const place = (p, u, r, s) => (p.axis === "v" ? [p.c + s * r, u] : [u, p.c + s * r]);
-    const poly = (c, v, pts, fill, alpha, stroke, width) => {
-      c.beginPath();
-      pts.forEach(([x, y], i) => (i ? c.lineTo(v.X(x), v.Y(y)) : c.moveTo(v.X(x), v.Y(y))));
-      c.closePath();
-      if (fill) { c.fillStyle = fill; c.globalAlpha = alpha; c.fill(); c.globalAlpha = 1; }
-      if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); }
-    };
-    const rect = (p, u0, u1, r0, r1, s) => [place(p, u0, r0, s), place(p, u1, r0, s), place(p, u1, r1, s), place(p, u0, r1, s)];
-    const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), n = +nIn.value, p = cur, d = (p.hi - p.lo) / n;
-      c.clearRect(0, 0, w, h);
-      const v = axes(c, [46, 10, w - 60, h - 34], p.box, "x", p.step);
-      c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
-      const reg = p.region();
-      poly(c, v, reg.map(([u, r]) => place(p, u, r, -1)), C["ink-faint"], 0.12, C["ink-faint"], 1.2);
-      poly(c, v, reg.map(([u, r]) => place(p, u, r, 1)), C["ink-soft"], 0.2, C.ink, 2);
-      let V = 0;
-      for (let i = 0; i < n; i++) {
-        const a = p.lo + i * d, m = a + d / 2;
-        let pieces;
-        if (p.kind === "disk") {
-          const R = p.out(m), r = p.inn(m); V += PI * (R * R - r * r) * d;
-          pieces = [rect(p, a, a + d, r, R, 1), rect(p, a, a + d, r, R, -1)];
-        } else {
-          const H = p.h(m); V += 2 * PI * m * H * d;
-          pieces = [rect(p, 0, H, a, a + d, 1), rect(p, 0, H, a, a + d, -1)];
-        }
-        pieces.forEach((q, k) => poly(c, v, q, C.rise, k ? 0.16 : 0.32, C.rise, 1));
+      disk: {
+        axis: "v", c: 0, word: "disk", words: "disks", across: true, d: "\\Delta y", stretch: 3,
+        region: [[0, 1], ...sample(y => [Math.exp(y), y], 1, 2, 50), [0, 2]],
+        lo: 1, hi: 2, slab: (a, b) => ({ u: [a, b], q: [0, Math.exp((a + b) / 2)] }),
+        plane: { x: [0, 8.2], y: [0, 2.6], xt: [2, 4, 6, 8], yt: [1, 2] },
+        desc: "bounded by \\(y = \\ln x\\), \\(y = 1\\), \\(y = 2\\) and \\(x = 0\\), turned about the \\(y\\)-axis",
+        dV: "\\pi r^2\\,\\Delta y", int: "\\int_1^2 \\pi e^{2y}\\,dy",
+        exact: PI / 2 * (Math.exp(4) - Math.exp(2)), exTex: "\\tfrac\\pi2(e^4 - e^2)",
+        tags: [["r", "r = e^{y}"]], v: "y", lim: "_1^2",
+        start: [["r = e^{y}", "\\text{radius}"]],
+        dv: v => [[`\\pi\\big(e^{${v}}\\big)^2`, "\\text{circle } \\pi r^2"]]
+      },
+      washer: {
+        axis: "h", c: 0, word: "washer", words: "washers", across: true, d: "\\Delta x",
+        region: [...sample(x => [x, 4 * x], 0, 1, 2), ...sample(x => [x, 8 * x - 4 * x * x], 1, 0, 50)],
+        lo: 0, hi: 1, slab: (a, b) => { const m = (a + b) / 2; return { u: [a, b], q: [4 * m, 8 * m - 4 * m * m] }; },
+        plane: { x: [0, 1.4], y: [0, 4.7], xt: [0.5, 1], yt: [1, 2, 3, 4] },
+        desc: "between \\(y = 8x - 4x^2\\) and \\(y = 4x\\), turned about the \\(x\\)-axis",
+        dV: "\\pi\\big(r_{\\text{out}}^2 - r_{\\text{in}}^2\\big)\\Delta x", int: "\\int_0^1 \\pi\\big[(8x - 4x^2)^2 - (4x)^2\\big]dx",
+        exact: 16 * PI / 5, exTex: "\\tfrac{16\\pi}{5}",
+        tags: [["out", "r_{\\text{out}} = 8x - 4x^2"], ["in", "r_{\\text{in}} = 4x"]], v: "x", lim: "_0^1",
+        start: [["r_{\\text{out}} = 8x - 4x^2", "\\text{outer radius}"], ["r_{\\text{in}} = 4x", "\\text{inner radius}"]],
+        dv: v => [[`\\pi\\big[(8${v} - 4${v}^2)^2 - (4${v})^2\\big]`, "\\text{ring } \\pi r_{\\text{out}}^2 - \\pi r_{\\text{in}}^2"]]
+      },
+      shell: {
+        axis: "v", c: 0, word: "shell", words: "shells", across: false, d: "\\Delta x",
+        region: [[1, 0], [3, 0], ...sample(x => [x, 6 / x], 3, 1, 50)],
+        lo: 1, hi: 3, slab: (a, b) => ({ u: [0, 12 / (a + b)], q: [a, b] }),
+        plane: { x: [0, 3.6], y: [0, 6.7], xt: [1, 2, 3], yt: [2, 4, 6] },
+        desc: "under \\(y = \\tfrac6x\\) for \\(1 \\le x \\le 3\\), turned about the \\(y\\)-axis",
+        dV: "2\\pi r h\\,\\Delta x", int: "\\int_1^3 2\\pi x\\cdot\\tfrac6x\\,dx",
+        exact: 24 * PI, exTex: "24\\pi",
+        tags: [["r", "r = x"], ["h", "h = \\tfrac6x"]], v: "x", lim: "_1^3",
+        start: [["r = x", "\\text{radius}"], ["h = \\tfrac6x", "\\text{height}"]],
+        dv: v => [[`2\\pi ${v}`, "2\\pi r"], [`\\tfrac{6}{${v}}`, "h"]],
+        after: " Every midpoint sum is exact here, because \\(r h = x\\cdot\\tfrac6x = 6\\) is constant."
+      },
+      shell3: {
+        axis: "v", c: 3, word: "shell", words: "shells", across: false, d: "\\Delta x",
+        region: [[0, 0], [2, 0], ...sample(x => [x, x * x], 2, 0, 50)],
+        lo: 0, hi: 2, slab: (a, b) => { const m = (a + b) / 2; return { u: [0, m * m], q: [3 - b, 3 - a] }; },
+        plane: { x: [0, 3.7], y: [0, 4.6], xt: [1, 2, 3], yt: [1, 2, 3, 4] },
+        desc: "under \\(y = x^2\\) for \\(0 \\le x \\le 2\\), turned about the line \\(x = 3\\)",
+        dV: "2\\pi r h\\,\\Delta x", int: "\\int_0^2 2\\pi(3 - x)x^2\\,dx",
+        exact: 8 * PI, exTex: "8\\pi",
+        tags: [["r", "r = 3 - x"], ["h", "h = x^2"]], axisTag: "x = 3", v: "x", lim: "_0^2",
+        start: [["r = 3 - x", "\\text{radius}"], ["h = x^2", "\\text{height}"]],
+        dv: v => [[`2\\pi(3 - ${v})`, "2\\pi r"], [`${v}^2`, "h"]]
       }
-      c.strokeStyle = C.accent; c.lineWidth = 2; c.setLineDash([7, 5]);
-      if (p.axis === "v") line(c, v.X(p.c), v.t, v.X(p.c), v.t + v.h); else line(c, v.l, v.Y(p.c), v.l + v.w, v.Y(p.c));
-      c.setLineDash([]); c.restore();
-      $("rev-n-out").textContent = n;
-      const what = p.kind === "shell" ? "shells" : p === pre.washer ? "washers" : "disks";
-      const extra = p === pre.shell ? " For this region every midpoint sum is exact, because radius × height \\(= x\\cdot\\tfrac6x = 6\\) is constant." : "";
-      rich($("rev-note"), `${n} ${what}: total \\(${V.toFixed(4)}\\); exact \\(V = ${p.exTex} \\approx ${p.exact.toFixed(4)}\\).${extra}`);
+    };
+    // Turn plane coordinates into axis coordinates, and fix the size of each scene
+    for (const p of Object.values(pre)) {
+      p.A = p.axis === "v" ? up : right;
+      p.N = p.axis === "v" ? right : up;
+      p.uv = ([x, y]) => (p.axis === "v" ? [y, x - p.c] : [x, y - p.c]);
+      p.pts = p.region.map(p.uv);
+      p.side = Math.sign(p.pts.reduce((t, [, r]) => t + r, 0));
+      const us = p.pts.map(([u]) => u), R = Math.max(...p.pts.map(([, r]) => Math.abs(r)));
+      p.span = [Math.min(...us), Math.max(...us)];
+      // Fit the whole solid and the drawn axes, whichever way the reader turns it
+      const yTop = p.axis === "v" ? p.plane.y[1] : p.plane.x[1];
+      p.stretch = p.stretch || 1;                 // drawn length along the axis per unit
+      const L = (Math.max(p.span[1], yTop) - Math.min(p.span[0], 0)) * p.stretch;
+      p.E = 0.5 * Math.hypot(2 * R, L) * 0.95;
+      p.centre = V.scale((Math.max(p.span[1], yTop) + Math.min(p.span[0], 0)) / 2 * p.stretch, p.A);
+    }
+    let cur = pre.disk;
+    const at = (p, u, r, f) => V.add(V.scale(u * p.stretch, p.A), V.scale(r, V.add(V.scale(Math.cos(f), p.N), V.scale(Math.sin(f), toward))));
+
+    // The surface swept by a polyline of (u, ρ) points as it turns from angle 0 to angle F
+    function sweep(g, p, pts, F, o) {
+      const m = Math.max(1, Math.ceil((o.steps || 40) * F / (2 * PI)));
+      for (let j = 0; j < m; j++) {
+        const f0 = F * j / m, f1 = F * (j + 1) / m;
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const [u0, r0] = pts[i], [u1, r1] = pts[i + 1];
+          if (Math.abs(r0) < 1e-9 && Math.abs(r1) < 1e-9) continue;   // an edge on the axis sweeps nothing
+          const a = at(p, u0, r0, f0), b = at(p, u1, r1, f0), c = at(p, u1, r1, f1), d = at(p, u0, r0, f1);
+          g.poly(Math.abs(r1) < 1e-9 ? [d, a, b, c] : [a, b, c, d], { color: o.color, alpha: o.alpha });
+        }
+      }
+    }
+    const outline = (g, p, pts, f, o) => g.curve([...pts, pts[0]].map(([u, r]) => at(p, u, r, f)), o);
+    const face = (g, p, pts, f, o) => g.poly(pts.map(([u, r]) => at(p, u, r, f)), o);
+
+    // One slice: the box of the slab as a closed outline in (u, ρ), on the side of the region
+    const box = (p, s) => {
+      const [u0, u1] = s.u, [q0, q1] = s.q.map(q => q * p.side);
+      return [[u0, q0], [u1, q0], [u1, q1], [u0, q1], [u0, q0]];
+    };
+    const slabVolume = s => PI * (s.q[1] ** 2 - s.q[0] ** 2) * (s.u[1] - s.u[0]);
+    function slab(g, p, s, F, color, alpha) {
+      const pts = box(p, s);
+      sweep(g, p, pts, F, { color, alpha, steps: 30 });
+      if (F < 2 * PI - 1e-6) {                       // the cut faces while it is still turning
+        face(g, p, pts.slice(0, 4), 0, { color, alpha: Math.min(0.9, alpha + 0.2) });
+        face(g, p, pts.slice(0, 4), F, { color, alpha: Math.min(0.9, alpha + 0.2) });
+      }
+      outline(g, p, pts.slice(0, 4), F, { color, width: 1.3, alpha: 0.9 });
+    }
+    // Lengths of the representative slice, drawn in the plane of the region
+    function measure(g, p, s) {
+      const Q = (u, q) => at(p, u, p.side * q, 0), um = (s.u[0] + s.u[1]) / 2, qm = (s.q[0] + s.q[1]) / 2;
+      const ink = { color: "accent", width: 2.2, lift: 0.06 };
+      for (const [kind, tex] of p.tags) {
+        if (kind === "r" && p.across) { g.line(Q(um, 0), Q(um, s.q[1]), ink); g.label(Q(um, s.q[1] * 0.55), tex, { color: "accent", dy: -10 }); }
+        if (kind === "out") { g.line(Q(s.u[1], 0), Q(s.u[1], s.q[1]), ink); g.label(Q(s.u[1], s.q[1]), tex, { color: "accent", dx: 10, dy: 2 }); }
+        if (kind === "in") { g.line(Q(s.u[0], 0), Q(s.u[0], s.q[0]), ink); g.label(Q(s.u[0], s.q[0] * 0.5), tex, { color: "accent", dx: -10, align: "right" }); }
+        if (kind === "r" && !p.across) { g.line(Q(0, 0), Q(0, qm), ink); g.label(Q(0, qm / 2), tex, { color: "accent", dx: 0, dy: -12, align: "center" }); }
+        if (kind === "h") { g.line(Q(0, s.q[1]), Q(s.u[1], s.q[1]), ink); g.label(Q(s.u[1] / 2, s.q[1]), tex, { color: "accent", dx: p.side > 0 ? 10 : -10, align: p.side > 0 ? "left" : "right" }); }
+      }
+      const tip = p.across ? Q(s.u[1], s.q[1]) : Q(s.u[1], qm);
+      if (!p.tags.some(([k]) => k === "out")) g.label(tip, p.d, { color: "accent", dx: p.across ? 10 : 0, dy: p.across ? 14 : -10, align: p.across ? "left" : "center" });
+    }
+
+    // ---- the four stages: Radius, Turn, Add up, Limit ----
+    // The formula above the picture is built in step: radius, then one slice, then the sum, then the integral.
+    const DUR = [2.2, 3.4, 3.6, 4];
+    let st = 0, t = 0, run = null, hold = 0, prev = 0;
+    const items = [...document.querySelectorAll("#demo-rev ol.stages li")];
+    const playBtn = $("rev-play"), buildEl = $("rev-build");
+    let built = "";
+    // The newest pieces are scarlet; every labelled piece carries its name under a brace
+    const hex = Space.mix("accent", "accent", 0).map(x => Math.round(x).toString(16).padStart(2, "0")).join("");
+    // A formula wider than the figure shrinks to fit (phones), rather than scrolling
+    function fitBuild() {
+      buildEl.style.fontSize = "";
+      const k = buildEl.querySelector(".katex");
+      if (!k) return;
+      // the widest part may be a label under a brace, so measure everything that was drawn
+      let lo = Infinity, hi = -Infinity;
+      for (const el of k.querySelectorAll("span")) {
+        const r = el.getBoundingClientRect();
+        if (r.width) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); }
+      }
+      const room = buildEl.clientWidth - 28, need = hi - lo;
+      if (need > room) buildEl.style.fontSize = `${Math.max(55, Math.floor(100 * room / need))}%`;
+    }
+    addEventListener("resize", fitBuild);
+    function build(p) {
+      const key = p.word + p.lim + st;
+      if (key === built) return;
+      built = key;
+      const v = p.v, vi = `${v}_i`, d = `\\Delta ${v}`;
+      const piece = (tex, cap, fresh) => {
+        const body = cap ? `\\underbrace{${tex}}_{${cap}}` : tex;
+        return fresh ? `\\textcolor{#${hex}}{${body}}` : body;
+      };
+      const slice = (w, fresh) => p.dv(w).map(([a, b]) => piece(a, b, fresh)).join("\\cdot ");
+      const tex = [
+        p.start.map(([a, b]) => piece(a, b, true)).join("\\qquad "),
+        `\\Delta V = ${slice(v, true)}\\;\\;${piece(d, "\\text{thickness}", true)}`,
+        `V \\approx ${piece("\\sum_{i=1}^{n}", `\\text{add up } n`, true)} ${slice(vi, false)}\\;\\;${piece(d, "\\text{thickness}", false)}`,
+        `V = ${piece(`\\int${p.lim}`, "n \\to \\infty", true)} ${slice(v, false)}\\,${piece(`d${v}`, "", true)} ${piece(`= ${p.exTex} \\approx ${p.exact.toFixed(3)}`, "", true)}`
+      ][st];
+      if (window.katex) katex.render(tex, buildEl, { displayMode: true, throwOnError: false }); else buildEl.textContent = tex;
+      fitBuild();
+      buildEl.classList.remove("fresh"); void buildEl.offsetWidth; buildEl.classList.add("fresh");
+    }
+
+    const invalidate = stage("demo-rev", {
+      inputs: ["rev-n"], az: 30, el: 22, note: "rev-note",
+      extent: () => cur.E, center: () => cur.centre,
+      pill: b => { cur = pre[b.dataset.p]; t = 1; sync(); },
+    }, (g, [n0]) => {
+      const p = cur;
+      // In the last stage the slices get thinner before the smooth solid takes over
+      const n = st === 3 && n0 < 36 ? Math.round(n0 + (36 - n0) * ease(clamp(t / 0.6))) : n0;
+      const d = (p.hi - p.lo) / n;
+      const slices = Array.from({ length: n }, (_, i) => p.slab(p.lo + i * d, p.lo + (i + 1) * d));
+      const P2 = (x, y) => { const [u, r] = p.uv([x, y]); return at(p, u, r, 0); };
+
+      // the coordinate axes of the region's plane, and the axis of rotation
+      const soft = { color: "ink-soft", width: 1.3, head: 9, lift: 0 };
+      g.arrow(P2(p.plane.x[0], 0), P2(p.plane.x[1], 0), soft);
+      g.arrow(P2(0, p.plane.y[0]), P2(0, p.plane.y[1]), soft);
+      g.label(P2(p.plane.x[1], 0), "x", { color: "ink-soft", dx: 6, dy: 14 });
+      g.label(P2(0, p.plane.y[1]), "y", { color: "ink-soft", dx: 8, dy: 2 });
+      for (const x of p.plane.xt) { g.particle(P2(x, 0), { r: 1.7, color: "ink-soft" }); g.label(P2(x, 0), String(x), { small: true, color: "ink-faint", dx: 0, dy: 15, align: "center" }); }
+      for (const y of p.plane.yt) { g.particle(P2(0, y), { r: 1.7, color: "ink-soft" }); g.label(P2(0, y), String(y), { small: true, color: "ink-faint", dx: -7, dy: 4, align: "right" }); }
+      const pad = 0.12 * p.E, ends = [Math.min(p.span[0], 0) - pad, p.span[1] + pad];
+      g.line(at(p, ends[0], 0, 0), at(p, ends[1], 0, 0), { color: "accent", width: 1.8, dash: [7, 5], lift: 0.05 });
+      if (p.axisTag) g.label(at(p, ends[1], 0, 0), p.axisTag, { color: "accent", dx: 8, dy: 0 });
+
+      // the region, where it lies in the plane
+      const show = st === 0 ? ease(clamp(t / 0.5)) : 1;
+      face(g, p, p.pts, 0, { color: "ink-soft", alpha: 0.24 * show, lift: 0.01 });
+      outline(g, p, p.pts, 0, { color: "ink", width: 2, alpha: show });
+
+      const k = Math.floor(n0 / 2), dk = (p.hi - p.lo) / n0, one = p.slab(p.lo + k * dk, p.lo + (k + 1) * dk);
+      const F = st === 1 ? 2 * PI * ease(t) : 2 * PI;
+      // 1 · Radius: one thin strip and its distance from the axis
+      if (st === 0) {
+        const a = clamp((t - 0.4) / 0.4);
+        if (a > 0) face(g, p, box(p, one).slice(0, 4), 0, { color: "accent", alpha: 0.5 * a + 0.05, lift: 0.03 });
+        if (t >= 0.6) measure(g, p, one);
+      }
+      // 2 · Turn: the strip sweeps out one slice; its outer corner traces a circle
+      if (st === 1) {
+        slab(g, p, one, Math.max(F, 1e-4), "accent", 0.36);
+        const [uo, qo] = box(p, one)[2];
+        g.curve(Array.from({ length: 61 }, (_, i) => at(p, uo, qo, F * i / 60)), { color: "accent", width: 1.6, alpha: 0.9 });
+        measure(g, p, one);
+      }
+      // 3 · Add up: all n slices, one after another, inside a pale outline of the solid
+      let shown = 0, total = 0;
+      if (st === 2) {
+        sweep(g, p, p.pts, 2 * PI, { color: "ink-faint", alpha: 0.08, steps: 32 });
+        const count = n * t;
+        slices.forEach((s, i) => {
+          const a = clamp(count - i);
+          if (a <= 0) return;
+          slab(g, p, s, 2 * PI, i === k ? "accent" : "rise", 0.5 * a + 0.05);
+          if (a >= 1) { shown++; total += slabVolume(s); }
+        });
+      }
+      // 4 · Limit: thinner and thinner slices, then the smooth solid
+      if (st === 3) {
+        const fade = clamp((t - 0.6) / 0.4);
+        if (fade < 1) slices.forEach(s => slab(g, p, s, 2 * PI, "rise", 0.55 * (1 - fade) + 0.02));
+        if (fade > 0) sweep(g, p, p.pts, 2 * PI, { color: "rise", alpha: 0.6 * fade, steps: 48 });
+        total = slices.reduce((T, s) => T + slabVolume(s), 0);
+      }
+
+      const theta = (F / PI).toFixed(2);
+      const notes = [
+        `The region ${p.desc}. Take one thin strip of thickness \\(${p.d}\\), ${p.across ? "across" : "parallel to"} the axis, and measure how far it is from the axis.`,
+        `Turned once around the axis (\\(\\theta = ${theta}\\pi\\)), the strip sweeps out one ${p.word}, of volume \\(\\Delta V = ${p.dV}\\).`,
+        `${shown} of ${n} ${p.words}: \\(\\sum\\Delta V = ${total.toFixed(4)}\\).`,
+        `${n} ${p.words}: \\(\\sum\\Delta V = ${total.toFixed(4)}\\). As \\(n \\to \\infty\\) the sum becomes the integral, \\(V = ${p.exTex} \\approx ${p.exact.toFixed(4)}\\).${p.after || ""}`
+      ];
+      g.note(notes[st] + (p.stretch > 1 ? ` (The picture is stretched ${p.stretch} times along the axis, so that the shape is easier to see; the numbers are not.)` : ""));
+      const spans = [
+        p.across ? "a strip and its radius" : "a strip, its radius and height",
+        `the strip sweeps out one ${p.word}`,
+        `add up \\(n\\) ${p.words}`,
+        "let \\(n \\to \\infty\\): the integral"
+      ];
+      items.forEach((li, i) => rich(li.querySelector("span"), spans[i]));
+      build(p);
     });
-    nIn.addEventListener("input", redraw);
-    $("rev-pre").addEventListener("click", e => {
-      const b = e.target.closest("button[data-p]"); if (!b) return;
-      cur = pre[b.dataset.p];
-      $("rev-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      redraw();
+
+    // ---- the controls: Play, One step, Back, Start over, Show all ----
+    function sync() {
+      items.forEach((li, i) => li.classList.toggle("on", i === st));
+      playBtn.textContent = run === "play" ? "❚❚ Pause" : st === 3 && t >= 1 ? "↺ Play again" : "▶ Play";
+      $("rev-count").textContent = `Stage ${st + 1} of 4`;
+      $("rev-back").disabled = st === 0;
+      $("rev-step").disabled = st === 3 && t >= 1;
+      $("rev-all").disabled = st === 3 && t >= 1;
+      invalidate();
+    }
+    function tick(now) {
+      if (!run) return;
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (t < 1) t = reduced ? 1 : Math.min(1, t + dt / DUR[st]);
+      else if (run === "play" && st < 3) { hold += dt; if (hold > 0.7 || reduced) { st++; t = 0; hold = 0; } }
+      else run = null;
+      sync();
+      if (run) requestAnimationFrame(tick);
+    }
+    const go = mode => { run = mode; hold = 0; prev = performance.now(); sync(); requestAnimationFrame(tick); };
+    playBtn.addEventListener("click", () => {
+      if (run === "play") { run = null; sync(); return; }
+      if (st === 3 && t >= 1) { st = 0; t = 0; }
+      go("play");
     });
-    $("rev-pre").querySelector("button").setAttribute("aria-pressed", "true");
+    $("rev-step").addEventListener("click", () => {
+      run = null;
+      if (t < 1) { t = 1; sync(); return; }
+      if (st < 3) { st++; t = 0; go("step"); }
+    });
+    $("rev-back").addEventListener("click", () => { run = null; st = Math.max(0, st - 1); t = 1; sync(); });
+    $("rev-reset").addEventListener("click", () => { st = 0; t = 0; go("step"); });
+    $("rev-all").addEventListener("click", () => { run = null; st = 3; t = 1; sync(); });
+    items.forEach((li, i) => li.querySelector("button").addEventListener("click", () => { st = i; t = 0; go("step"); }));
+    nIn.addEventListener("input", () => { if (st < 2) { st = 2; t = 1; run = null; } sync(); });
+    document.querySelector("#rev-pre button").setAttribute("aria-pressed", "true");
+    t = 1;
+    sync();
   })();
 
   // ======== Figure 2: arc length ========

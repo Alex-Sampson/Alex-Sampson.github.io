@@ -128,6 +128,29 @@ body.has-motion-bg .lesson-side::before { display: none; }
 .stages li.on { border-top-color: var(--accent) !important; color: var(--ink) !important; }
 .stages li.on b { color: var(--accent-ink); }
 @media (max-width: 600px) { .lesson ol.stages { grid-template-columns: minmax(0, 1fr); } .lesson ol.stages li { min-height: 2.8rem; } }
+.lesson ol.stages.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 600px) { .lesson ol.stages.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stepper { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-2) 0 var(--s-1); }
+.stepper .step-gap { flex: 1; }
+.build { min-height: 6.2rem; padding: var(--s-2) var(--s-2) 0; border-top: 1px solid var(--rule); overflow-x: auto; }
+.build .katex-display { margin: var(--s-2) 0; }
+.build .katex { font-size: 1.32em; }
+.build.fresh .katex-display { animation: piece-in 0.9s ease-out both; }
+@keyframes piece-in { from { opacity: 0.15; transform: translateY(0.3rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .build.fresh .katex-display { animation: none; } }
+@media (max-width: 600px) { .build .katex { font-size: 1.02em; } }
+.stepper .step-nav { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.stepper button.play { min-width: 6.4rem; padding: 0.4rem 0.8rem; font: 0.78rem var(--mono); color: var(--paper); background: var(--accent); border: 1px solid var(--accent); border-radius: 3px; }
+.stepper button.play:hover { color: var(--paper); filter: brightness(1.08); }
+.stepper button.step-btn { padding: 0.35rem 0.7rem; font: 500 0.78rem var(--sans); border: 1px solid var(--rule); border-radius: 3px; background: var(--card); }
+.stepper button.step-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-ink); }
+.stepper button.step-btn.quiet { border-color: transparent; background: none; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.stepper button:disabled { opacity: 0.38; cursor: default; }
+.stepper .step-count { font: 0.75rem var(--mono); color: var(--ink-soft); min-width: 6.5rem; text-align: center; }
+.lesson ol.stages.pick li { padding-top: 0; }
+.lesson ol.stages.pick button { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; width: 100%; height: 100%; padding: var(--s-2) 0 0; border: 0; text-align: left; font: inherit; color: inherit; background: none; cursor: pointer; }
+.lesson ol.stages.pick li:hover { border-top-color: var(--ink-soft); }
+@media (max-width: 600px) { .stepper .step-gap { flex-basis: 100%; height: 0; } }
 
 /* Defined terms: the page scarlet */
 .lesson dfn { font-style: italic; font-weight: 600; color: var(--accent); }
