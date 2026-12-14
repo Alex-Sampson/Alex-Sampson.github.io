@@ -4,8 +4,6 @@ section: talks
 permalink: /talks/
 title: "Talks"
 description: "Slides and interactive demos from Alex Sampson's math talks, graduate coursework, and research."
-mark_href: /talks/drafts/
-mark_label: "Alex Sampson — drafts"
 extra_css: /assets/css/talks.css
 ---
 
@@ -16,11 +14,9 @@ extra_css: /assets/css/talks.css
     <header class="page-head">
       <div class="title-block">
         <div class="eyebrow">Talk library</div>
-        <h1>Presentations.</h1>
+        <h1>Talks &amp; sketchbooks</h1>
         <p class="lede">
-          This is where I share slides and interactive demos from my math talks, grad school
-          work, and research. Now and then I’ll also share something else I’ve made that I
-          think you might enjoy.
+          Slides from my presentations and interactive versions you can explore at your own pace.
         </p>
       </div>
     </header>
@@ -28,7 +24,7 @@ extra_css: /assets/css/talks.css
     <article class="article wide">
 
       <section>
-        <h3 class="section-label">Slide decks</h3>
+        <h2 class="section-label">Slide decks</h2>
         <ul class="talk-list">
           {% for d in site.data.talks.decks %}
           {% assign href = '/talks/' | append: d.id | append: '/' %}
@@ -37,7 +33,7 @@ extra_css: /assets/css/talks.css
               <iframe src="{{ href | append: 'preview.html' | relative_url }}" title="" tabindex="-1" loading="lazy" sandbox></iframe>
             </a>
             <div class="talk-body">
-              <h4 class="talk-title"><a href="{{ href | relative_url }}">{{ d.title }}</a></h4>
+              <h3 class="talk-title"><a href="{{ href | relative_url }}">{{ d.title }}</a></h3>
               <p class="talk-desc">{{ d.description }}</p>
               {% if d.note %}<p class="talk-note">{{ d.note }}</p>{% endif %}
               {% if d.references %}
