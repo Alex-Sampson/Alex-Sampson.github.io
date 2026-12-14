@@ -211,6 +211,14 @@ extra_css: /assets/css/course.css
               <summary>Show me how</summary>
               <div class="work">
 <p>\((1 - \cos t)^2 + \sin^2t = 2 - 2\cos t = 4\sin^2\frac t2\), so the speed is \(2\sin\frac t2 \ge 0\) on \([0, 2\pi]\), and \(\int_0^{2\pi}2\sin\frac t2\,dt = \big[-4\cos\frac t2\big]_0^{2\pi} = 8\).</p>
+<figure class="demo" id="demo-cyc">
+          <div class="demo-head">
+            <span class="demo-title">A rolling wheel draws the arch</span>
+          </div>
+          <div class="demo-controls"><label>\(t\) <input type="range" id="cyc-t" min="0" max="6.2832" step="0.01" value="6.2832"><output id="cyc-t-out"></output></label></div>
+          <canvas id="demo-cyc-canvas" class="short" role="img" aria-label="A wheel of radius 1 rolls along a line while a point on its rim traces one arch of a cycloid. Its velocity is at right angles to the line joining it to the ground contact. Finally the arch is laid flat: it has length 8, longer than the 2 pi the wheel rolls."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">path of the point</span><span class="key" style="--k:var(--accent)">speed and length</span></span><span id="cyc-note"></span></figcaption>
+        </figure>
               </div>
             </details>
           </details>

@@ -96,3 +96,83 @@
   $("param-pre").querySelector("button").setAttribute("aria-pressed", "true");
   S.st = 1; S.sync();
 })();
+
+// Practice Question 3: a rolling wheel draws the cycloid; its speed is the distance to where it touches the ground
+(() => {
+  const { $, C, fit, line, dot, view, rich, steps, hot, ease, mtext } = window.Lesson;
+  const canvas = $("demo-cyc-canvas"), tIn = $("cyc-t"), PI = Math.PI;
+  const P = t => [t - Math.sin(t), 1 - Math.cos(t)];
+  const S = steps($("demo-cyc"), { names: ["Roll", "Speed", "Straighten"], dur: [5, 5, 4], formula: true, redraw: () => redraw(),
+    drive: { input: tIn, value: (st, t) => (st === 0 ? 2 * PI * ease(t) : st === 1 ? 2 * PI * (0.04 + 0.62 * ease(t)) : 2 * PI) } });
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, a = +tIn.value;
+    c.clearRect(0, 0, w, h);
+    const x0 = -1.15, x1 = 2 * PI + 1.15, y0 = -1.75, y1 = 2.45;
+    const u = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0)), ox = (w - u * (x1 - x0)) / 2, oy = (h - u * (y1 - y0)) / 2;
+    const X = x => ox + (x - x0) * u, Y = y => oy + (y1 - y) * u;
+    const seg = (p, q, col, width, dash) => { c.strokeStyle = col; c.lineWidth = width; c.setLineDash(dash || []); line(c, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); c.setLineDash([]); };
+    const poly = (pts, col, width, alpha) => {
+      c.strokeStyle = col; c.lineWidth = width; c.globalAlpha = alpha ?? 1; c.beginPath();
+      pts.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke(); c.globalAlpha = 1;
+    };
+    const arch = upTo => Array.from({ length: 121 }, (_, i) => P(upTo * i / 120));
+
+    seg([x0, 0], [x1, 0], C["ink-faint"], 1.4);
+    [[0, "0"], [PI, "\\pi"], [2 * PI, "2\\pi"]].forEach(([v, s]) => { seg([v, 0], [v, -0.08], C["ink-faint"], 1.4); if (st < 2) mtext(c, s, X(v), Y(-0.08) + 17, C["ink-soft"], "center", 13); });
+    poly(arch(2 * PI), C.rise, 1.4, 0.22);                 // where the point will go
+    poly(arch(a), C.rise, 2.8);
+
+    const p = P(a), centre = [a, 1];
+    if (st < 2) {
+      c.strokeStyle = C.ink; c.lineWidth = 1.8; c.beginPath(); c.arc(X(a), Y(1), u, 0, 2 * PI); c.stroke();
+      for (let k = 0; k < 4; k++) {                        // spokes, turning with the wheel
+        const q = a + k * PI / 2;
+        seg(centre, [a - Math.sin(q), 1 - Math.cos(q)], C["ink-faint"], 1, k ? [] : []);
+      }
+      dot(c, X(a), Y(1), C.ink, 3);
+    }
+    if (st === 1) {
+      const vx = 1 - Math.cos(a), vy = Math.sin(a), end = [p[0] + vx, p[1] + vy], speed = Math.hypot(vx, vy);
+      seg([a, 0], p, C.accent, 2, [6, 4]);                 // from the ground contact to the point
+      dot(c, X(a), Y(0), C.accent, 4);
+      if (speed > 0.05) {
+        seg(p, end, C.accent, 2.6);
+        const ang = Math.atan2(Y(end[1]) - Y(p[1]), X(end[0]) - X(p[0]));
+        c.fillStyle = C.accent; c.beginPath(); c.moveTo(X(end[0]), Y(end[1]));
+        for (const s of [-0.4, 0.4]) c.lineTo(X(end[0]) - 10 * Math.cos(ang + s), Y(end[1]) - 10 * Math.sin(ang + s));
+        c.closePath(); c.fill();
+        mtext(c, "\\text{velocity}", X(end[0]) + 4, Y(end[1]) - 8, C.accent, "left", 13);
+      }
+    }
+    if (st === 2) {                                        // every bit of the arch slides down and lies flat
+      const e = ease(t), level = -0.6;
+      const flat = Array.from({ length: 121 }, (_, i) => {
+        const q = 2 * PI * i / 120, from = P(q), to = [PI - 4 + 4 * (1 - Math.cos(q / 2)), level];
+        return [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e];
+      });
+      poly(flat, C.accent, 3.2);
+      if (e > 0.98) {
+        for (let k = 0; k <= 4; k++) seg([PI - 4 + 2 * k, level + 0.09], [PI - 4 + 2 * k, level - 0.09], C.accent, 1.6);
+        mtext(c, "\\text{the arch: } 8", X(PI), Y(level) - 8, C.accent, "center", 14);
+        seg([0, -1.4], [2 * PI, -1.4], C["ink-soft"], 3.2);
+        mtext(c, "\\text{the ground it rolled over: } 2\\pi", X(PI), Y(-1.4) - 8, C["ink-soft"], "center", 14);
+      }
+    } else dot(c, X(p[0]), Y(p[1]), C.accent, 6);
+
+    const speed = 2 * Math.sin(a / 2);
+    $("cyc-t-out").textContent = a.toFixed(2);
+    rich($("cyc-note"), [
+      "The point starts on the ground. As the wheel rolls a distance \\(t\\), it turns through the angle \\(t\\), and the point traces the arch.",
+      `The wheel is pivoting about the spot where it touches the ground, so the point moves at right angles to the dashed line, with speed equal to its length, \\(2\\sin\\tfrac t2 = ${speed.toFixed(2)}\\).`,
+      "Laid out flat, one arch is \\(8\\) long: four diameters of the wheel, and longer than the \\(2\\pi \\approx 6.28\\) the wheel travels."
+    ][st]);
+    S.labels(["\\((x(t),\\,y(t))\\)", "\\(2\\sin\\tfrac t2\\)", "\\(L = 8\\)"]);
+    S.formula([
+      `x = t - \\sin t, \\qquad y = 1 - \\cos t`,
+      `\\sqrt{x'(t)^2 + y'(t)^2} = ${hot("2\\sin\\tfrac t2")}`,
+      `L = \\int_0^{2\\pi} 2\\sin\\tfrac t2\\,dt = ${hot("8")}`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();
