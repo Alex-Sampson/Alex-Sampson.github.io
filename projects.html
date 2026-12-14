@@ -34,7 +34,7 @@ description: "Graduate coursework projects in computational mathematics. Reports
         <figcaption aria-live="polite">Equal spacing can produce large oscillations near the endpoints.</figcaption></figure>
         <details><summary>How the numbers are computed</summary><p>The barycentric formula evaluates the polynomial through n + 1 nodes. The Chebyshev option uses cos(jπ/n) for j from 0 through n. The maximum error shown is the largest absolute difference on 2,001 equally spaced samples. The vertical scale adjusts to the plotted values.</p></details>
       </section>
-      <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
+      <script src="{{ '/assets/js/figures.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
       <article class="article wide">
 
       {% for g in site.data.projects.groups reversed %}
