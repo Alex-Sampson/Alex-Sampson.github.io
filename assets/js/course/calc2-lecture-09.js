@@ -126,3 +126,120 @@
   setR();
   S.st = 0; S.sync();
 })();
+
+// The comparison tests: two series term by term, the ratio of their terms, and their partial sums
+(() => {
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const canvas = $("demo-compare-canvas");
+  const M = 24, K = 60;                                  // bars shown; partial sums shown
+  const pre = {
+    sq: { a: n => 1 / (n * n + 1), b: n => 1 / (n * n), A: "\\tfrac1{n^2 + 1}", B: "\\tfrac1{n^2}", c: 1, conv: true,
+          direct: "a_n \\le b_n \\text{ and } \\sum b_n \\text{ converges}", says: true },
+    har: { a: n => n / (n * n + 4), b: n => 1 / n, A: "\\tfrac{n}{n^2 + 4}", B: "\\tfrac1n", c: 1, conv: false,
+           direct: "a_n \\le b_n \\text{ but } \\sum b_n \\text{ diverges}", says: false },
+    log: { a: n => Math.log(n) / n, b: n => 1 / n, A: "\\tfrac{\\ln n}{n}", B: "\\tfrac1n", c: Infinity, conv: false,
+           direct: "a_n \\ge b_n \\ (n \\ge 3) \\text{ and } \\sum b_n \\text{ diverges}", says: true },
+    zero: { a: n => 1 / (n * n), b: n => 1 / n, A: "\\tfrac1{n^2}", B: "\\tfrac1n", c: 0, conv: true,
+            direct: "a_n \\le b_n \\text{ but } \\sum b_n \\text{ diverges}", says: false },
+  };
+  let cur = pre.sq;
+  const S = steps($("demo-compare"), { names: ["The terms", "Compare directly", "Take the ratio", "Add them up"], dur: [3, 2, 3.4, 3.6], formula: true, redraw: () => redraw() });
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), p = cur, { st, t } = S, e = ease(t);
+    c.clearRect(0, 0, w, h);
+    const narrow = w < 640;
+    const top = [38, 30, w - 50, narrow ? h * 0.34 - 40 : h * 0.48 - 40];
+    const lower = narrow ? h * 0.34 + 34 : h * 0.48 + 42;    // clear of the tick labels above
+    const each = narrow ? (h - lower - 24) / 2 : h - lower - 28;
+    const rr = [38, lower, narrow ? w - 50 : w * 0.5 - 52, narrow ? each - 26 : each];
+    const sr = narrow ? [38, lower + each + 24, w - 50, each - 26] : [w * 0.5 + 24, lower, w * 0.5 - 36, each];
+
+    // ---- the terms, side by side ----
+    const v = axes(c, top, [0.2, M + 0.8, 0, 1.05], "n", [narrow ? 4 : 2, 0.25]);
+    mtext(c, `\\text{terms: } a_n = ${p.A} \\text{ (filled)}, \\quad b_n = ${p.B} \\text{ (outlined)}`, v.l, v.t - 13, C["ink-soft"], "left", 14);
+    const bw = v.w / (M + 0.6) * 0.38, grown = st === 0 ? M * t : M;
+    for (let n = 1; n <= M; n++) {
+      const q = clamp(grown - n + 1); if (q <= 0) break;
+      const x = v.X(n), a = p.a(n) * q, b = p.b(n) * q;
+      c.fillStyle = C.rise; c.globalAlpha = 0.75; c.fillRect(x - bw, v.Y(a), bw, v.Y(0) - v.Y(a)); c.globalAlpha = 1;
+      c.strokeStyle = C.accent; c.lineWidth = 1.3; c.strokeRect(x, v.Y(b), bw, v.Y(0) - v.Y(b));
+      if (st === 1 && p.a(n) !== p.b(n)) {                 // the gap the direct test looks at
+        const hi = Math.max(p.a(n), p.b(n)), lo = Math.min(p.a(n), p.b(n));
+        c.fillStyle = p.a(n) > p.b(n) ? C.rise : C.accent; c.globalAlpha = 0.28 * e;
+        c.fillRect(x - bw, v.Y(hi), 2 * bw, v.Y(lo) - v.Y(hi)); c.globalAlpha = 1;
+      }
+    }
+
+    // ---- the ratio a_n / b_n ----
+    const ratio = n => p.a(n) / p.b(n);
+    const rtop = p.c === Infinity ? 4 : p.c === 0 ? 1.2 : 2;
+    const u = axes(c, rr, [0, M + 1, 0, rtop], "n", [5, rtop > 2 ? 1 : 0.5]);
+    mtext(c, "\\text{ratio } a_n / b_n", u.l, u.t - 11, st >= 2 ? C.ink : C["ink-faint"], "left", 14);
+    if (st >= 2) {
+      const count = st === 2 ? Math.floor(1 + (M - 1) * clamp(t / 0.6)) : M;
+      const fade = st === 2 ? clamp((t - 0.6) / 0.4) : 1;
+      c.save(); c.beginPath(); c.rect(u.l, u.t - 4, u.w, u.h + 8); c.clip();
+      if (p.c === 1) {                                     // from N on the ratio stays between c/2 and 3c/2
+        let N = 1; for (let n = 1; n <= M; n++) if (ratio(n) < 0.5 || ratio(n) > 1.5) N = n + 1;
+        c.fillStyle = C.fall; c.globalAlpha = 0.13 * fade; c.fillRect(u.X(N), u.Y(1.5), u.l + u.w - u.X(N), u.Y(0.5) - u.Y(1.5)); c.globalAlpha = 1;
+        c.strokeStyle = C.ink; c.lineWidth = 1.4; c.setLineDash([6, 5]); line(c, u.l, u.Y(1), u.l + u.w, u.Y(1)); c.setLineDash([]);
+        if (fade > 0.5) {
+          mtext(c, "c = 1", u.l + u.w - 6, u.Y(1) - 8, C.ink, "right", 13);
+          mtext(c, "3c/2", u.l + u.w - 6, u.Y(1.5) - 7, C["ink-soft"], "right", 12);
+          mtext(c, "c/2", u.l + u.w - 6, u.Y(0.5) + 17, C["ink-soft"], "right", 12);
+        }
+      }
+      for (let n = 1; n <= count; n++) dot(c, u.X(n), u.Y(Math.min(ratio(n), rtop * 1.2)), 3.2, p.c === 1 ? C.rise : C.flat);
+      c.restore();
+      if (fade > 0.5 && p.c !== 1) mtext(c, p.c === 0 ? "\\to 0" : "\\to \\infty", u.X(M * 0.6), p.c === 0 ? u.Y(0.2) : u.t + 16, C.ink, "center", 15);
+    }
+
+    // ---- partial sums of both ----
+    const A = [], B = []; let sa = 0, sb = 0;
+    for (let n = 1; n <= K; n++) { sa += p.a(n); sb += p.b(n); A.push([n, sa]); B.push([n, sb]); }
+    const stop = Math.ceil(Math.max(sa, sb) * 1.15), y = stop > 6 ? 2 : stop > 2 ? 1 : 0.5;
+    const s = axes(c, sr, [0, K + 1, 0, stop], "N", [10, y]);
+    mtext(c, "\\text{partial sums}", s.l, s.t - 11, st >= 3 ? C.ink : C["ink-faint"], "left", 14);
+    if (st === 3) {
+      const count = Math.max(2, Math.floor(K * e));
+      c.save(); c.beginPath(); c.rect(s.l, s.t - 4, s.w, s.h + 8); c.clip();
+      c.lineWidth = 2.4; c.strokeStyle = C.rise; path(c, s, A.slice(0, count));
+      c.strokeStyle = C.accent; path(c, s, B.slice(0, count)); c.restore();
+      if (t > 0.6) {
+        const i = Math.round(K * 0.55), above = A[i][1] > B[i][1];
+        mtext(c, "\\sum a_n", s.X(i), s.Y(A[i][1]) + (above ? -9 : 20), C.rise, "center", 14);
+        mtext(c, "\\sum b_n", s.X(i), s.Y(B[i][1]) + (above ? 20 : -9), C.accent, "center", 14);
+      }
+    }
+
+    const fate = p.conv ? "converges" : "diverges";
+    rich($("compare-note"), [
+      `Two series with positive terms. The behaviour of \\(\\sum b_n\\) is known (a \\(p\\)-series); what about \\(\\sum a_n\\)?`,
+      p.says ? `The direct test applies: the inequality points the right way, so \\(\\sum a_n\\) ${fate}.`
+             : `The inequality points the wrong way: being smaller than a divergent series says nothing. The direct test is stuck.`,
+      p.c === 1 ? `\\(a_n / b_n \\to 1\\). So from some point on \\(\\tfrac12 b_n \\le a_n \\le \\tfrac32 b_n\\), and the direct test works in both directions: both series share one fate.`
+        : p.c === 0 ? `\\(a_n / b_n \\to 0\\): the test needs \\(0 \\lt c \\lt \\infty\\). The terms of \\(\\sum a_n\\) are eventually far smaller, and that says nothing when \\(\\sum b_n\\) diverges.`
+        : `\\(a_n / b_n \\to \\infty\\): the limit comparison test needs \\(0 \\lt c \\lt \\infty\\), so it does not apply here. The direct test already settled it.`,
+      p === pre.sq ? "Both partial sums level off: both series converge."
+        : p === pre.zero ? "Only \\(\\sum a_n\\) levels off. With \\(c = 0\\) the two series can behave differently: here one converges and the other diverges."
+        : p === pre.har ? "Both partial sums keep climbing, at the same eventual rate: both series diverge."
+        : "Both keep climbing, \\(\\sum a_n\\) faster: both series diverge."
+    ][st]);
+    S.labels(["\\(a_n\\) and \\(b_n\\)", "which is bigger?", "\\(\\lim a_n / b_n = c\\)", "what the sums do"]);
+    S.formula([
+      `a_n = ${p.A}, \\qquad b_n = ${p.B}`,
+      `${p.direct}: \\quad ${hot(p.says ? `\\sum a_n \\text{ ${fate}}` : "\\text{no conclusion}")}`,
+      `\\lim_{n\\to\\infty}\\frac{a_n}{b_n} = ${hot(p.c === Infinity ? "\\infty" : String(p.c))} \\quad ${p.c === 1 ? "\\text{: same fate}" : "\\text{: test does not apply}"}`,
+      `\\sum ${p.A} \\quad ${hot(`\\text{${fate}}`)}`
+    ][st]);
+  });
+  $("compare-pre").addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    cur = pre[b.dataset.s];
+    $("compare-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    S.settle();
+  });
+  $("compare-pre").querySelector("button").setAttribute("aria-pressed", "true");
+  S.st = 0; S.sync();
+})();

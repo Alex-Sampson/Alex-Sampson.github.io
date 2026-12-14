@@ -68,6 +68,20 @@ extra_css: /assets/css/course.css
         <p>then either both series converge or both diverge.</p>
 <details class="erratum"><summary>Error in the PDF here</summary>
 <p>The notes state the condition as \(c \lt \infty\); it must be \(0 \lt c \lt \infty\). With \(c = 0\) the test fails: \(\frac{1/n^2}{1/n} \to 0\), yet \(\sum\frac1{n^2}\) converges and \(\sum\frac1n\) diverges (see <a href="#errata">errata</a>).</p></details>
+        <figure class="demo" id="demo-compare">
+          <div class="demo-head">
+            <span class="demo-title">Comparing two series, term by term</span>
+            <div class="pills" id="compare-pre">
+              <button type="button" data-s="sq">\(\frac1{n^2 + 1}\)</button>
+              <button type="button" data-s="har">\(\frac{n}{n^2 + 4}\)</button>
+              <button type="button" data-s="log">\(\frac{\ln n}{n}\)</button>
+              <button type="button" data-s="zero">\(\frac1{n^2}\) against \(\frac1n\)</button>
+            </div>
+          </div>
+          <canvas id="demo-compare-canvas" class="tall" role="img" aria-label="Bars for the terms of two positive series, a known one and one being tested; then the ratio of their terms, with the band from half the limit to three halves of it; then the partial sums of both, showing whether they converge or diverge together."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(a_n\), the series in question</span><span class="key" style="--k:var(--accent)">\(b_n\), the series you know</span></span><span id="compare-note"></span></figcaption>
+        </figure>
+
         <p>(Examples of both comparison tests are in <a href="/teaching/calculus-2/lecture-08/#integral">Lecture 8</a>, Example 2.)</p>
 
       </section>
