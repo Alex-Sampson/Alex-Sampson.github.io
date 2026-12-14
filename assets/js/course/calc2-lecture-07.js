@@ -226,3 +226,79 @@
   });
   S.st = 0; S.sync();
 })();
+
+// Telescoping: each term is a long bar minus a shorter one, and the shorter one is the next term's long bar
+(() => {
+  const { $, C, fit, line, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const canvas = $("demo-tele-canvas"), N = 5;
+  const f = k => (k === 1 ? "1" : `\\tfrac{1}{${k}}`);
+  const S = steps($("demo-tele"), { names: ["Split", "Cancel", "Slide together", "Limit"], dur: [3, 5, 3, 5], formula: true, redraw: () => redraw() });
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S;
+    c.clearRect(0, 0, w, h);
+    const left = w < 480 ? 64 : 92, right = w - 18, X = x => left + x * (right - left);
+    const axisY = h - 34, sumY = axisY - 40, top = 18, row = (sumY - 46 - top) / N, bar = Math.min(16, row * 0.34);
+    const box = (a, b, y, height, col, alpha) => { c.globalAlpha = alpha; c.fillStyle = col; c.fillRect(X(a), y, X(b) - X(a), height); c.globalAlpha = 1; };
+    const dashed = (a, b, y, height, col) => { c.strokeStyle = col; c.lineWidth = 1; c.setLineDash([3, 3]); c.strokeRect(X(a), y, X(b) - X(a), height); c.setLineDash([]); };
+
+    const shown = st === 0 ? Math.min(N, Math.floor(t * (N + 0.6)) + (t >= 1 ? N : 0)) : N;
+    const cancelled = st === 0 ? 0 : st === 1 ? Math.min(N - 1, Math.floor(t * N)) : N - 1;    // pairs struck out
+    for (let k = 1; k <= shown; k++) {
+      const y = top + (k - 1) * row + row / 2 - bar, dim = st === 3 ? 0.35 : 1;
+      mtext(c, `${f(k)} - ${f(k + 1)}`, left - 10, y + bar + 5, C["ink-soft"], "right", 14);
+      const plusGone = k > 1 && k - 1 <= cancelled, minusGone = k < N && k <= cancelled;
+      if (plusGone) dashed(0, 1 / k, y, bar, C["ink-faint"]); else box(0, 1 / k, y, bar, C.rise, 0.75 * dim);
+      if (minusGone) dashed(0, 1 / (k + 1), y + bar, bar, C["ink-faint"]); else box(0, 1 / (k + 1), y + bar, bar, C.accent, 0.75 * dim);
+      mtext(c, `+${f(k)}`, X(1 / k) - 4, y + bar - 3, plusGone ? C["ink-faint"] : dim < 1 ? C.ink : C.card, "right", 12);
+    }
+    // the pair being struck out: equal lengths, one added and one taken away
+    if (st === 1 && t < 1 && cancelled < N - 1) {
+      const k = cancelled + 1, y = top + (k - 1) * row + row / 2;
+      c.strokeStyle = C.ink; c.lineWidth = 2; c.strokeRect(X(0), y, X(1 / (k + 1)) - X(0), bar);
+      c.strokeRect(X(0), y + row - bar, X(1 / (k + 1)) - X(0), bar);
+      line(c, X(1 / (k + 1)), y + bar, X(1 / (k + 1)), y + row - bar);
+    }
+
+    // the sum, on the line from 0 to 1: the pieces each term leaves behind sit side by side
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, X(0), axisY, X(1), axisY);
+    [[0, "0"], [1 / 2, "\\tfrac12"], [1, "1"]].forEach(([v, s]) => { line(c, X(v), axisY - 5, X(v), axisY + 5); mtext(c, s, X(v), axisY + 24, C["ink-soft"], "center", 13); });
+    let m = N;
+    if (st === 2) {
+      const e = ease(t);
+      for (let k = 1; k <= N; k++) {
+        const from = top + (k - 1) * row + row / 2 - bar, y = from + (sumY - from) * e;
+        box(1 / (k + 1), 1 / k, y, bar * 2 - 4, C.rise, k % 2 ? 0.8 : 0.5);
+      }
+    }
+    if (st === 3) {
+      m = Math.round(N * Math.pow(60 / N, ease(t)));
+      for (let k = 1; k <= m; k++) box(1 / (k + 1), 1 / k, sumY, bar * 2 - 4, C.rise, k % 2 ? 0.8 : 0.5);
+    }
+    if (st >= 2 && (st === 3 || t > 0.9)) {
+      dashed(0, 1 / (m + 1), sumY, bar * 2 - 4, C.accent);
+      mtext(c, `\\text{missing } \\tfrac{1}{${m + 1}}`, X(1 / (m + 1) / 2), sumY - 8, C.accent, "center", 13);
+      mtext(c, `S_{${m}} = 1 - \\tfrac{1}{${m + 1}}`, X(0.66), sumY - 8, C.ink, "center", 14);
+    }
+
+    rich($("tele-note"), [
+      "Each term is a difference of two lengths: add the blue bar, take away the red one.",
+      "The red bar of one term is as long as the blue bar of the next, so the two cancel. Only the first blue bar and the last red bar survive.",
+      `What survives is \\(1 - \\tfrac{1}{${N + 1}}\\). The pieces left by the separate terms fit side by side from \\(\\tfrac{1}{${N + 1}}\\) to \\(1\\).`,
+      `With more terms the pieces keep filling leftward. The missing part, \\(\\tfrac{1}{${m + 1}}\\), goes to \\(0\\), so the series adds to \\(1\\).`
+    ][st]);
+    S.labels(["\\(\\tfrac1k - \\tfrac{1}{k+1}\\)", "neighbors", "\\(1 - \\tfrac{1}{n+1}\\)", "\\(n \\to \\infty\\)"]);
+    const x = (k, gone) => (gone ? `\\cancel{${f(k)}}` : f(k));
+    const sum = j => Array.from({ length: N }, (_, i) => {
+      const k = i + 1;
+      return `\\big(${x(k, k > 1 && k - 1 <= j)} - ${x(k + 1, k < N && k <= j)}\\big)`;
+    }).join("+");
+    S.formula([
+      `S_{${N}} = ${sum(0)}`,
+      `S_{${N}} = ${sum(cancelled)}`,
+      `S_{${N}} = ${hot("1")} - ${hot(f(N + 1))} = \\tfrac{${N}}{${N + 1}}`,
+      `\\sum_{n=1}^{\\infty}\\frac{1}{n(n+1)} = \\lim_{n\\to\\infty}\\Big(1 - \\frac{1}{n+1}\\Big) = ${hot("1")}`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();

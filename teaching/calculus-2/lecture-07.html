@@ -182,6 +182,14 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \sum_{n=1}^\infty\frac{1}{n(n+1)} = 1. \]</div>
         </div>
 
+        <figure class="demo" id="demo-tele">
+          <div class="demo-head">
+            <span class="demo-title">Watch \(\sum\frac{1}{n(n+1)}\) collapse</span>
+          </div>
+          <canvas id="demo-tele-canvas" class="tall" role="img" aria-label="Each of five terms is drawn as a bar of length 1 over k with a bar of length 1 over k plus 1 taken away. Neighboring bars of equal length cancel, leaving 1 minus one sixth. The pieces fit side by side on the line from 0 to 1 and, with more terms, fill it."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">added, \(\tfrac1k\)</span><span class="key" style="--k:var(--accent)">taken away, \(\tfrac{1}{k+1}\)</span></span><span id="tele-note"></span></figcaption>
+        </figure>
+
         <p><strong>The terms of a convergent series go to zero.</strong> If \(\sum_{n=1}^\infty a_n\) converges, then \(\lim_{n\to\infty}a_n = 0\). (<em>Why:</em> \(a_n = S_n - S_{n-1}\), and both partial sums tend to the same \(S\).)</p>
         <p class="caution">This does <strong>not</strong> mean that if \(a_n \to 0\) then \(\sum a_n\) converges. The harmonic series \(\sum_{n=1}^\infty\frac1n\) diverges even though \(\frac1n \to 0\) (try it in the figure; Lecture 8 proves it).</p>
         <p>What we <em>can</em> say is the contrapositive, the <dfn>divergence test</dfn>: if \(\lim_{n\to\infty}a_n \ne 0\), or the limit does not exist, then \(\sum a_n\) diverges.</p>
