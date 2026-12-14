@@ -3,7 +3,7 @@
 <title>{% if page.title and page.url != '/' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <meta name="author" content="{{ page.author | default: site.author | escape }}">
-{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if page.noindex or site.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
@@ -27,10 +27,35 @@
 <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}">
 {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
 
-{% if site.umami.website_id %}
+{% if site.umami.website_id and site.preview != true %}
 <script defer src="{{ site.umami.script }}" data-website-id="{{ site.umami.website_id }}"></script>
 {% endif %}
 
-{% feed_meta %}
+<link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+<script>
+(() => {
+  const root = document.documentElement;
+  let choice = 'system';
+  try { choice = localStorage.getItem('alex-theme') || choice; } catch {}
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function sync() {
+    root.dataset.theme = choice === 'system' ? (system.matches ? 'dark' : 'light') : choice;
+  }
+  sync();
+  system.addEventListener('change', sync);
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.querySelector('#theme');
+    if (!picker) return;
+    picker.value = choice;
+    picker.onchange = () => {
+      choice = picker.value;
+      sync();
+      try { localStorage.setItem('alex-theme', choice); } catch {}
+    };
+    document.querySelector('main')?.setAttribute('id','main');
+  });
+})();
+</script>
+{% unless site.preview %}{% feed_meta %}{% endunless %}
 
 {% if page.url == '/' %}{% include jsonld-person.html %}{% endif %}
