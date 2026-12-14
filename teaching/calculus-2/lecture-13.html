@@ -116,7 +116,18 @@ extra_css: /assets/css/course.css
           <div class="final">\[ L = 16. \]</div>
         </div>
 
-        <div class="example">
+                <figure class="demo" id="demo-abs">
+          <div class="demo-head">
+            <span class="demo-title">Why the absolute value matters</span>
+          </div>
+          <div class="demo-controls">
+            <label>\(\theta\) <input type="range" id="abs-q" min="0" max="6.283185307" step="any" value="6.283185307"><output id="abs-q-out"></output></label>
+          </div>
+          <canvas id="demo-abs-canvas" class="tall" role="img" aria-label="A cardioid traced beside the graph of 4 cos of half theta. Without the absolute value the second half is negative and cancels the first, giving 0. Flipping it up gives length 16."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">counted</span><span class="key" style="--k:var(--accent)">counted as negative</span></span><span id="abs-note"></span></figcaption>
+        </figure>
+
+<div class="example">
           <h4>Example 4 · A spiral \(r = \theta^2\)</h4>
           <p>Find the length of the curve \(r = \theta^2\), \(0 \le \theta \le 2\pi\).</p>
           <div class="work">

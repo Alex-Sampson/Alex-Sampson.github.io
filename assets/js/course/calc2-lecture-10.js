@@ -200,3 +200,36 @@
   });
   S.st = 0; S.sync();
 })();
+
+// Example 8: the integral of exp(-t^2), built by integrating its series term by term
+(() => {
+  const { $, C, fit, axes, line, path, dot, view, rich, mtext } = window.Lesson;
+  const R = String.raw;
+  const canvas = $("demo-gauss-canvas"), nIn = $("gauss-n"), xIn = $("gauss-x"), END = 2.2;
+  const term = (k, x) => { let f = 1; for (let i = 2; i <= k; i++) f *= i; return (k % 2 ? -1 : 1) * x ** (2 * k + 1) / (f * (2 * k + 1)); };
+  const partial = (N, x) => { let s = 0; for (let k = 0; k < N; k++) s += term(k, x); return s; };
+  const exact = x => { const n = 200, h = x / n; let s = 1 + Math.exp(-x * x); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * Math.exp(-((i * h) ** 2)); return s * h / 3; };
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), N = +nIn.value, x = +xIn.value;
+    c.clearRect(0, 0, w, h);
+    const v = axes(c, [38, 16, w - 52, h - 46], [0, END, 0, 1.4], "x", [0.5, 0.2]);
+    const xs = Array.from({ length: 221 }, (_, i) => END * i / 220);
+    c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
+    c.strokeStyle = C.flat; c.lineWidth = 6; c.globalAlpha = 0.45; path(c, v, xs.map(t => [t, exact(t)])); c.globalAlpha = 1;
+    c.strokeStyle = C.rise; c.lineWidth = 2.6; path(c, v, xs.map(t => [t, Math.max(-1, Math.min(3, partial(N, t)))]));
+    c.restore();
+    const s = partial(N, x), F = exact(x), shown = Math.max(0, Math.min(1.4, s));
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.setLineDash([4, 4]); line(c, v.X(x), v.t, v.X(x), v.t + v.h); c.setLineDash([]);
+    c.strokeStyle = C.accent; c.lineWidth = 4; line(c, v.X(x), v.Y(F), v.X(x), v.Y(shown));
+    dot(c, v.X(x), v.Y(F), 4.5, C.ink); dot(c, v.X(x), v.Y(shown), 5, C.accent);
+    mtext(c, R`\int_0^x e^{-t^2}\,dt`, v.X(END) - 6, v.Y(exact(END)) + 30, C["ink-soft"], "right", 15);
+    mtext(c, R`${N}\ \text{term${N > 1 ? "s" : ""}}`, v.X(0.12), v.Y(1.28), C.rise, "left", 15);
+    $("gauss-n-out").textContent = N; $("gauss-x-out").textContent = x.toFixed(2);
+    const next = Math.abs(term(N, x)), shrinking = Math.abs(term(N + 1, x)) <= next;
+    const num = q => (Math.abs(q) >= 100 || (Math.abs(q) < 0.0001 && q !== 0) ? q.toExponential(1) : q.toFixed(4));
+    rich($("gauss-note"), R`At \(x = ${x.toFixed(2)}\): the series gives \(${num(s)}\), the integral is \(${F.toFixed(4)}\). ` + (shrinking
+      ? R`The terms are shrinking, so the error is at most the next term, \(${num(next)}\).`
+      : "The terms are still growing here, so the next term does not yet bound the error. Add more."));
+  });
+  [nIn, xIn].forEach(i => i.addEventListener("input", () => redraw()));
+})();

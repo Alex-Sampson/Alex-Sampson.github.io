@@ -148,3 +148,87 @@
     S.st = 1; S.t = 0.3; S.sync();
   })();
 })();
+
+// Why arctan(y/x) alone is not the polar angle
+(() => {
+  const { $, C, fit, line, dot, view, rich, mtext } = window.Lesson;
+  const R = String.raw, PI = Math.PI;
+  const canvas = $("demo-atan-canvas"), aIn = $("atan-a"), pills = $("atan-pre");
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), deg = +aIn.value, a = deg * PI / 180;
+    c.clearRect(0, 0, w, h);
+    const u = Math.min(w / 5.6, h / 5.4), ox = w / 2, oy = h / 2;
+    const X = x => ox + x * u, Y = y => oy - y * u;
+    const x = 2 * Math.cos(a), y = 2 * Math.sin(a), upright = Math.abs(x) < 1e-6;
+    const at = upright ? (y > 0 ? PI / 2 : -PI / 2) : Math.atan(y / x), wrong = x < -1e-6;
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, X(-2.5), Y(0), X(2.5), Y(0)); line(c, X(0), Y(-2.5), X(0), Y(2.5));
+    c.strokeStyle = C.grid; c.beginPath(); c.arc(ox, oy, 2 * u, 0, 2 * PI); c.stroke();
+    [["\\text{I}", 1.9, 1.9], ["\\text{II}", -1.9, 1.9], ["\\text{III}", -1.9, -1.9], ["\\text{IV}", 1.9, -1.9]]
+      .forEach(([s, px, py]) => mtext(c, s, X(px), Y(py) + 5, C["ink-faint"], "center", 14));
+    const arc = (to, rad, col) => {                       // an angle measured from the positive x-axis
+      c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.arc(ox, oy, rad * u, 0, -to, to > 0); c.stroke();
+    };
+    // the point and its true angle
+    c.strokeStyle = C.rise; c.lineWidth = 2.6; line(c, ox, oy, X(x), Y(y));
+    arc(a, 0.62, C.rise);
+    c.setLineDash([5, 4]); c.strokeStyle = C["ink-soft"]; c.lineWidth = 1.2; line(c, X(x), Y(y), X(x), Y(0)); c.setLineDash([]);
+    // where arctan points
+    if (!upright) {
+      c.strokeStyle = C.accent; c.lineWidth = 2; c.setLineDash([7, 5]); line(c, ox, oy, X(2 * Math.cos(at)), Y(2 * Math.sin(at))); c.setLineDash([]);
+      arc(at, 0.4, C.accent);
+      if (wrong) dot(c, X(2 * Math.cos(at)), Y(2 * Math.sin(at)), 5, C.accent);
+    }
+    dot(c, X(x), Y(y), 6, C.rise);
+    mtext(c, "(x, y)", X(x * 1.18), Y(y * 1.18) + 5, C.ink, "center", 15);
+    if (wrong) mtext(c, "(-x, -y)", X(-x * 1.18), Y(-y * 1.18) + 5, C.accent, "center", 14);
+    $("atan-a-out").textContent = `${deg}°`;
+    const deg2 = r => (r * 180 / PI).toFixed(0);
+    rich($("atan-note"), upright
+      ? R`Here \(x = 0\), so \(\tfrac yx\) is undefined. Read the angle from the picture: \(\theta = ${y > 0 ? R`\tfrac\pi2` : R`-\tfrac\pi2`}\).`
+      : R`\(x = ${x.toFixed(2)},\ y = ${y.toFixed(2)},\ \tfrac yx = ${(y / x).toFixed(2)}\). ` + (wrong
+        ? R`\(\arctan\tfrac yx = ${deg2(at)}^\circ\) points at the opposite point, which has the same \(\tfrac yx\). Add \(180^\circ\): \(\theta = ${deg2(at + PI)}^\circ\).`
+        : R`\(\arctan\tfrac yx = ${deg2(at)}^\circ\) points at \((x, y)\), so it is an angle for this point.`));
+  });
+  aIn.addEventListener("input", () => { pills.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false")); redraw(); });
+  pills.addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    aIn.value = b.dataset.a; pills.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); redraw();
+  });
+})();
+
+// Roses r = 4 sin(nθ): n petals for odd n, 2n for even n
+(() => {
+  const { $, C, fit, line, dot, view, rich, steps, hot, ease, mtext } = window.Lesson;
+  const R = String.raw, PI = Math.PI;
+  const canvas = $("demo-rose-canvas"), qIn = $("rose-q"), nIn = $("rose-n");
+  const S = steps($("demo-rose"), { names: ["First half", "Second half"], dur: [7, 7], formula: true, redraw: () => redraw(),
+    drive: { input: qIn, value: (st, t) => PI * (st + t) } });
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), q = +qIn.value, n = +nIn.value, odd = n % 2 === 1, st = q > PI + 1e-6 ? 1 : 0;
+    c.clearRect(0, 0, w, h);
+    const u = Math.min(w, h) / 9.4, ox = w / 2, oy = h / 2;
+    const P = (a, r = 4 * Math.sin(n * a)) => [ox + r * Math.cos(a) * u, oy - r * Math.sin(a) * u];
+    c.strokeStyle = C.grid; c.lineWidth = 1;
+    [1, 2, 3, 4].forEach(r => { c.beginPath(); c.arc(ox, oy, r * u, 0, 2 * PI); c.stroke(); });
+    line(c, ox - 4.3 * u, oy, ox + 4.3 * u, oy); line(c, ox, oy - 4.3 * u, ox, oy + 4.3 * u);
+    const steps_ = Math.ceil(q * 60) + 1;
+    for (let i = 0; i < steps_; i++) {                     // colour by the sign of r
+      const a0 = q * i / steps_, a1 = q * (i + 1) / steps_, neg = Math.sin(n * (a0 + a1) / 2) < 0;
+      c.strokeStyle = neg ? C.accent : C.rise; c.lineWidth = a0 >= PI && odd ? 1.6 : 3;
+      line(c, ...P(a0), ...P(a1));
+    }
+    const r = 4 * Math.sin(n * q);
+    c.strokeStyle = C["ink-soft"]; c.lineWidth = 1.2; c.setLineDash([3, 4]); line(c, ox, oy, ...P(q, 4.3)); c.setLineDash([]);
+    c.strokeStyle = r < 0 ? C.accent : C.rise; c.lineWidth = 2; line(c, ox, oy, ...P(q));
+    dot(c, ...P(q), 6, r < 0 ? C.accent : C.rise);
+    mtext(c, R`\theta`, P(q, 4.6)[0], P(q, 4.6)[1] + 5, C["ink-soft"], "center", 15);
+    $("rose-n-out").textContent = n; $("rose-q-out").textContent = q.toFixed(2);
+    rich($("rose-note"), R`\(r = ${(Math.abs(r) < 0.005 ? 0 : r).toFixed(2)}\)${r < -0.005 ? R`, negative: the point is on the opposite side from the dashed ray.` : "."} ` + (odd
+      ? R`\(n = ${n}\) is odd: \(${n}\) petal${n > 1 ? "s" : ""}. ${st ? "The second half retraces the first." : R`They are complete at \(\theta = \pi\).`}`
+      : R`\(n = ${n}\) is even: \(${2 * n}\) petals, \(${n}\) from each half of the interval.`));
+    S.labels([odd ? R`all \(${n}\) petals` : R`\(${n}\) petals`, odd ? "traced again" : R`\(${n}\) more`]);
+    S.formula(R`r = 4\sin ${n === 1 ? "" : n}\theta: \qquad ${hot(String(odd ? n : 2 * n))}\ \text{petal${n === 1 ? "" : "s"}}`);
+  });
+  nIn.addEventListener("input", () => redraw());
+  S.st = 0; S.sync();
+})();

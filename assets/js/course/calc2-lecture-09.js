@@ -243,3 +243,35 @@
   $("compare-pre").querySelector("button").setAttribute("aria-pressed", "true");
   S.st = 0; S.sync();
 })();
+
+// Absolute against conditional convergence: the signed partial sums beside the sums of the sizes
+(() => {
+  const { $, C, fit, axes, line, path, dot, view, rich, mtext } = window.Lesson;
+  const R = String.raw;
+  const canvas = $("demo-cond-canvas"), nIn = $("cond-n"), pills = $("cond-pre"), MAX = 60;
+  const pre = {
+    harm: { b: n => 1 / n, tex: R`\tfrac1n`, note: R`The signed sums settle at \(\ln 2 \approx 0.693\), but the sizes add up like the harmonic series, without bound: conditionally convergent.` },
+    square: { b: n => 1 / (n * n), tex: R`\tfrac{1}{n^2}`, note: R`Even with every sign positive the total stays below \(\tfrac{\pi^2}{6} \approx 1.645\): absolutely convergent.` },
+    ex4: { b: n => n / (n * n + 4), tex: R`\tfrac{n}{n^2 + 4}`, note: R`Example 4: the signed sums settle, while the sizes behave like \(\sum\tfrac1n\) and keep growing: conditionally convergent.` },
+  };
+  let cur = "harm";
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), N = +nIn.value, p = pre[cur];
+    c.clearRect(0, 0, w, h);
+    const v = axes(c, [34, 16, w - 48, h - 46], [0, MAX, 0, 5], "n", [10, 1]);
+    const signed = [], size = [];
+    let s = 0, a = 0;
+    for (let n = 1; n <= N; n++) { s += (n % 2 ? 1 : -1) * p.b(n); a += p.b(n); signed.push([n, s]); size.push([n, a]); }
+    const draw = (pts, col) => { c.strokeStyle = col; c.lineWidth = 2; path(c, v, pts); pts.forEach(([x, y]) => { c.fillStyle = col; c.beginPath(); c.arc(v.X(x), v.Y(y), 2.4, 0, 7); c.fill(); }); dot(c, v.X(N), v.Y(pts[N - 1][1]), 5, col); };
+    draw(size, C.accent); draw(signed, C.rise);
+    mtext(c, R`\textstyle\sum |a_n| = ${a.toFixed(3)}`, v.X(Math.max(N, 14)) - 4, v.Y(a) - 12, C.accent, "right", 14);
+    mtext(c, R`\textstyle\sum a_n = ${s.toFixed(3)}`, v.X(Math.max(N, 14)) - 4, s < 0.6 ? v.Y(Math.max(s, 0.3)) - 14 : v.Y(s) + 24, C.rise, "right", 14);
+    $("cond-n-out").textContent = N;
+    rich($("cond-note"), R`\(a_n = (-1)^{n-1}${p.tex}\). ` + p.note);
+  });
+  nIn.addEventListener("input", () => redraw());
+  pills.addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    cur = b.dataset.s; pills.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); redraw();
+  });
+})();

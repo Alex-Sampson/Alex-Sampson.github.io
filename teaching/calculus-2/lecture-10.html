@@ -226,7 +226,19 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \int e^{-x^2}\,dx = C + \sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{n!\,(2n + 1)}. \]</div>
         </div>
 
-        <div class="example">
+                <figure class="demo" id="demo-gauss">
+          <div class="demo-head">
+            <span class="demo-title">Integrating \(e^{-t^2}\) one term at a time</span>
+          </div>
+          <div class="demo-controls">
+            <label>terms <input type="range" id="gauss-n" min="1" max="14" step="1" value="3"><output id="gauss-n-out"></output></label>
+            <label>\(x\) <input type="range" id="gauss-x" min="0.2" max="2.2" step="0.01" value="1"><output id="gauss-x-out"></output></label>
+          </div>
+          <canvas id="demo-gauss-canvas" class="short" role="img" aria-label="The integral of e to the minus t squared from 0 to x, and the partial sums of its integrated series, with the error at a chosen x."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--flat)">the integral</span><span class="key" style="--k:var(--rise)">series so far</span><span class="key" style="--k:var(--accent)">error</span></span><span id="gauss-note"></span></figcaption>
+        </figure>
+
+<div class="example">
           <h4>Example 9 · \(\int x\sin\frac x2\,dx\)</h4>
           <div class="work">
 <details class="erratum"><summary>Error in the PDF here</summary>

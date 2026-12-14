@@ -219,3 +219,68 @@
   });
   S.st = 0; S.sync();
 })();
+
+// Example 3's trap: without the absolute value the two halves of the integral cancel
+(() => {
+  const { $, C, fit, axes, line, dot, view, rich, steps, hot, ease, mtext } = window.Lesson;
+  const R = String.raw, PI = Math.PI;
+  const canvas = $("demo-abs-canvas"), qIn = $("abs-q");
+  const S = steps($("demo-abs"), { names: ["Without the bars", "Flip", "With the bars"], dur: [6, 3, 6], formula: true, redraw: () => redraw(),
+    drive: { input: qIn, value: (st, t) => (st === 1 ? 2 * PI : 2 * PI * t) } });
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, q = +qIn.value;
+    c.clearRect(0, 0, w, h);
+    const narrow = w < 560;
+    // the cardioid r = 2(1 + cos θ), traced up to θ
+    const box = narrow ? [0, 0, w, h * 0.42] : [0, 0, w * 0.4, h];
+    const u = Math.min(box[2] / 5.8, box[3] / 6.2), ox = box[0] + box[2] / 2 - 1.6 * u, oy = box[1] + box[3] / 2;
+    const P = a => { const r = 2 * (1 + Math.cos(a)); return [ox + r * Math.cos(a) * u, oy - r * Math.sin(a) * u]; };
+    const trace = (from, to, col, width) => {
+      c.strokeStyle = col; c.lineWidth = width; c.beginPath();
+      for (let i = 0; i <= 100; i++) { const [x, y] = P(from + (to - from) * i / 100); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke();
+    };
+    c.strokeStyle = C.grid; c.lineWidth = 1; line(c, ox - 0.8 * u, oy, ox + 4.4 * u, oy); line(c, ox, oy - 3 * u, ox, oy + 3 * u);
+    trace(0, 2 * PI, C["ink-faint"], 1.2);
+    trace(0, Math.min(q, PI), C.rise, 3);
+    if (q > PI) trace(PI, q, st === 0 ? C.accent : C.rise, 3);
+    dot(c, ...P(q), 5, C.ink);
+
+    // the integrand against θ
+    const rect = narrow ? [34, h * 0.45, w - 46, h * 0.55 - 28] : [w * 0.43 + 24, 18, w * 0.57 - 36, h - 48];
+    const v = axes(c, rect, [0, 2 * PI, -4.8, 4.8], "θ", [PI / 2, 2]);
+    const flip = st === 0 ? 0 : st === 1 ? ease(t) : 1;
+    const y = a => { const f = 4 * Math.cos(a / 2); return f < 0 ? f * (1 - 2 * flip) : f; };
+    const fill = (from, to, col) => {
+      if (to <= from) return;
+      c.beginPath(); c.moveTo(v.X(from), v.Y(0));
+      for (let i = 0; i <= 80; i++) { const a = from + (to - from) * i / 80; c.lineTo(v.X(a), v.Y(y(a))); }
+      c.lineTo(v.X(to), v.Y(0)); c.closePath(); c.globalAlpha = 0.28; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath();
+      for (let i = 0; i <= 80; i++) { const a = from + (to - from) * i / 80; i ? c.lineTo(v.X(a), v.Y(y(a))) : c.moveTo(v.X(a), v.Y(y(a))); }
+      c.stroke();
+    };
+    c.strokeStyle = C.ink; c.lineWidth = 1.2; line(c, v.X(0), v.Y(0), v.X(2 * PI), v.Y(0));
+    const upTo = st === 1 ? 2 * PI : q;
+    fill(0, Math.min(upTo, PI), C.rise);
+    fill(PI, upTo, flip < 0.5 ? C.accent : C.rise);
+    mtext(c, st === 0 ? R`4\cos\tfrac\theta2` : R`4\,\big|\cos\tfrac\theta2\big|`, v.X(0.55), v.Y(4.25), C.rise, "left", 15);
+    if (upTo > 1.6) mtext(c, "+8", v.X(1.15), v.Y(1.5), C.ink, "center", 15);
+    if (upTo > 4.6) mtext(c, flip < 0.5 ? "-8" : "+8", v.X(2 * PI - 1.15), v.Y(flip < 0.5 ? -1.5 : 1.5), C.ink, "center", 15);
+
+    const signed = 8 * Math.sin(q / 2), length = q <= PI ? signed : 16 - signed;
+    $("abs-q-out").textContent = q.toFixed(2);
+    rich($("abs-note"), [
+      R`Running total without the bars: \(8\sin\tfrac\theta2 = ${signed.toFixed(2)}\). Past \(\theta = \pi\) the integrand is negative, so the total shrinks while the curve keeps getting longer.`,
+      R`A length cannot be taken away. Where \(\cos\tfrac\theta2 \lt 0\), the square root is \(-\cos\tfrac\theta2\): the lower piece flips up.`,
+      R`Running length with the bars: \(${length.toFixed(2)}\). Both halves of the cardioid count, \(8 + 8 = 16\).`
+    ][st]);
+    S.labels([R`\(8 - 8 = 0\)`, R`\(|\cdot|\)`, R`\(8 + 8 = 16\)`]);
+    S.formula([
+      R`\int_0^{2\pi} 4\cos\tfrac\theta2\,d\theta = ${hot("0")}`,
+      R`\sqrt{16\cos^2\tfrac\theta2} = ${hot(R`4\,\big|\cos\tfrac\theta2\big|`)}`,
+      R`L = \int_0^{2\pi} 4\,\big|\cos\tfrac\theta2\big|\,d\theta = ${hot("16")}`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();

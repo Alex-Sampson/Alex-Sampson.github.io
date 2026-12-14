@@ -102,6 +102,23 @@ extra_css: /assets/css/course.css
 <p>The theorem in the notes labels the two directions the other way round: \(x = r\cos\theta\), \(y = r\sin\theta\) compute the Cartesian coordinates from the polar ones, and \(r^2 = x^2 + y^2\), \(\tan\theta = \frac yx\) compute the polar ones from the Cartesian (see <a href="#errata">errata</a>).</p></details>
         <p class="caution">\(\tan\theta = \frac yx\) does not determine \(\theta\) by itself: \(\arctan\frac yx\) lies in \(\big(-\frac\pi2, \frac\pi2\big)\), so for a point with \(x \lt 0\) add \(\pi\). Check the quadrant.</p>
 
+        <figure class="demo" id="demo-atan">
+          <div class="demo-head">
+            <span class="demo-title">Which way does \(\arctan\frac yx\) point?</span>
+            <div class="pills" id="atan-pre">
+              <button type="button" data-a="60">quadrant I</button>
+              <button type="button" data-a="120" aria-pressed="true">II</button>
+              <button type="button" data-a="240">III</button>
+              <button type="button" data-a="300">IV</button>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <label>direction of the point <input type="range" id="atan-a" min="0" max="359" step="1" value="120"><output id="atan-a-out"></output></label>
+          </div>
+          <canvas id="demo-atan-canvas" role="img" aria-label="A point on a circle with its true angle, and the ray at angle arctan of y over x. In quadrants two and three that ray points to the opposite point."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">the point and its angle</span><span class="key" style="--k:var(--accent)">\(\arctan\frac yx\)</span></span><span id="atan-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 4 · Converting</h4>
           <div class="work">
@@ -179,7 +196,19 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \text{A three-petal rose of radius } 4, \text{ traced twice on } [0, 2\pi]. \]</div>
         </div>
 
-      </section>
+              <figure class="demo" id="demo-rose">
+          <div class="demo-head">
+            <span class="demo-title">Count the petals of \(r = 4\sin n\theta\)</span>
+          </div>
+          <div class="demo-controls">
+            <label>\(n\) <input type="range" id="rose-n" min="1" max="8" step="1" value="3"><output id="rose-n-out"></output></label>
+            <label>\(\theta\) <input type="range" id="rose-q" min="0" max="6.283185307" step="any" value="3.141592654"><output id="rose-q-out"></output></label>
+          </div>
+          <canvas id="demo-rose-canvas" role="img" aria-label="A rose curve traced as theta runs from 0 to 2 pi. Parts with negative r are drawn on the opposite side. Odd n gives n petals traced twice; even n gives 2n."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(r \gt 0\)</span><span class="key" style="--k:var(--accent)">\(r \lt 0\)</span></span><span id="rose-note"></span></figcaption>
+        </figure>
+
+</section>
 
       <section id="practice">
         <h3 class="section-label">4 · Practice</h3>

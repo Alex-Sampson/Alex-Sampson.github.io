@@ -99,7 +99,23 @@ extra_css: /assets/css/course.css
 
         <p>A series \(\sum a_n\) is <dfn>absolutely convergent</dfn> if \(\sum|a_n|\) converges, and <dfn>conditionally convergent</dfn> if \(\sum a_n\) converges but \(\sum|a_n|\) does not. <strong>Theorem:</strong> if \(\sum|a_n|\) converges, then \(\sum a_n\) converges.</p>
 
-        <div class="example">
+                <figure class="demo" id="demo-cond">
+          <div class="demo-head">
+            <span class="demo-title">Do the signs matter?</span>
+            <div class="pills" id="cond-pre">
+              <button type="button" data-s="harm" aria-pressed="true">\(\frac1n\)</button>
+              <button type="button" data-s="square">\(\frac{1}{n^2}\)</button>
+              <button type="button" data-s="ex4">\(\frac{n}{n^2+4}\)</button>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <label>terms \(n\) <input type="range" id="cond-n" min="1" max="60" step="1" value="20"><output id="cond-n-out"></output></label>
+          </div>
+          <canvas id="demo-cond-canvas" class="short" role="img" aria-label="Partial sums of an alternating series beside partial sums of the absolute values of its terms, against n."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">with signs</span><span class="key" style="--k:var(--accent)">sizes only</span></span><span id="cond-note"></span></figcaption>
+        </figure>
+
+<div class="example">
           <h4>Example 3 · Terms that do not shrink</h4>
           <p>Does \(\displaystyle\sum_{n=1}^\infty\frac{(-2)^n}{n^2}\) converge?</p>
           <div class="work">

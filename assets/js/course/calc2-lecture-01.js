@@ -184,3 +184,62 @@
   });
   S.st = 0; S.sync();
 })();
+
+// Example 2: two integrations by parts lead back to the start, with a minus sign
+(() => {
+  const { $, C, fit, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const R = String.raw;
+  const canvas = $("demo-loop-canvas");
+  const S = steps($("demo-loop"), { names: ["Start", "First pass", "Second pass", "Solve"], dur: [1.5, 3, 3, 2.5], formula: true, redraw: () => redraw() });
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, e = ease(t);
+    c.clearRect(0, 0, w, h);
+    const cx = w / 2, top = 46, bottom = h - 50, dx = Math.min(w * 0.22, 130);
+    const node = (y, tex, on) => {
+      c.fillStyle = C.card; c.strokeStyle = on ? C.accent : C["ink-faint"]; c.lineWidth = on ? 2.4 : 1.2;
+      c.beginPath(); c.roundRect(cx - 92, y - 28, 184, 56, 6); c.fill(); c.stroke();
+      mtext(c, tex, cx, y + 6, C.ink, "center", 15);
+    };
+    const arrow = (side, k, col) => {                     // a curved arrow from one box to the other, drawn up to k
+      const y0 = side < 0 ? top + 28 : bottom - 28, y1 = side < 0 ? bottom - 28 : top + 28, x0 = cx + side * 40;
+      const B = s => [(1 - s) ** 2 * x0 + 2 * s * (1 - s) * (cx + side * dx) + s * s * x0, (1 - s) ** 2 * y0 + 2 * s * (1 - s) * (y0 + y1) / 2 + s * s * y1];
+      if (k <= 0) return;
+      c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath();
+      for (let i = 0; i <= 60; i++) { const [x, y] = B(k * i / 60); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke();
+      const [x, y] = B(k), [px, py] = B(Math.max(0, k - 0.04)), ang = Math.atan2(y - py, x - px);
+      c.fillStyle = col; c.beginPath(); c.moveTo(x, y);
+      for (const s of [-0.45, 0.45]) c.lineTo(x - 11 * Math.cos(ang + s), y - 11 * Math.sin(ang + s));
+      c.closePath(); c.fill();
+    };
+    const k1 = st === 0 ? 0 : st === 1 ? clamp(t / 0.7) : 1, k2 = st < 2 ? 0 : st === 2 ? clamp(t / 0.7) : 1;
+    arrow(-1, k1, C.rise); arrow(1, k2, C.accent);
+    const mid = (top + bottom) / 2, side = Math.min(dx / 2 + 24, w / 2 - 62);
+    if (k1 >= 1) {
+      mtext(c, R`-e^x\cos x`, cx - side - 8, mid - 6, C.rise, "right", 15);
+      mtext(c, R`\text{left over}`, cx - side - 8, mid + 16, C["ink-faint"], "right", 12);
+    }
+    if (k2 >= 1) {
+      mtext(c, R`+e^x\sin x`, cx + side + 8, mid - 6, C.accent, "left", 15);
+      mtext(c, R`\text{and a } -`, cx + side + 8, mid + 16, C.accent, "left", 12);
+    }
+    node(top, R`I = \int e^x\sin x\,dx`, st === 0 || st === 3 || (st === 2 && t > 0.7));
+    node(bottom, R`\int e^x\cos x\,dx`, st === 1 && t > 0.7);
+    if (st === 3) mtext(c, R`2I`, cx, mid + 9, C.accent, "center", 22 + 6 * e);
+
+    rich($("loop-note"), [
+      "Call the integral we want \\(I\\). Integrating by parts will not finish it, but watch where it leads.",
+      R`Parts with \(u = e^x\) leaves \(-e^x\cos x\) behind and hands us a cosine integral, just as hard.`,
+      R`Parts again, still with \(u = e^x\), leaves \(e^x\sin x\) behind and hands back \(I\) itself, with a minus sign.`,
+      R`So \(I\) equals the two leftovers minus \(I\). Because of that minus sign the loop does not cancel: \(2I\) is what was left over.`
+    ][st]);
+    S.labels(["\\(I\\)", "\\(u = e^x\\)", "\\(u = e^x\\) again", R`\(2I\)`]);
+    S.formula([
+      R`I = \int e^x\sin x\,dx`,
+      R`I = ${hot(R`-e^x\cos x`)} + \int e^x\cos x\,dx`,
+      R`I = -e^x\cos x + ${hot(R`e^x\sin x - I`)}`,
+      R`I = ${hot(R`\tfrac12 e^x(\sin x - \cos x)`)} + C`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();
