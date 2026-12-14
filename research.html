@@ -1,0 +1,71 @@
+---
+layout: default
+section: research
+title: Research
+permalink: /research/
+katex: true
+description: "An illustrated introduction to my reading in shape analysis and infinite-dimensional geometry at FSU."
+---
+<main class="folio">
+  <header class="opening">
+    <div class="folio-label">Research &nbsp; / &nbsp; Current reading</div>
+    <h1>The geometry of shapes</h1>
+    <p class="intro">I’m reading with <a href="https://www.math.fsu.edu/~bauer/">Martin Bauer</a> at Florida State toward a project on spaces of immersed surfaces. A simple way into the problem is to trace a curve.</p>
+  </header>
+  {% include curves.html %}
+  <section class="essay" id="quotient">
+    <h2>Forgetting the clock</h2>
+    <p>Write the first trace as a smooth immersion <i>c</i> of the circle into the plane. The first slider changes time by <span id="phi">φ(t) = t + a sin(t)</span>. Since |a| &lt; 1, its derivative is strictly positive. The time change makes one full turn and has a smooth inverse.</p>
+    <p>With deformation set to zero, the second curve is <i>c</i> ∘ φ. We identify traces related by a smooth change of parameter. If we also allow orientation reversal, the resulting space is</p>
+    <div class="formula" id="quot">Imm(S¹, ℝ²) / Diff(S¹).</div>
+    <p>There’s a subtlety here. A circle traversed twice has the same image as a circle traversed once, but a diffeomorphism cannot turn one traversal into two. The quotient remembers more than a set of points.</p>
+  </section>
+  <section class="plate" id="surfaces">
+    <div>
+      <div class="folio-label">Fig. 02 &nbsp; / &nbsp; Immersed surfaces</div>
+      <h2>Curvature on a torus</h2>
+      <p>Rotate the surface and move the marked point from the outside of the ring to the inside. The two principal curvatures have opposite signs along the inner rim.</p>
+      <div class="tools">
+        <label>Tilt <output></output><input type="range" min="-80" max="80" value="34"></label>
+        <label>Meridian angle <output></output><input type="range" min="0" max="360" value="55"></label>
+        <label><input type="checkbox" checked> Mesh</label>
+        <label><input type="checkbox" checked> Tangent plane and normal</label>
+        <label><input type="checkbox"> Color by Gaussian curvature</label>
+        <button type="button">Reset</button>
+      </div>
+    </div>
+    <figure>
+      <canvas width="1120" height="770" role="img" aria-label="Torus with major radius 2 and tube radius 0.8. The marked point moves along a meridian."></canvas>
+      <figcaption aria-live="polite">Gaussian curvature changes sign across the top and bottom circles.</figcaption>
+    </figure>
+  </section>
+  <section class="essay">
+    <h2>Measuring a deformation</h2>
+    <p>To compare surfaces, we can measure how much it costs to deform one into the other. A Sobolev metric can charge for the size of a velocity field and for its spatial derivatives. Here’s a one-dimensional model.</p>
+    <div class="formula" id="energy">E(h) = ∫ (h² + b(h′)² + c(h″)²) dt</div>
+    <p>Take <i>h(t)</i> = sin(<i>nt</i>) on [0, 2π]. Its squared integral stays at π for positive integer frequencies, while the derivative terms grow like the second and fourth powers of <i>n</i>.</p>
+  </section>
+  <section class="plate" id="sobolev">
+    <div><div class="folio-label">Fig. 03 &nbsp; / &nbsp; A model energy</div><h2>The cost of oscillation</h2>
+      <div class="tools"><label>Frequency n <output></output><input type="range" min="1" max="12" value="3"></label>
+      <label><input type="checkbox" checked> First derivative (b = 1)</label>
+      <label><input type="checkbox"> Second derivative (c = 1)</label><button type="button">Reset</button></div></div>
+    <figure><svg viewBox="0 0 600 230" role="img" aria-label="Unit amplitude sinusoid with adjustable frequency"></svg><figcaption aria-live="polite">E / π = 1 + b n² + c n⁴</figcaption></figure>
+  </section>
+  <section class="essay">
+    <div class="folio-label">Reading with Martin Bauer</div>
+    <h2>Completeness for surfaces</h2>
+    <p>For an immersed surface the geometry itself enters the metric. In the paper I’m reading, the induced metric, the volume density and the mean curvature all depend on the immersion <i>f</i>.</p>
+    <p><a href="https://arxiv.org/abs/2512.01566">M. Bauer, C. Maor and B. Wirth, <i>Completeness of reparametrization-invariant Sobolev metrics on the space of surfaces</i></a> (2025).</p>
+    <details><summary>Curvature-weighted metric from the paper</summary>
+      <div class="formula" id="m-metric" tabindex="0">The integral combines a zeroth-order term with curvature-weighted derivatives of orders 1, 2 and k.</div>
+      <p>Here 3 ≤ k ≤ l, where l is the Sobolev regularity of the immersion. The fields h₁ and h₂ are tangent vectors at f, H denotes mean curvature and ∇ is the induced covariant derivative.</p>
+    </details>
+    <h2>Other directions</h2>
+    <p>I’m also interested in Wasserstein geometry, variational methods, and PDEs arising in physics and biology. My <a href="{{ '/talks/' | relative_url }}">class presentation on signature and varifold kernels</a> explores how to compare shapes that change over time.</p>
+  </section>
+</main>
+<script type="application/json" id="katex-data">
+[["phi","\\varphi_a(t)=t+a\\sin t"],["quot","\\operatorname{Imm}(S^1,\\mathbb R^2)/\\operatorname{Diff}(S^1)",true],["energy","E(h)=\\int_0^{2\\pi}\\! (h^2+b(h')^2+c(h'')^2)\\,dt",true],["m-metric","G^{k}_{f}(h_1,h_2) = \\int_{M}\\!\\Big( h_1\\!\\cdot\\! h_2 \\;+\\; |H|^{4}\\big[\\, g(\\nabla h_1,\\nabla h_2) + g(\\nabla^{2} h_1,\\nabla^{2} h_2) + g(\\nabla^{k} h_1,\\nabla^{k} h_2) \\,\\big]\\Big)\\,\\mathrm{vol}",true]]
+</script>
+<script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>

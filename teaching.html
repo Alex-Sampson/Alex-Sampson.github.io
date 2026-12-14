@@ -12,20 +12,24 @@ description: "Courses taught and assisted, with materials, notes, and study guid
 
     <header class="page-head">
       <div class="title-block">
-        <div class="eyebrow">03 · Teaching</div>
-        <h1>A record of teaching — and a place to keep the materials.</h1>
+        <div class="eyebrow">Teaching</div>
+        <h1>Teaching</h1>
         <p class="lede">
-          Teaching has been one of the most meaningful parts of my graduate experience. Below
-          are my course notes, in the usual course order, followed by a record of the courses
-          I've taught or assisted with.
+          I want my students to see how many ways there are to solve a problem. Here you’ll find my course notes, classroom activities, and teaching record.
         </p>
       </div>
     </header>
 
     <article class="article wide">
 
+      <section id="activities">
+        <h2 class="section-label">Classroom activity · Calculus I</h2>
+        <h3>Derivative Jeopardy</h3>
+        <p>Practice choosing a differentiation rule in a team review game. Open the game for the class or use the guide to lead a session.</p>
+        <div class="jump">{% for activity in site.data.teaching.courses[1].materials %}<a href="{{ activity.url | relative_url }}">{{ activity.label | split: ' — ' | last | capitalize }} →</a>{% endfor %}</div>
+      </section>
       <section>
-        <h3 class="section-label">Course notes</h3>
+        <h2 class="section-label">Course notes</h2>
         <p class="section-note">In the usual course order. Each course says where its notes were first written
           and when its page was last updated; I revise the same notes wherever I teach the course again.</p>
         <ol class="timeline courses">
@@ -60,7 +64,7 @@ description: "Courses taught and assisted, with materials, notes, and study guid
       </section>
 
       <section>
-        <h3 class="section-label">Teaching record</h3>
+        <h2 class="section-label">Teaching record</h2>
         {% for g in site.data.teaching.record %}
         <h4 class="record-school">{{ g.school }}</h4>
         <ol class="timeline record">
@@ -80,7 +84,7 @@ description: "Courses taught and assisted, with materials, notes, and study guid
       </section>
 
       <section>
-        <h3 class="section-label">Philosophy, in one paragraph</h3>
+        <h2 class="section-label">Philosophy, in one paragraph</h2>
         <p>
           I want students to leave my classroom with stronger habits of thought, more
           confidence, and a clearer sense of mathematics as a discipline that is both rigorous
@@ -91,8 +95,8 @@ description: "Courses taught and assisted, with materials, notes, and study guid
       </section>
 
       <footer class="foot">
-        <span>Teaching · § 03</span>
-        <span><a href="{{ '/projects/' | relative_url }}">← Projects</a> · <a href="{{ '/cv/' | relative_url }}">CV →</a></span>
+        <span>Teaching</span>
+        <span><a href="{{ '/projects/' | relative_url }}">← Projects</a> · <a href="{{ '/talks/' | relative_url }}">Talks →</a></span>
       </footer>
 
     </article>
