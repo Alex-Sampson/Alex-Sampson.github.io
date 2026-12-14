@@ -155,3 +155,74 @@
     S.st = 2; S.sync();
   })();
 })();
+
+// Example 4 as a picture: 1 + 1/2 + 1/4 + ... fills a 2-by-1 rectangle
+(() => {
+  const { $, C, fit, line, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const canvas = $("demo-square-canvas"), nIn = $("square-n");
+  const M = 12;
+  const S = steps($("demo-square"), {
+    names: ["The first term", "Keep halving", "What is missing", "Why it is 2"], dur: [1.6, 4, 3, 2], formula: true, redraw: () => redraw(),
+    drive: { input: nIn, value: (st, t) => [1, 1 + Math.floor(6 * clamp(t / 0.95)), 7 + Math.round(5 * ease(t)), M][st] }
+  });
+  // piece 1 is the left square; after that, take half of what is left, across its longer side
+  const pieces = [[0, 0, 1, 1]];
+  for (let k = 1, R = [1, 0, 1, 1]; k < M; k++) {
+    const [x, y, w, h] = R, wide = w >= h;
+    pieces.push(wide ? [x, y, w / 2, h] : [x, y + h / 2, w, h / 2]);
+    R = wide ? [x + w / 2, y, w / 2, h] : [x, y, w, h / 2];
+  }
+  const size = k => (k === 1 ? "1" : `\\tfrac{1}{${2 ** (k - 1)}}`);
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), n = +nIn.value, { st } = S;
+    c.clearRect(0, 0, w, h);
+    const u = Math.min((w - 24) / 2, h - 118);                        // the side of one unit square
+    const ox = (w - 2 * u) / 2, oy = 8;
+    const X = x => ox + x * u, Y = y => oy + (1 - y) * u;
+    const copy = st === 3;
+    pieces.slice(0, n).forEach(([x, y, pw, ph], i) => {
+      const last = i === n - 1 && st < 3 && n > 1;
+      c.fillStyle = last || (copy && i > 0) ? C.accent : C.rise;
+      c.globalAlpha = copy && i > 0 ? 0.18 + (i % 2) * 0.14 : last ? 0.4 : 0.2 + (i % 2) * 0.16;
+      c.fillRect(X(x), Y(y + ph), pw * u, ph * u); c.globalAlpha = 1;
+      c.strokeStyle = C.card; c.lineWidth = 1.5; c.strokeRect(X(x), Y(y + ph), pw * u, ph * u);
+      if (Math.min(pw, ph) * u > 26) mtext(c, size(i + 1), X(x + pw / 2), Y(y + ph / 2) + 6, C.ink, "center", Math.max(13, Math.min(26, ph * u / 5)));
+    });
+    c.strokeStyle = C.ink; c.lineWidth = 1.8; c.strokeRect(X(0), Y(1), 2 * u, u);
+    c.setLineDash([5, 5]); c.lineWidth = 1; line(c, X(1), Y(0), X(1), Y(1)); c.setLineDash([]);
+    if (st === 2 && n > 1) {                                           // the empty corner is as big as the last piece
+      const [x, y, pw, ph] = pieces[n - 1];
+      const g = pw < ph ? [x + pw, y, pw, ph] : [x, y - ph, pw, ph];
+      c.strokeStyle = C.accent; c.lineWidth = 2; c.setLineDash([4, 3]); c.strokeRect(X(g[0]), Y(g[1] + g[3]), g[2] * u, g[3] * u); c.setLineDash([]);
+    }
+
+    // the same pieces laid end to end on a line, closing in on 2
+    const ly = oy + u + 54;
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, X(0), ly, X(2), ly);
+    [0, 1, 2].forEach(v => { line(c, X(v), ly - 6, X(v), ly + 6); mtext(c, `${v}`, X(v), ly + 24, C["ink-soft"], "center", 13); });
+    let s = 0;
+    for (let k = 1; k <= n; k++) {
+      const len = 2 ** -(k - 1);
+      c.strokeStyle = k === n && st < 3 && n > 1 ? C.accent : C.rise; c.lineWidth = 9; c.globalAlpha = k % 2 ? 0.75 : 0.4; c.lineCap = "butt";
+      line(c, X(s), ly, X(s + len), ly); c.globalAlpha = 1; s += len;
+    }
+    mtext(c, `S_{${n}}`, X(s), ly - 12, C.ink, s > 1.9 ? "right" : "center", 15);
+
+    $("square-n-out").textContent = n;
+    rich($("square-note"), [
+      "Start with one unit square: the first term. The outline has room for exactly one more.",
+      `Each new piece is half of the one before. After \\(${n}\\) term${n > 1 ? "s" : ""}, the total is \\(S_{${n}} = ${s.toFixed(n > 7 ? 4 : n - 1)}\\).`,
+      `The empty corner is exactly as big as the last piece, \\(${size(n)}\\). So \\(S_{${n}} = 2 - ${size(n)}\\), and the gap shrinks to \\(0\\) without ever closing.`,
+      "Every term after the first is half of the term before it. So all of them together are half of the whole sum: \\(S - 1 = \\tfrac12 S\\), which gives \\(S = 2\\). This is the step \\(S - rS = a\\) in the formula."
+    ][st]);
+    S.labels(["\\(a = 1\\)", "\\(r = \\tfrac12\\)", "\\(2 - S_n\\)", "\\(S - rS = a\\)"]);
+    S.formula([
+      `\\sum_{n=0}^{\\infty}\\frac{1}{2^n} = ${hot("1")} + \\tfrac12 + \\tfrac14 + \\tfrac18 + \\cdots`,
+      `S_{${n}} = \\sum_{k=0}^{${n - 1}}\\Big(\\tfrac12\\Big)^k = ${hot(String(+s.toFixed(4)))}`,
+      `S_{${n}} = 2 - ${hot(size(n))} \\;\\longrightarrow\\; 2`,
+      `S = 1 + \\tfrac12 S \\quad\\Longrightarrow\\quad S = \\frac{1}{1 - \\tfrac12} = ${hot("2")}`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();

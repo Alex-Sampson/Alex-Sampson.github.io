@@ -143,6 +143,15 @@ extra_css: /assets/css/course.css
           <div class="final">\[ 2. \]</div>
         </div>
 
+        <figure class="demo" id="demo-square">
+          <div class="demo-head">
+            <span class="demo-title">Example 4 as a picture: halving forever</span>
+          </div>
+          <div class="demo-controls"><label>terms \(n\) <input id="square-n" type="range" min="1" max="12" step="1" value="1"><output id="square-n-out"></output></label></div>
+          <canvas id="demo-square-canvas" class="short" role="img" aria-label="A rectangle two units wide and one high. A unit square fills the left half; then pieces of size one half, one quarter, one eighth and so on fill the right half, always leaving a gap as large as the last piece. The same pieces laid end to end on a number line close in on 2."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">the terms so far</span><span class="key" style="--k:var(--accent)">the newest term; the gap</span></span><span id="square-note"></span></figcaption>
+        </figure>
+
         <div class="example">
           <h4>Example 5 · An alternating geometric series</h4>
           <p>Evaluate \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{4^n} = -\frac14 + \frac1{16} - \frac1{64} + \frac1{256} - \cdots\).</p>
