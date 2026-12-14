@@ -196,3 +196,96 @@
     S.st = 0; S.sync();
   })();
 })();
+
+// "Which test?": the table above as a path of yes/no questions, with examples to try it on
+(() => {
+  const { $, rich } = window.Lesson;
+  // the questions follow the table, except that signs are checked before the two tests that need positive terms
+  const Q = [
+    { ask: "Do the terms tend to \\(0\\)?", stop: false, test: "Divergence test",
+      end: "If the terms do not tend to \\(0\\), the series diverges. Nothing else is needed." },
+    { ask: "Is it geometric, \\(\\sum ar^{n-1}\\), or a \\(p\\)-series, \\(\\sum \\frac1{n^p}\\)?", stop: true, test: "Read off the answer",
+      end: "Geometric: converges when \\(|r| \\lt 1\\). \\(p\\)-series: converges when \\(p \\gt 1\\)." },
+    { ask: "Do the signs alternate, \\(\\sum (-1)^n b_n\\)?", stop: true, test: "Alternating series test",
+      end: "If \\(b_n\\) decreases to \\(0\\), it converges. Then run \\(\\sum b_n\\) through the path again to decide whether it converges absolutely." },
+    { ask: "Is it a rational or algebraic function of \\(n\\)?", stop: true, test: "(Limit) comparison with a \\(p\\)-series",
+      end: "Keep the highest powers on top and bottom to find the \\(p\\)-series to compare with." },
+    { ask: "Is it \\(f(n)\\) for a positive, decreasing \\(f\\) that is easy to integrate?", stop: true, test: "Integral test",
+      end: "The series and \\(\\int_1^\\infty f\\) converge or diverge together." },
+    { ask: "Are there factorials, or a constant power \\(c^n\\) beside powers of \\(n\\)?", stop: true, test: "Ratio test",
+      end: "Find \\(\\lim |a_{n+1}/a_n|\\)." },
+    { ask: "Is the whole term an \\(n\\)-th power, \\((\\ldots)^n\\)?", stop: true, test: "Root test",
+      end: "Find \\(\\lim \\sqrt[n]{|a_n|}\\)." },
+  ];
+  // at: the question that settles it; hints: what to look at again after a wrong answer
+  const ex = {
+    frac: { at: 0, end: "\\(\\frac{n}{n + 1} \\to 1 \\ne 0\\), so the series diverges." },
+    p: { at: 1, end: "\\(\\sum n^{-3/2}\\) is a \\(p\\)-series with \\(p = \\tfrac32 \\gt 1\\): it converges." },
+    rat: { at: 3, end: "Compare with \\(\\frac1{n^2}\\): the ratio of the terms tends to \\(1\\), and \\(\\sum \\frac1{n^2}\\) converges, so this converges." },
+    alt: { at: 2, end: "\\(\\frac1{\\sqrt n}\\) decreases to \\(0\\), so it converges. But \\(\\sum \\frac1{\\sqrt n}\\) is a \\(p\\)-series with \\(p = \\tfrac12\\), which diverges: the convergence is conditional." },
+    log: { at: 4, end: "With \\(u = \\ln x\\), \\(\\int_2^t \\frac{dx}{x \\ln x} = \\ln(\\ln t) - \\ln(\\ln 2) \\to \\infty\\): it diverges." },
+    geo: { at: 5, end: "\\(\\frac{|a_{n+1}|}{|a_n|} = \\tfrac13\\big(1 + \\tfrac1n\\big)^3 \\to \\tfrac13 \\lt 1\\): it converges absolutely." },
+    root: { at: 6, end: "\\(\\sqrt[n]{a_n} = \\frac{2n + 3}{3n + 2} \\to \\tfrac23 \\lt 1\\): it converges absolutely." },
+  };
+  const hints = {
+    frac: ["Divide top and bottom by \\(n\\): what is the limit?"],
+    p: ["\\(n^{-3/2} \\to 0\\).", "It has the form \\(\\frac1{n^p}\\)."],
+    rat: ["The degree on the bottom is larger.", "\\(n^3 + 2\\) is not a single power of \\(n\\), and there is no constant ratio.", "Every term is positive.", "Both top and bottom are polynomials."],
+    alt: ["\\(\\frac1{\\sqrt n} \\to 0\\).", "The factor \\((-1)^{n-1}\\) rules out a plain \\(p\\)-series.", "Look at the factor \\((-1)^{n-1}\\)."],
+    log: ["\\(n \\ln n \\to \\infty\\), so the terms do tend to \\(0\\).", "The \\(\\ln n\\) means it is not a \\(p\\)-series.", "Every term is positive.", "\\(\\ln n\\) is not a power of \\(n\\).", "\\(\\frac1{x \\ln x}\\) has an easy antiderivative: try \\(u = \\ln x\\)."],
+    geo: ["Exponentials outgrow powers.", "The \\(n^3\\) spoils both forms.", "Every term is positive.", "\\(3^n\\) is not algebraic in \\(n\\).", "\\(x^3 3^{-x}\\) takes three rounds of parts: not the easy way.", "There is a \\(3^n\\) beside \\(n^3\\)."],
+    root: ["The base tends to \\(\\tfrac23\\), so its \\(n\\)-th power tends to \\(0\\).", "The base changes with \\(n\\), so it is not geometric.", "Every term is positive.", "The exponent is \\(n\\), so it is not algebraic.", "There is no easy antiderivative.", "There are no factorials, and the base is not a constant.", "The whole term is raised to the power \\(n\\)."],
+  };
+  const list = $("which-list"), pills = $("which-pre");
+  let cur = "free", answers = [], note = "";
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) rich(e, text); return e; };
+  const done = () => {                                             // the index of the question that settled it, or -1
+    const i = answers.length - 1;
+    return i >= 0 && answers[i] === Q[i].stop ? i : -1;
+  };
+  function draw() {
+    list.textContent = "";
+    const end = done(), stuck = end < 0 && answers.length === Q.length;
+    for (let i = 0; i < Math.min(Q.length, answers.length + (end < 0 ? 1 : 0)); i++) {
+      const li = el("li", i < answers.length ? "past" : "now");
+      li.append(el("span", "which-ask", Q[i].ask));
+      const row = el("span", "which-btns");
+      [true, false].forEach(v => {
+        const b = el("button", "", v ? "Yes" : "No");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(answers[i] === v));
+        b.addEventListener("click", () => choose(i, v));
+        row.append(b);
+      });
+      li.append(row);
+      list.append(li);
+    }
+    const out = $("which-end");
+    out.textContent = "";
+    if (note) out.append(el("p", "which-hint", note));
+    if (end >= 0) {
+      out.append(el("p", "which-test", Q[end].test), el("p", "", cur === "free" ? Q[end].end : ex[cur].end));
+    } else if (stuck) {
+      out.append(el("p", "which-test", "No shape in the table fits"), el("p", "", "Try a direct comparison, or rewrite the term, and start again."));
+    }
+  }
+  function choose(i, v) {
+    note = "";
+    if (cur !== "free") {
+      const right = i === ex[cur].at ? Q[i].stop : !Q[i].stop;
+      if (v !== right) { note = "Look again. " + hints[cur][i]; answers.length = i; draw(); return; }
+    }
+    answers.length = i;
+    answers.push(v);
+    draw();
+  }
+  pills.addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    cur = b.dataset.s; answers = []; note = "";
+    pills.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  });
+  $("which-reset").addEventListener("click", () => { answers = []; note = ""; draw(); });
+  pills.querySelector("button").setAttribute("aria-pressed", "true");
+  draw();
+})();

@@ -167,6 +167,25 @@ extra_css: /assets/css/course.css
             </tbody>
           </table>
         </div>
+        <figure class="demo" id="demo-which">
+          <div class="demo-head">
+            <span class="demo-title">Which test? Walk the table</span>
+            <div class="pills" id="which-pre">
+              <button type="button" data-s="free">any series</button>
+              <button type="button" data-s="frac">\(\sum\frac{n}{n + 1}\)</button>
+              <button type="button" data-s="p">\(\sum\frac{1}{n^{3/2}}\)</button>
+              <button type="button" data-s="rat">\(\sum\frac{n + 1}{n^3 + 2}\)</button>
+              <button type="button" data-s="alt">\(\sum\frac{(-1)^{n-1}}{\sqrt n}\)</button>
+              <button type="button" data-s="log">\(\sum_{n \ge 2}\frac{1}{n\ln n}\)</button>
+              <button type="button" data-s="geo">\(\sum\frac{n^3}{3^n}\)</button>
+              <button type="button" data-s="root">\(\sum\big(\frac{2n + 3}{3n + 2}\big)^n\)</button>
+            </div>
+          </div>
+          <ol class="which" id="which-list"></ol>
+          <div class="which-end" id="which-end" aria-live="polite"></div>
+          <figcaption><span>Pick a series and answer each question, or keep “any series” and use your own. The question about signs comes before comparison and the integral test, because both need positive terms.</span><button type="button" class="which-reset" id="which-reset">↺ Start over</button></figcaption>
+        </figure>
+
         <p><a href="/teaching/calculus-2/lecture-09/">Lecture 9</a> works through each test in detail.</p>
 
       </section>
