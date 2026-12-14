@@ -1,131 +1,198 @@
 // Calculus II, Lecture 8: the integral test (boxes above, boxes below, the squeeze); alternating sums closing in
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const sci = e => { const [m, x] = e.toExponential(2).split("e"); return `${m}\\times 10^{${+x}}`; };
 
-  // ======== Figure 1: integral test ========
+  const nice = span => { const e = 10 ** Math.floor(Math.log10(span / 4)), m = span / 4 / e; return e * (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10); };
+
+  // ======== Figure 1: integral test. Left: the terms as boxes. Right: their total, trapped by two integrals ========
   (() => {
     const canvas = $("demo-int-canvas"), pIn = $("int-p");
-    const X = 12;
-    const S = steps($("demo-int"), { names: ["Boxes above", "Boxes below", "Squeeze"], dur: [3, 3, 1.6], formula: true, redraw: () => redraw() });
+    const B = 10, M = 30;
+    const S = steps($("demo-int"), { names: ["Boxes above", "Slide them left", "Trapped"], dur: [4, 4, 4], formula: true, redraw: () => redraw() });
     const redraw = view(canvas, () => {
       const { c, w, h } = fit(canvas), p = +pIn.value, f = x => x ** -p, { st, t } = S;
       c.clearRect(0, 0, w, h);
-      const v = axes(c, [46, 10, w - 60, h - 34], [0, X + 0.5, 0, 1.15], "x", [1, 0.25]);
-      c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
-      // boxes of height a_n = f(n): on [n, n + 1] they stick out above the graph; on [n - 1, n] they sit under it
-      const boxes = (shift, count, col, alpha, stroke) => {
-        for (let n = 1; n <= X; n++) {
-          const q = clamp(count - n + 1), x0 = n - shift;
-          if (q <= 0 || x0 + 1 > X + 0.5) continue;
-          const y = f(n) * ease(q);
-          c.fillStyle = col; c.globalAlpha = alpha; c.fillRect(v.X(x0), v.Y(y), v.X(x0 + 1) - v.X(x0), v.Y(0) - v.Y(y)); c.globalAlpha = 1;
-          c.strokeStyle = stroke; c.lineWidth = 1.1; c.strokeRect(v.X(x0), v.Y(y), v.X(x0 + 1) - v.X(x0), v.Y(0) - v.Y(y));
-        }
-      };
-      if (st === 0) boxes(0, X * t, C.rise, 0.25, C.rise);
-      if (st === 1) boxes(1, X * t, C.accent, 0.2, C.accent);
-      if (st === 2) { boxes(0, X, C.rise, 0.16, C.rise); boxes(1, X, C.accent, 0.22, C.accent); }
-      // the area under the graph from 1 on
-      c.fillStyle = C["ink-soft"]; c.globalAlpha = 0.1; c.beginPath(); c.moveTo(v.X(1), v.Y(0));
-      sample(x => [x, f(x)], 1, X + 0.5).forEach(([x, y]) => c.lineTo(v.X(x), v.Y(y))); c.lineTo(v.X(X + 0.5), v.Y(0)); c.fill(); c.globalAlpha = 1;
-      c.strokeStyle = C.ink; c.lineWidth = 2.2; path(c, v, sample(x => [x, f(x)], 0.87, X + 0.5));
-      c.strokeStyle = C["ink-faint"]; c.setLineDash([3, 4]); line(c, v.X(1), v.t, v.X(1), v.Y(0)); c.setLineDash([]);
-      c.restore();
-      $("int-p-out").textContent = p.toFixed(2);
+      const integral = (a, b) => (Math.abs(p - 1) < 1e-9 ? Math.log(b / a) : (b ** (1 - p) - a ** (1 - p)) / (1 - p));
+      const sums = [0]; for (let n = 1; n <= M; n++) sums.push(sums[n - 1] + f(n));
       const I = p > 1 + 1e-9 ? 1 / (p - 1) : Infinity;
+      const narrow = w < 640;
+      const lr = narrow ? [34, 28, w - 46, h * 0.5 - 50] : [38, 30, (w - 38) * 0.5 - 20, h - 64];
+      const rr = narrow ? [34, h * 0.5 + 24, w - 46, h * 0.5 - 56] : [lr[0] + lr[2] + 56, 30, w - lr[0] - lr[2] - 68, h - 64];
+
+      // ---- left: the same boxes, first on [n, n + 1], then slid one step left ----
+      const v = axes(c, lr, [0, B + 1.3, 0, 1.18], "x", [1, 0.25]);
+      mtext(c, "\\text{each box has area }a_n", v.l, v.t - 12, C["ink-soft"], "left", 14);
+      const shift = st === 0 ? 0 : st === 1 ? ease(clamp(t / 0.6)) : 1;
+      const color = shift < 0.5 ? C.rise : C.accent;
+      const boxes = st === 0 ? B * t : B;
+      c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
+      for (let n = 1; n <= B; n++) {
+        const q = clamp(boxes - n + 1); if (q <= 0) break;
+        const x0 = n - shift, y = f(n) * ease(q), L = v.X(x0), R = v.X(x0 + 1);
+        c.fillStyle = color; c.globalAlpha = 0.2; c.fillRect(L, v.Y(y), R - L, v.Y(0) - v.Y(y));
+        // the part by which a box misses the area under the graph: above it, or below it
+        const settled = q >= 1 && (st === 0 || shift >= 1) && x0 >= 0.999;
+        if (settled) {
+          const pts = sample(x => [x, f(x)], x0, x0 + 1, 40);
+          c.globalAlpha = 0.55; c.beginPath(); c.moveTo(L, v.Y(y));
+          pts.forEach(([x, fx]) => c.lineTo(v.X(x), v.Y(fx))); c.lineTo(R, v.Y(y)); c.closePath(); c.fill();
+        }
+        c.globalAlpha = 1; c.strokeStyle = color; c.lineWidth = 1.4; c.strokeRect(L, v.Y(y), R - L, v.Y(0) - v.Y(y));
+      }
+      c.strokeStyle = C.ink; c.lineWidth = 2.4; path(c, v, sample(x => [x, f(x)], 0.7, B + 1.3));
+      c.restore();
+      for (let n = 1; n <= 3; n++) if (boxes >= n) mtext(c, `a_${n}`, v.X(n - shift + 0.5), v.Y(f(n) * 0.45) + 5, C.ink, "center", 15);
+      mtext(c, "f(x) = x^{-p}", v.X(narrow ? 6 : 4.6), v.Y(Math.max(f(narrow ? 6 : 4.6), 0.12)) - 30, C.ink, "left", 15);
+      if (st >= 1 && shift >= 1) mtext(c, "\\text{left over}", v.X(0.5), v.Y(1) - 8, C.accent, "center", 13);
+
+      // ---- right: the total area of the boxes against N ----
+      const low = N => integral(1, N + 1), up = N => 1 + integral(1, N);
+      const ceil = 1 + I, shown = st === 0 ? Math.floor(B * t + 1e-9) : st === 1 ? B : Math.round(B + (M - B) * ease(t));
+      const top = Math.min(up(M) * 1.45, isFinite(ceil) ? ceil * 1.2 : Infinity);
+      const u = axes(c, rr, [0, M + 1, 0, top], "N", [5, nice(top)]);
+      mtext(c, "\\text{their total }S_N = a_1 + \\cdots + a_N", u.l, u.t - 12, C["ink-soft"], "left", 14);
+      c.save(); c.beginPath(); c.rect(u.l, u.t, u.w, u.h); c.clip();
+      const curve = (fn, last, col) => { if (last < 1) return; c.strokeStyle = col; c.lineWidth = 2.2; path(c, u, sample(N => [N, fn(N)], 1, Math.max(1.001, last), 200)); };
+      const upperTo = st === 0 ? 0 : st === 1 ? 1 + (B - 1) * ease(clamp((t - 0.6) / 0.4)) : shown;
+      if (st >= 1 && upperTo > 1) {                              // the room left for S_N
+        c.fillStyle = C.flat; c.globalAlpha = 0.14; c.beginPath();
+        const xs = sample(N => N, 1, upperTo, 120);
+        xs.forEach((N, i) => (i ? c.lineTo(u.X(N), u.Y(up(N))) : c.moveTo(u.X(N), u.Y(up(N)))));
+        xs.slice().reverse().forEach(N => c.lineTo(u.X(N), u.Y(low(N)))); c.fill(); c.globalAlpha = 1;
+      }
+      curve(low, shown, C.rise);
+      curve(up, upperTo, C.accent);
+      if (st === 2 && isFinite(ceil) && ceil <= top) { c.strokeStyle = C.ink; c.lineWidth = 1.4; c.setLineDash([6, 5]); line(c, u.l, u.Y(ceil), u.l + u.w, u.Y(ceil)); c.setLineDash([]); }
+      for (let N = 1; N <= shown; N++) dot(c, u.X(N), u.Y(sums[N]), shown > 16 ? 3 : 4, C.ink);
+      c.restore();
+      if (shown >= 6) mtext(c, "\\int_1^{N+1}\\! f", u.X(Math.min(shown, 24)), u.Y(low(Math.min(shown, 24))) + 30, C.rise, "center", 14);
+      if (upperTo >= 6) mtext(c, "a_1 + \\int_1^{N}\\! f", u.X(Math.min(upperTo, 17)), u.Y(up(Math.min(upperTo, 17))) - 22, C.accent, "center", 14);
+      if (st === 2) {
+        if (isFinite(ceil) && ceil <= top) mtext(c, `\\text{ceiling } ${ceil.toFixed(3)}`, u.l + 8, u.Y(ceil) - 8, C.ink, "left", 14);
+        else mtext(c, isFinite(ceil) ? `\\text{ceiling } ${ceil.toFixed(1)}\\ \\uparrow` : "\\text{no ceiling: both integrals grow forever}", u.l + 8, u.t + 16, C.ink, "left", 14);
+      }
+
+      $("int-p-out").textContent = p.toFixed(2);
       let sum = 0; for (let n = 1; n < 2000; n++) sum += n ** -p;
-      if (p > 1) sum += 2000 ** (1 - p) / (p - 1) + 0.5 * 2000 ** -p; // Euler–Maclaurin tail
+      if (p > 1) sum += 2000 ** (1 - p) / (p - 1) + 0.5 * 2000 ** -p;   // Euler–Maclaurin tail
       const P = p.toFixed(2);
       rich($("int-note"), [
-        "Put a box of height \\(a_n = f(n)\\) on each \\([n, n + 1]\\). The graph is falling, so each box sticks out above it: the boxes hold more area than the graph, \\(S_N \\ge \\int_1^{N+1} f\\). If the integral is infinite, so is the series.",
-        "Now slide each box one step left, onto \\([n - 1, n]\\). Now each box fits under the graph: \\(S_N - a_1 \\le \\int_1^N f\\) (the first box, on \\([0, 1]\\), is left over). If the integral is finite, the partial sums are bounded, and the series converges.",
+        "Can an integral tell us what a sum does? Stand a box of height \\(a_n = f(n)\\) on each \\([n, n + 1]\\). The graph falls, so every box pokes out above it: on the right, the total \\(S_N\\) stays above \\(\\int_1^{N+1} f\\).",
+        "Slide the same boxes one step left. Their areas do not change, but now they fit under the graph, all but the first. So \\(S_N\\) also stays below \\(a_1 + \\int_1^{N} f\\).",
         isFinite(I)
-          ? `\\(p = ${P} \\gt 1\\): \\(\\int_1^\\infty x^{-p}\\,dx = ${I.toFixed(3)}\\), so \\(\\sum n^{-p}\\) converges, to a value between \\(${I.toFixed(3)}\\) and \\(${(I + 1).toFixed(3)}\\) (it is \\(\\approx ${sum.toFixed(3)}\\)).`
-          : `\\(p = ${P} \\le 1\\): the integral diverges, so the boxes above it add up to infinity too: \\(\\sum n^{-p}\\) diverges.`
+          ? `\\(p = ${P} \\gt 1\\): the upper curve levels off, so \\(S_N\\) climbs but cannot pass the ceiling. The series converges (to about \\(${sum.toFixed(3)}\\)). Drag \\(p\\) down to \\(1\\) and watch the ceiling leave.`
+          : `\\(p = ${P} \\le 1\\): the lower curve keeps growing and \\(S_N\\) sits above it, so the series diverges. Drag \\(p\\) above \\(1\\) to get a ceiling.`
       ][st]);
-      S.labels(["\\(S_N \\ge\\) the integral", "\\(S_N - a_1 \\le\\) the integral", "series and integral together"]);
+      S.labels(["\\(S_N \\ge \\int_1^{N+1} f\\)", "\\(S_N \\le a_1 + \\int_1^{N} f\\)", "the integral decides"]);
       S.formula([
-        `${hot("\\underbrace{a_1 + a_2 + \\cdots + a_N}_{\\text{boxes above}}")} \\ge \\int_1^{N+1} f(x)\\,dx`,
-        `${hot("\\underbrace{a_2 + a_3 + \\cdots + a_N}_{\\text{boxes below}}")} \\le \\int_1^{N} f(x)\\,dx`,
-        `\\int_1^{N+1} f \\;\\le\\; ${hot("S_N")} \\;\\le\\; a_1 + \\int_1^{N} f \\qquad ${hot(isFinite(I) ? `p = ${P}:\\ ${I.toFixed(3)} \\le \\textstyle\\sum n^{-p} \\le ${(I + 1).toFixed(3)}` : `p = ${P}:\\ \\text{both infinite}`)}`
+        `S_N \\;\\ge\\; ${hot("\\int_1^{N+1} f(x)\\,dx")}`,
+        `S_N \\;\\le\\; ${hot("a_1 + \\int_1^{N} f(x)\\,dx")}`,
+        `\\int_1^{N+1} f \\;\\le\\; ${hot("S_N")} \\;\\le\\; a_1 + \\int_1^{N} f`
       ][st]);
     });
     pIn.addEventListener("input", () => S.settle());
-    S.st = 2; S.sync();
+    S.st = 0; S.sync();
   })();
 
-  // ======== Figure 2: alternating series ========
+  // ======== Figure 2: alternating series, as hops along a number line ========
   (() => {
     const canvas = $("demo-alt-canvas"), nIn = $("alt-n");
     const fact = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
     const pre = {
-      harm: { b: n => 1 / n, S: Math.LN2, tex: "\\ln 2", bt: "\\tfrac1n" },
-      sq: { b: n => 1 / (n * n), S: Math.PI ** 2 / 12, tex: "\\tfrac{\\pi^2}{12}", bt: "\\tfrac1{n^2}" },
-      fact: { b: n => 1 / fact(n), S: 1 - 1 / Math.E, tex: "1 - \\tfrac1e", bt: "\\tfrac1{n!}" },
+      harm: { b: n => 1 / n, S: Math.LN2, tex: "\\ln 2", bt: "\\tfrac1n", term: k => (k === 1 ? "1" : `\\tfrac{1}{${k}}`), max: 30, back: 6 },
+      sq: { b: n => 1 / (n * n), S: Math.PI ** 2 / 12, tex: "\\tfrac{\\pi^2}{12}", bt: "\\tfrac1{n^2}", term: k => (k === 1 ? "1" : `\\tfrac{1}{${k}^2}`), max: 30, back: 6 },
+      fact: { b: n => 1 / fact(n), S: 1 - 1 / Math.E, tex: "1 - \\tfrac1e", bt: "\\tfrac1{n!}", term: k => (k === 1 ? "1" : `\\tfrac{1}{${k}!}`), max: 10, back: 2 },
     };
     let cur = pre.harm;
-    const K = 30;
-    const S = steps($("demo-alt"), { names: ["Zigzag", "Bracket", "Error bound"], dur: [3.5, 3, 1.6], formula: true, redraw: () => redraw() });
+    const S = steps($("demo-alt"), { names: ["Hop", "Bracket", "Error bound"], dur: [6, 3.5, 2], formula: true, redraw: () => redraw() });
     const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), n = +nIn.value, p = cur, { st, t } = S;
+      const { c, w, h } = fit(canvas), n = Math.min(+nIn.value, cur.max), p = cur, { st, t } = S;
       c.clearRect(0, 0, w, h);
-      const P = []; let s = 0;
-      for (let k = 1; k <= K; k++) { s += (-1) ** (k - 1) * p.b(k); P.push(s); }
-      const v = axes(c, [46, 10, w - 60, h - 34], [0, K + 1, Math.min(0, p.S - 0.6), 1.1], "n", [5, 0.25]);
-      c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
-      c.strokeStyle = C.accent; c.lineWidth = 1.6; c.setLineDash([6, 5]); line(c, v.l, v.Y(p.S), v.l + v.w, v.Y(p.S)); c.setLineDash([]);
-      // 1 · Zigzag: each step goes up by b_k or down by b_k, and the steps shrink
-      const upTo = st === 0 ? K * t : K;
-      for (let k = 1; k <= K; k++) {
-        const q = clamp(upTo - k + 1);
-        if (q <= 0) break;
-        const from = k > 1 ? P[k - 2] : 0, to = from + (P[k - 1] - from) * ease(q);
-        c.strokeStyle = k % 2 ? C.rise : C.fall; c.lineWidth = 1.6;
-        line(c, v.X(k), v.Y(from), v.X(k), v.Y(to));
-        if (k > 1) { c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; line(c, v.X(k - 1), v.Y(from), v.X(k), v.Y(from)); }
-        if (q >= 1) dot(c, v.X(k), v.Y(P[k - 1]), 3.2, st === 2 && k > n ? C["ink-faint"] : C.ink);
+      const P = [0]; for (let k = 1; k <= n + 1; k++) P.push(P[k - 1] + (-1) ** (k - 1) * p.b(k));
+      const first = Math.max(1, n + 1 - p.back);                   // only the latest hops; earlier ones scroll away
+      const ends = P.slice(first - 1);
+      let lo = Math.min(...ends, p.S), hi = Math.max(...ends, p.S);
+      const pad = (hi - lo) * 0.09; lo -= pad; hi += pad;          // the window closes in as n grows
+      const X = x => 18 + ((x - lo) / (hi - lo)) * (w - 36);
+      const rows = n + 2 - first, axisY = h - 30, gap = Math.min(46, (h * 0.58 - 20) / 7), rowY = i => 30 + i * gap;
+      const bars = n + 1 - first, barTop = 30 + 7 * gap + 6, barGap = Math.max(5, Math.min(13, (axisY - barTop - 58) / Math.max(1, bars)));
+
+      // the number line
+      c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, 8, axisY, w - 8, axisY);
+      const step = nice(hi - lo) * (w < 560 ? 2 : 1), digits = Math.max(0, Math.min(10, Math.ceil(-Math.log10(step) - 1e-9)));
+      c.font = "11px 'IBM Plex Sans', sans-serif"; c.textAlign = "center";
+      for (let x = Math.ceil(lo / step) * step; x <= hi; x += step) {
+        line(c, X(x), axisY, X(x), axisY + 5); c.fillStyle = C["ink-faint"]; c.fillText((Math.abs(x) < step / 2 ? 0 : x).toFixed(digits), X(x), axisY + 18);
       }
-      // 2 · Bracket: the sum is always between two consecutive partial sums
+      c.strokeStyle = C.accent; c.lineWidth = 1.5; c.setLineDash([6, 5]); line(c, X(p.S), 12, X(p.S), axisY); c.setLineDash([]);
+      mtext(c, `S = ${p.tex}`, X(p.S) + 6, 14, C.accent, "left", 14);
+
+      // the hops: right for a plus, left for a minus
+      const upTo = st === 0 ? rows * t : rows;
+      for (let i = 0; i < rows; i++) {
+        const k = first + i, q = clamp(upTo - i); if (q <= 0) break;
+        const from = P[k - 1], to = from + (P[k] - from) * ease(q), y = rowY(i) + gap * 0.55, col = k % 2 ? C.rise : C.fall;
+        const next = k === n + 1;                                  // the first term left out
+        c.globalAlpha = next && st < 2 ? 0.45 : st === 2 && !next && k !== n ? 0.3 : 1;
+        c.strokeStyle = col; c.lineWidth = next && st === 2 ? 4 : 2.6; if (next && st < 2) c.setLineDash([5, 4]);
+        line(c, X(from), y, X(to), y); c.setLineDash([]);
+        const dir = P[k] > from ? 1 : -1, len = Math.min(8, Math.abs(X(to) - X(from)) * 0.7);
+        c.fillStyle = col; c.beginPath(); c.moveTo(X(to), y); c.lineTo(X(to) - dir * len, y - 5); c.lineTo(X(to) - dir * len, y + 5); c.fill();
+        if (i < rows - 1 && q >= 1) { c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.setLineDash([2, 3]); line(c, X(P[k]), y, X(P[k]), y + gap); c.setLineDash([]); }
+        c.globalAlpha = 1;
+        if (q > 0.3) mtext(c, `${k % 2 ? "+" : "-"}${p.term(k)}`, X(from) + dir * 7, y - 9, col, dir > 0 ? "left" : "right", 15);   // by the tail, clear of the line at S
+        if (q >= 1) { dot(c, X(P[k]), y, 3.5, C.ink); if (k === n) mtext(c, `S_{${n}}`, X(P[k]) + (dir > 0 ? 9 : -9), y + 6, C.ink, dir > 0 ? "left" : "right", 15); }
+      }
+
+      // the brackets: S is between each pair of neighbouring partial sums, and each pair sits inside the last
       if (st >= 1) {
-        const last = st === 1 ? Math.max(1, Math.round(n * ease(t))) : n;
-        for (let k = 1; k <= last; k++) {
-          const lo = Math.min(P[k - 1], P[k]), hi = Math.max(P[k - 1], P[k]), on = k === last;
-          c.fillStyle = C.accent; c.globalAlpha = on ? 0.22 : 0.06;
-          c.fillRect(v.X(k), v.Y(hi), v.X(k + 1) - v.X(k), v.Y(lo) - v.Y(hi)); c.globalAlpha = 1;
+        const count = st === 1 ? bars * t : bars;
+        for (let i = 0; i < bars; i++) {
+          const k = first + i, q = clamp(count - i); if (q <= 0) break;
+          const a = Math.min(P[k], P[k + 1]), b = Math.max(P[k], P[k + 1]), y = barTop + i * barGap;
+          c.fillStyle = C.accent; c.globalAlpha = (0.14 + 0.5 * (i / Math.max(1, bars - 1))) * ease(q);
+          c.fillRect(X(a), y, Math.max(2, X(b) - X(a)), barGap - 2); c.globalAlpha = 1;
         }
-        if (st === 2) {
-          const bn = p.b(n + 1), Sn = P[n - 1];
-          c.strokeStyle = C.accent; c.lineWidth = 2.2;
-          line(c, v.X(n) - 8, v.Y(Sn - bn), v.X(n) - 8, v.Y(Sn + bn));
-          [Sn - bn, Sn + bn].forEach(y => line(c, v.X(n) - 13, v.Y(y), v.X(n) - 3, v.Y(y)));
-          dot(c, v.X(n), v.Y(Sn), 5, C.accent);
-        }
+        if (st === 1 && count >= bars) mtext(c, "\\text{nested brackets}", X(Math.min(P[n], P[n + 1])) - 10, barTop + (bars - 1) * barGap + barGap / 2 + 4, C.accent, "right", 14);
       }
-      c.restore();
+      // the error, against the next hop
+      if (st === 2) {
+        const measure = (a, b, y, col, text) => {
+          c.strokeStyle = col; c.lineWidth = 3; line(c, X(a), y, X(b), y);
+          c.lineWidth = 1.5; [a, b].forEach(x => line(c, X(x), y - 6, X(x), y + 6));
+          const right = (X(a) + X(b)) / 2 < w / 2;
+          mtext(c, text, right ? Math.max(X(a), X(b)) + 9 : Math.min(X(a), X(b)) - 9, y + 4, col, right ? "left" : "right", 14);
+        };
+        const y = barTop + bars * barGap + 14;
+        measure(P[n], p.S, y, C.accent, `\\text{error } |S - S_{${n}}|`);
+        measure(P[n], P[n] + (P[n + 1] - P[n]) * ease(t), y + 24, C.ink, `\\text{next term } b_{${n + 1}}`);
+      }
+
       $("alt-n-out").textContent = n;
-      const Sn = P[n - 1], bn = p.b(n + 1), err = Math.abs(p.S - Sn);
+      const err = Math.abs(p.S - P[n]), bn = p.b(n + 1);
       rich($("alt-note"), [
-        `The terms take turns: up by \\(b_1\\), down by \\(b_2\\), up by \\(b_3\\), and so on, with \\(b_n = ${p.bt}\\) shrinking to 0. Each step overshoots the sum (dashed) by less than the one before.`,
-        `Because the steps shrink and alternate, the sum always lies between two consecutive partial sums \\(S_n\\) and \\(S_{n+1}\\) (shaded). Those brackets are nested and shrink to the single point \\(S = ${p.tex}\\).`,
-        `\\(S_{${n}} = ${Sn.toFixed(6)}\\); the sum is \\(${p.tex} \\approx ${p.S.toFixed(6)}\\). True error \\(${sci(err)} \\le b_{${n + 1}} = ${sci(bn)}\\): the next term bounds the error.`
+        `Walk along the number line: right by \\(b_1\\), left by \\(b_2\\), right by \\(b_3\\), with \\(b_n = ${p.bt}\\) shrinking to \\(0\\). Each hop crosses \\(S\\) but falls short of where the last one began. Where can you end up?`,
+        "Each pair of neighbouring stops has \\(S\\) between them. Because the hops shrink, each bracket sits inside the one before, and their widths go to \\(0\\): they close in on exactly one point.",
+        `So stopping at \\(S_{${n}} = ${P[n].toFixed(6)}\\) cannot be off by more than the hop you did not take: \\(${sci(err)} \\le ${sci(bn)}\\). Drag \\(n\\) and the window closes in.`
       ][st]);
-      S.labels(["steps of \\(\\pm b_k\\)", "the sum is always bracketed", "\\(|S - S_n| \\le b_{n+1}\\)"]);
+      S.labels(["right, left, right", "\\(S\\) stays trapped", "\\(|S - S_n| \\le b_{n+1}\\)"]);
       S.formula([
-        `${hot("\\underbrace{S_n = b_1 - b_2 + b_3 - \\cdots \\pm b_n}_{\\text{up, down, up, ...}}")},\\qquad b_n = ${p.bt} \\searrow 0`,
-        `${hot("\\underbrace{S \\text{ lies between } S_n \\text{ and } S_{n+1}}_{\\text{a bracket of width } b_{n+1}}")}`,
-        `|S - S_{${n}}| = ${sci(err)} \\;\\le\\; ${hot(`\\underbrace{b_{${n + 1}}}_{\\text{next term}} = ${sci(bn)}`)}`
+        `S_n = b_1 - b_2 + b_3 - \\cdots \\pm b_n, \\qquad ${hot(`b_n = ${p.bt} \\searrow 0`)}`,
+        `${hot("S \\text{ lies between } S_n \\text{ and } S_{n+1}")}`,
+        `|S - S_{${n}}| = ${sci(err)} \\;\\le\\; ${hot(`b_{${n + 1}} = ${sci(bn)}`)}`
       ][st]);
     });
     nIn.addEventListener("input", () => { if (S.st < 2) S.st = 2; S.settle(); });
     $("alt-pre").addEventListener("click", e => {
       const b = e.target.closest("button[data-a]"); if (!b) return;
       cur = pre[b.dataset.a];
+      nIn.max = cur.max; if (+nIn.value > cur.max) nIn.value = cur.max;
       $("alt-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
       S.settle();
     });
     $("alt-pre").querySelector("button").setAttribute("aria-pressed", "true");
-    S.st = 2; S.sync();
+    S.st = 0; S.sync();
   })();
 })();

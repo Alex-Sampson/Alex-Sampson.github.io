@@ -50,11 +50,11 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-int">
           <div class="demo-head">
-            <span class="demo-title">The integral test: boxes above and below</span>
+            <span class="demo-title">The integral test: a sum trapped by an integral</span>
           </div>
           <div class="demo-controls"><label>\(p\) <input id="int-p" type="range" min="0.5" max="3" step="0.05" value="2"><output id="int-p-out"></output></label></div>
-          <canvas id="demo-int-canvas" role="img" aria-label="The graph of 1 over x to the p for x from 1 to 12, in three stages: boxes of height a_n on [n, n + 1], sticking out above the curve; the same boxes moved onto [n minus 1, n], fitting under it; and both together, squeezing the series against the integral."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f(x) = x^{-p}\)</span><span class="key" style="--k:var(--rise)">boxes \(a_n = n^{-p}\) above</span><span class="key" style="--k:var(--accent)">the same boxes below</span></span><span id="int-note"></span></figcaption>
+          <canvas id="demo-int-canvas" class="tall" role="img" aria-label="Left: the graph of x to the minus p with boxes of area a_n that first stick out above it and then slide one step left to fit under it. Right: the partial sums of the series as dots, trapped between two integrals; when p is greater than 1 they stay under a ceiling."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">boxes above; \(\int_1^{N+1} f\)</span><span class="key" style="--k:var(--accent)">boxes below; \(a_1 + \int_1^{N} f\)</span><span class="key" style="--k:var(--ink)">\(f\), and the partial sums \(S_N\)</span></span><span id="int-note"></span></figcaption>
         </figure>
 
         <p><strong>\(p\)-series test (free from the integral test).</strong> \(\int_1^\infty\frac{dx}{x^p}\) converges iff \(p \gt 1\) (Lecture 4), and \(\frac{1}{x^p}\) is continuous, positive and decreasing for \(p \gt 0\), so</p>
@@ -110,7 +110,7 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-alt">
           <div class="demo-head">
-            <span class="demo-title">Alternating partial sums close in</span>
+            <span class="demo-title">Alternating series: hopping toward the sum</span>
             <div class="pills" id="alt-pre">
               <button type="button" data-a="harm">\(\sum\frac{(-1)^{n-1}}{n} = \ln 2\)</button>
               <button type="button" data-a="sq">\(\sum\frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}\)</button>
@@ -118,8 +118,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>\(n\) <input id="alt-n" type="range" min="1" max="30" step="1" value="6"><output id="alt-n-out"></output></label></div>
-          <canvas id="demo-alt-canvas" role="img" aria-label="An alternating series in three stages: partial sums zigzagging up and down around the sum in shrinking steps; the nested brackets between consecutive partial sums that always contain the sum; and the error bound b_(n+1) drawn as a bar around the current partial sum."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">steps up</span><span class="key" style="--k:var(--fall)">steps down</span><span class="key" style="--k:var(--accent)">the sum \(S\); brackets; \(S_n \pm b_{n+1}\)</span></span><span id="alt-note"></span></figcaption>
+          <canvas id="demo-alt-canvas" class="tall" role="img" aria-label="A number line. Partial sums hop right and left in shrinking steps around the sum S; nested brackets between neighbouring partial sums close in on S; and the error after n terms is compared with the next term."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">a plus term</span><span class="key" style="--k:var(--fall)">a minus term</span><span class="key" style="--k:var(--accent)">the sum \(S\) and the brackets around it</span></span><span id="alt-note"></span></figcaption>
         </figure>
 
         <p>A series \(\sum a_n\) is <dfn>absolutely convergent</dfn> if \(\sum|a_n|\) converges. If \(\sum a_n\) converges but \(\sum|a_n|\) does not, it is <dfn>conditionally convergent</dfn>.</p>
