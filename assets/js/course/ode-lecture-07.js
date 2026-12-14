@@ -1,6 +1,6 @@
 // Lecture 7: the roots of a cubic and the three basic solutions they give
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, mtext } = window.Lesson;
   const canvas = $("demo-roots-canvas"), rIn = $("roots-r"), aIn = $("roots-a"), bIn = $("roots-b");
   const END = 6, sample = fn => Array.from({ length: 400 }, (_, i) => { const x = END * i / 399; return [x, fn(x)]; });
   const num = (q, d = 2) => { const s = (+q.toFixed(d)).toString(); return s === "-0" ? "0" : s; };
@@ -15,7 +15,7 @@
     const P = axes(c, [36, 10, side, side], [-2, 1, -4.5, 4.5], "Re", [1, 1.5]);
     c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2;
     line(c, P.X(0), P.t, P.X(0), P.t + P.h); line(c, P.l, P.Y(0), P.l + P.w, P.Y(0));
-    c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.fillText("Im", P.X(0) + 5, P.t + 12);
+    mtext(c, "\\operatorname{Im}", P.X(0) + 5, P.t + 12, C["ink-faint"], "left", 13);
     c.fillStyle = C.rise; c.globalAlpha = 0.06; c.fillRect(P.l, P.t, P.X(0) - P.l, P.h); c.globalAlpha = 1;
     dot(c, P.X(r1), P.Y(0), 7, C.ink);
     dot(c, P.X(a), P.Y(b), 7, C.accent);

@@ -56,6 +56,11 @@ body.has-motion-bg .lesson-side::before { display: none; }
 .demo canvas.stage { cursor: grab; touch-action: pan-y; }
 .demo canvas.stage.dragging { cursor: grabbing; }
 .stage-wrap { position: relative; }
+/* typeset labels laid over a figure's canvas */
+.cv-wrap { position: relative; }
+.cv-math { position: absolute; pointer-events: none; }
+.cv-math > span { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.1; text-shadow: 0 0 3px var(--card), 0 0 3px var(--card), 0 0 5px var(--card); }
+.lesson-page .cv-math .katex { font-size: 1em; }
 .stage-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .stage-labels > span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 0.82rem; line-height: 1.2;
   text-shadow: 0 0 3px var(--card), 0 0 3px var(--card), 0 0 4px var(--card); }

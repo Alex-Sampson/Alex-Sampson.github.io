@@ -10,7 +10,7 @@
 //   options.labels                        [xName, yName]
 // Returns { set(field), clear(), add(x, y, delay), redraw(), view() }.
 window.Phase = (() => {
-  const { C, reduced, fit, axes, line, dot, path, register } = window.Lesson;
+  const { C, reduced, fit, axes, line, dot, path, register, mtext, unmath } = window.Lesson;
 
   function portrait(canvas, o) {
     let field = o.field, v, W = 0, H = 0, base, particles = [], curves = [], flowing = !reduced, hover = null;
@@ -30,11 +30,10 @@ window.Phase = (() => {
       const rect = [34, 10, W - 48, H - 34], half = o.half || 3, hw = half * rect[2] / rect[3];
       const step = half > 8 ? [4, 4] : half > 6 ? [2, 2] : half > 2.5 ? [1, 1] : [0.5, 0.5];
       const [cx, cy] = ctr();
-      v = axes(c, rect, [cx - hw, cx + hw, cy - half, cy + half], (o.labels || ["x"])[0], step);
+      v = axes(c, rect, [cx - hw, cx + hw, cy - half, cy + half], "", step);
       c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2;
       if (v.x0 < 0 && v.x1 > 0) line(c, v.X(0), v.t, v.X(0), v.t + v.h);
       if (v.y0 < 0 && v.y1 > 0) line(c, v.l, v.Y(0), v.l + v.w, v.Y(0));
-      if (o.labels && o.labels[1]) { c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.fillText(o.labels[1], v.l + 6, v.t + 14); }
       const nx = Math.round(v.w / 30), ny = Math.round(v.h / 30);
       c.lineWidth = 1.4; c.globalAlpha = 0.3;
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
@@ -66,6 +65,9 @@ window.Phase = (() => {
       if (canvas.clientWidth !== W || canvas.clientHeight !== H || !base) layout();
       const c = canvas.getContext("2d"); c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
       c.clearRect(0, 0, W, H); c.drawImage(base, 0, 0, W, H);
+      unmath(canvas);
+      mtext(c, (o.labels || ["x"])[0], v.l + v.w - 6, v.t + v.h - 7, C["ink-faint"], "right", 13);
+      if (o.labels && o.labels[1]) mtext(c, o.labels[1], v.l + 6, v.t + 14, C["ink-faint"], "left", 13);
       c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip(); c.lineCap = "round";
       if (flowing) {
         const sx = (v.x1 - v.x0) / v.w, sy = (v.y1 - v.y0) / v.h;

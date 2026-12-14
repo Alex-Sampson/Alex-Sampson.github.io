@@ -1,6 +1,6 @@
 // Lecture 14: response to a kick and a delayed cosine; convolution as flip, slide, multiply, integrate
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich } = window.Lesson;
+  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 400) => Array.from({ length: n }, (_, i) => { const x = a + (b - a) * i / (n - 1); return [x, fn(x)]; });
   const nice = span => { const r = span / 4, p = 10 ** Math.floor(Math.log10(r)), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; };
 
@@ -69,7 +69,7 @@
       c.strokeStyle = C.ink; c.lineWidth = 2.2; path(c, u, curve.filter(([s]) => s <= t));
       dot(c, u.X(t), u.Y(conv(t)), 5.5, C.accent);
       c.restore();
-      c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.font = "11px 'IBM Plex Sans', sans-serif"; c.fillText("(f * g)(t)", u.l + 6, u.t + 14);
+      mtext(c, "(f * g)(t)", u.l + 6, u.t + 14, C["ink-faint"], "left", 13);
       $("conv-t-out").textContent = t.toFixed(2);
       rich($("conv-note"), `\\(${cur.tex}\\); at \\(t = ${t.toFixed(2)}\\) the area is \\(${conv(t).toPrecision(3)}\\)` + (cur.note ? `; ${cur.note}` : ""));
     });

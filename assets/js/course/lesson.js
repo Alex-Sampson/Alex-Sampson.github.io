@@ -70,6 +70,36 @@ window.Lesson = (() => {
   addEventListener("scroll", spy, { passive: true });
 
   // ---- canvas helpers ----
+  // Math in a figure is typeset by KaTeX, never drawn as canvas text. mtext places a label over the
+  // canvas with its baseline at about y, as fillText would; fit() clears the labels for each redraw.
+  const layers = new WeakMap();
+  function place(canvas, L) {
+    Object.assign(L.el.style, { left: `${canvas.offsetLeft}px`, top: `${canvas.offsetTop}px`, width: `${canvas.clientWidth}px`, height: `${canvas.clientHeight}px` });
+  }
+  // a figure that repaints without fit() calls this before placing its labels again
+  function unmath(canvas) {
+    const L = layers.get(canvas);
+    if (L) { L.used = 0; place(canvas, L); for (const tag of L.el.children) tag.hidden = true; }
+  }
+  function mtext(c, src, x, y, color, align = "center", size = 14, rotate = 0) {
+    const canvas = c.canvas;
+    let L = layers.get(canvas);
+    if (!L) {
+      const wrap = document.createElement("div"), el = document.createElement("div");
+      wrap.className = "cv-wrap"; el.className = "cv-math"; el.setAttribute("aria-hidden", "true");
+      canvas.before(wrap); wrap.append(canvas, el);
+      layers.set(canvas, (L = { el, used: 0 }));
+      place(canvas, L);
+    }
+    const tag = L.el.children[L.used] || L.el.appendChild(document.createElement("span"));
+    L.used++;
+    if (tag.dataset.tex !== src) { tag.dataset.tex = src; katex.render(src, tag, { throwOnError: false }); }
+    tag.hidden = false; tag.style.color = color; tag.style.fontSize = `${size}px`;
+    const width = tag.offsetWidth;
+    let left = x - (align === "right" ? width : align === "center" ? width / 2 : 0);
+    if (!rotate) left = Math.max(1, Math.min(canvas.clientWidth - width - 1, left));
+    tag.style.transform = `translate(${left}px, ${y - size * 0.35}px) translateY(-50%)` + (rotate ? ` rotate(${rotate}rad)` : "");
+  }
   function fit(canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -78,6 +108,7 @@ window.Lesson = (() => {
     const c = canvas.getContext("2d");
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.lineCap = c.lineJoin = "round";
+    unmath(canvas);
     return { c, w, h };
   }
   // Map a data box onto a pixel rectangle, and draw a quiet grid with labels outside the data
@@ -87,10 +118,22 @@ window.Lesson = (() => {
     c.font = "11px 'IBM Plex Sans', sans-serif"; c.fillStyle = C["ink-faint"]; c.lineWidth = 1; c.strokeStyle = C.grid;
     c.textAlign = "center";
     const [sx, sy] = step, label = q => +q.toFixed(2);
-    for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { line(c, X(x), t, X(x), t + h); c.fillText(label(x), X(x), t + h + 15); }
+    const twelfths = sx / Math.PI * 12, inPi = Math.abs(twelfths - Math.round(twelfths)) < 1e-6 && twelfths > 0.5;
+    const piTex = q => {
+      let n = Math.round(q / Math.PI * 12), d = 12;
+      for (const k of [2, 2, 3]) if (n % k === 0 && d % k === 0) { n /= k; d /= k; }
+      if (n === 0) return "0";
+      const top = `${Math.abs(n) === 1 ? "" : Math.abs(n)}\\pi`;
+      return (n < 0 ? "-" : "") + (d === 1 ? top : `\\tfrac{${top}}{${d}}`);
+    };
+    for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) {
+      line(c, X(x), t, X(x), t + h);
+      if (inPi) mtext(c, piTex(x), X(x), t + h + 17, C["ink-faint"], "center", 12);
+      else c.fillText(label(x), X(x), t + h + 15);
+    }
     c.textAlign = "right";
     for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { line(c, l, Y(y), l + w, Y(y)); c.fillText(label(y), l - 7, Y(y) + 4); }
-    if (xName) { c.textAlign = "right"; c.fillText(xName, l + w - 6, t + h - 7); }
+    if (xName) mtext(c, ({ "θ": "\\theta", "τ": "\\tau", "Re": "\\operatorname{Re}", "Re λ": "\\operatorname{Re}\\lambda" })[xName] || xName, l + w - 6, t + h - 7, C["ink-faint"], "right", 13);
     return { X, Y, x0, x1, y0, y1, l, t, w, h };
   }
   function line(c, a, b, d, e) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
@@ -238,5 +281,5 @@ window.Lesson = (() => {
 
   spy();
   requestAnimationFrame(loop);
-  return { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, view, steps, hot, ease, clamp };
+  return { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, view, steps, hot, ease, clamp, mtext, unmath };
 })();

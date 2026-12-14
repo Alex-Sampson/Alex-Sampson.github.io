@@ -1,6 +1,6 @@
 // Lecture 4: a Cauchy–Euler solution drawn against x, or against t = ln x
 (() => {
-  const { $, C, reduced, fit, line, dot, path, register } = window.Lesson;
+  const { $, C, reduced, fit, line, dot, path, register, mtext } = window.Lesson;
   const canvas = $("demo-ce-canvas");
   const ids = ["ce-b", "ce-c", "ce-y0", "ce-v0"], inputs = ids.map($);
   const T0 = Math.log(0.05), T1 = Math.log(12);
@@ -35,7 +35,7 @@
     for (const x of mix < 0.5 ? [1, 2, 4, 6, 8, 10, 12] : [0.05, 0.1, 0.2, 0.5, 1, 2, 4, 8]) {
       const px = X(Math.log(x)); line(c, px, top, px, top + H); c.fillText(mix < 0.5 ? x : `${+Math.log(x).toFixed(1)}`, px, top + H + 15);
     }
-    c.textAlign = "right"; c.fillText(mix < 0.5 ? "x" : "t = ln x", l + W - 4, top + H - 6);
+    mtext(c, mix < 0.5 ? "x" : "t = \\ln x", l + W - 4, top + H - 6, C["ink-faint"], "right", 13);
     c.save(); c.beginPath(); c.rect(l, top, W, H); c.clip();
     c.strokeStyle = C["ink-faint"]; line(c, l, Y(0), l + W, Y(0));
     c.strokeStyle = C.accent; c.setLineDash([4, 5]); line(c, X(0), top, X(0), top + H); c.setLineDash([]);

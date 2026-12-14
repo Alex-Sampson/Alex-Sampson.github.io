@@ -1,6 +1,6 @@
 // Lecture 1: three animated figures (shared behaviour is in lesson.js)
 (() => {
-  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, mtext } = window.Lesson;
 
   // ======== Figure 1: direction field ========
   const equations = {
@@ -199,8 +199,8 @@
             c.globalAlpha = grow * fade; c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.setLineDash([4, 4]);
             line(c, ax, ay, bx, ay); line(c, bx, ay, bx, by); c.setLineDash([]);
             c.fillStyle = C["ink-soft"]; c.font = "italic 14px KaTeX_Math, serif";
-            c.textAlign = "center"; c.fillText("h", (ax + bx) / 2, ay + (by <= ay ? 14 : -6));
-            if (Math.abs(by - ay) > 14) { c.textAlign = "left"; c.fillText("h·slope", bx + 7, (ay + by) / 2 + 4); }
+            mtext(c, "h", (ax + bx) / 2, ay + (by <= ay ? 14 : -6), C["ink-soft"], "center", 14);
+            if (Math.abs(by - ay) > 14) mtext(c, "h\\cdot\\text{slope}", bx + 7, (ay + by) / 2 + 4, C["ink-soft"], "left", 14);
           }
           c.globalAlpha = fade; c.strokeStyle = C.ink; c.lineWidth = 2;
           if (grow > 0.02) arrow(c, ax, ay, ax + (bx - ax) * grow, ay + (by - ay) * grow);

@@ -1,6 +1,6 @@
 // Calculus II, Lecture 3: completing the square as a picture; the midpoint rule. Both play in stages.
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const serif = px => `italic ${px}px 'Source Serif 4', serif`;
 
@@ -17,9 +17,9 @@
         c.strokeStyle = dash ? C.accent : C.card; c.lineWidth = 2; if (dash) c.setLineDash([5, 4]);
         c.strokeRect(ox + X * s, oy + Y * s, W * s, H * s); c.setLineDash([]);
       };
-      const text = (str, X, Y, col = C.ink, px = 16) => { c.font = serif(px); c.textAlign = "center"; c.fillStyle = col; c.fillText(str, ox + X * s, oy + Y * s + px / 3); };
+      const text = (str, X, Y, col = C.ink, px = 16) => mtext(c, str, ox + X * s, oy + Y * s + px / 3, col, "center", px);
       R(0, 0, x, x, C["ink-soft"], 0.45);
-      text("x²", x / 2, x / 2, C.ink, 20);
+      text("x^2", x / 2, x / 2, C.ink, 20);
       text("x", x / 2, -14 / s, C["ink-soft"]);
       // the strip: one piece of width a, then cut into two halves of width a/2
       const e = st === 2 ? ease(t) : st > 2 ? 1 : 0;
@@ -35,16 +35,16 @@
           c.strokeStyle = C.accent; c.lineWidth = 2; c.setLineDash([6, 4]);
           line(c, ox, oy + (x + hlf) * s, ox + x * s * ease(t), oy + (x + hlf) * s); c.setLineDash([]);
         }
-        text("a/2", -20 / s, x + hlf / 2, C["ink-soft"], 14);
-        text("(a/2)x", x / 2, x + hlf / 2, C.ink, 14);
-        if (e < 0.05 || e > 0.95) text("(a/2)x", m[0] + m[2] / 2, m[1] + m[3] / 2, C.ink, 14);
-        if (e > 0.95) text("a/2", x + hlf / 2, -14 / s, C["ink-soft"], 14);
+        text("\\tfrac a2", -20 / s, x + hlf / 2, C["ink-soft"], 14);
+        text("\\tfrac a2 x", x / 2, x + hlf / 2, C.ink, 14);
+        if (e < 0.05 || e > 0.95) text("\\tfrac a2 x", m[0] + m[2] / 2, m[1] + m[3] / 2, C.ink, 14);
+        if (e > 0.95) text("\\tfrac a2", x + hlf / 2, -14 / s, C["ink-soft"], 14);
       }
       // the missing corner, and the big square around everything
       if (st === 3) {
         const q = ease(clamp(t / 0.7));
         c.globalAlpha = q; R(x, x, hlf, hlf, C.accent, 0.25, true); c.globalAlpha = 1;
-        if (q > 0.5 && hlf * s > 34) text("(a/2)²", x + hlf / 2, x + hlf / 2, C.accent, 12);
+        if (q > 0.5 && hlf * s > 34) text("\\left(\\tfrac a2\\right)^2", x + hlf / 2, x + hlf / 2, C.accent, 12);
         c.globalAlpha = clamp((t - 0.5) / 0.5); c.strokeStyle = C.ink; c.lineWidth = 1.5;
         c.strokeRect(ox - 4, oy - 4, (x + hlf) * s + 8, (x + hlf) * s + 8); c.globalAlpha = 1;
       }
@@ -109,7 +109,7 @@
           c.setLineDash([3, 4]); c.strokeStyle = C["ink-faint"]; line(c, v.X(xm), v.Y(0), v.X(xm), v.Y(f(xm))); c.setLineDash([]); c.strokeStyle = C.accent;
         }
         c.font = serif(14); c.fillStyle = C.accent; c.textAlign = "center";
-        c.fillText("Δx", (v.X(l) + v.X(l + dx)) / 2, v.Y(0) - 12);
+        mtext(c, "\\Delta x", (v.X(l) + v.X(l + dx)) / 2, v.Y(0) - 12, C.accent, "center", 15);
       }
       // 2 · One rectangle: height f at the midpoint; what it adds and what it misses nearly cancel
       if (st === 1) {
@@ -128,7 +128,7 @@
         }
         dot(c, v.X(m), v.Y(y), 4, C.accent);
         c.font = serif(14); c.fillStyle = C.accent; c.textAlign = "left";
-        c.fillText("f(x̄ᵢ)", v.X(l + dx) + 6, v.Y(f(m) / 2));
+        mtext(c, "f(\\bar x_i)", v.X(l + dx) + 6, v.Y(f(m) / 2), C.accent, "left", 15);
       }
       // 3 · Add up, 4 · Double n: all the rectangles
       if (st >= 2) {

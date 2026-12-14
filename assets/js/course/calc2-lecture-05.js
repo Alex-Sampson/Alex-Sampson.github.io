@@ -1,6 +1,6 @@
 // Calculus II, Lecture 5: a solid of revolution in 3D, cut into disks, washers or shells; polygons approaching a curve
 (() => {
-  const { $, C, fit, axes, line, path, view, rich } = window.Lesson;
+  const { $, C, fit, axes, line, path, view, rich, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const PI = Math.PI;
 
@@ -354,9 +354,9 @@
         c.setLineDash([]); c.lineWidth = 2.6; line(c, v.X(x0), v.Y(y0), v.X(x1), v.Y(y1));
         dotAt(x0, y0, C.accent); dotAt(x1, y1, C.accent);
         c.fillStyle = C.accent;
-        c.fillText("Δx", (v.X(x0) + v.X(x1)) / 2 - 8, v.Y(y0) + (y1 >= y0 ? 18 : -8));
-        c.fillText("Δy", v.X(x1) + 6, (v.Y(y0) + v.Y(y1)) / 2 + 5);
-        c.fillText("Δs", (v.X(x0) + v.X(x1)) / 2 - 24, (v.Y(y0) + v.Y(y1)) / 2 - 8);
+        mtext(c, "\\Delta x", (v.X(x0) + v.X(x1)) / 2, v.Y(y0) + (y1 >= y0 ? 18 : -8), c.fillStyle, "center", 15);
+        mtext(c, "\\Delta y", v.X(x1) + 6, (v.Y(y0) + v.Y(y1)) / 2 + 5, c.fillStyle, "left", 15);
+        mtext(c, "\\Delta s", (v.X(x0) + v.X(x1)) / 2 - 14, (v.Y(y0) + v.Y(y1)) / 2 - 8, c.fillStyle, "center", 15);
         c.globalAlpha = 1;
       }
       // 2 · Slope: somewhere in between, the tangent is parallel to the chord
@@ -367,7 +367,7 @@
         c.strokeStyle = C.accent; c.lineWidth = 1.6; c.setLineDash([7, 5]);
         line(c, v.X(xs - dx), v.Y(ys - dy), v.X(xs + dx), v.Y(ys + dy)); c.setLineDash([]);
         dotAt(xs, ys, C.accent, 4.5);
-        c.fillStyle = C.accent; c.fillText(`${p.v}*`, v.X(xs) + 6, v.Y(ys) + 18);
+        mtext(c, `${p.v}^*`, v.X(xs) + 6, v.Y(ys) + 18, C.accent, "left", 15);
       }
       // 3 · Add up / 4 · Limit: the polygon of n chords
       let shown = 0, L = 0;

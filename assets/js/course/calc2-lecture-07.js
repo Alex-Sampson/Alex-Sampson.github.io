@@ -1,6 +1,6 @@
 // Calculus II, Lecture 7: the epsilon–N game; terms and partial sums of a series. Both play in stages.
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const M = 40;
 
   // ======== Figure 1: epsilon and N ========
@@ -44,7 +44,7 @@
       if (xN !== null && (N !== null || st === 1)) {
         c.fillStyle = C.rise; c.globalAlpha = 0.06; c.fillRect(v.X(xN), v.t, v.l + v.w - v.X(xN), v.h); c.globalAlpha = 1;
         c.strokeStyle = C.ink; c.lineWidth = 1.4; c.setLineDash([3, 4]); line(c, v.X(xN), v.t, v.X(xN), v.t + v.h); c.setLineDash([]);
-        c.font = "italic 15px 'Source Serif 4', serif"; c.fillStyle = C.ink; c.textAlign = "left"; c.fillText("N", v.X(xN) + 4, v.t + 16);
+        mtext(c, "N", v.X(xN) + 4, v.t + 16, C.ink, "left", 15);
       }
       for (let n = 1; n <= M; n++) {
         const out = Math.abs(p.a(n) - p.L) >= eps;

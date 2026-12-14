@@ -1,6 +1,6 @@
 // Calculus II, Lecture 13: a polar area built from sectors, in four stages with its integral
 (() => {
-  const { $, C, fit, line, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, line, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const PI = Math.PI;
   const canvas = $("demo-sector-canvas"), nIn = $("sector-n");
   // f: the curve; [a, b]: one sweep of the region; F(v): the TeX for f at the angle v
@@ -58,7 +58,7 @@
       line(c, ox, oy, ox + L * Math.cos(reach), oy - L * Math.sin(reach));
       c.beginPath(); c.arc(X(r * Math.cos(reach)), Y(r * Math.sin(reach)), 5, 0, 2 * PI); c.fillStyle = C.accent; c.fill();
       c.font = "italic 15px 'Source Serif 4', serif"; c.fillStyle = C.accent;
-      c.fillText(`θ = ${(reach / PI).toFixed(2)}π`, ox + 12, oy - 12);
+      mtext(c, `\\theta = ${(reach / PI).toFixed(2)}\\pi`, ox + 12, oy - 12, C.accent, "left", 15);
     }
     // 2 · One sector: a thin wedge of the circle of radius r = f(θ*)
     if (st === 1) {
@@ -71,8 +71,8 @@
       line(c, ox, oy, X(Math.abs(rk) * Math.cos(qm)), Y(Math.abs(rk) * Math.sin(qm)));
       c.font = "italic 16px 'Source Serif 4', serif"; c.fillStyle = C.accent;
       const lx = X(0.55 * Math.abs(rk) * Math.cos(qm)), ly = Y(0.55 * Math.abs(rk) * Math.sin(qm));
-      c.fillText("r", lx + 8 * Math.sin(qm), ly + 8 * Math.cos(qm));
-      c.fillText("Δθ", X(1.08 * Math.abs(rk) * Math.cos(qm)) - 6, Y(1.08 * Math.abs(rk) * Math.sin(qm)) + 5);
+      mtext(c, "r", lx + 8 * Math.sin(qm), ly + 8 * Math.cos(qm), C.accent, "center", 16);
+      mtext(c, "\\Delta\\theta", X(1.08 * Math.abs(rk) * Math.cos(qm)), Y(1.08 * Math.abs(rk) * Math.sin(qm)) + 5, C.accent, "center", 16);
     }
     // 3 · Add up: n sectors, one after another
     let shown = 0, total = 0;

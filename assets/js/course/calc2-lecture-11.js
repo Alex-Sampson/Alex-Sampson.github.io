@@ -1,6 +1,6 @@
 // Calculus II, Lecture 11: a parametric curve traced, its velocity and tangent, and the distance travelled, in stages
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, mtext } = window.Lesson;
   const canvas = $("demo-param-canvas"), sIn = $("param-t");
   const PI = Math.PI;
   // each curve: position P(t), velocity V(t), parameter range, plot box (equal scales are set below), and its TeX
@@ -66,8 +66,8 @@
       line(c, v.X(X), v.Y(Y), v.X(ex), v.Y(Y)); line(c, v.X(ex), v.Y(Y), v.X(ex), v.Y(ey)); c.setLineDash([]);
       arrow(c, v.X(X), v.Y(Y), v.X(ex), v.Y(ey), C.rise);
       c.font = "italic 14px 'Source Serif 4', serif"; c.fillStyle = C.rise; c.textAlign = "center";
-      c.fillText("x′", (v.X(X) + v.X(ex)) / 2, v.Y(Y) + (ey >= Y ? 16 : -8));
-      c.fillText("y′", v.X(ex) + (ex >= X ? 12 : -12), (v.Y(Y) + v.Y(ey)) / 2 + 4);
+      mtext(c, "x'", (v.X(X) + v.X(ex)) / 2, v.Y(Y) + (ey >= Y ? 16 : -8), C.rise, "center", 15);
+      mtext(c, "y'", v.X(ex) + (ex >= X ? 12 : -12), (v.Y(Y) + v.Y(ey)) / 2 + 4, C.rise, "center", 15);
     }
     dot(c, v.X(X), v.Y(Y), 5.5, C.ink);
     c.restore();

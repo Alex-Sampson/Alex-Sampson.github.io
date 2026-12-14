@@ -2,7 +2,7 @@
 // drag to rotate, shaded surfaces, and lines, arrows, dots and labels sorted by depth.
 // At the starting view the x axis points to the lower left, y to the right, and z up.
 window.Space = (() => {
-  const { $, C, view, reduced, rich } = window.Lesson;
+  const { $, C, view, reduced, rich, unmath } = window.Lesson;
   const rad = d => d * Math.PI / 180;
 
   // ---- vectors ----

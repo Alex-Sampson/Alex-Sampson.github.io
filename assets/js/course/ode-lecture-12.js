@@ -11,14 +11,14 @@
       note: "saddles at \\((0,0)\\) and \\((1,1)\\); the points \\((1,0)\\) and \\((0,1)\\) are centers, ringed by closed orbits",
     },
     ex2: {
-      field: (x, y) => [x * (3 - x - 2 * y), y * (2 - x - y)], center: [1.6, 1.2], half: 1.45, labels: ["x (rabbits)", "y (sheep)"],
+      field: (x, y) => [x * (3 - x - 2 * y), y * (2 - x - y)], center: [1.6, 1.2], half: 1.45, labels: ["x\\ \\text{(rabbits)}", "y\\ \\text{(sheep)}"],
       eq: [[0, 0, "u"], [0, 2, "s"], [3, 0, "s"], [1, 1, "u"]],
       seeds: [[0.3, 0.1], [0.1, 0.3], [2, 0.3], [0.5, 1.5], [2.8, 1.2], [3.2, 2.4], [0.2, 2.5], [1.5, 2.4], [1.3, 0.2]],
       sep: { at: [1, 1], dir: [S2, 1] },
       note: "below the separatrix rabbits win, \\((3,0)\\); above it sheep win, \\((0,2)\\); \\((1,1)\\) is a saddle",
     },
     ex3: {
-      field: (x, y) => [y, -9 * x - x * x], center: [-3.5, 0], half: 11, labels: ["x₁ = y", "x₂ = y′"],
+      field: (x, y) => [y, -9 * x - x * x], center: [-3.5, 0], half: 11, labels: ["x_1 = y", "x_2 = y'"],
       eq: [[0, 0, "c"], [-9, 0, "u"]],
       seeds: [[1, 0], [2, 0], [3, 0], [-2, 0], [-5, 0], [-8, 0], [-9.6, 0], [-8.5, 0]],
       note: "a center at the origin; a saddle at \\((-9,0)\\); solutions starting far enough left run off to \\(-\\infty\\)",

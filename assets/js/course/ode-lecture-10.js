@@ -1,6 +1,6 @@
 // Lecture 10: phase portrait of x' = A x, with A's place in the trace-determinant plane
 (() => {
-  const { $, C, line, dot, rich } = window.Lesson;
+  const { $, C, line, dot, rich, mtext } = window.Lesson;
   const ids = ["a", "b", "c", "d"], inputs = ids.map(k => $("ph-" + k));
   let M = inputs.map(i => +i.value);
   const field = (x, y) => [M[0] * x + M[1] * y, M[2] * x + M[3] * y];
@@ -49,7 +49,7 @@
       for (let i = 0; i <= 60; i++) { const t = -T + 2 * T * i / 60, d = t * t / 4; if (d <= D * 1.05) { const px = X(t), py = Y(d); i && c.lineTo ? c.lineTo(px, py) : c.moveTo(px, py); } else c.moveTo(X(t), Y(D * 1.05)); }
       c.stroke();
       c.font = "10px 'IBM Plex Sans', sans-serif"; c.fillStyle = C["ink-faint"]; c.textAlign = "left";
-      c.fillText("τ", x0 + w - 12, Y(0) - 4); c.fillText("Δ", X(0) + 4, y0 + 12);
+      mtext(c, "\\tau", x0 + w - 12, Y(0) - 4, C["ink-faint"], "left", 13); mtext(c, "\\Delta", X(0) + 4, y0 + 12, C["ink-faint"], "left", 13);
       c.fillText("spirals", X(-3.2), Y(30)); c.fillText("nodes", x0 + 6, Y(16)); c.fillText("saddles", x0 + 6, y0 + h - 8);
       const { tau, det } = classify(M);
       const px = Math.max(x0 + 4, Math.min(x0 + w - 4, X(tau))), py = Math.max(y0 + 4, Math.min(y0 + h - 4, Y(det)));

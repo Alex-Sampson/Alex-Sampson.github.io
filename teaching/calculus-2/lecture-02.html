@@ -77,16 +77,16 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-tri">
           <div class="demo-head">
-            <span class="demo-title">The reference triangle for each substitution</span>
+            <span class="demo-title">Getting back from \(\theta\): the reference triangle</span>
             <div class="pills" id="tri-pre">
-              <button type="button" data-s="sin">\(x = a\sin\theta\)</button>
-              <button type="button" data-s="tan">\(x = a\tan\theta\)</button>
-              <button type="button" data-s="sec">\(x = a\sec\theta\)</button>
+              <button type="button" data-s="ex1">Example 1: \(z = 4\tan\theta\)</button>
+              <button type="button" data-s="ex2">Example 2: \(x = \sqrt2\sin\theta\)</button>
+              <button type="button" data-s="sec">\(x = 2\sec\theta\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>\(\theta\) <input id="tri-t" type="range" min="0.1" max="1.35" step="0.005" value="0.6"><output id="tri-t-out"></output></label></div>
-          <canvas id="demo-tri-canvas" class="short" role="img" aria-label="A right triangle with angle theta. Its sides are labelled with x, a, and the square root expression that the chosen substitution removes."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the side equal to \(x\)</span><span class="key" style="--k:var(--ink)">the side equal to \(a = 2\)</span><span class="key" style="--k:var(--rise)">the square root</span></span><span id="tri-note"></span></figcaption>
+          <div class="demo-controls"><label>\(\theta\) <input id="tri-t" type="range" min="0.25" max="1.15" step="0.005" value="0.6"><output id="tri-t-out"></output></label></div>
+          <canvas id="demo-tri-canvas" class="short" role="img" aria-label="A right triangle with angle theta, built in four stages from a worked substitution: the two sides it names, the third side from the Pythagorean theorem, the ratio that is needed, and the answer rewritten in the original variable."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the side with the variable</span><span class="key" style="--k:var(--ink)">the constant side</span><span class="key" style="--k:var(--rise)">the square root</span></span><span id="tri-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -174,10 +174,11 @@ extra_css: /assets/css/course.css
               <button type="button" data-k="2" aria-pressed="true">\(\tfrac{1/5}{x - 3}\)</button>
             </div>
           </div>
-          <canvas id="demo-pf-canvas" role="img" aria-label="The rational function, with vertical asymptotes at minus 2, 0 and 3, in four stages: the function alone, then its three partial fractions added one at a time, with their sum drawn over it. With all three the two curves coincide. The pieces can also be switched on and off."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the rational function</span><span class="key" style="--k:var(--accent)">the sum of the selected pieces</span><span class="key" style="--k:var(--flat)">each selected piece</span></span><span id="pf-note"></span></figcaption>
+          <div class="demo-controls"><label>\(x\) <input id="pf-x" type="range" min="-5" max="6" step="0.01" value="1"><output id="pf-x-out"></output></label></div>
+          <canvas id="demo-pf-canvas" class="tall" role="img" aria-label="Left: the rational function with vertical asymptotes at minus 2, 0 and 3, and a movable vertical line at x. Right: the values of the three partial fractions at that x stacked as signed bars, landing on the value of the function. The pieces are added one stage at a time, then x slides."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the rational function</span><span class="key" style="--k:var(--rise)">each piece</span><span class="key" style="--k:var(--accent)">their sum</span></span><span id="pf-note"></span></figcaption>
         </figure>
-        <p>Turn pieces off and on. Near each asymptote one piece dominates, and its coefficient (\(2\), \(\tfrac95\), \(\tfrac15\)) says how strongly the function blows up there; only the sum of all three matches the function everywhere.</p>
+        <p>Drag across the graph to move \(x\), or turn pieces off and on. Near each asymptote one piece dominates, and its coefficient (\(2\), \(\tfrac95\), \(\tfrac15\)) says how strongly the function blows up there; only the sum of all three matches the function everywhere.</p>
 
       </section>
 

@@ -1,6 +1,6 @@
 // Calculus II, Lecture 1: integration by parts as areas; two antiderivatives that differ by a constant. Both in stages.
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const shade = (c, v, pts, color, alpha = 0.22) => {
     c.fillStyle = color; c.globalAlpha = alpha; c.beginPath();
@@ -26,7 +26,7 @@
       const { c, w, h } = fit(canvas), p = cur, b = p.lo + (p.hi - p.lo) * +bIn.value, { st, t } = S;
       c.clearRect(0, 0, w, h);
       const v = axes(c, [46, 10, w - 60, h - 34], p.box, "u", p.step);
-      c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.fillText("v", v.l + 6, v.t + 12);
+      mtext(c, "v", v.l + 6, v.t + 12, C["ink-faint"], "left", 13);
       // 1 · the point (u(x), v(x)) traces a curve as x runs from a to b
       const reach = st === 0 ? p.a + (b - p.a) * ease(t) : b;
       const curve = sample(x => [p.u(x), p.v(x)], p.a, Math.max(reach, p.a + 1e-6));

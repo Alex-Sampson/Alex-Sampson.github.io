@@ -1,6 +1,6 @@
 // Lecture 5 (MATH 283): the gradient and directional derivatives, and the temperature of a plate
 (() => {
-  const { $, tex } = window.Lesson;
+  const { $, tex, mtext } = window.Lesson;
   const S = window.Space;
   const { V, range } = S;
   const n2 = v => v.toFixed(2).replace("-", "−");
@@ -78,7 +78,7 @@
       c.beginPath(); c.moveTo(L, top - 4); c.lineTo(L, B); c.lineTo(R, B); c.stroke();
       c.font = "11px 'IBM Plex Mono', monospace"; c.fillStyle = g.rgba("ink-soft");
       c.textAlign = "right"; [3, 4, 5].forEach(v => c.fillText(String(v), L - 6, Y(v) + 4));
-      c.textAlign = "center"; c.font = "13px KaTeX_Main, serif"; ["0", "π/2", "π", "3π/2", "2π"].forEach((s, i) => c.fillText(s, Math.min(R - 8, X(i * Math.PI / 2)), h - 3));
+      ["0", "\\tfrac{\\pi}{2}", "\\pi", "\\tfrac{3\\pi}{2}", "2\\pi"].forEach((s, i) => mtext(c, s, Math.min(R - 8, X(i * Math.PI / 2)), h - 4, g.rgba("ink-faint"), "center", 12));
       c.lineWidth = 2.4;
       rim.slice(0, -1).forEach((t, i) => {
         c.beginPath(); c.moveTo(X(t), Y(Tb(t))); c.lineTo(X(rim[i + 1]), Y(Tb(rim[i + 1])));

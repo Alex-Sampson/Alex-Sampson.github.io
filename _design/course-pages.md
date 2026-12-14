@@ -265,6 +265,12 @@ slider names, captions and the labels inside 3D figures. Captions that change us
 for 3D figures). `g.label` and arrow labels take bare TeX. Buttons contain KaTeX
 spans, so click handlers must use `event.target.closest("button")`.
 
+The same holds for labels inside 2D canvas figures: never put a variable or a
+formula in `c.fillText`. Use `mtext(c, tex, x, y, color, align, size, rotate)`
+from `window.Lesson`. `fit(canvas)` clears those labels on each redraw; a figure
+that repaints without `fit` must call `unmath(canvas)` first, or they pile up.
+`fillText` is only for plain words and numbers.
+
 ## 8. Check the math, and record errors
 
 - Verify every closed-form solution numerically (or with Wolfram), and every table.

@@ -1,6 +1,6 @@
 // Lecture 13: the row-reduction stepper and the determinant as signed area
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, register, view, rich } = window.Lesson;
+  const { $, C, reduced, fit, axes, line, dot, register, view, rich, mtext } = window.Lesson;
   // ======== Figure 1: Gauss–Jordan, one operation at a time (shared stepper in rref.js) ========
   window.RREF.stepper({
     prefix: "rref", mode: "solve", start: "ex1",
@@ -34,9 +34,9 @@
         c.fillStyle = C.ink; c.beginPath(); c.moveTo(v.X(x), v.Y(y));
         c.lineTo(v.X(x) - 11 * Math.cos(ang - 0.4), v.Y(y) - 11 * Math.sin(ang - 0.4)); c.lineTo(v.X(x) - 11 * Math.cos(ang + 0.4), v.Y(y) - 11 * Math.sin(ang + 0.4)); c.fill();
         dot(c, v.X(x), v.Y(y), 6, C.accent);
-        c.font = "italic 13px 'Iowan Old Style', Georgia, serif"; c.fillStyle = C.ink; c.textAlign = "left"; c.fillText(label, v.X(x) + 9, v.Y(y) - 8);
+        mtext(c, label, v.X(x) + 9, v.Y(y) - 8, C.ink, "left", 14);
       };
-      arrow(a, b, "a₁"); arrow(p, q, "a₂");
+      arrow(a, b, "a_1"); arrow(p, q, "a_2");
       const f = z => (+z.toFixed(2)).toString();
       rich($("det-note"), `\\(A = \\begin{pmatrix} ${f(a)} & ${f(p)} \\\\ ${f(b)} & ${f(q)} \\end{pmatrix}\\), \\(\\det A = ${f(det)}\\)` +
         (Math.abs(det) < 1e-9 ? ": the columns line up and \\(A\\) is not invertible" : det < 0 ? `: area \\(${f(-det)}\\), orientation reversed` : `: area \\(${f(det)}\\)`));

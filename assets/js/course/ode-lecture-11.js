@@ -1,6 +1,6 @@
 // Lecture 11: the transform as a weighted area; a ramp-then-hold forcing switched at t = a
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich } = window.Lesson;
+  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich, mtext } = window.Lesson;
   const nice = span => { const r = span / 5, p = 10 ** Math.floor(Math.log10(r)), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p; };
   const sample = (fn, a, b, n = 400) => Array.from({ length: n }, (_, i) => { const x = a + (b - a) * i / (n - 1); return [x, fn(x)]; });
 
@@ -48,7 +48,7 @@
       const Fs = F(s);
       if (Number.isFinite(Fs)) { c.strokeStyle = C.accent; c.setLineDash([3, 4]); line(c, u.X(s), u.Y(0), u.X(s), u.Y(Math.min(Fs, hi))); c.setLineDash([]); dot(c, u.X(s), u.Y(Math.min(Fs, hi)), 5.5, C.accent); }
       c.restore();
-      c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.font = "11px 'IBM Plex Sans', sans-serif"; c.fillText("F(s)", u.l + 6, u.t + 14);
+      mtext(c, "F(s)", u.l + 6, u.t + 14, C["ink-faint"], "left", 13);
       $("lap-s-out").textContent = s.toFixed(2);
       rich($("lap-note"), Number.isFinite(Fs)
         ? `\\(\\mathcal{L}\\{${cur.tex}\\} = ${cur.Ftex}\\); at \\(s = ${s.toFixed(2)}\\) the area is \\(F(s) = ${Fs.toPrecision(3)}\\)`

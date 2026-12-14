@@ -1,6 +1,6 @@
 // Calculus II, Lecture 4: improper integrals as limits of areas; vertical versus horizontal strips
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const simpson = (f, a, b, n = 400) => {
     if (b === a) return 0;
@@ -67,6 +67,7 @@
     const note = (x, y, text, color, align = "left", c) => {
       c.font = "13px 'IBM Plex Sans', sans-serif"; c.fillStyle = color; c.textAlign = align; c.fillText(text, x, y);
     };
+    const tnote = (x, y, src, color, align, c) => mtext(c, src, x, y, color, align, 14);
     const nice = span => { const e = 10 ** Math.floor(Math.log10(span / 4)), m = span / 4 / e; return e * (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10); };
 
     const redraw = view(canvas, () => {
@@ -79,7 +80,7 @@
       // ---- left: the region, in a window that never rescales ----
       const X1 = p.type === 2 ? 1.15 : p.gauss ? 4.2 : 8, Y1 = p.type === 2 ? 6 : p.gauss ? 1.1 : 1.2;
       const v = axes(c, leftBox, [0, X1, 0, Y1], "x", [p.type === 2 ? 0.25 : 1, p.type === 2 ? 1 : 0.25]);
-      note(v.l, v.t - 9, "the region, cut off at t", C["ink-soft"], "left", c);
+      tnote(v.l, v.t - 9, "\\text{the region, cut off at }t", C["ink-soft"], "left", c);
       c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
       const [lo, hi] = p.type === 1 ? [p.gauss ? 0 : 1, Math.min(t, X1)] : [t, 1];
       if (hi > lo) fill(c, v, [[lo, 0], ...sample(x => [x, Math.min(p.f(x), Y1 * 2)], lo, hi, 600), [hi, 0]], C.rise, 0.32);
@@ -90,10 +91,10 @@
       if (t <= X1) { c.strokeStyle = C.accent; c.lineWidth = 1.6; c.setLineDash([4, 4]); line(c, v.X(t), v.t, v.X(t), v.t + v.h); c.setLineDash([]); }
       c.restore();
       // names on the curves
-      if (p.gauss) { note(v.X(1.55), v.Y(p.g(1.55)) - 8, "e⁻ˣ", C["ink-soft"], "left", c); note(v.X(0.62), v.Y(0.76), "e⁻ˣ²", C.ink, "left", c); }
-      else if (!near(p.p, 1)) note(v.X(p.type === 1 ? 4.6 : 0.82), v.Y(1 / (p.type === 1 ? 4.6 : 0.82)) + (p.type === 1 ? (p.p > 1 ? -8 : 18) : (p.p > 1 ? 18 : -8)), "1/x", C["ink-faint"], "left", c);
-      if (t <= X1) note(Math.min(v.l + v.w - 4, Math.max(v.l + 4, v.X(t))), v.t + v.h + 30, "t", C.accent, "center", c);
-      else note(v.l + v.w - 4, v.t + v.h * 0.55, `still shading: t = ${fmt(t)} →`, C.accent, "right", c);
+      if (p.gauss) { tnote(v.X(1.55), v.Y(p.g(1.55)) - 8, "e^{-x}", C["ink-soft"], "left", c); tnote(v.X(0.62), v.Y(0.76), "e^{-x^2}", C.ink, "left", c); }
+      else if (!near(p.p, 1)) tnote(v.X(p.type === 1 ? 4.6 : 0.82), v.Y(1 / (p.type === 1 ? 4.6 : 0.82)) + (p.type === 1 ? (p.p > 1 ? -8 : 18) : (p.p > 1 ? 18 : -8)), "\\tfrac1x", C["ink-faint"], "left", c);
+      if (t <= X1) tnote(Math.min(v.l + v.w - 4, Math.max(v.l + 4, v.X(t))), v.t + v.h + 30, "t", C.accent, "center", c);
+      else tnote(v.l + v.w - 4, v.t + v.h * 0.55, `\\text{still shading: }t = \\text{${fmt(t)}}\\ \\to`, C.accent, "right", c);
       if (p.type === 2 && p.f(t) > Y1) note(v.X(0.06) + 6, v.t + 16, "↑ goes on up", C.accent, "left", c);
       const areaText = `area ${fmt(A)}`;
       note(v.l + v.w - 8, v.t + 20, areaText, C.accent, "right", c);
@@ -107,8 +108,8 @@
         c.strokeStyle = C.grid; c.lineWidth = 1; line(c, u.X(k), u.t, u.X(k), u.t + u.h);
         c.fillText(p.gauss ? String(k) : p.type === 1 ? String(10 ** k) : String(+(10 ** -k).toFixed(4)), u.X(k), u.t + u.h + 15);
       }
-      note(u.l, u.t - 9, "its area, as t moves", C["ink-soft"], "left", c);
-      note(u.l + u.w / 2, u.t + u.h + 32, p.gauss ? "t" : p.type === 1 ? "t  (each gridline ×10)" : "t → 0  (each gridline ÷10)", C["ink-soft"], "center", c);
+      tnote(u.l, u.t - 9, "\\text{its area, as }t\\text{ moves}", C["ink-soft"], "left", c);
+      tnote(u.l + u.w / 2, u.t + u.h + 32, p.gauss ? "t" : p.type === 1 ? "t\\quad\\text{(each gridline }\\times 10\\text{)}" : "t \\to 0\\quad\\text{(each gridline }\\div 10\\text{)}", C["ink-soft"], "center", c);
       c.save(); c.beginPath(); c.rect(u.l - 8, u.t, u.w + 16, u.h + 6); c.clip();
       if (fin && p.limit <= top) {
         c.strokeStyle = st === 2 ? C.accent : C.flat; c.setLineDash([5, 5]); c.lineWidth = st === 2 ? 2.2 : 1.5;

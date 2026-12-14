@@ -1,6 +1,6 @@
 // Lecture 3: characteristic roots and the solutions they produce
 (() => {
-  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register, mtext } = window.Lesson;
   const canvas = $("demo-roots-canvas");
   const ids = ["roots-b", "roots-c", "roots-y0", "roots-v0"], inputs = ids.map($);
   const END = 6;
@@ -28,7 +28,7 @@
     // complex plane
     const R = 6, p = axes(c, [30, 16, side - 10, side - 10], [-R, R, -R, R], "Re λ", [2, 2]);
     c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, p.X(0), p.t, p.X(0), p.t + p.h); line(c, p.l, p.Y(0), p.l + p.w, p.Y(0));
-    c.fillStyle = C["ink-faint"]; c.textAlign = "left"; c.fillText("Im λ", p.X(0) + 5, p.t + 11);
+    mtext(c, "\\operatorname{Im}\\lambda", p.X(0) + 5, p.t + 11, C["ink-faint"], "left", 13);
     for (const [re, im] of sol.roots) dot(c, p.X(Math.max(-R, Math.min(R, re))), p.Y(Math.max(-R, Math.min(R, im))), 7, C.accent);
     // solution
     const left = side + 64;

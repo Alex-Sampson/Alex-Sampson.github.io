@@ -1,6 +1,6 @@
 // Calculus II, Lecture 12: a polar point built in stages; from the graph of r(theta) to the polar curve
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
   const PI = Math.PI;
   const fracPi = q => { // q in units of pi -> a tidy TeX string
     const dens = [1, 2, 3, 4, 6, 12];
@@ -35,7 +35,7 @@
       c.setLineDash([4, 5]); c.lineWidth = 1.2; line(c, ox, oy, ox - R * Math.cos(th), oy + R * Math.sin(th)); c.setLineDash([]);
       c.lineWidth = 1.5; c.beginPath(); c.arc(ox, oy, 22, 0, -th, true); c.stroke();
       c.font = serif(15); c.fillStyle = C.accent; c.textAlign = "left";
-      c.fillText("θ", ox + 28 * Math.cos(th / 2) + 2, oy - 28 * Math.sin(th / 2) + 5);
+      mtext(c, "\\theta", ox + 28 * Math.cos(th / 2) + 2, oy - 28 * Math.sin(th / 2) + 5, C.accent, "left", 15);
       // 2 · go out a signed distance r along the ray
       if (st >= 1) {
         const rr = r * (st === 1 ? ease(t) : 1), px = ox + rr * s * Math.cos(th), py = oy - rr * s * Math.sin(th);

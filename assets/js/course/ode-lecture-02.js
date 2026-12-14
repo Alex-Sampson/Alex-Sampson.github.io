@@ -1,6 +1,6 @@
 // Lecture 2: level curves of an exact equation, and the Bernoulli substitution
 (() => {
-  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register, view } = window.Lesson;
+  const { $, C, reduced, tex, rich, fit, axes, line, dot, path, register, view, mtext } = window.Lesson;
   function arrow(c, x, y, dx, dy, color) {
     const a = Math.atan2(dy, dx), x1 = x + dx, y1 = y + dy;
     c.strokeStyle = color; c.lineWidth = 2.5; line(c, x, y, x1, y1);
@@ -115,9 +115,9 @@
       const { c, w, h } = fit(canvas);
       c.clearRect(0, 0, w, h);
       const half = (w - 30) / 2;
-      [[34, 3.4, x => y0 => Math.sqrt(u(y0, x)), "y"], [half + 50, 9.5, x => y0 => u(y0, x), "u = y²"]].forEach(([left, top, fn, name], k) => {
+      [[34, 3.4, x => y0 => Math.sqrt(u(y0, x)), "y"], [half + 50, 9.5, x => y0 => u(y0, x), "u = y^2"]].forEach(([left, top, fn, name], k) => {
         const v = axes(c, [left, 24, half - 30, h - 48], [-3, 3, 0, top], "x", [1, k ? 2 : 1]);
-        c.fillStyle = C["ink-soft"]; c.textAlign = "left"; c.font = "13px 'IBM Plex Sans', sans-serif"; c.fillText(name, left + 4, 15);
+        mtext(c, name, left + 4, 15, C["ink-soft"], "left", 14);
         c.strokeStyle = C.flat; c.lineWidth = 1.3; c.globalAlpha = 0.6;
         for (const other of [0.25, 0.75, 1, 1.5, 2, 2.5]) path(c, v, curve(x => fn(x)(other)));
         c.globalAlpha = 1;
