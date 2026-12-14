@@ -112,6 +112,10 @@ html[data-theme=dark] {--blue-on:#1c201f;--blue-dry:#324444}
   .page-head h1,.folio h1,.project-list h3 {overflow-wrap:anywhere}
   .project-list .links {white-space:normal;flex-wrap:wrap}
 }
+@media(max-width:520px){
+  body.has-motion-bg :is(.page-head,.article,.meta-side)::before {inset-inline:-.75rem}
+  #m-metric {font-size:clamp(.72rem,3.15vw,.95rem)}
+}
 @media(max-width:390px){
   .topnav {display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
   .topnav .ind {display:none}
