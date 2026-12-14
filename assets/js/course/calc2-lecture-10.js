@@ -108,3 +108,95 @@
   $("taylor-pre").querySelector("button").setAttribute("aria-pressed", "true");
   S.sync();
 })();
+
+// Example 1 as a picture: move x along the line and watch the partial sums of (x - 3)^n / n
+(() => {
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const canvas = $("demo-interval-canvas"), xIn = $("interval-x");
+  const N = 60;
+  const S = steps($("demo-interval"), {
+    names: ["At the center", "Inside", "Past the edge", "The endpoints"], dur: [3, 4, 4, 3.5], formula: true, redraw: () => redraw(),
+    drive: { input: xIn, value: (st, t) => [3, 3 + 0.7 * ease(t), 3.7 + 0.45 * ease(t), 2][st].toFixed(2) }
+  });
+  const sums = x => { const u = x - 3, list = []; let s = 0, p = 1; for (let n = 1; n <= N; n++) { p *= u; s += p / n; list.push([n, s, p / n]); } return list; };
+  // "in": converges; "out": diverges; the endpoints are named separately
+  const kind = x => (Math.abs(x - 2) < 0.005 ? "left" : Math.abs(x - 4) < 0.005 ? "right" : x > 2 && x < 4 ? "in" : "out");
+  const good = k => k === "in" || k === "left";
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, x = +xIn.value, k = kind(x), u = x - 3;
+    c.clearRect(0, 0, w, h);
+    const both = st === 3 && !S.manual;                                 // compare the two endpoints
+    const count = S.manual ? N : st === 0 || st === 3 ? Math.max(1, Math.round(N * clamp(t / 0.9))) : N;
+    const col = good(k) ? C.rise : C.accent;
+
+    // ---- the number line with the interval [2, 4) ----
+    const X = v => 34 + ((v - 1.6) / 2.8) * (w - 68), y = 34;
+    c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.4; line(c, X(1.62), y, X(4.38), y);
+    c.strokeStyle = C.rise; c.lineWidth = 7; c.globalAlpha = 0.35; line(c, X(2), y, X(4), y); c.globalAlpha = 1;
+    [2, 3, 4].forEach(v => { c.strokeStyle = C["ink-faint"]; c.lineWidth = 1.2; line(c, X(v), y - 6, X(v), y + 6); mtext(c, `${v}`, X(v), y + 22, C["ink-soft"], "center", 13); });
+    c.lineWidth = 2.2; c.strokeStyle = C.rise;
+    c.beginPath(); c.arc(X(2), y, 6, 0, 7); c.fillStyle = C.rise; c.fill();                  // 2 belongs
+    c.beginPath(); c.arc(X(4), y, 6, 0, 7); c.fillStyle = C.card; c.fill(); c.stroke();      // 4 does not
+    const marks = both ? [[2, C.rise], [4, C.accent]] : [[x, col]];
+    marks.forEach(([v, color]) => {
+      c.fillStyle = color; c.beginPath(); c.moveTo(X(v), y - 8); c.lineTo(X(v) - 6, y - 18); c.lineTo(X(v) + 6, y - 18); c.fill();
+      mtext(c, both ? `x = ${v}` : `x = ${v.toFixed(2)}`, X(v), y - 22, color, "center", 14);
+    });
+
+    // ---- partial sums, and below them the terms being added ----
+    const top = 92, full = h - top - 30;
+    const a = [38, top, w - 50, full * 0.66 - 20], b = [38, top + full * 0.66 + 24, w - 50, full * 0.34 - 24];
+    const va = axes(c, a, [0, N + 1, -2, 5], "N", [10, 1]);
+    const vb = axes(c, b, [0, N + 1, -1.2, 1.2], "n", [10, 1]);
+    mtext(c, "\\text{partial sums } S_N", va.l, va.t - 11, C["ink-soft"], "left", 14);
+    mtext(c, "\\text{the terms } (x - 3)^n / n", vb.l, vb.t - 9, C["ink-soft"], "left", 14);
+    const series = (v0, color) => {
+      const list = sums(v0), lim = v0 >= 1.995 && v0 < 3.995 ? -Math.log(4 - v0) : null;
+      c.save(); c.beginPath(); c.rect(va.l, va.t - 4, va.w, va.h + 8); c.clip();
+      if (lim !== null) { c.strokeStyle = color; c.lineWidth = 1.3; c.setLineDash([6, 5]); line(c, va.l, va.Y(lim), va.l + va.w, va.Y(lim)); c.setLineDash([]); }
+      const pts = list.slice(0, count).map(([n, s]) => [n, Math.max(-9, Math.min(12, s))]);
+      c.strokeStyle = color; c.globalAlpha = 0.5; c.lineWidth = 1.2; path(c, va, pts); c.globalAlpha = 1;
+      pts.forEach(([n, s]) => dot(c, va.X(n), va.Y(s), 3, color));
+      c.restore();
+      const gone = list.slice(0, count).find(([, s]) => s > 5 || s < -2);
+      if (gone) mtext(c, "\\text{off the chart}", va.X(gone[0]) + 10, va.t + (gone[1] > 0 ? 14 : va.h - 8), color, "left", 13);
+      if (lim !== null) mtext(c, both ? "-\\ln 2" : `-\\ln(4 - x) = ${lim.toFixed(3)}`, va.l + va.w - 6, va.Y(lim) + (lim > 3.5 ? 18 : -9), color, "right", 14);
+      return list;
+    };
+    const main = series(x, col);
+    if (both) { series(4, C.accent); mtext(c, "\\text{harmonic: still climbing}", va.X(34), va.Y(4.1) - 14, C.accent, "center", 13); }
+    c.save(); c.beginPath(); c.rect(vb.l, vb.t - 2, vb.w, vb.h + 4); c.clip();
+    c.strokeStyle = col; c.lineWidth = Math.max(2, vb.w / N * 0.5);
+    main.slice(0, count).forEach(([n, , term]) => line(c, vb.X(n), vb.Y(0), vb.X(n), vb.Y(Math.max(-3, Math.min(3, term)))));
+    c.restore();
+
+    if (main.slice(0, count).some(([, , term]) => Math.abs(term) > 1.2))
+      mtext(c, "\\text{off the chart}", vb.l + vb.w - 4, vb.t - 9, col, "right", 13);
+    $("interval-x-out").textContent = x.toFixed(2);
+    const r = Math.abs(u).toFixed(2);
+    const say = {
+      in: Math.abs(u) < 0.005 ? "At the center every term is \\(0\\), so the series converges there, whatever the coefficients."
+        : `\\(|x - 3| = ${r} \\lt 1\\): the terms shrink like a geometric sequence, and the partial sums settle at \\(${(-Math.log(4 - x)).toFixed(3)}\\).`,
+      out: `\\(|x - 3| = ${r} \\gt 1\\): the terms grow instead of tending to \\(0\\), so the series diverges.`,
+      right: "At \\(x = 4\\) this is the harmonic series \\(\\sum \\tfrac1n\\): the terms go to \\(0\\), yet the sums climb without bound. It diverges, very slowly.",
+      left: "At \\(x = 2\\) this is the alternating harmonic series: the sums close in on \\(-\\ln 2\\). It converges, very slowly."
+    };
+    rich($("interval-note"), both
+      ? "The ratio test gives \\(1\\) at both endpoints, so each needs its own test: \\(x = 2\\) converges and \\(x = 4\\) diverges. The interval of convergence is \\([2, 4)\\)."
+      : say[k]);
+    S.labels(["\\(x = 3\\)", "\\(|x - 3| \\lt 1\\)", "\\(|x - 3| \\gt 1\\)", "\\(x = 2\\) and \\(x = 4\\)"]);
+    const series_ = "\\sum_{n=1}^{\\infty}\\frac{(x - 3)^n}{n}";
+    S.formula(both ? `\\text{interval of convergence } ${hot("[2, 4)")}, \\quad R = 1`
+      : k === "left" ? `x = 2: \\quad \\sum \\frac{(-1)^n}{n} \\quad ${hot("\\text{converges}")}`
+      : k === "right" ? `x = 4: \\quad \\sum \\frac1n \\quad ${hot("\\text{diverges}")}`
+      : Math.abs(u) < 0.005 ? `x = 3: \\quad ${series_} = ${hot("0")}`
+      : `${series_}: \\quad |x - 3| = ${hot(r)} ${k === "in" ? "\\lt 1 \;\\text{ converges}" : "\\gt 1 \;\\text{ diverges}"}`);
+  });
+  $("interval-pre").addEventListener("click", e => {
+    const b = e.target.closest("button[data-x]"); if (!b) return;
+    xIn.value = b.dataset.x;
+    xIn.dispatchEvent(new Event("input"));
+  });
+  S.st = 0; S.sync();
+})();

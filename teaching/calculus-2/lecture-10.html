@@ -42,6 +42,21 @@ extra_css: /assets/css/course.css
           <div class="final">\[ \text{Interval of convergence } [2, 4), \quad\text{radius of convergence } R = 1. \]</div>
         </div>
 
+        <figure class="demo" id="demo-interval">
+          <div class="demo-head">
+            <span class="demo-title">Example 1: where do the partial sums settle?</span>
+            <div class="pills" id="interval-pre">
+              <button type="button" data-x="2">\(x = 2\)</button>
+              <button type="button" data-x="3.5">\(x = 3.5\)</button>
+              <button type="button" data-x="4">\(x = 4\)</button>
+              <button type="button" data-x="4.2">\(x = 4.2\)</button>
+            </div>
+          </div>
+          <div class="demo-controls"><label>\(x\) <input id="interval-x" type="range" min="1.7" max="4.3" step="0.01" value="3"><output id="interval-x-out"></output></label></div>
+          <canvas id="demo-interval-canvas" class="tall" role="img" aria-label="A number line with the interval from 2 to 4, closed at 2 and open at 4, and a marker at the chosen x. Below it, the first 60 partial sums of the sum of (x − 3) to the n over n, and the terms themselves. Inside the interval the sums settle; outside they run off the chart; at x = 2 they settle slowly and at x = 4 they climb without bound."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">converges; the interval \([2, 4)\)</span><span class="key" style="--k:var(--accent)">diverges</span></span><span id="interval-note"></span></figcaption>
+        </figure>
+
         <p><strong>Theorem.</strong> For a power series \(\sum_{n=0}^\infty c_n(x - a)^n\), exactly one of the following is true:</p>
         <ol>
           <li>the series converges only when \(x = a\) (\(R = 0\));</li>
