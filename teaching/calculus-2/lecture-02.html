@@ -45,11 +45,11 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-circle">
           <div class="demo-head">
-            <span class="demo-title">Sweeping out the half-disc with \(x = r\sin\theta\)</span>
+            <span class="demo-title">One area, two pictures: what \(x = r\sin\theta\) does</span>
           </div>
           <div class="demo-controls"><label>\(\theta\) <input id="circle-t" type="range" min="-1.5708" max="1.5708" step="0.001" value="0.6"><output id="circle-t-out"></output></label></div>
-          <canvas id="demo-circle-canvas" role="img" aria-label="A half-disc of radius 2, in three stages: the right triangle with hypotenuse r, angle theta, opposite side x and adjacent side the square root of r squared minus x squared; theta sweeping from minus pi over 2 to pi over 2 while the area under the semicircle from minus r up to x equals r sine theta fills in; and the whole half-disc. The formula above follows each stage."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">\(\int_{-r}^{x}\sqrt{r^2 - s^2}\,ds\)</span><span class="key" style="--k:var(--rise)">the triangle: hypotenuse \(r\), opposite \(x\)</span></span><span id="circle-note"></span></figcaption>
+          <canvas id="demo-circle-canvas" class="two" role="img" aria-label="Two pictures drawn to the same scale: the area under a semicircle of radius 2, in x, and the area under r squared cosine squared theta, in theta. In four stages: the substitution x equals r sine theta; one matching strip in each picture; both areas filling at the same rate; and the area in theta shown to be half of a box of width pi and height r squared."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">area so far</span><span class="key" style="--k:var(--rise)">\(\theta\), and one matching strip</span></span><span id="circle-note"></span></figcaption>
         </figure>
         <p>As \(\theta\) runs from \(-\tfrac\pi2\) to \(\tfrac\pi2\), the point \(x = r\sin\theta\) runs across the whole diameter exactly once. The shaded area up to \(x\) is \(\frac{r^2}{2}\big(\theta + \sin\theta\cos\theta\big) + \frac{\pi r^2}{4}\), the antiderivative above evaluated from \(-\tfrac\pi2\) to \(\theta\).</p>
 

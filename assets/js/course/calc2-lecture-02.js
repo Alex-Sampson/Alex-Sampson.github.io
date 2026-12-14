@@ -1,66 +1,133 @@
 // Calculus II, Lecture 2: the half-disc swept by x = r sin θ; reference triangles; partial fractions as a sum
 (() => {
-  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const label = (c, text, x, y, color, align = "center") => {
     c.font = "13px 'IBM Plex Sans', sans-serif"; c.fillStyle = color; c.textAlign = align; c.fillText(text, x, y);
   };
 
-  // ======== Figure 1: the half-disc, swept by x = r sin θ, in stages ========
+  // ======== Figure 1: one area, two pictures: the half-disc in x beside r² cos²θ in θ ========
+  // Both panels use the same pixels per unit, so the two shaded regions really do cover equal areas.
   (() => {
-    const canvas = $("demo-circle-canvas"), tIn = $("circle-t"), r = 2, H = Math.PI / 2;
+    const canvas = $("demo-circle-canvas"), tIn = $("circle-t"), r = 2, H = Math.PI / 2, D = 0.22;
+    const g = a => r * r * Math.cos(a) ** 2;
+    const area = a => (r * r / 2) * (a + Math.sin(a) * Math.cos(a)) + Math.PI * r * r / 4;
     const S = steps($("demo-circle"), {
-      names: ["Substitute", "Sweep", "Half-disc"], dur: [1.6, 5, 1.2], formula: true, redraw: () => redraw(),
-      drive: { input: tIn, value: (st, t) => (st === 0 ? 0.6 : st === 1 ? -H + 2 * H * ease(t) : H).toFixed(3) }
+      names: ["Substitute", "One strip", "Sweep", "Half the box"], dur: [1.8, 3.6, 5, 2.4], formula: true, redraw: () => redraw(),
+      drive: { input: tIn, value: (st, t) => (st === 0 ? 0.2 + 0.5 * ease(t) : st === 1 ? -1.35 + 2 * ease(t) : st === 2 ? -H + 2 * H * ease(t) : H).toFixed(3) }
     });
+    const say = (c, text, x, y, color, align = "center", size = 14) => {
+      c.font = `${size}px 'IBM Plex Sans', sans-serif`; c.fillStyle = color; c.textAlign = align;
+      c.lineJoin = "round"; c.lineWidth = 4; c.strokeStyle = C.card; c.strokeText(text, x, y);   // a halo, so curves don't cross the letters
+      c.fillText(text, x, y);
+    };
+    const region = (c, v, pts, color, alpha) => {
+      c.fillStyle = color; c.globalAlpha = alpha; c.beginPath();
+      pts.forEach(([a, b], i) => (i ? c.lineTo(v.X(a), v.Y(b)) : c.moveTo(v.X(a), v.Y(b))));
+      c.closePath(); c.fill(); c.globalAlpha = 1;
+    };
     const redraw = view(canvas, () => {
       const { c, w, h } = fit(canvas), t = +tIn.value, x = r * Math.sin(t), y = r * Math.cos(t), { st, t: q } = S;
       c.clearRect(0, 0, w, h);
-      const pw = w - 60, ph = h - 34, s = Math.min(pw / 5.2, ph / 2.9);         // equal scale on both axes
-      const spanX = pw / s, spanY = ph / s;
-      const v = axes(c, [46, 10, pw, ph], [-spanX / 2, spanX / 2, -0.35, spanY - 0.35], "x", [1, 1]);
-      c.strokeStyle = C["ink-faint"]; line(c, v.l, v.Y(0), v.l + v.w, v.Y(0)); line(c, v.X(0), v.t, v.X(0), v.t + v.h);
-      // shaded area from -r to x (from the second stage on)
-      if (st >= 1) {
-        const under = sample(s2 => [s2, Math.sqrt(Math.max(0, r * r - s2 * s2))], -r, x, 200);
-        c.fillStyle = C.accent; c.globalAlpha = 0.2; c.beginPath(); c.moveTo(v.X(-r), v.Y(0));
-        under.forEach(([a, b]) => c.lineTo(v.X(a), v.Y(b))); c.lineTo(v.X(x), v.Y(0)); c.closePath(); c.fill(); c.globalAlpha = 1;
+
+      // layout: side by side, or stacked on a phone, always with one common scale s
+      const narrow = w < 560, XL = 4.6, XR = 3.6;
+      const s = narrow ? Math.min((w - 40) / XL, (h - 138) / 7.6) : Math.min((w - 110) / (XL + XR), (h - 98) / 4.9);
+      const left0 = narrow ? (w - XL * s) / 2 + 8 : (w - (XL + XR) * s - 56) / 2 + 28;
+      const baseL = narrow ? 34 + 2.4 * s : 34 + 4.6 * s, baseR = narrow ? baseL + 0.3 * s + 62 + 4.6 * s : baseL;
+      const right0 = narrow ? (w - XR * s) / 2 + 8 : left0 + XL * s + 56;
+      const v = axes(c, [left0, baseL - 2.4 * s, XL * s, 2.7 * s], [-2.3, 2.3, -0.3, 2.4], "", [1, 1]);
+      const u = axes(c, [right0, baseR - 4.6 * s, XR * s, 4.9 * s], [-1.8, 1.8, -0.3, 4.6], "", [99, 1]);
+      c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; line(c, v.l, v.Y(0), v.l + v.w, v.Y(0)); line(c, u.l, u.Y(0), u.l + u.w, u.Y(0));
+      say(c, "−π/2", u.X(-H), u.t + u.h + 15, C["ink-faint"], "center", 11); say(c, "π/2", u.X(H), u.t + u.h + 15, C["ink-faint"], "center", 11);
+      say(c, "x", v.l + v.w, v.Y(0) - 7, C["ink-faint"], "right", 12); say(c, "θ", u.l + u.w, u.Y(0) - 7, C["ink-faint"], "right", 12);
+      say(c, "in x: under the semicircle", v.l, v.t - 10, C["ink-soft"], "left", 13);
+      say(c, "in θ: under r² cos² θ", u.l, u.t - 10, C["ink-soft"], "left", 13);
+
+      // equal steps in θ cut x unequally
+      if (st <= 1) {
+        c.strokeStyle = C["ink-faint"]; c.lineWidth = 1; c.globalAlpha = 0.45;
+        for (let i = 1; i < 12; i++) {
+          const a = -H + (i * Math.PI) / 12;
+          line(c, v.X(r * Math.sin(a)), v.Y(0), v.X(r * Math.sin(a)), v.Y(r * Math.cos(a)));
+          line(c, u.X(a), u.Y(0), u.X(a), u.Y(g(a)));
+        }
+        c.globalAlpha = 1;
       }
-      // the semicircle and the dashed lower half
-      c.strokeStyle = C.ink; c.lineWidth = 2.2; path(c, v, sample(a => [r * Math.cos(a), r * Math.sin(a)], 0, Math.PI, 200));
-      c.strokeStyle = C["ink-faint"]; c.setLineDash([3, 5]); c.lineWidth = 1.2; path(c, v, sample(a => [r * Math.cos(a), -r * Math.sin(a)], 0, Math.PI, 200)); c.setLineDash([]);
-      // the triangle O, (0, y), (x, y): hypotenuse r, opposite x, adjacent sqrt(r^2 - x^2)
-      const show = st === 0 ? ease(q) : 1;
-      c.globalAlpha = show;
-      c.strokeStyle = C.rise; c.lineWidth = 2;
-      line(c, v.X(0), v.Y(0), v.X(x), v.Y(y)); line(c, v.X(0), v.Y(y), v.X(x), v.Y(y));
-      c.lineWidth = 2.6; line(c, v.X(0), v.Y(0), v.X(0), v.Y(y));
-      if (Math.abs(t) > 0.05) {                                              // angle θ, measured from the vertical
-        c.lineWidth = 1.4; c.beginPath();
-        const a0 = -Math.PI / 2, a1 = -Math.PI / 2 + t;
-        c.arc(v.X(0), v.Y(0), 22, Math.min(a0, a1), Math.max(a0, a1)); c.stroke();
+      // the area so far: the same number in both pictures
+      if (st === 2) {
+        region(c, v, [[-r, 0], ...sample(a => [a, Math.sqrt(Math.max(0, r * r - a * a))], -r, x, 200), [x, 0]], C.accent, 0.26);
+        region(c, u, [[-H, 0], ...sample(a => [a, g(a)], -H, t, 200), [t, 0]], C.accent, 0.26);
       }
-      label(c, "r", v.X(x / 2) + (x >= 0 ? -10 : 10), v.Y(y / 2), C.rise);
-      label(c, "θ", v.X(0) + (t >= 0 ? 10 : -10), v.Y(0) - 28, C.rise);
-      if (st === 0) { label(c, "x", v.X(x / 2), v.Y(y) - 8, C.accent); label(c, "√(r² − x²)", v.X(0) - 8, v.Y(y / 2) + 4, C.rise, "right"); }
-      c.globalAlpha = 1;
-      c.strokeStyle = C.accent; c.lineWidth = 1.5; c.setLineDash([4, 4]); line(c, v.X(x), v.Y(0), v.X(x), v.Y(y)); c.setLineDash([]);
-      dot(c, v.X(x), v.Y(y), 5, C.ink); dot(c, v.X(x), v.Y(0), 4.5, C.accent);
-      const area = (r * r / 2) * (t + Math.sin(t) * Math.cos(t)) + Math.PI * r * r / 4;
+      // half the box: the humps above r²/2 fill the gaps below it
+      if (st === 3) {
+        const k = ease(q), mid = r * r / 2, box = [[-H, 0], [-H, mid], [H, mid], [H, 0]];
+        region(c, v, [[-r, 0], ...sample(a => [a, Math.sqrt(Math.max(0, r * r - a * a))], -r, r, 200), [r, 0]], C.accent, 0.26);
+        region(c, u, [[-H, 0], ...sample(a => [a, Math.min(g(a), mid)], -H, H, 300), [H, 0]], C.accent, 0.26);
+        region(c, u, [...sample(a => [a, g(a)], -H / 2, H / 2, 200)], C.rise, 0.5 * (1 - k) + 0.05);        // the hump
+        [-1, 1].forEach(sign => region(c, u, [[sign * H, 0], ...sample(a => [sign * a, g(a)], H, H / 2, 100), [sign * H, mid]], C.rise, 0.5 * k));   // the gaps
+        c.strokeStyle = C.ink; c.lineWidth = 1.3; c.setLineDash([5, 4]);
+        c.strokeRect(u.X(-H), u.Y(r * r), u.X(H) - u.X(-H), u.Y(0) - u.Y(r * r));
+        line(c, u.X(-H), u.Y(mid), u.X(H), u.Y(mid)); c.setLineDash([]);
+        say(c, "r²/2", u.X(-H) + 7, u.Y(mid) - 7, C.ink, "left", 13);
+        say(c, "the box: π by r²", u.X(0), u.Y(r * r) - 7, C["ink-soft"], "center", 13);
+      }
+
+      // the curves
+      c.strokeStyle = C.ink; c.lineWidth = 2.4;
+      path(c, v, sample(a => [r * Math.cos(a), r * Math.sin(a)], 0, Math.PI, 200));
+      path(c, u, sample(a => [a, g(a)], -H, H, 200));
+
+      // one strip: the same sliver of area, seen both ways
+      if (st === 1) {
+        const a0 = Math.max(-H, t - D / 2), a1 = Math.min(H, t + D / 2), x0 = r * Math.sin(a0), x1 = r * Math.sin(a1);
+        region(c, v, [[x0, 0], [x0, y], [x1, y], [x1, 0]], C.rise, 0.6);
+        region(c, u, [[a0, 0], [a0, g(t)], [a1, g(t)], [a1, 0]], C.rise, 0.6);
+        c.strokeStyle = C.rise; c.lineWidth = 1.6;
+        c.strokeRect(v.X(x0), v.Y(y), v.X(x1) - v.X(x0), v.Y(0) - v.Y(y));
+        c.strokeRect(u.X(a0), u.Y(g(t)), u.X(a1) - u.X(a0), u.Y(0) - u.Y(g(t)));
+        say(c, "width r cos θ Δθ", v.X((x0 + x1) / 2), v.t + v.h + 30, C.rise);
+        say(c, "height r cos θ", v.X((x0 + x1) / 2), v.Y(y) - 8, C.rise);
+        say(c, "width Δθ", u.X(t), u.t + u.h + 30, C.rise);
+        say(c, "height r² cos² θ", u.X(clamp(t, -0.8, 0.8)), u.Y(g(t)) - 8, C.rise);
+      }
+      // where θ is: the triangle on the left, the line on the right
+      if (st === 0 || st === 2) {
+        c.strokeStyle = C.rise; c.lineWidth = 2;
+        line(c, v.X(0), v.Y(0), v.X(x), v.Y(y)); line(c, v.X(x), v.Y(y), v.X(x), v.Y(0)); line(c, v.X(0), v.Y(0), v.X(x), v.Y(0));
+        line(c, u.X(t), u.Y(0), u.X(t), u.Y(g(t)));
+        dot(c, v.X(x), v.Y(y), 5, C.rise); dot(c, u.X(t), u.Y(g(t)), 5, C.rise);
+      }
+      if (st === 0 && Math.abs(t) > 0.12) {
+        c.lineWidth = 1.4; c.beginPath(); c.arc(v.X(0), v.Y(0), 26, -H, -H + t); c.stroke();
+        c.setLineDash([3, 4]); line(c, v.X(0), v.Y(0), v.X(0), v.Y(r)); c.setLineDash([]);
+        say(c, "θ", v.X(0) + 10, v.Y(0) - 31, C.rise);
+        say(c, "r", v.X(x / 2) - 10, v.Y(y / 2) - 2, C.rise);
+        say(c, "x = r sin θ", v.X(x / 2), v.t + v.h + 30, C.rise);
+        say(c, "r cos θ", v.X(x) + 8, v.Y(y / 2), C.rise, "left");
+      }
+      if (st >= 2) {
+        const A = st === 3 ? area(H) : area(t), text = `area ${A.toFixed(3)}`;
+        say(c, text, v.X(0), v.Y(0.45), C.ink, "center", 16);
+        say(c, text, u.X(0), u.Y(0.75), C.ink, "center", 16);
+      }
+
       $("circle-t-out").textContent = t.toFixed(2);
       rich($("circle-note"), [
-        `Put \\(x = r\\sin\\theta\\). In the triangle with hypotenuse \\(r\\) and angle \\(\\theta\\) at the origin, \\(x\\) is the side opposite \\(\\theta\\), and the other side is \\(\\sqrt{r^2 - x^2} = r\\cos\\theta\\): the square root is gone. Here \\(r = 2\\), \\(\\theta = ${t.toFixed(2)}\\): \\(x = ${x.toFixed(3)}\\), \\(r\\cos\\theta = ${y.toFixed(3)}\\).`,
-        `As \\(\\theta\\) runs from \\(-\\tfrac\\pi2\\) to \\(\\tfrac\\pi2\\), \\(x = r\\sin\\theta\\) runs across the diameter exactly once, and the area under the semicircle builds up: \\(${area.toFixed(3)}\\) at \\(\\theta = ${t.toFixed(2)}\\).`,
-        `At \\(\\theta = \\tfrac\\pi2\\) the whole half-disc is covered: area \\(${area.toFixed(3)} = \\tfrac{\\pi r^2}{2}\\).`
+        `Can we trade this square root for something easier? Put \\(x = r\\sin\\theta\\). The height of the semicircle becomes \\(r\\cos\\theta\\), with no root. The faint lines are equal steps in \\(\\theta\\): notice how unequally they cut up \\(x\\).`,
+        `Follow one step \\(\\Delta\\theta\\). On the left the strip has height \\(r\\cos\\theta\\) and width about \\(r\\cos\\theta\\,\\Delta\\theta\\). On the right it has height \\(r^2\\cos^2\\theta\\) and width \\(\\Delta\\theta\\). Same area, different shape: that extra \\(r\\cos\\theta\\) is what \\(dx\\) carries.`,
+        `So the two regions fill at exactly the same rate. They are drawn at the same scale: at every \\(\\theta\\) they cover equal areas.`,
+        `Now the right-hand picture is easy. Since \\(\\cos^2\\theta = \\tfrac12(1 + \\cos 2\\theta)\\), the humps above \\(\\tfrac{r^2}{2}\\) fit the gaps below it, so the area is half the box: \\(\\tfrac12\\cdot\\pi\\cdot r^2 = \\tfrac{\\pi r^2}{2} \\approx ${area(H).toFixed(3)}\\), the half-disc.`
       ][st]);
-      S.labels(["\\(x = r\\sin\\theta\\)", "\\(\\theta\\) from \\(-\\tfrac\\pi2\\) to \\(\\tfrac\\pi2\\)", "\\(\\tfrac{\\pi r^2}{2}\\)"]);
+      S.labels(["\\(x = r\\sin\\theta\\)", "\\(dx = r\\cos\\theta\\,d\\theta\\)", "equal areas", "\\(\\tfrac{\\pi r^2}{2}\\)"]);
       S.formula([
-        `${hot("\\underbrace{x = r\\sin\\theta}_{\\text{opposite}}")},\\quad ${hot("\\underbrace{dx = r\\cos\\theta\\,d\\theta}_{}")},\\quad ${hot("\\underbrace{\\sqrt{r^2 - x^2} = r\\cos\\theta}_{\\text{adjacent}}")}`,
-        `\\int_{-r}^{x}\\sqrt{r^2 - s^2}\\,ds = \\int_{-\\pi/2}^{\\theta} ${hot("\\underbrace{r\\cos\\phi}_{\\sqrt{\\ }}\\cdot\\underbrace{r\\cos\\phi\\,d\\phi}_{dx}")} = ${hot(area.toFixed(3))}`,
-        `\\int_{-r}^{r}\\sqrt{r^2 - x^2}\\,dx = \\int_{-\\pi/2}^{\\pi/2} r^2\\cos^2\\theta\\,d\\theta = ${hot("\\tfrac{\\pi r^2}{2}")}`
+        `${hot("\\underbrace{x = r\\sin\\theta}_{\\text{substitute}}")},\\qquad ${hot("\\underbrace{\\sqrt{r^2 - x^2} = r\\cos\\theta}_{\\text{no more root}}")}`,
+        `${hot("\\underbrace{\\sqrt{r^2 - x^2}}_{r\\cos\\theta}")}\\,${hot("\\underbrace{dx}_{r\\cos\\theta\\,d\\theta}")} = r^2\\cos^2\\theta\\,d\\theta`,
+        `\\int_{-r}^{x}\\sqrt{r^2 - s^2}\\,ds = \\int_{-\\pi/2}^{\\theta} r^2\\cos^2\\phi\\,d\\phi = ${hot(area(t).toFixed(3))}`,
+        `\\int_{-\\pi/2}^{\\pi/2} r^2\\cos^2\\theta\\,d\\theta = ${hot("\\underbrace{\\tfrac12}_{\\text{average of }\\cos^2}\\cdot\\,\\pi r^2")}`
       ][st]);
     });
-    S.st = 1; S.sync();
+    S.st = 0; S.sync();
   })();
 
   // ======== Figure 2: reference triangles ========

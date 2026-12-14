@@ -51,6 +51,7 @@ body.has-motion-bg .lesson-side::before { display: none; }
 .lesson button[aria-pressed="true"], .lesson button.primary { color: var(--accent-ink); border-bottom: 2px solid var(--accent); }
 .demo canvas { display: block; width: 100%; height: clamp(27rem, 62vh, 40rem); touch-action: manipulation; }
 .demo canvas.short { height: clamp(21rem, 48vh, 30rem); }
+.demo canvas.two { height: 34rem; }
 #field-canvas { cursor: crosshair; }
 .demo canvas.stage { cursor: grab; touch-action: pan-y; }
 .demo canvas.stage.dragging { cursor: grabbing; }
@@ -82,7 +83,7 @@ body.has-motion-bg .lesson-side::before { display: none; }
 @media (max-width: 600px) {
   .demo canvas { height: 20rem; }
   .demo canvas.short { height: 17rem; }
-  .demo canvas.tall { height: 32rem; }
+  .demo canvas.tall, .demo canvas.two { height: 32rem; }
   .example, .quiz { grid-template-columns: minmax(0, 1fr); }
   .example > *, .quiz > *, .example h4, .quiz h4 { grid-column: 1; grid-row: auto; }
 }
