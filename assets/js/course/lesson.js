@@ -123,7 +123,120 @@ window.Lesson = (() => {
     return () => (dirty = true);
   }
 
+  // ---- figures that play in named stages ----
+  // steps(figure, { names, dur, redraw, formula }) adds Play / Back / Next / Start over / Jump to end,
+  // a row of clickable stage labels, and (with formula: true) a strip above the picture where the
+  // figure builds its formula one piece at a time. It returns an object whose st (stage) and t
+  // (progress through it, 0 to 1) the figure reads when it draws; redraw is called on every change.
+  // the scarlet as #rrggbb for KaTeX (the stylesheet may give it in oklch): paint one pixel, read it back
+  const hotColor = (() => {
+    const pc = document.createElement("canvas"); pc.width = pc.height = 1;
+    const q = pc.getContext("2d", { willReadFrequently: true });
+    q.fillStyle = C.accent; q.fillRect(0, 0, 1, 1);
+    const [r, g, b] = q.getImageData(0, 0, 1, 1).data;
+    return "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+  })();
+  const hot = s => `\\textcolor{${hotColor}}{${s}}`;
+  const ease = t => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2);
+  const clamp = t => Math.max(0, Math.min(1, t));
+
+  function steps(fig, o) {
+    const N = o.names.length, canvas = fig.querySelector("canvas");
+    const anchor = () => canvas.closest(".stage-wrap") || canvas;
+    const bar = document.createElement("div");
+    bar.className = "stepper";
+    bar.innerHTML = `<button type="button" class="play">▶ Play</button><span class="step-nav"><button type="button" class="step-btn" data-k="back" aria-label="Back one stage">◀ Back</button><span class="step-count" aria-live="polite"></span><button type="button" class="step-btn" data-k="next" aria-label="Next stage">Next ▶</button></span><span class="step-gap"></span><button type="button" class="step-btn quiet" data-k="reset">↺ Start over</button><button type="button" class="step-btn quiet" data-k="end">Jump to end</button>`;
+    fig.querySelector(".demo-head").after(bar);
+    let strip = null;
+    if (o.formula) {
+      strip = document.createElement("div");
+      strip.className = "build";
+      strip.setAttribute("aria-live", "polite");
+      anchor().before(strip);
+    }
+    const ol = document.createElement("ol");
+    ol.className = "stages pick";
+    ol.style.setProperty("--n", N);
+    ol.innerHTML = o.names.map((n, i) => `<li><button type="button"><b>${i + 1} · ${n}</b><span></span></button></li>`).join("");
+    fig.querySelector("figcaption").before(ol);
+    const items = [...ol.children], play = bar.querySelector(".play"), btn = k => bar.querySelector(`[data-k="${k}"]`);
+    const dur = o.dur || Array(N).fill(3);
+
+    // drive: { input, value(st, t) } lets the animation move a slider, until the reader drags it
+    const s = { st: 0, t: 1, run: null, manual: false };
+    let hold = 0, prev = 0, shown = "";
+    const sync = () => {
+      if (o.drive && !s.manual) o.drive.input.value = o.drive.value(s.st, s.t);
+      items.forEach((li, i) => li.classList.toggle("on", i === s.st));
+      const end = s.st === N - 1 && s.t >= 1;
+      play.textContent = s.run === "play" ? "❚❚ Pause" : end ? "↺ Play again" : "▶ Play";
+      bar.querySelector(".step-count").textContent = `Stage ${s.st + 1} of ${N}`;
+      btn("back").disabled = s.st === 0;
+      btn("next").disabled = end;
+      btn("end").disabled = end;
+      o.redraw();
+    };
+    const tick = now => {
+      if (!s.run) return;
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (s.t < 1) s.t = reduced ? 1 : Math.min(1, s.t + dt / dur[s.st]);
+      else if (s.run === "play" && s.st < N - 1) { hold += dt; if (hold > 0.7 || reduced) { s.st++; s.t = 0; hold = 0; } }
+      else s.run = null;
+      sync();
+      if (s.run) requestAnimationFrame(tick);
+    };
+    const go = mode => { s.manual = false; s.run = mode; hold = 0; prev = performance.now(); sync(); requestAnimationFrame(tick); };
+    play.addEventListener("click", () => {
+      if (s.run === "play") { s.run = null; sync(); return; }
+      if (s.st === N - 1 && s.t >= 1) { s.st = 0; s.t = 0; }
+      go("play");
+    });
+    btn("next").addEventListener("click", () => {
+      s.run = null;
+      if (s.t < 1) { s.t = 1; s.manual = false; sync(); return; }
+      if (s.st < N - 1) { s.st++; s.t = 0; go("step"); }
+    });
+    btn("back").addEventListener("click", () => { s.run = null; s.manual = false; s.st = Math.max(0, s.st - 1); s.t = 1; sync(); });
+    btn("reset").addEventListener("click", () => { s.st = 0; s.t = 0; go("step"); });
+    btn("end").addEventListener("click", () => { s.run = null; s.manual = false; s.st = N - 1; s.t = 1; sync(); });
+    items.forEach((li, i) => li.querySelector("button").addEventListener("click", () => { s.st = i; s.t = 0; go("step"); }));
+
+    // A formula wider than the figure shrinks to fit (phones), rather than scrolling
+    const fitStrip = () => {
+      if (!strip) return;
+      strip.style.fontSize = "";
+      const k = strip.querySelector(".katex");
+      if (!k) return;
+      let lo = Infinity, hi = -Infinity;
+      for (const el of k.querySelectorAll("span")) {
+        const r = el.getBoundingClientRect();
+        if (r.width) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); }
+      }
+      const room = strip.clientWidth - 28, need = hi - lo;
+      if (need > room) strip.style.fontSize = `${Math.max(55, Math.floor(100 * room / need))}%`;
+    };
+    addEventListener("resize", fitStrip);
+    if (o.drive) o.drive.input.addEventListener("input", () => { s.manual = true; s.run = null; sync(); });
+    Object.assign(s, {
+      sync,
+      // the stage labels under the picture
+      labels(list) { items.forEach((li, i) => rich(li.querySelector("span"), list[i] || "")); },
+      // the formula strip: typeset only when the TeX changes, and fade it in
+      formula(texStr) {
+        if (!strip || texStr === shown) return;
+        shown = texStr;
+        if (window.katex) katex.render(texStr, strip, { displayMode: true, throwOnError: false }); else strip.textContent = texStr;
+        fitStrip();
+        strip.classList.remove("fresh"); void strip.offsetWidth; strip.classList.add("fresh");
+      },
+      // e.g. a preset changed: show the current stage complete
+      settle() { s.run = null; s.t = 1; s.manual = false; sync(); }
+    });
+    return s;
+  }
+
   spy();
   requestAnimationFrame(loop);
-  return { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, view };
+  return { $, C, reduced, tex, rich, fit, axes, line, dot, path, tone, register, view, steps, hot, ease, clamp };
 })();

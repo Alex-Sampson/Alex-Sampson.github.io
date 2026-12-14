@@ -71,13 +71,12 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-square">
           <div class="demo-head">
             <span class="demo-title">\(x^2 + ax = \big(x + \tfrac a2\big)^2 - \big(\tfrac a2\big)^2\)</span>
-            <div class="pills"><button type="button" id="square-move" class="primary">Move half the strip</button></div>
           </div>
           <div class="demo-controls">
             <label>\(x\) <input id="square-x" type="range" min="1" max="4" step="0.05" value="3"><output id="square-x-out"></output></label>
             <label>\(a\) <input id="square-a" type="range" min="0.4" max="3" step="0.05" value="1.6"><output id="square-a-out"></output></label>
           </div>
-          <canvas id="demo-square-canvas" class="short" role="img" aria-label="A square of side x and a strip of width a along its bottom. Half the strip slides to the right side, leaving a small corner square of side a over 2 missing from a larger square of side x plus a over 2."></canvas>
+          <canvas id="demo-square-canvas" role="img" aria-label="In four stages: a square of side x with a strip of width a along its bottom; the strip cut into two halves of width a over 2; one half moved to the right side; and the small missing corner, a square of side a over 2, which completes a square of side x plus a over 2. The formula above the picture follows each stage."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--ink-soft)">\(x^2\)</span><span class="key" style="--k:var(--rise)">the strip \(ax\), in two halves</span><span class="key" style="--k:var(--accent)">the missing corner \(\big(\tfrac a2\big)^2\)</span></span><span id="square-note"></span></figcaption>
         </figure>
 
@@ -115,8 +114,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>\(n\) <input id="mid-n" type="range" min="1" max="40" step="1" value="5"><output id="mid-n-out"></output></label></div>
-          <canvas id="demo-mid-canvas" role="img" aria-label="The graph of the chosen function over the interval, with n rectangles whose heights are the function's values at the midpoints of their bases."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">midpoint rectangles</span><span class="key" style="--k:var(--accent)">\(f(\bar x_i)\)</span></span><span id="mid-note"></span></figcaption>
+          <canvas id="demo-mid-canvas" role="img" aria-label="The graph of the chosen function, in four stages: the interval cut into n pieces with their midpoints; one rectangle as tall as the function at its midpoint, with the slivers it adds and misses; all n rectangles; and n doubled twice, with the error falling by about four each time."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">midpoint rectangles; the sliver missed</span><span class="key" style="--k:var(--fall)">the sliver added</span><span class="key" style="--k:var(--accent)">\(f(\bar x_i)\)</span></span><span id="mid-note"></span></figcaption>
         </figure>
         <p>Watch the error as \(n\) grows: doubling \(n\) cuts it by about a factor of four. (For a function with a continuous second derivative, the error is at most \(\frac{K(b - a)^3}{24n^2}\), where \(|f''| \le K\) on \([a, b]\).)</p>
 

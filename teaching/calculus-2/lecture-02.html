@@ -46,10 +46,9 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-circle">
           <div class="demo-head">
             <span class="demo-title">Sweeping out the half-disc with \(x = r\sin\theta\)</span>
-            <div class="pills"><button type="button" id="circle-play" class="primary">▶ Play</button></div>
           </div>
           <div class="demo-controls"><label>\(\theta\) <input id="circle-t" type="range" min="-1.5708" max="1.5708" step="0.001" value="0.6"><output id="circle-t-out"></output></label></div>
-          <canvas id="demo-circle-canvas" role="img" aria-label="A half-disc of radius 2. The area under the semicircle from x equals minus r up to x equals r sine theta is shaded, and the right triangle with hypotenuse r, angle theta, opposite side x and adjacent side the square root of r squared minus x squared is drawn."></canvas>
+          <canvas id="demo-circle-canvas" role="img" aria-label="A half-disc of radius 2, in three stages: the right triangle with hypotenuse r, angle theta, opposite side x and adjacent side the square root of r squared minus x squared; theta sweeping from minus pi over 2 to pi over 2 while the area under the semicircle from minus r up to x equals r sine theta fills in; and the whole half-disc. The formula above follows each stage."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">\(\int_{-r}^{x}\sqrt{r^2 - s^2}\,ds\)</span><span class="key" style="--k:var(--rise)">the triangle: hypotenuse \(r\), opposite \(x\)</span></span><span id="circle-note"></span></figcaption>
         </figure>
         <p>As \(\theta\) runs from \(-\tfrac\pi2\) to \(\tfrac\pi2\), the point \(x = r\sin\theta\) runs across the whole diameter exactly once. The shaded area up to \(x\) is \(\frac{r^2}{2}\big(\theta + \sin\theta\cos\theta\big) + \frac{\pi r^2}{4}\), the antiderivative above evaluated from \(-\tfrac\pi2\) to \(\theta\).</p>
@@ -175,7 +174,7 @@ extra_css: /assets/css/course.css
               <button type="button" data-k="2" aria-pressed="true">\(\tfrac{1/5}{x - 3}\)</button>
             </div>
           </div>
-          <canvas id="demo-pf-canvas" role="img" aria-label="The rational function, with vertical asymptotes at minus 2, 0 and 3, drawn together with the sum of the selected partial fractions. With all three selected the two curves coincide."></canvas>
+          <canvas id="demo-pf-canvas" role="img" aria-label="The rational function, with vertical asymptotes at minus 2, 0 and 3, in four stages: the function alone, then its three partial fractions added one at a time, with their sum drawn over it. With all three the two curves coincide. The pieces can also be switched on and off."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the rational function</span><span class="key" style="--k:var(--accent)">the sum of the selected pieces</span><span class="key" style="--k:var(--flat)">each selected piece</span></span><span id="pf-note"></span></figcaption>
         </figure>
         <p>Turn pieces off and on. Near each asymptote one piece dominates, and its coefficient (\(2\), \(\tfrac95\), \(\tfrac15\)) says how strongly the function blows up there; only the sum of all three matches the function everywhere.</p>

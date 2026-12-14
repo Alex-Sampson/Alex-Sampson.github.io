@@ -185,8 +185,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>segments <input id="arc-n" type="range" min="1" max="40" step="1" value="2"><output id="arc-n-out"></output></label></div>
-          <canvas id="demo-arc-canvas" class="short" role="img" aria-label="A curve with an inscribed polygon of n segments; the note compares the polygon's length with the arc length."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve</span><span class="key" style="--k:var(--rise)">polygon</span></span><span id="arc-note"></span></figcaption>
+          <canvas id="demo-arc-canvas" role="img" aria-label="A curve, in four stages: one piece replaced by its chord, with run, rise and length; the tangent parallel to that chord at a point in between; a polygon of n chords; and, as n grows, the polygon becoming the curve. The formula above and the note give the lengths."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">curve</span><span class="key" style="--k:var(--accent)">one chord; the parallel tangent</span><span class="key" style="--k:var(--rise)">polygon</span></span><span id="arc-note"></span></figcaption>
         </figure>
 
         <p>As with volumes, we find the length of an infinitesimal piece and add infinitely many of them with an integral. Two points \(\alpha\) and \(\beta\) are a distance</p>

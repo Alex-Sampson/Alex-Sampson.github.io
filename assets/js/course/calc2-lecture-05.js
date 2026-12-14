@@ -302,13 +302,18 @@
     sync();
   })();
 
-  // ======== Figure 2: arc length ========
+  // ======== Figure 2: arc length, in four stages with its integral ========
   (() => {
+    const { steps, hot, ease, clamp, line } = window.Lesson;
     const canvas = $("demo-arc-canvas"), nIn = $("arc-n");
+    // P(t): the curve; t runs over [a, b] and is x (or y, for the quartic). D(v): TeX for sqrt(1 + slope^2)
     const pre = {
-      wave: { P: t => [t, 2 + Math.sin(t)], a: 0.6, b: 7.2, box: [0, 7.8, 0, 3.4], step: [1, 1] },
-      lncos: { P: t => [t, Math.log(Math.cos(t))], a: 0, b: PI / 3, box: [-0.05, 1.15, -0.8, 0.1], step: [0.25, 0.25], tex: "\\ln(2 + \\sqrt3)" },
-      quart: { P: t => [t ** 4 / 8 + 1 / (4 * t * t), t], a: 1, b: 2, box: [0, 2.2, 0.9, 2.1], step: [0.5, 0.25], tex: "\\tfrac{33}{16}" },
+      wave: { P: t => [t, 2 + Math.sin(t)], a: 0.6, b: 7.2, box: [0, 7.8, 0, 3.4], step: [1, 1], v: "x",
+              curve: "y = 2 + \\sin x", D: v => `\\sqrt{1 + \\cos^2 ${v}}`, lim: "_{0.6}^{7.2}" },
+      lncos: { P: t => [t, Math.log(Math.cos(t))], a: 0, b: PI / 3, box: [-0.05, 1.15, -0.8, 0.1], step: [0.25, 0.25], v: "x",
+               curve: "y = \\ln\\cos x", D: v => `\\sqrt{1 + \\tan^2 ${v}}`, lim: "_0^{\\pi/3}", tex: "\\ln(2 + \\sqrt3)" },
+      quart: { P: t => [t ** 4 / 8 + 1 / (4 * t * t), t], a: 1, b: 2, box: [0, 2.2, 0.9, 2.1], step: [0.5, 0.25], v: "y",
+               curve: "x = \\tfrac{y^4}{8} + \\tfrac{1}{4y^2}", D: v => `\\sqrt{1 + \\big(\\tfrac{{${v}}^3}{2} - \\tfrac{1}{2{${v}}^3}\\big)^2}`, lim: "_1^2", tex: "\\tfrac{33}{16}" },
     };
     const polyLen = (p, n) => {
       let L = 0, [x0, y0] = p.P(p.a);
@@ -317,25 +322,98 @@
     };
     for (const k in pre) pre[k].exact = polyLen(pre[k], 20000);
     let cur = pre.wave;
+    // the point between t0 and t1 where the curve runs parallel to the chord (mean value theorem)
+    const parallel = (p, t0, t1) => {
+      const [x0, y0] = p.P(t0), [x1, y1] = p.P(t1), cx = x1 - x0, cy = y1 - y0;
+      let best = t0, err = Infinity;
+      for (let i = 1; i < 200; i++) {
+        const t = t0 + (t1 - t0) * i / 200, h = (t1 - t0) * 1e-4, [a, b] = p.P(t - h), [c, d] = p.P(t + h);
+        const e = Math.abs((c - a) * cy - (d - b) * cx) / Math.hypot(c - a, d - b);
+        if (e < err) { err = e; best = t; }
+      }
+      return best;
+    };
+    const fig = $("demo-arc");
+    const S = steps(fig, { names: ["Chord", "Slope", "Add up", "Limit"], dur: [2.4, 2.6, 3.2, 3.4], formula: true, redraw: () => redraw() });
     const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), n = +nIn.value, p = cur;
+      const { c, w, h } = fit(canvas), n0 = +nIn.value, p = cur, { st, t } = S;
+      const n = st === 3 && n0 < 60 ? Math.round(n0 + (60 - n0) * ease(clamp(t / 0.7))) : n0;
       c.clearRect(0, 0, w, h);
       const v = axes(c, [46, 10, w - 60, h - 34], p.box, "x", p.step);
       c.strokeStyle = C.ink; c.lineWidth = 2.2; path(c, v, sample(p.P, p.a, p.b, 400));
-      const pts = Array.from({ length: n + 1 }, (_, i) => p.P(p.a + (p.b - p.a) * i / n));
-      c.strokeStyle = C.rise; c.lineWidth = 2; path(c, v, pts);
-      pts.forEach(([x, y]) => { c.fillStyle = C.rise; c.beginPath(); c.arc(v.X(x), v.Y(y), 3.5, 0, 2 * PI); c.fill(); });
-      const L = polyLen(p, n);
-      $("arc-n-out").textContent = n;
-      rich($("arc-note"), `polygon length \\(${L.toFixed(5)}\\); arc length \\(${p.tex ? p.tex + " \\approx " : ""}${p.exact.toFixed(5)}\\). The polygon is always shorter: a chord is the shortest path between its endpoints.`);
+      const k = Math.floor(n0 / 2), d0 = (p.b - p.a) / n0, t0 = p.a + k * d0, t1 = t0 + d0;
+      const [x0, y0] = p.P(t0), [x1, y1] = p.P(t1);
+      const dotAt = (x, y, col, r = 3.5) => { c.fillStyle = col; c.beginPath(); c.arc(v.X(x), v.Y(y), r, 0, 2 * PI); c.fill(); };
+      c.font = "italic 15px 'Source Serif 4', serif";
+      // 1 · Chord: one piece of the curve, replaced by the straight segment across it
+      if (st <= 1) {
+        const a = st === 0 ? ease(clamp(t / 0.6)) : 1;
+        c.globalAlpha = a;
+        c.strokeStyle = C.accent; c.lineWidth = 1.2; c.setLineDash([4, 4]);
+        line(c, v.X(x0), v.Y(y0), v.X(x1), v.Y(y0)); line(c, v.X(x1), v.Y(y0), v.X(x1), v.Y(y1));
+        c.setLineDash([]); c.lineWidth = 2.6; line(c, v.X(x0), v.Y(y0), v.X(x1), v.Y(y1));
+        dotAt(x0, y0, C.accent); dotAt(x1, y1, C.accent);
+        c.fillStyle = C.accent;
+        c.fillText("Δx", (v.X(x0) + v.X(x1)) / 2 - 8, v.Y(y0) + (y1 >= y0 ? 18 : -8));
+        c.fillText("Δy", v.X(x1) + 6, (v.Y(y0) + v.Y(y1)) / 2 + 5);
+        c.fillText("Δs", (v.X(x0) + v.X(x1)) / 2 - 24, (v.Y(y0) + v.Y(y1)) / 2 - 8);
+        c.globalAlpha = 1;
+      }
+      // 2 · Slope: somewhere in between, the tangent is parallel to the chord
+      let ts = null;
+      if (st === 1) {
+        ts = parallel(p, t0, t1);
+        const [xs, ys] = p.P(ts), a = ease(t), dx = (x1 - x0) * 0.75 * a, dy = (y1 - y0) * 0.75 * a;
+        c.strokeStyle = C.accent; c.lineWidth = 1.6; c.setLineDash([7, 5]);
+        line(c, v.X(xs - dx), v.Y(ys - dy), v.X(xs + dx), v.Y(ys + dy)); c.setLineDash([]);
+        dotAt(xs, ys, C.accent, 4.5);
+        c.fillStyle = C.accent; c.fillText(`${p.v}*`, v.X(xs) + 6, v.Y(ys) + 18);
+      }
+      // 3 · Add up / 4 · Limit: the polygon of n chords
+      let shown = 0, L = 0;
+      if (st >= 2) {
+        const pts = Array.from({ length: n + 1 }, (_, i) => p.P(p.a + (p.b - p.a) * i / n));
+        const count = st === 2 ? n * t : n, fade = st === 3 ? clamp((t - 0.7) / 0.3) : 0;
+        for (let i = 0; i < n; i++) {
+          const a = clamp(count - i);
+          if (a <= 0) break;
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+          c.globalAlpha = a * (1 - 0.6 * fade);
+          c.strokeStyle = st === 2 && i === k ? C.accent : C.rise; c.lineWidth = 2.2;
+          line(c, v.X(ax), v.Y(ay), v.X(ax + (bx - ax) * a), v.Y(ay + (by - ay) * a));
+          if (n <= 40) dotAt(ax, ay, C.rise, 3);
+          if (a >= 1) { shown++; L += Math.hypot(bx - ax, by - ay); }
+        }
+        c.globalAlpha = 1;
+        if (count >= n && n <= 40) dotAt(...pts[n], C.rise, 3);
+      }
+
+      $("arc-n-out").textContent = n0;
+      const V0 = p.v, dV = `\\Delta ${V0}`, exact = `${p.tex ? p.tex + " \\approx " : ""}${p.exact.toFixed(5)}`;
+      const notes = [
+        `Replace one piece of \\(${p.curve}\\) by the straight chord across it. By Pythagoras the chord has length \\(\\Delta s = \\sqrt{\\Delta x^2 + \\Delta y^2}\\).`,
+        `Factor out \\(${dV}\\): \\(\\Delta s = \\sqrt{1 + (\\Delta ${V0 === "y" ? "x" : "y"}/${dV})^2}\\,${dV}\\). By the mean value theorem that ratio is the slope of the curve at some \\(${V0}^*\\) in between: the dashed tangent is parallel to the chord.`,
+        `${shown} of ${n} chords: polygon length \\(${L.toFixed(5)}\\).`,
+        `${n} chords: \\(${L.toFixed(5)}\\); as \\(n \\to \\infty\\) the polygon becomes the curve, and the arc length is \\(${exact}\\). The polygon is always a little shorter: a chord is the shortest path between its endpoints.${p.tex ? "" : " (This integral has no elementary antiderivative; the value is numerical.)"}`
+      ];
+      rich($("arc-note"), notes[st]);
+      S.labels(["one chord and its length", "the slope in between", "add up \\(n\\) chords", "let \\(n \\to \\infty\\): the integral"]);
+      const piece = (vv, fresh) => (fresh ? hot : x => x)(`\\underbrace{${p.D(vv)}\\,${dV}}_{\\Delta s}`);
+      S.formula([
+        `${hot("\\underbrace{\\Delta s = \\sqrt{\\Delta x^2 + \\Delta y^2}}_{\\text{Pythagoras}}")}`,
+        `\\Delta s = \\sqrt{1 + \\Big(\\frac{\\Delta ${V0 === "y" ? "x" : "y"}}{${dV}}\\Big)^2}\\,${dV} = ${piece(`${V0}^*`, true)}`,
+        `L \\approx ${hot("\\underbrace{\\sum_{i=1}^{n}}_{\\text{add up } n}")} ${piece(`${V0}_i^*`, false)}`,
+        `L = ${hot(`\\underbrace{\\int${p.lim}}_{n \\to \\infty}`)} ${p.D(V0)}\\,${hot(`d${V0}`)} ${hot(`${p.tex ? "= " + p.tex + " " : ""}\\approx ${p.exact.toFixed(3)}`)}`
+      ][st]);
     });
-    nIn.addEventListener("input", redraw);
+    nIn.addEventListener("input", () => { if (S.st < 2) { S.st = 2; S.t = 1; } S.settle(); });
     $("arc-pre").addEventListener("click", e => {
       const b = e.target.closest("button[data-c]"); if (!b) return;
       cur = pre[b.dataset.c];
       $("arc-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      redraw();
+      S.settle();
     });
     $("arc-pre").querySelector("button").setAttribute("aria-pressed", "true");
+    S.sync();
   })();
 })();

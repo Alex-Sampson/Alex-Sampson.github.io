@@ -40,8 +40,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>sectors \(n\) <input id="sector-n" type="range" min="1" max="60" step="1" value="6"><output id="sector-n-out"></output></label></div>
-          <canvas id="demo-sector-canvas" role="img" aria-label="A polar curve with the region it bounds approximated by n circular sectors, each with radius f at the middle of its angle; the note compares the sum of the sector areas with the exact area."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the curve</span><span class="key" style="--k:var(--rise)">sectors \(\frac12 f(\theta_i^*)^2\,\Delta\theta\)</span></span><span id="sector-note"></span></figcaption>
+          <canvas id="demo-sector-canvas" role="img" aria-label="A polar curve, played in four stages: a ray sweeps once around and traces the curve; one thin wedge is shown as a sector of a circle; n sectors fill the region; and as n grows they become the region itself. The formula above the picture and the note give the matching areas."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">the curve</span><span class="key" style="--k:var(--accent)">the ray; one sector</span><span class="key" style="--k:var(--rise)">sectors \(\frac12 f(\theta_i^*)^2\,\Delta\theta\)</span></span><span id="sector-note"></span></figcaption>
         </figure>
 
         <div class="example">

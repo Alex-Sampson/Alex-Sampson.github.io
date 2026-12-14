@@ -1,6 +1,6 @@
-// Calculus II, Lecture 12: polar points; from the graph of r(theta) to the polar curve
+// Calculus II, Lecture 12: a polar point built in stages; from the graph of r(theta) to the polar curve
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease, clamp } = window.Lesson;
   const PI = Math.PI;
   const fracPi = q => { // q in units of pi -> a tidy TeX string
     const dens = [1, 2, 3, 4, 6, 12];
@@ -14,55 +14,87 @@
     for (let k = 0; k < 12; k++) { const a = k * PI / 6; line(c, ox, oy, ox + R * Math.cos(a), oy - R * Math.sin(a)); }
     c.strokeStyle = C["ink-faint"]; line(c, ox - R, oy, ox + R, oy); line(c, ox, oy - R, ox, oy + R);
   };
+  const serif = px => `italic ${px}px 'Source Serif 4', serif`;
+  const f2 = q => (Math.abs(q) < 0.005 ? 0 : q).toFixed(2);   // no "-0.00"
 
-  // ======== Figure 1: a point ========
+  // ======== Figure 1: a point: turn through theta, then go out r ========
   (() => {
     const canvas = $("demo-pt-canvas"), rIn = $("pt-r"), tIn = $("pt-th");
+    const S = steps($("demo-pt"), { names: ["Turn θ", "Go out r", "Other names"], dur: [1.6, 1.4, 2.6], formula: true, redraw: () => redraw() });
     const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), r = +rIn.value, q = +tIn.value, th = q * PI;
+      const { c, w, h } = fit(canvas), r = +rIn.value, q = +tIn.value, { st, t } = S;
       c.clearRect(0, 0, w, h);
       const R = Math.min(w, h) / 2 - 18, ox = w / 2, oy = h / 2, s = R / 8;
       grid(c, ox, oy, R, 8);
       c.fillStyle = C["ink-faint"]; c.font = "11px 'IBM Plex Sans', sans-serif"; c.textAlign = "center";
       [2, 4, 6, 8].forEach(k => c.fillText(k, ox + k * s, oy + 13));
-      // the ray at theta (solid) and its opposite (dashed)
+      const th = q * PI * (st === 0 ? ease(t) : 1);
+      // 1 · the ray at theta (solid), its opposite (dashed), and the angle
       c.strokeStyle = C.accent; c.lineWidth = 2;
       line(c, ox, oy, ox + R * Math.cos(th), oy - R * Math.sin(th));
       c.setLineDash([4, 5]); c.lineWidth = 1.2; line(c, ox, oy, ox - R * Math.cos(th), oy + R * Math.sin(th)); c.setLineDash([]);
-      // angle arc
-      c.strokeStyle = C.accent; c.lineWidth = 1.5; c.beginPath(); c.arc(ox, oy, 22, 0, -th, true); c.stroke();
-      const px = ox + r * s * Math.cos(th), py = oy - r * s * Math.sin(th);
-      c.strokeStyle = C.rise; c.lineWidth = 3; line(c, ox, oy, px, py);
-      dot(c, px, py, 6, C.rise);
-      $("pt-r-out").textContent = r.toFixed(1); $("pt-th-out").textContent = (th / PI).toFixed(2) + "π";
-      const x = r * Math.cos(th), y = r * Math.sin(th);
-      const T = fracPi(q), T2 = fracPi(((q + 1) % 2 + 2) % 2), T3 = fracPi(q + 2);
-      rich($("pt-note"), `\\((r, \\theta) = (${r.toFixed(1)}, ${T})\\) is the Cartesian point \\((${x.toFixed(2)}, ${y.toFixed(2)})\\). ` +
-        (Math.abs(r) < 1e-9 ? "With \\(r = 0\\) it is the origin, whatever \\(\\theta\\) is." : `Also \\((${(-r).toFixed(1)}, ${T2})\\) and \\((${r.toFixed(1)}, ${T3})\\).${r < 0 ? " Since \\(r \\lt 0\\), the point is on the dashed ray, opposite \\(\\theta\\)." : ""}`));
+      c.lineWidth = 1.5; c.beginPath(); c.arc(ox, oy, 22, 0, -th, true); c.stroke();
+      c.font = serif(15); c.fillStyle = C.accent; c.textAlign = "left";
+      c.fillText("θ", ox + 28 * Math.cos(th / 2) + 2, oy - 28 * Math.sin(th / 2) + 5);
+      // 2 · go out a signed distance r along the ray
+      if (st >= 1) {
+        const rr = r * (st === 1 ? ease(t) : 1), px = ox + rr * s * Math.cos(th), py = oy - rr * s * Math.sin(th);
+        c.strokeStyle = C.rise; c.lineWidth = 3; line(c, ox, oy, px, py);
+        dot(c, px, py, 6, C.rise);
+        // 3 · the same point under other names: the opposite ray with -r, and one more full turn
+        if (st === 2 && Math.abs(r) > 1e-9) {
+          const a = ease(clamp(t / 0.5)), b = ease(clamp((t - 0.5) / 0.5));
+          c.globalAlpha = a; c.strokeStyle = C.fall; c.lineWidth = 1.6;
+          c.beginPath(); c.arc(ox, oy, 34, 0, -(th + PI * a), true); c.stroke();
+          c.globalAlpha = b; c.strokeStyle = C["ink-soft"]; c.lineWidth = 1.4; c.setLineDash([2, 4]);
+          c.beginPath(); for (let i = 0; i <= 120; i++) { const u = (th + 2 * PI) * i / 120, rad = 44 + 10 * i / 120; i ? c.lineTo(ox + rad * Math.cos(u), oy - rad * Math.sin(u)) : c.moveTo(ox + rad, oy); } c.stroke();
+          c.setLineDash([]); c.globalAlpha = 1;
+        }
+      }
+      $("pt-r-out").textContent = r.toFixed(1); $("pt-th-out").textContent = (q).toFixed(2) + "π";
+      const x = r * Math.cos(q * PI), y = r * Math.sin(q * PI);
+      const T = fracPi(q), T2 = fracPi(q + 1), T3 = fracPi(q + 2), Rr = r.toFixed(1), Rn = (-r).toFixed(1);
+      rich($("pt-note"), [
+        `First turn from the positive \\(x\\)-axis through the angle \\(\\theta = ${T}\\) (counterclockwise). The dashed ray points the opposite way.`,
+        `Then go a distance \\(|r|\\) along the ray: forward if \\(r \\gt 0\\), backward along the dashed ray if \\(r \\lt 0\\). \\((r, \\theta) = (${Rr}, ${T})\\) is the Cartesian point \\((${f2(x)}, ${f2(y)})\\).${r < 0 ? " Here \\(r \\lt 0\\), so the point is on the dashed ray." : ""}`,
+        Math.abs(r) < 1e-9 ? "With \\(r = 0\\) the point is the origin, whatever \\(\\theta\\) is: every \\((0, \\theta)\\) names it."
+          : `The same point has other names. Turning half a turn more (red arc) flips the ray, so going backward instead: \\((${Rn}, ${T2})\\). Turning a full turn more (dotted) lands on the same ray: \\((${Rr}, ${T3})\\).`
+      ][st]);
+      S.labels(["the ray at angle \\(\\theta\\)", "distance \\(r\\) along it", "\\((-r, \\theta + \\pi)\\), \\((r, \\theta + 2\\pi)\\)"]);
+      S.formula([
+        `${hot(`\\underbrace{\\theta = ${T}}_{\\text{turn}}`)}`,
+        `(r, \\theta) = (${hot(`\\underbrace{${Rr}}_{\\text{go out}}`)}, ${T}) \\quad\\longrightarrow\\quad (x, y) = (r\\cos\\theta, r\\sin\\theta) = (${f2(x)}, ${f2(y)})`,
+        `(${Rr}, ${T}) = ${hot(`(${Rn}, ${T2})`)} = ${hot(`(${Rr}, ${T3})`)}`
+      ][st]);
     });
-    [rIn, tIn].forEach(el => el.addEventListener("input", redraw));
+    [rIn, tIn].forEach(el => el.addEventListener("input", () => { if (S.st < 1) S.st = 1; S.settle(); }));
     $("pt-pre").addEventListener("click", e => {
       const b = e.target.closest("button[data-p]"); if (!b) return;
       const [r, q] = b.dataset.p.split(",").map(Number);
       rIn.value = r; tIn.value = q;
       $("pt-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      redraw();
+      S.settle();
     });
+    S.st = 1; S.sync();
   })();
 
   // ======== Figure 2: polar curves ========
   (() => {
-    const canvas = $("demo-polar-canvas"), sIn = $("polar-th"), play = $("polar-play");
+    const canvas = $("demo-polar-canvas"), sIn = $("polar-th");
     const pre = {
       circ: { f: t => -2 * Math.sin(t), M: 2.4, tex: "-2\\sin\\theta" },
       rose: { f: t => 4 * Math.sin(3 * t), M: 4.4, tex: "4\\sin3\\theta" },
       card: { f: t => 1 + Math.cos(t), M: 2.2, tex: "1 + \\cos\\theta" },
       lima: { f: t => 1 + 2 * Math.cos(t), M: 3.3, tex: "1 + 2\\cos\\theta" },
     };
-    let cur = pre.circ, playing = false;
-    const set = on => { playing = on; play.textContent = on ? "❚❚ Pause" : "▶ Play"; };
+    let cur = pre.circ;
+    // stage 1 reads r off its graph; stage 2 traces the polar curve at the same time
+    const S = steps($("demo-polar"), {
+      names: ["Graph r(θ)", "Trace the curve"], dur: [6, 9], formula: true, redraw: () => redraw(),
+      drive: { input: sIn, value: (st, t) => t.toFixed(3) }
+    });
     const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), p = cur, s = +sIn.value, th = 2 * PI * s, r = p.f(th);
+      const { c, w, h } = fit(canvas), p = cur, s = +sIn.value, th = 2 * PI * s, r = p.f(th), { st } = S;
       c.clearRect(0, 0, w, h);
       const half = w / 2;
       // left: r against theta
@@ -70,48 +102,49 @@
       c.save(); c.beginPath(); c.rect(v.l, v.t, v.w, v.h); c.clip();
       const N = 600, pts = Array.from({ length: N }, (_, i) => { const t = 2 * PI * i / (N - 1); return [t, p.f(t)]; });
       c.lineWidth = 1.4; c.strokeStyle = C["ink-faint"]; path(c, v, pts);
-      // colour the traced part by sign
       c.lineWidth = 2.4;
       for (let i = 1; i < N && pts[i][0] <= th; i++) { c.strokeStyle = pts[i][1] >= 0 ? C.rise : C.fall; line(c, v.X(pts[i - 1][0]), v.Y(pts[i - 1][1]), v.X(pts[i][0]), v.Y(pts[i][1])); }
       c.strokeStyle = C.accent; c.lineWidth = 1.2; c.setLineDash([4, 4]); line(c, v.X(th), v.t, v.X(th), v.t + v.h); c.setLineDash([]);
+      c.strokeStyle = r >= 0 ? C.rise : C.fall; c.lineWidth = 3; line(c, v.X(th), v.Y(0), v.X(th), v.Y(r));
       dot(c, v.X(th), v.Y(r), 5, r >= 0 ? C.rise : C.fall);
       c.restore();
-      // right: the polar picture
+      // right: the polar picture (in the first stage, only the ray and the current radius)
       const R = Math.min(half - 30, h - 30) / 2, ox = half + half / 2, oy = h / 2, k = R / p.M;
       grid(c, ox, oy, R, Math.round(p.M));
-      c.lineWidth = 1.4; c.strokeStyle = C["ink-faint"];
-      path(c, { X: x => ox + k * x, Y: y => oy - k * y }, pts.map(([t, rr]) => [rr * Math.cos(t), rr * Math.sin(t)]));
-      c.lineWidth = 2.6;
-      for (let i = 1; i < N && pts[i][0] <= th; i++) {
-        const [t0, r0] = pts[i - 1], [t1, r1] = pts[i];
-        c.strokeStyle = r1 >= 0 ? C.rise : C.fall;
-        line(c, ox + k * r0 * Math.cos(t0), oy - k * r0 * Math.sin(t0), ox + k * r1 * Math.cos(t1), oy - k * r1 * Math.sin(t1));
+      if (st === 1) {
+        c.lineWidth = 1.4; c.strokeStyle = C["ink-faint"];
+        path(c, { X: x => ox + k * x, Y: y => oy - k * y }, pts.map(([t, rr]) => [rr * Math.cos(t), rr * Math.sin(t)]));
+        c.lineWidth = 2.6;
+        for (let i = 1; i < N && pts[i][0] <= th; i++) {
+          const [t0, r0] = pts[i - 1], [t1, r1] = pts[i];
+          c.strokeStyle = r1 >= 0 ? C.rise : C.fall;
+          line(c, ox + k * r0 * Math.cos(t0), oy - k * r0 * Math.sin(t0), ox + k * r1 * Math.cos(t1), oy - k * r1 * Math.sin(t1));
+        }
       }
       c.strokeStyle = C.accent; c.lineWidth = 1.6; line(c, ox, oy, ox + R * Math.cos(th), oy - R * Math.sin(th));
       if (r < 0) { c.setLineDash([4, 5]); c.lineWidth = 1.2; line(c, ox, oy, ox - R * Math.cos(th), oy + R * Math.sin(th)); c.setLineDash([]); }
+      c.strokeStyle = r >= 0 ? C.rise : C.fall; c.lineWidth = 3;
+      line(c, ox, oy, ox + k * r * Math.cos(th), oy - k * r * Math.sin(th));
       dot(c, ox + k * r * Math.cos(th), oy - k * r * Math.sin(th), 6, r >= 0 ? C.rise : C.fall);
       $("polar-th-out").textContent = (th / PI).toFixed(2) + "π";
-      rich($("polar-note"), `\\(r = ${p.tex}\\): at \\(\\theta = ${(th / PI).toFixed(2)}\\pi\\), \\(r = ${r.toFixed(2)}\\)` +
-        (r < -1e-9 ? ", negative, so the point is plotted on the opposite ray (dashed)." : "."));
+      const neg = r < -1e-9 ? " It is negative, so it is laid off along the opposite ray (dashed)." : "";
+      rich($("polar-note"), [
+        `Read \\(r = ${p.tex}\\) off its ordinary graph (left): at \\(\\theta = ${(th / PI).toFixed(2)}\\pi\\) the height is \\(r = ${r.toFixed(2)}\\). On the right, that same length is laid along the ray at angle \\(\\theta\\).${neg}`,
+        `Each height on the left becomes a distance along the turning ray on the right; together they trace the polar curve. At \\(\\theta = ${(th / PI).toFixed(2)}\\pi\\), \\(r = ${r.toFixed(2)}\\).${neg}`
+      ][st]);
+      S.labels(["the height \\(r\\) at each \\(\\theta\\)", "\\((r\\cos\\theta, r\\sin\\theta)\\)"]);
+      S.formula([
+        `${hot(`\\underbrace{r = ${p.tex}}_{\\text{height on the left}}`)} = ${r.toFixed(2)}`,
+        `(x, y) = ${hot("\\underbrace{(r\\cos\\theta,\\ r\\sin\\theta)}_{\\text{along the ray}}")} = (${f2(r * Math.cos(th))}, ${f2(r * Math.sin(th))})`
+      ][st]);
     });
-    sIn.addEventListener("input", () => { set(false); redraw(); });
     $("polar-pre").addEventListener("click", e => {
       const b = e.target.closest("button[data-c]"); if (!b) return;
       cur = pre[b.dataset.c];
       $("polar-pre").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      redraw();
-    });
-    play.addEventListener("click", () => {
-      if (reduced) { sIn.value = 1; redraw(); return; }
-      if (!playing && +sIn.value >= 0.999) sIn.value = 0;
-      set(!playing);
-    });
-    register(canvas, dt => {
-      if (!playing) return;
-      const s = Math.min(1, +sIn.value + dt / 10); sIn.value = s;
-      if (s >= 1) set(false);
-      redraw();
+      S.settle();
     });
     $("polar-pre").querySelector("button").setAttribute("aria-pressed", "true");
+    S.st = 1; S.t = 0.3; S.sync();
   })();
 })();

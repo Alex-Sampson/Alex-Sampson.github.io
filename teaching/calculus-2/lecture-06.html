@@ -66,16 +66,16 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-band">
           <div class="demo-head">
-            <span class="demo-title">Frustums approaching a surface</span>
+            <span class="demo-title">Turning a curve into a surface</span>
             <div class="pills" id="band-pre">
-              <button type="button" data-s="cup">\(y = x^2\) about the \(y\)-axis</button>
-              <button type="button" data-s="cubic">\(y = x^3\) about the \(x\)-axis</button>
-              <button type="button" data-s="sphere">a sphere</button>
+              <button type="button" data-p="cup" data-view="28,20">\(y = x^2\) about the \(y\)-axis</button>
+              <button type="button" data-p="cubic" data-view="12,14">\(y = x^3\) about the \(x\)-axis</button>
+              <button type="button" data-p="sphere" data-view="14,20">a sphere</button>
             </div>
           </div>
           <div class="demo-controls"><label>bands <input id="band-n" type="range" min="1" max="30" step="1" value="3"><output id="band-n-out"></output></label></div>
-          <canvas id="demo-band-canvas" role="img" aria-label="The silhouette of a surface of revolution with n frustum bands; the note compares the sum of the frustum areas with the exact surface area and with the too-small cylinder sum."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">surface</span><span class="key" style="--k:var(--rise)">frustum bands</span><span class="key" style="--k:var(--accent)">axis</span></span><span id="band-note"></span></figcaption>
+          <canvas id="demo-band-canvas" role="img" aria-label="A curve turned about an axis, in three dimensions and four stages: one short slanted piece of the curve and its distance from the axis; the band it sweeps out in one turn; n such bands; and, as n grows, the smooth surface. The formula above the picture and the note give the matching areas, and compare them with the too-small cylinder sum."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">surface</span><span class="key" style="--k:var(--accent)">one piece, its band; axis (dashed)</span><span class="key" style="--k:var(--rise)">all \(n\) bands, then the surface</span></span><span id="band-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -192,4 +192,5 @@ extra_css: /assets/css/course.css
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script defer src="{{ '/assets/js/course/lesson.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/course/space.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/course/calc2-lecture-06.js' | relative_url }}"></script>

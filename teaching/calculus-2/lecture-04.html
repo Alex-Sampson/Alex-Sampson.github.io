@@ -51,8 +51,8 @@ extra_css: /assets/css/course.css
               <button type="button" data-f="inv2b">\(\frac1{x^2}\) on \((0, 1]\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>\(t\) <input id="imp-t" type="range" min="0" max="1" step="0.001" value="0.3"><output id="imp-t-out"></output></label><button type="button" id="imp-play" class="primary">▶ Play</button></div>
-          <canvas id="demo-imp-canvas" role="img" aria-label="Left: the graph of the chosen function with the area from the fixed endpoint to t shaded. Right: that area as a function of t, levelling off to a finite limit when the integral converges and growing without bound when it diverges."></canvas>
+          <div class="demo-controls"><label>\(t\) <input id="imp-t" type="range" min="0" max="1" step="0.001" value="0.3"><output id="imp-t-out"></output></label></div>
+          <canvas id="demo-imp-canvas" role="img" aria-label="In three stages. Left: the graph of the chosen function with the area from the fixed endpoint to t shaded. Right: that area as t moves, levelling off to a finite limit when the integral converges and growing without bound when it diverges. The formula above writes the integral as a limit."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">area up to \(t\)</span><span class="key" style="--k:var(--accent)">the area as \(t\) moves</span></span><span id="imp-note"></span></figcaption>
         </figure>
 
@@ -146,14 +146,10 @@ extra_css: /assets/css/course.css
         <figure class="demo" id="demo-slice">
           <div class="demo-head">
             <span class="demo-title">The region between \(4x + y^2 = 12\) and \(x = y\)</span>
-            <div class="pills" id="slice-dir">
-              <button type="button" data-d="v">vertical strips, \(dx\)</button>
-              <button type="button" data-d="h" aria-pressed="true">horizontal strips, \(dy\)</button>
-            </div>
           </div>
           <div class="demo-controls"><label>strip position <input id="slice-s" type="range" min="0.01" max="0.99" step="0.005" value="0.6"><output id="slice-s-out"></output></label></div>
-          <canvas id="demo-slice-canvas" role="img" aria-label="The region between the sideways parabola x equals 3 minus y squared over 4 and the line y equals x, from (minus 6, minus 6) to (2, 2), with one strip drawn across it."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--fall)">\(x = 3 - \tfrac{y^2}{4}\)</span><span class="key" style="--k:var(--rise)">\(y = x\)</span><span class="key" style="--k:var(--accent)">one strip</span></span><span id="slice-note"></span></figcaption>
+          <canvas id="demo-slice-canvas" role="img" aria-label="The region between the sideways parabola x equals 3 minus y squared over 4 and the line y equals x, from (minus 6, minus 6) to (2, 2), swept by a strip in three stages: horizontal strips from bottom to top; vertical strips from x equals minus 6 to 2; and vertical strips from 2 to 3, where the formula for the strip changes. The swept area fills in behind the strip."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--fall)">\(x = 3 - \tfrac{y^2}{4}\)</span><span class="key" style="--k:var(--rise)">\(y = x\)</span><span class="key" style="--k:var(--accent)">the strip</span><span class="key" style="--k:var(--rise)">area swept so far</span></span><span id="slice-note"></span></figcaption>
         </figure>
 
         <div class="example">

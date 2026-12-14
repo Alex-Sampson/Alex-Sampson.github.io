@@ -135,8 +135,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>degree \(N\) <input id="taylor-n" type="range" min="0" max="30" step="1" value="3"><output id="taylor-n-out"></output></label></div>
-          <canvas id="demo-taylor-canvas" role="img" aria-label="The graph of a function together with its Taylor polynomial of degree N; the interval of convergence is shaded."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">\(T_N\)</span><span class="key" style="--k:var(--accent)">interval of convergence</span></span><span id="taylor-note"></span></figcaption>
+          <canvas id="demo-taylor-canvas" role="img" aria-label="The graph of a function and its Taylor polynomials, in three stages: the polynomials built one term at a time up to degree N, with the formula above gaining one term each time; the error between the function and T_N, shaded; and the interval of convergence, shaded."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">\(T_N\)</span><span class="key" style="--k:var(--fall)">the error</span><span class="key" style="--k:var(--accent)">interval of convergence</span></span><span id="taylor-note"></span></figcaption>
         </figure>
 
         <div class="example">

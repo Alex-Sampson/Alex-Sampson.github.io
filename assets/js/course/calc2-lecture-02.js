@@ -1,31 +1,37 @@
 // Calculus II, Lecture 2: the half-disc swept by x = r sin θ; reference triangles; partial fractions as a sum
 (() => {
-  const { $, C, reduced, fit, axes, line, dot, path, register, view, rich } = window.Lesson;
+  const { $, C, fit, axes, line, dot, path, view, rich, steps, hot, ease } = window.Lesson;
   const sample = (fn, a, b, n = 300) => Array.from({ length: n }, (_, i) => fn(a + (b - a) * i / (n - 1)));
   const label = (c, text, x, y, color, align = "center") => {
     c.font = "13px 'IBM Plex Sans', sans-serif"; c.fillStyle = color; c.textAlign = align; c.fillText(text, x, y);
   };
 
-  // ======== Figure 1: the half-disc, swept by x = r sin θ ========
+  // ======== Figure 1: the half-disc, swept by x = r sin θ, in stages ========
   (() => {
-    const canvas = $("demo-circle-canvas"), tIn = $("circle-t"), play = $("circle-play"), r = 2;
-    let playing = false;
-    const set = on => { playing = on; play.textContent = on ? "❚❚ Pause" : "▶ Play"; };
+    const canvas = $("demo-circle-canvas"), tIn = $("circle-t"), r = 2, H = Math.PI / 2;
+    const S = steps($("demo-circle"), {
+      names: ["Substitute", "Sweep", "Half-disc"], dur: [1.6, 5, 1.2], formula: true, redraw: () => redraw(),
+      drive: { input: tIn, value: (st, t) => (st === 0 ? 0.6 : st === 1 ? -H + 2 * H * ease(t) : H).toFixed(3) }
+    });
     const redraw = view(canvas, () => {
-      const { c, w, h } = fit(canvas), t = +tIn.value, x = r * Math.sin(t), y = r * Math.cos(t);
+      const { c, w, h } = fit(canvas), t = +tIn.value, x = r * Math.sin(t), y = r * Math.cos(t), { st, t: q } = S;
       c.clearRect(0, 0, w, h);
       const pw = w - 60, ph = h - 34, s = Math.min(pw / 5.2, ph / 2.9);         // equal scale on both axes
       const spanX = pw / s, spanY = ph / s;
       const v = axes(c, [46, 10, pw, ph], [-spanX / 2, spanX / 2, -0.35, spanY - 0.35], "x", [1, 1]);
       c.strokeStyle = C["ink-faint"]; line(c, v.l, v.Y(0), v.l + v.w, v.Y(0)); line(c, v.X(0), v.t, v.X(0), v.t + v.h);
-      // shaded area from -r to x
-      const under = sample(s2 => [s2, Math.sqrt(Math.max(0, r * r - s2 * s2))], -r, x, 200);
-      c.fillStyle = C.accent; c.globalAlpha = 0.2; c.beginPath(); c.moveTo(v.X(-r), v.Y(0));
-      under.forEach(([a, b]) => c.lineTo(v.X(a), v.Y(b))); c.lineTo(v.X(x), v.Y(0)); c.closePath(); c.fill(); c.globalAlpha = 1;
+      // shaded area from -r to x (from the second stage on)
+      if (st >= 1) {
+        const under = sample(s2 => [s2, Math.sqrt(Math.max(0, r * r - s2 * s2))], -r, x, 200);
+        c.fillStyle = C.accent; c.globalAlpha = 0.2; c.beginPath(); c.moveTo(v.X(-r), v.Y(0));
+        under.forEach(([a, b]) => c.lineTo(v.X(a), v.Y(b))); c.lineTo(v.X(x), v.Y(0)); c.closePath(); c.fill(); c.globalAlpha = 1;
+      }
       // the semicircle and the dashed lower half
       c.strokeStyle = C.ink; c.lineWidth = 2.2; path(c, v, sample(a => [r * Math.cos(a), r * Math.sin(a)], 0, Math.PI, 200));
       c.strokeStyle = C["ink-faint"]; c.setLineDash([3, 5]); c.lineWidth = 1.2; path(c, v, sample(a => [r * Math.cos(a), -r * Math.sin(a)], 0, Math.PI, 200)); c.setLineDash([]);
       // the triangle O, (0, y), (x, y): hypotenuse r, opposite x, adjacent sqrt(r^2 - x^2)
+      const show = st === 0 ? ease(q) : 1;
+      c.globalAlpha = show;
       c.strokeStyle = C.rise; c.lineWidth = 2;
       line(c, v.X(0), v.Y(0), v.X(x), v.Y(y)); line(c, v.X(0), v.Y(y), v.X(x), v.Y(y));
       c.lineWidth = 2.6; line(c, v.X(0), v.Y(0), v.X(0), v.Y(y));
@@ -34,27 +40,27 @@
         const a0 = -Math.PI / 2, a1 = -Math.PI / 2 + t;
         c.arc(v.X(0), v.Y(0), 22, Math.min(a0, a1), Math.max(a0, a1)); c.stroke();
       }
-      c.strokeStyle = C.accent; c.lineWidth = 1.5; c.setLineDash([4, 4]); line(c, v.X(x), v.Y(0), v.X(x), v.Y(y)); c.setLineDash([]);
-      dot(c, v.X(x), v.Y(y), 5, C.ink); dot(c, v.X(x), v.Y(0), 4.5, C.accent);
       label(c, "r", v.X(x / 2) + (x >= 0 ? -10 : 10), v.Y(y / 2), C.rise);
       label(c, "θ", v.X(0) + (t >= 0 ? 10 : -10), v.Y(0) - 28, C.rise);
+      if (st === 0) { label(c, "x", v.X(x / 2), v.Y(y) - 8, C.accent); label(c, "√(r² − x²)", v.X(0) - 8, v.Y(y / 2) + 4, C.rise, "right"); }
+      c.globalAlpha = 1;
+      c.strokeStyle = C.accent; c.lineWidth = 1.5; c.setLineDash([4, 4]); line(c, v.X(x), v.Y(0), v.X(x), v.Y(y)); c.setLineDash([]);
+      dot(c, v.X(x), v.Y(y), 5, C.ink); dot(c, v.X(x), v.Y(0), 4.5, C.accent);
       const area = (r * r / 2) * (t + Math.sin(t) * Math.cos(t)) + Math.PI * r * r / 4;
       $("circle-t-out").textContent = t.toFixed(2);
-      rich($("circle-note"), `\\(r = 2,\\ \\theta = ${t.toFixed(2)}\\): \\(x = r\\sin\\theta = ${x.toFixed(3)}\\), \\(\\sqrt{r^2 - x^2} = r\\cos\\theta = ${y.toFixed(3)}\\), shaded area \\(= ${area.toFixed(3)}\\)` +
-        (t > 1.565 ? `\\(\\; = \\tfrac{\\pi r^2}{2}\\)` : ""));
+      rich($("circle-note"), [
+        `Put \\(x = r\\sin\\theta\\). In the triangle with hypotenuse \\(r\\) and angle \\(\\theta\\) at the origin, \\(x\\) is the side opposite \\(\\theta\\), and the other side is \\(\\sqrt{r^2 - x^2} = r\\cos\\theta\\): the square root is gone. Here \\(r = 2\\), \\(\\theta = ${t.toFixed(2)}\\): \\(x = ${x.toFixed(3)}\\), \\(r\\cos\\theta = ${y.toFixed(3)}\\).`,
+        `As \\(\\theta\\) runs from \\(-\\tfrac\\pi2\\) to \\(\\tfrac\\pi2\\), \\(x = r\\sin\\theta\\) runs across the diameter exactly once, and the area under the semicircle builds up: \\(${area.toFixed(3)}\\) at \\(\\theta = ${t.toFixed(2)}\\).`,
+        `At \\(\\theta = \\tfrac\\pi2\\) the whole half-disc is covered: area \\(${area.toFixed(3)} = \\tfrac{\\pi r^2}{2}\\).`
+      ][st]);
+      S.labels(["\\(x = r\\sin\\theta\\)", "\\(\\theta\\) from \\(-\\tfrac\\pi2\\) to \\(\\tfrac\\pi2\\)", "\\(\\tfrac{\\pi r^2}{2}\\)"]);
+      S.formula([
+        `${hot("\\underbrace{x = r\\sin\\theta}_{\\text{opposite}}")},\\quad ${hot("\\underbrace{dx = r\\cos\\theta\\,d\\theta}_{}")},\\quad ${hot("\\underbrace{\\sqrt{r^2 - x^2} = r\\cos\\theta}_{\\text{adjacent}}")}`,
+        `\\int_{-r}^{x}\\sqrt{r^2 - s^2}\\,ds = \\int_{-\\pi/2}^{\\theta} ${hot("\\underbrace{r\\cos\\phi}_{\\sqrt{\\ }}\\cdot\\underbrace{r\\cos\\phi\\,d\\phi}_{dx}")} = ${hot(area.toFixed(3))}`,
+        `\\int_{-r}^{r}\\sqrt{r^2 - x^2}\\,dx = \\int_{-\\pi/2}^{\\pi/2} r^2\\cos^2\\theta\\,d\\theta = ${hot("\\tfrac{\\pi r^2}{2}")}`
+      ][st]);
     });
-    tIn.addEventListener("input", () => { set(false); redraw(); });
-    play.addEventListener("click", () => {
-      if (reduced) { tIn.value = tIn.max; redraw(); return; }
-      if (!playing && +tIn.value >= +tIn.max - 1e-3) tIn.value = tIn.min;
-      set(!playing);
-    });
-    register(canvas, dt => {
-      if (!playing) return;
-      const t = Math.min(+tIn.max, +tIn.value + dt * 0.7); tIn.value = t;
-      if (t >= +tIn.max) set(false);
-      redraw();
-    });
+    S.st = 1; S.sync();
   })();
 
   // ======== Figure 2: reference triangles ========
@@ -96,11 +102,15 @@
     $("tri-pre").querySelector("button").setAttribute("aria-pressed", "true");
   })();
 
-  // ======== Figure 3: partial fractions as a sum ========
+  // ======== Figure 3: partial fractions, adding one piece at a time ========
   (() => {
     const canvas = $("demo-pf-canvas"), on = [true, true, true];
     const f = x => (4 * x * x - 7 * x - 12) / (x * (x + 2) * (x - 3));
     const terms = [x => 2 / x, x => 1.8 / (x + 2), x => 0.2 / (x - 3)], poles = [-2, 0, 3];
+    const tex = ["\\frac{2}{x}", "\\frac{9/5}{x + 2}", "\\frac{1/5}{x - 3}"];
+    const buttons = [...document.querySelectorAll("#pf-terms button[data-k]")];
+    let toggled = false, seen = "";
+    const S = steps($("demo-pf"), { names: ["The function", "First piece", "Second piece", "Third piece"], dur: [1.2, 1.4, 1.4, 1.4], formula: true, redraw: () => redraw() });
     const graph = (c, v, fn) => {                                   // break the curve at each pole
       const cuts = [v.x0, ...poles, v.x1];
       for (let i = 0; i < cuts.length - 1; i++) {
@@ -109,6 +119,11 @@
       }
     };
     const redraw = view(canvas, () => {
+      const { st, t } = S, key = `${st}:${t}`;
+      // the stages switch the pieces on in turn, unless the reader has just toggled one
+      if (key !== seen) { toggled = false; seen = key; }
+      if (!toggled) [0, 1, 2].forEach(k => { on[k] = st > k; });
+      buttons.forEach((b, k) => b.setAttribute("aria-pressed", on[k]));
       const { c, w, h } = fit(canvas);
       c.clearRect(0, 0, w, h);
       const v = axes(c, [46, 10, w - 60, h - 34], [-5, 6, -6, 6], "x", [1, 2]);
@@ -119,15 +134,22 @@
       terms.forEach((g, k) => on[k] && graph(c, v, g));
       c.lineWidth = 4; c.strokeStyle = C.ink; c.globalAlpha = 0.35; graph(c, v, f); c.globalAlpha = 1;
       const sum = x => terms.reduce((s, g, k) => s + (on[k] ? g(x) : 0), 0);
-      if (on.some(Boolean)) { c.lineWidth = 2; c.strokeStyle = C.accent; graph(c, v, sum); }
+      if (on.some(Boolean)) { c.lineWidth = 2; c.strokeStyle = C.accent; c.globalAlpha = toggled || st === 0 ? 1 : 0.4 + 0.6 * ease(t); graph(c, v, sum); c.globalAlpha = 1; }
       c.restore();
-      const n = on.filter(Boolean).length, x = 1;
-      rich($("pf-note"), n === 3 ? `all three pieces: the sum equals the function (at \\(x = 1\\) both are \\(${f(x).toFixed(4)}\\))`
-        : `${n} of 3 pieces: at \\(x = 1\\) the function is \\(${f(x).toFixed(4)}\\) but the sum is \\(${sum(x).toFixed(4)}\\)`);
+      const n = on.filter(Boolean).length, x = 1, newest = toggled ? -1 : st - 1;
+      const pole = ["\\(x = 0\\)", "\\(x = -2\\)", "\\(x = 3\\)"];
+      rich($("pf-note"), n === 0 ? "The rational function (thick grey), with vertical asymptotes at \\(x = -2\\), \\(0\\) and \\(3\\). It splits into three simple pieces, one for each factor of the denominator."
+        : (newest >= 0 ? `The new piece \\(${tex[newest]}\\) blows up at ${pole[newest]}, where the function does. ` : "")
+          + (n === 3 ? `All three pieces: the sum (scarlet) equals the function everywhere (at \\(x = 1\\) both are \\(${f(x).toFixed(4)}\\)).`
+            : `${n} of 3 pieces: at \\(x = 1\\) the function is \\(${f(x).toFixed(4)}\\) but the sum is \\(${sum(x).toFixed(4)}\\).`));
+      S.labels(["three asymptotes", "\\(\\tfrac2x\\)", "\\(+\\,\\tfrac{9/5}{x + 2}\\)", "\\(+\\,\\tfrac{1/5}{x - 3}\\)"]);
+      const parts = [0, 1, 2].filter(k => on[k]).map(k => (k === newest ? hot(`\\underbrace{${tex[k]}}_{\\text{at } x = ${[0, -2, 3][k]}}`) : tex[k]));
+      S.formula(`\\frac{4x^2 - 7x - 12}{x(x + 2)(x - 3)} ${n === 3 ? "=" : n ? "\\ne" : ""} ${parts.join(" + ")}${n && n < 3 ? " + \\cdots" : ""}`);
     });
     $("pf-terms").addEventListener("click", e => {
       const b = e.target.closest("button[data-k]"); if (!b) return;
-      const k = +b.dataset.k; on[k] = !on[k]; b.setAttribute("aria-pressed", on[k]); redraw();
+      const k = +b.dataset.k; on[k] = !on[k]; toggled = true; S.run = null; redraw();
     });
+    S.st = 3; S.sync();
   })();
 })();

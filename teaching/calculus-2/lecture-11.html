@@ -54,9 +54,9 @@ extra_css: /assets/css/course.css
               <button type="button" data-c="log">\(x = e^{3t}\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>\(t\) <input id="param-t" type="range" min="0" max="1" step="0.001" value="0.6"><output id="param-t-out"></output></label><button type="button" id="param-play" class="primary">▶ Play</button></div>
-          <canvas id="demo-param-canvas" role="img" aria-label="A parametric curve with the point at the current parameter value, its velocity vector and its tangent line. The note gives the point, the slope dy/dx, and the distance travelled so far."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">the whole curve</span><span class="key" style="--k:var(--ink)">traced so far</span><span class="key" style="--k:var(--rise)">velocity \((x'(t), y'(t))\)</span><span class="key" style="--k:var(--accent)">tangent line</span></span><span id="param-note"></span></figcaption>
+          <div class="demo-controls"><label>\(t\) <input id="param-t" type="range" min="0" max="1" step="0.001" value="0.6"><output id="param-t-out"></output></label></div>
+          <canvas id="demo-param-canvas" role="img" aria-label="A parametric curve in three stages: the point traced along the curve, with arrowheads showing its direction; the velocity vector at one point, with its components and the tangent line; and the curve traced again while the distance travelled is measured. The formula above follows each stage."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">the whole curve</span><span class="key" style="--k:var(--ink)">traced so far</span><span class="key" style="--k:var(--rise)">velocity \((x'(t), y'(t))\)</span><span class="key" style="--k:var(--accent)">tangent line; distance measured</span></span><span id="param-note"></span></figcaption>
         </figure>
 
         <div class="example">

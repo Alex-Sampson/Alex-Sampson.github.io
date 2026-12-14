@@ -59,8 +59,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>\(\varepsilon\) <input id="seq-eps" type="range" min="0" max="1" step="0.005" value="0.6"><output id="seq-eps-out"></output></label></div>
-          <canvas id="demo-seq-canvas" role="img" aria-label="The first 40 terms of a sequence as dots, with a band of half-width epsilon around the limit. Terms after N, all inside the band, are highlighted."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">band \(L \pm \varepsilon\)</span><span class="key" style="--k:var(--rise)">terms after \(N\)</span><span class="key" style="--k:var(--ink-faint)">terms up to \(N\)</span></span><span id="seq-note"></span></figcaption>
+          <canvas id="demo-seq-canvas" role="img" aria-label="The first 40 terms of a sequence as dots, in three stages: a band of half-width epsilon around the limit; a line at N sliding in until every term past it is inside the band; and epsilon shrinking while N grows. Terms outside the band are marked, and terms after N are highlighted."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">band \(L \pm \varepsilon\)</span><span class="key" style="--k:var(--rise)">terms after \(N\)</span><span class="key" style="--k:var(--fall)">terms outside the band</span><span class="key" style="--k:var(--ink-faint)">other terms up to \(N\)</span></span><span id="seq-note"></span></figcaption>
         </figure>
 
         <div class="example">
@@ -120,8 +120,8 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label id="ser-r-wrap">\(r\) <input id="ser-r" type="range" min="-0.95" max="1.05" step="0.05" value="0.5"><output id="ser-r-out"></output></label></div>
-          <canvas id="demo-ser-canvas" role="img" aria-label="Bars for the first 30 terms of a series and dots for its partial sums, with the sum of the series drawn as a dashed line when it converges."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">terms \(a_n\)</span><span class="key" style="--k:var(--rise)">partial sums \(S_n\)</span><span class="key" style="--k:var(--accent)">the sum</span></span><span id="ser-note"></span></figcaption>
+          <canvas id="demo-ser-canvas" role="img" aria-label="In three stages: grey bars for the first 30 terms of a series; each term stacked on the total before it, so the tops of the stack are the partial sums; and the sum of the series as a dashed line when it converges."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--ink-faint)">terms \(a_n\)</span><span class="key" style="--k:var(--rise)">terms stacked: partial sums \(S_n\)</span><span class="key" style="--k:var(--accent)">the sum</span></span><span id="ser-note"></span></figcaption>
         </figure>
 
         <p><strong>Geometric series.</strong> One of the few kinds of series we can evaluate exactly. Each term is the previous one times a common ratio \(r\):</p>

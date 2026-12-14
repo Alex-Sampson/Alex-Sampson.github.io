@@ -69,7 +69,7 @@ extra_css: /assets/css/course.css
             </div>
           </div>
           <div class="demo-controls"><label>\(r\) <input id="pt-r" type="range" min="-8" max="8" step="0.1" value="1"><output id="pt-r-out"></output></label><label>\(\theta\) <input id="pt-th" type="range" min="0" max="2" step="0.01" value="0.67"><output id="pt-th-out"></output></label></div>
-          <canvas id="demo-pt-canvas" class="short" role="img" aria-label="A polar grid with a ray at angle theta and the point at signed distance r along it; for negative r the point lies on the opposite ray."></canvas>
+          <canvas id="demo-pt-canvas" role="img" aria-label="A polar grid, in three stages: a ray turning through the angle theta; the point at signed distance r along it, on the opposite ray when r is negative; and two other names for the same point, half a turn and a full turn further on."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--accent)">the ray at angle \(\theta\)</span><span class="key" style="--k:var(--rise)">the point</span></span><span id="pt-note"></span></figcaption>
         </figure>
 
@@ -132,8 +132,8 @@ extra_css: /assets/css/course.css
               <button type="button" data-c="lima">\(r = 1 + 2\cos\theta\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>\(\theta\) <input id="polar-th" type="range" min="0" max="1" step="0.001" value="0.3"><output id="polar-th-out"></output></label><button type="button" id="polar-play" class="primary">▶ Play</button></div>
-          <canvas id="demo-polar-canvas" role="img" aria-label="Left: the graph of r against theta on Cartesian axes, with the current theta marked. Right: the polar curve traced so far, the ray at angle theta, and the current point, drawn in a different color when r is negative."></canvas>
+          <div class="demo-controls"><label>\(\theta\) <input id="polar-th" type="range" min="0" max="1" step="0.001" value="0.3"><output id="polar-th-out"></output></label></div>
+          <canvas id="demo-polar-canvas" role="img" aria-label="In two stages. Left: the graph of r against theta on Cartesian axes, with the current height r marked. Right: that height laid along the ray at angle theta; in the second stage the polar curve is traced as theta turns, in a different color where r is negative."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(r \ge 0\)</span><span class="key" style="--k:var(--fall)">\(r \lt 0\)</span><span class="key" style="--k:var(--accent)">the ray at angle \(\theta\)</span></span><span id="polar-note"></span></figcaption>
         </figure>
 
