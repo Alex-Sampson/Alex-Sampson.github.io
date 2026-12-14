@@ -26,8 +26,23 @@
   }
   const cost=(n,b,c)=>1+b*n*n+c*n**4;
   const curvature=v=>cos(v)/(.8*(2+.8*cos(v)));
+  // A vertical sinusoidal shear of a ring torus. E G - F² = r² D².
+  function gaussian(u,v,h,phase){
+    const s=sin(v),rho=2+.8*cos(v),fp=3*h*cos(3*u+phase),fpp=-9*h*sin(3*u+phase);
+    const D2=rho*rho+fp*fp*s*s;
+    return (rho*rho*(rho*cos(v)-fpp*s)/.8-fp*fp*s**4)/(D2*D2);
+  }
+  // Each longitude on the trefoil winds twice about the axis. At a common
+  // azimuth the centers are antipodal and always farther apart than 2r.
+  function xyz(knot,u,v,h,phase){
+    const a=knot?2*u:u;
+    const R=knot?1.96+(.98+.36*h)*cos(3*u):2;
+    const z=knot?(1.08-.42*h)*sin(3*u):h*sin(3*u+phase);
+    const r=knot?.48:.8,rho=R+r*cos(v);
+    return [rho*cos(a),rho*sin(a),z+r*sin(v)];
+  }
   if(typeof document==='undefined'){
-    module.exports={time,outline,runge,interpolator,cost,curvature};return;
+    module.exports={time,outline,runge,interpolator,cost,curvature,gaussian,xyz};return;
   }
   const $=(el,s)=>el.querySelector(s);
   const rad=d=>d*PI/180;
@@ -40,9 +55,9 @@
   function add(parent,tag,cls,txt=''){
     const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
   }
-  // Parameter grids are fixed. The GPU evaluates the actual surface and normal
-  // at each vertex, including the tube around the planar curve.
-  function material(canvas,isRing){
+  // The lighting and ruled lines share the same surface coordinates. Moving
+  // the grid never changes the vertices or silhouette of the knot.
+  function engrave(canvas,knot){
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
     if(!gl)return null;
     const program=gl.createProgram();
@@ -53,83 +68,88 @@
       if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
       gl.attachShader(program,s);
     }
-    shader(gl.VERTEX_SHADER,`
+    const shared=`
+      uniform vec4 camera;
+      uniform vec4 mode;
+      uniform float dark;
+      const bool knot=${knot?'true':'false'};
+      const float tau=6.283185307;
+    `;
+    shader(gl.VERTEX_SHADER,shared+`
       layout(location=0) in vec2 uv;
-      uniform vec4 params;
-      uniform bool ring;
       out vec3 normal;
-      out vec3 pos;
       out vec2 coord;
-      vec2 curve(float t,float b){
-        float r=1.+.21*cos(3.*t+.5)+.08*sin(2.*t)+b*.21*cos(2.*t-.6);
-        return r*vec2(100.*cos(t),84.*sin(t));
-      }
-      vec3 turn(vec3 p,float a){
-        return vec3(p.x, sin(a)*p.y+cos(a)*p.z, -cos(a)*p.y+sin(a)*p.z);
+      out float depth;
+      vec3 point(float u,float v){
+        float h=camera.z;
+        float a=(knot?2.:1.)*u+camera.y;
+        float R=knot?1.96+(.98+.36*h)*cos(3.*u):2.;
+        float z=knot?(1.08-.42*h)*sin(3.*u):h*sin(3.*u+camera.w);
+        float r=knot?.48:.8;
+        vec2 p=(R+r*cos(v))*vec2(cos(a),sin(a));
+        z+=r*sin(v);
+        return vec3(p.x,sin(camera.x)*p.y+cos(camera.x)*z,-cos(camera.x)*p.y+sin(camera.x)*z);
       }
       void main(){
         coord=uv;
-        float u=uv.x*6.2831853, v=uv.y*6.2831853;
-        if(ring){
-          float a=u+params.y;
-          vec3 e=vec3(cos(a),sin(a),0.);
-          vec3 n=cos(v)*e+vec3(0.,0.,sin(v));
-          normal=turn(n,params.x);
-          pos=turn(2.*e+.8*n,params.x);
-          gl_Position=vec4(pos.xy*params.z/vec2(560.,385.),-pos.z*.25,1.);
-        }else{
-          vec2 tangent=normalize(curve(u+.001,params.y)-curve(u-.001,params.y));
-          normal=vec3(tangent.y,-tangent.x,0.)*cos(v)+vec3(0.,0.,sin(v));
-          pos=vec3(curve(u,params.y),0.)+9.*normal;
-          gl_Position=vec4((pos.xy+vec2(params.x-320.,10.))/vec2(320.,170.),-.05*pos.z,1.);
-        }
+        float u=uv.x*tau,v=uv.y*tau;
+        vec3 p=point(u,v);
+        normal=normalize(cross(point(u+.001,v)-point(u-.001,v),point(u,v+.001)-point(u,v-.001)));
+        depth=p.z;
+        gl_Position=vec4(p.xy*mode.x/vec2(600.,475.),-p.z*.2,1.);
       }`);
-    shader(gl.FRAGMENT_SHADER,`
+    shader(gl.FRAGMENT_SHADER,shared+`
       in vec3 normal;
-      in vec3 pos;
       in vec2 coord;
-      uniform bool ring;
-      uniform vec4 params;
-      uniform vec3 mode;
+      in float depth;
       out vec4 pixel;
+      float stroke(float s,float width){
+        float d=abs(fract(s+.5)-.5);
+        float f=max(.00001,fwidth(s));
+        return (1.-smoothstep(width*.35,width+1.,d/f))*(1.-smoothstep(.23,.65,f));
+      }
       void main(){
         vec3 n=normalize(normal);
-        vec3 view=vec3(0.,0.,1.);
-        vec3 key=normalize(vec3(-.55,.85,.6));
-        vec3 rim=normalize(vec3(.95,.42,-.22));
-        vec3 teal=vec3(.12,.67,.71), amber=vec3(1.,.51,.22);
-        float x=cos(coord.y*6.2831853);
-        vec3 base=mix(teal,amber,mode.x);
-        if(ring){
-          base=mix(vec3(.18,.58,.71),vec3(.34,.83,.72),.5+.5*normal.y);
-          base=mix(base,mix(amber,teal,smoothstep(-.045,.045,x)),mode.z);
-        }
-        float ao=ring?(.68+.32*smoothstep(-1.,.2,x)):1.;
-        float fres=pow(1.-max(0.,n.z),3.);
-        float lit=max(0.,dot(key,n));
-        float warm=max(0.,dot(rim,n));
-        float spec=pow(max(dot(normalize(key+view),n),0.),54.);
-        vec3 color=base*(.19+.82*lit+.14*n.z)*ao+vec3(.04,.04,.095);
-        color+=vec3(1.,.65,.37)*pow(warm,3.)*.85;
-        color+=vec3(.68,.96,1.)*(.73*spec+.13*pow(lit,5.));
-        color+=fres*(.23+.45*lit)*vec3(.65,.94,1.);
-        if(ring){
-          vec2 grid=coord*vec2(36.,16.);
-          vec2 dist=abs(fract(grid+.5)-.5)/max(fwidth(grid),vec2(.0001));
-          float line=1.-smoothstep(.05,1.35,min(dist.x,dist.y));
-          color=mix(color,vec3(.03,.135,.175),line*.57*mode.y*smoothstep(.02,.33,n.z));
-          float mer=abs(fract(coord.x+.75)-.5)/max(fwidth(coord.x),.00001);
-          color=mix(color,vec3(1.,.88,.61),.96*(1.-smoothstep(1.,3.,mer)));
+        float u=coord.x*tau,v=coord.y*tau;
+        vec3 ivory=vec3(1.,.967,.884);
+        vec3 wine=vec3(.415,.085,.162);
+        vec3 ink=vec3(.205,.103,.104);
+        vec3 bronze=vec3(.77,.498,.168);
+        vec3 paper=mix(ivory,vec3(.79,.655,.515),dark*.38);
+        float key=max(0.,dot(n,normalize(vec3(-.50,.79,.53))));
+        float bounce=pow(max(0.,dot(n,normalize(vec3(.88,.26,.22)))),3.);
+        float shade=clamp(.18+.62*key+.19*n.z+.046*depth,0.,1.);
+        vec3 tint=mix(wine,vec3(.94,.716,.538),.5+.48*sin(v+3.*u));
+        vec3 base=mix(mix(ink,tint,.65),paper,shade);
+        base+=bounce*vec3(.16,.092,.014);
+        float grid, gold;
+        if(knot){
+          float s=coord.x+mode.y*sin(u-camera.w)/tau-camera.w/tau;
+          float t=coord.y-3.*coord.x-.16*sin(6.*u-camera.w)+camera.w/tau;
+          float band=.5+.5*cos(t*tau);
+          base=mix(base,wine,band*band*.42);
+          grid=max(.86*stroke(108.*s,.64),stroke(27.*t,.66));
+          gold=max(stroke(3.*t,2.25),stroke(3.*s,1.72));
         }else{
-          float lag=fract(params.w-coord.x+1.);
-          color+=vec3(1.,.89,.69)*exp(-lag*28.)*.8;
+          float h=camera.z,rho=2.+.8*cos(v),fp=3.*h*cos(3.*u+camera.w),fpp=-9.*h*sin(3.*u+camera.w);
+          float Knum=rho*rho*(rho*cos(v)-fpp*sin(v))/.8-fp*fp*pow(abs(sin(v)),4.);
+          vec3 hue=mix(wine,vec3(.89,.67,.26),smoothstep(-.045,.045,Knum));
+          base=mix(base,mix(ink,hue,.42+.58*shade)+.18*key,mode.w);
+          grid=max(stroke(56.*coord.x,.66),stroke(24.*coord.y,.66))*mode.z;
+          gold=stroke(coord.x-.75,2.7);
         }
-        pixel=vec4(color,1.);
+        float rim=1.-smoothstep(.0,.21,n.z);
+        float hatch=stroke((gl_FragCoord.x+.45*gl_FragCoord.y)/6.,.46);
+        base=mix(base,ink,.22*hatch*(1.-key));
+        base=mix(base,ink,grid*.75);
+        base=mix(base,mix(bronze,vec3(1.,.858,.49),key),gold);
+        base=mix(base,ink,rim*.85);
+        pixel=vec4(base,1.);
       }`);
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    const nu=isRing?192:256,nv=isRing?92:32,grid=[],tri=[];
+    const nu=320,nv=80,grid=[],tri=[];
     for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){
       grid.push(i/nu,j/nv);
       if(i<nu&&j<nv){const a=i*(nv+1)+j,b=a+nv+1;tri.push(a,b,a+1,a+1,b,b+1)}
@@ -138,40 +158,52 @@
     buffer(gl.ARRAY_BUFFER,new Float32Array(grid));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(tri));
     const uniform=s=>gl.getUniformLocation(program,s);
-    const params=uniform('params'),mode=uniform('mode');
-    gl.uniform1i(uniform('ring'),isRing?1:0);
+    const camera=uniform('camera'),mode=uniform('mode'),night=uniform('dark');
     gl.enable(gl.DEPTH_TEST);gl.viewport(0,0,canvas.width,canvas.height);
-    return (p,m,clear=true)=>{
-      if(clear)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniform4fv(params,p);gl.uniform3fv(mode,m);
+    return (p,m,dark)=>{
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniform4fv(camera,p);gl.uniform4fv(mode,m);gl.uniform1f(night,+dark);
       gl.drawElements(gl.TRIANGLES,tri.length,gl.UNSIGNED_SHORT,0);
     };
-  }
-  function scene(fig,ring){
-    const canvas=add(fig,'canvas','sculpture');canvas.setAttribute('aria-hidden','true');
-    canvas.width=ring?1120:1280;canvas.height=ring?770:680;
-    let paint;
-    const init=()=>{try{paint=material(canvas,ring)}catch(e){console.warn('Using flat illustration',e.message);paint=null}};
-    init();
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();paint=null;fig.dispatchEvent(new Event('repaint'))});
-    canvas.addEventListener('webglcontextrestored',()=>{init();fig.dispatchEvent(new Event('repaint'))});
-    return ()=>paint;
   }
   function studio(id,title,setup){
     const r=document.getElementById(id);if(!r)return;
     const tools=$(r,'.tools'),fig=$(r,'figure'),reset=$(tools,'button');
     const fields=Array.from(tools.querySelectorAll('input,select'));
-    if(id==='curves'){
-      $(r,'p').textContent='Follow the two points as they travel around the curves. Change the timing of the second point, then bend its path. The small dots mark equal steps in time. Which change gives you a new shape?';
-      fields[0].parentElement.firstChild.textContent='Timing  ';
+
+    function range(i,label,lo,hi,value){
+      const f=fields[i];
+      f.parentElement.firstChild.textContent=label+' ';
+      f.min=lo;f.max=hi;f.defaultValue=value;f.value=value;
     }
-    if(id==='surfaces')$(r,'p').textContent='Drag to rotate the torus. Move along the gold meridian from the outer rim to the inner rim. Where does the Gaussian curvature change sign?';
+    if(id==='curves'&&isHome){
+      r.classList.add('knot');
+      $(r,'h2').textContent='What makes a shape change?';
+      $(r,'p').textContent='Follow a gold thread as it winds around this trefoil. Let the mesh flow, then bend the knot. Only one of those motions changes the surface.';
+      range(0,'Mesh drift',-85,85,38);range(1,'Bend',-100,100,0);
+    }else if(id==='curves'){
+      $(r,'p').textContent='Each dot marks an equal step in time. Change the timing of the second trace, then bend the outline. Which change gives you a new shape?';
+      range(0,'Timing',-85,85,62);
+    }
+    if(id==='surfaces'){
+      $(r,'h2').textContent='A wave on a torus';
+      $(r,'p').textContent='Lift the ring into three crests and three troughs. Follow the marked point as the wave passes. Can the Gaussian curvature change sign without moving the point to a different meridian?';
+      range(0,'Wave height',0,95,62);
+      range(1,'Meridian angle',0,360,66);
+      fields[2].parentElement.lastChild.textContent=' Grid';
+      fields[3].parentElement.lastChild.textContent=' Tangent plane';
+      fields[4].parentElement.lastChild.textContent=' Curvature';
+    }
+    if(id==='sobolev'){
+      const p=add($(r,'div'),'p','','Each line is the same wave at a different phase. Increase the frequency to see which derivative contributes most to the energy.');
+      tools.before(p);
+    }
     const screen=add(fig,'div','viewport');fig.prepend(screen);
     screen.append($(fig,'svg,canvas'));
-    const ribbon=add(fig,'div','ribbon');fig.prepend(ribbon);
-    add(ribbon,'span','scene-name',title);
+    const ribbon=add(tools,'div','ribbon');
+    fig.setAttribute('aria-label',title);
     reset.className='restore';reset.textContent='↺  Reset';ribbon.append(reset);
-    fig.insertBefore(tools,$(fig,'figcaption'));
+    if(id==='runge')fig.insertBefore(tools,$(fig,'figcaption'));
     const values=()=>fields.map(f=>f.type==='checkbox'?f.checked:f.tagName==='SELECT'?f.selectedIndex:+f.value);
     const draw=()=>view.paint(...values());
     function refresh(){
@@ -184,7 +216,7 @@
     }
     const view=setup({r,screen,tools,fields,refresh,draw,ribbon});
     tools.addEventListener('input',refresh);
-    screen.addEventListener('repaint',draw);
+
     reset.onclick=()=>{
       fields.forEach(f=>{
         if(f.type==='checkbox')f.checked=f.defaultChecked;
@@ -215,12 +247,13 @@
         frame=requestAnimationFrame(animate);
       },{threshold:.4});
       observer.observe(screen);
-      for(const event of ['pointerdown','keydown','input'])fig.addEventListener(event,cancel,{once:true,capture:true});
+      for(const event of ['pointerdown','keydown','input'])r.addEventListener(event,cancel,{once:true,capture:true});
       reduce.addEventListener('change',cancel,{once:true});
     }
   }
   function transport(parent,label,update){
     const bar=add(parent,'div','transport'),button=add(bar,'button','play'),scrub=add(bar,'input','');
+    $(parent,'.ribbon').before(bar);
     button.type='button';scrub.type='range';scrub.min=0;scrub.max=1000;scrub.value=250;scrub.setAttribute('aria-label',label);
     let frame=0,last=0,t=.25;
     const sync=()=>{
@@ -241,106 +274,151 @@
     reduce.addEventListener('change',stop);sync();
     return {seek(p){t=p;sync()},reset(){t=.25;stop()},stop};
   }
-  studio('curves','Two traces · one clock',({r,screen,tools,draw})=>{
-    const svg=$(screen,'svg'),gpu=scene(screen,false);
+  function surface(knot){
+    return ({r,screen,fields,refresh,draw,ribbon})=>{
+      if(knot)$(screen,'svg').remove();
+      const canvas=$(screen,'canvas')||add(screen,'canvas','');
+      canvas.width=1200;canvas.height=950;
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label',knot?'A tube tied in a trefoil knot. Three gold strands travel through a garnet grid.':'A vertically rippled torus with a marked point, tangent plane and normal.');
+      const ctx=canvas.getContext('2d'),layer=add(screen,'canvas','sculpture');
+      layer.width=1200;layer.height=950;layer.setAttribute('aria-hidden','true');
+      let gpu;
+      const init=()=>{try{gpu=engrave(layer,knot)}catch(e){console.warn('Drawing the mesh on canvas',e);gpu=null}};
+      init();
+      layer.addEventListener('webglcontextlost',e=>{e.preventDefault();gpu=null;draw()});
+      layer.addEventListener('webglcontextrestored',()=>{init();draw()});
+      const defaults=knot?[1.42,1.18]:[.22,.88];
+      let [yaw,tilt]=defaults,phase=0,press=null,frame=0,last=0;
+      const name=knot?'Flow mesh':'Send wave';
+      const play=add(ribbon,'button','turn',name);
+      play.type='button';
+      const stop=()=>{cancelAnimationFrame(frame);frame=last=0;play.textContent=name;play.setAttribute('aria-pressed','false')};
+      const tick=now=>{
+        if(last)phase=(phase+min(60,now-last)*(knot?.00053:.00105))%tau;
+        last=now;draw();frame=requestAnimationFrame(tick);
+      };
+      play.onclick=()=>{
+        if(frame){stop();return}
+        if(!knot&&+fields[0].value===0){fields[0].value=52;refresh()}
+        play.textContent='Pause';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(screen);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+      reduce.addEventListener('change',stop);
+      new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+      screen.tabIndex=0;screen.setAttribute('role','group');screen.setAttribute('aria-label','Rotate with the arrow keys or drag');
+      const limit=t=>min(1.56,max(-1.56,t));
+      screen.onpointerdown=e=>{if(!e.isPrimary)return;screen.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,yaw,tilt]};
+      screen.onpointermove=e=>{
+        if(!press||!e.isPrimary)return;
+        yaw=press[2]+(e.clientX-press[0])*5/screen.clientWidth;
+        tilt=limit(press[3]-(e.clientY-press[1])*3.7/screen.clientHeight);draw();
+      };
+      screen.onlostpointercapture=()=>{press=null};
+      screen.onkeydown=e=>{
+        if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+        e.preventDefault();
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowRight'?.1:-.1;
+        else tilt=limit(tilt+(e.key==='ArrowUp'?.07:-.07));
+        draw();
+      };
+      const live=$(r,'figcaption');
+      // Continuous motion should not queue hundreds of screen-reader announcements.
+      live.removeAttribute('aria-live');
+      return {intro(p){phase=(p-1)*2.1;yaw=defaults[0]-.54*(1-p);tilt=defaults[1]-.43*(1-p)},
+        reset(){stop();[yaw,tilt]=defaults;phase=0},
+        paint(first,second,mesh=true,plane=true,heat=false){
+          const h=(knot?second:first)/100,t=tilt;
+          set(r,(first/100).toFixed(2),knot?h.toFixed(2):second+'°');
+          const dark=document.documentElement.dataset.theme==='dark';
+          const scale=knot?120:min(177,451/(.84+2*abs(sin(t))+abs(h*cos(t))));
+          const project=([x,y,z])=>{
+            const X=x*cos(yaw)-y*sin(yaw),Y=y*cos(yaw)+x*sin(yaw);
+            return [600+scale*X,475-scale*(sin(t)*Y+cos(t)*z),-cos(t)*Y+sin(t)*z];
+          };
+          ctx.clearRect(0,0,1200,950);
+          function poly(pts,fill,stroke,width){
+            ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
+            ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
+          }
+          if(gpu)gpu([tilt,yaw,h,phase],[scale,first/100,+mesh,+heat],dark);
+          else{
+            const patches=[],du=tau/(knot?112:68),dv=tau/28;
+            const point=(a,b)=>{
+              const u=knot?a+first/100*sin(a-phase)+phase:a;
+              return project(xyz(knot,u,b+(knot?3*u-phase:0),h,phase));
+            };
+            for(let i=0;i<(knot?112:68);i++)for(let j=0;j<28;j++){
+              const a=i*du,b=j*dv;
+              const pts=[point(a,b),point(a+du,b),point(a+du,b+dv),point(a,b+dv)];
+              const l=.5+.5*(.77*sin(b)-.47*sin(a)*cos(b)-.4*cos(a)*cos(b));
+              const fill=heat?(gaussian(a,b,h,phase)>0?'#d6aa57':'#953a4a'):'hsl('+(346+l*43)+',41%,'+(23+67*l)+'%)';
+              patches.push({pts,depth:pts.reduce((s,p)=>s+p[2],0)/4,fill,highlight:knot?j%9===0:i===51});
+            }
+            patches.sort((a,b)=>a.depth-b.depth);
+            for(const p of patches)poly(p.pts,p.fill,p.highlight?'#efbf6c':mesh?'#43172599':p.fill,p.highlight?2:1.3);
+          }
+          if(knot){
+            caption(r,'Trefoil  ·  Drag to turn the surface.');
+            return;
+          }
+          const v=rad(second),u=-PI/2;
+          const P=xyz(false,u,v,h,phase);
+          const rho=2+.8*cos(v),fp=3*h*cos(3*u+phase),D=Math.hypot(rho,fp*sin(v));
+          const N=[-fp*sin(v)/D,-rho*cos(v)/D,rho*sin(v)/D];
+          const B=[0,sin(v),cos(v)];
+          // B × N is a unit tangent perpendicular to the meridian.
+          const A=[rho/D,cos(v)*N[0],-sin(v)*N[0]];
+          const local=(a,b,c)=>project(P.map((x,i)=>x+a*A[i]+b*B[i]+c*N[i]));
+          const [x,y]=local(0,0,0),[ex,ey]=local(0,0,.72);
+          const behind=local(0,0,1)[2]<local(0,0,0)[2];
+          const ink=dark?'#ffe1a4':'#4b1522';
+          ctx.save();
+          if(behind)ctx.setLineDash([7,6]);
+          if(plane){
+            poly([local(-.57,-.48,0),local(.57,-.48,0),local(.57,.48,0),local(-.57,.48,0)],'rgba(255,218,138,.45)',ink,2.7);
+            ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();
+            const a=Math.atan2(ey-y,ex-x);
+            if(Math.hypot(ey-y,ex-x)>15)poly([[ex,ey],...[a-.4,a+.4].map(k=>[ex-18*cos(k),ey-18*sin(k)])],ink,ink,2);
+          }
+          ctx.setLineDash([]);ctx.strokeStyle='#62172a';ctx.lineWidth=4;
+          ctx.fillStyle='#fff5d9';ctx.beginPath();ctx.arc(x,y,11,0,tau);ctx.fill();ctx.stroke();ctx.restore();
+          caption(r,'K = '+Number(gaussian(u,v,h,phase).toFixed(3))+'  ·  '+(heat?'Gold positive, garnet negative.':'Drag to rotate. The marker stays visible.'));
+        }};
+    };
+  }
+  const isHome=!!document.querySelector('main .identity');
+  if(isHome)studio('curves','Trefoil',surface(true));
+  else studio('curves','Two traces',({r,screen,tools,draw})=>{
+    const svg=$(screen,'svg');
     svg.setAttribute('viewBox','0 0 640 340');
-    svg.setAttribute('aria-label','Two closed curves. Bright moving beads indicate the same time. Small points mark equal intervals.');
+    svg.setAttribute('aria-label','Two outlines with markers at equal intervals of time. The dashed line shows the undeformed curve.');
     let phase=.25;
     const play=transport(tools,'curve tracing',p=>{phase=p;draw()});
     const xy=(x,t,b)=>{const [u,v]=outline(t,b);return [x+u,160+v]};
-    let prev='',staticInk='';
+    let prev='';
     return {intro(p){phase=.25*p;play.seek(phase)},reset(){phase=.25;play.reset()},paint(a,b){
       a/=100;b/=100;set(r,a.toFixed(2),b.toFixed(2));
-      const gpuDraw=gpu(),clock=tau*phase;
-      const layers=[[154,0,0],[470,a,b]];
-      if(gpuDraw)layers.forEach(([x,A,B],i)=>gpuDraw([x,B,0,time(clock,A)/tau],[i,0,0],i===0));
-      const key=[a,b,!!gpuDraw].join();
+      const clock=tau*phase,layers=[[154,0,0],[470,a,b]];
+      const key=[a,b].join();
       if(key!==prev){
         prev=key;
-        staticInk=layers.map(([x,A,B],i)=>{
+        svg.innerHTML=layers.map(([x,A,B],i)=>{
           const line=(d,s)=>path(list(361,k=>xy(x,tau*k/360,d)),s);
-          return '<g class="tone'+i+'">'+(B?line(0,'reference'):'')+(!gpuDraw?line(B,'fallback')+line(B,'shine'):'')+
-            list(16,k=>dot(xy(x,time(tau*k/16,A),B),3.1)).join('')+label(x,317,i?(B?'Deformed':'Reparametrized'):'Original')+'</g>';
-        }).join('');
-        svg.innerHTML=staticInk+'<g class="heads"></g>';
+          return '<g class="tone'+i+'">'+(B?line(0,'reference'):'')+line(B,'outline')+
+            list(20,k=>dot(xy(x,time(tau*k/20,A),B),3.8)).join('')+label(x,317,i?(B?'Deformed':'Reparametrized'):'Original')+'</g>';
+        }).join('')+'<g class="heads"></g>';
       }
       $(svg,'.heads').innerHTML=layers.map(([x,A,B],i)=>{
         const p=xy(x,time(clock,A),B);
-        return '<g class="tone'+i+'">'+path(list(26,k=>xy(x,time(clock-.45*k/25,A),B)),'trail')+
-          '<g class="bead">'+dot(p,7.3)+'</g></g>';
+        return '<g class="tone'+i+'">'+path(list(26,k=>xy(x,time(clock-.55*k/25,A),B)),'trail')+
+          '<g class="bead">'+dot(p,8)+'</g></g>';
       }).join('');
-      caption(r,b?'Dashed outline shows the original shape.':a?'Same outline, different speeds. Play or scrub to compare.':'Same outline and speed. Both markers move together.');
+      caption(r,b?'The dashed outline shows the original shape.':a?'Same outline, different speeds.':'The two traces coincide.');
     }};
   });
-  studio('surfaces','Immersed surface · Drag to rotate',({r,screen,fields,refresh,draw,ribbon})=>{
-    const canvas=$(screen,'canvas'),ctx=canvas.getContext('2d'),gpu=scene(screen,true);
-    let yaw=.36,press=null,spin=0,last=0;
-    const turn=add(ribbon,'button','turn','Orbit');turn.type='button';
-    const stop=()=>{cancelAnimationFrame(spin);spin=last=0;turn.textContent='Orbit';turn.setAttribute('aria-pressed','false')};
-    const tick=now=>{if(last)yaw+=min(60,now-last)*.00045;last=now;draw();spin=requestAnimationFrame(tick)};
-    turn.onclick=()=>{if(spin)stop();else{turn.textContent='Pause';turn.setAttribute('aria-pressed','true');spin=requestAnimationFrame(tick)}};
-    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(screen);
-    reduce.addEventListener('change',stop);
-    screen.tabIndex=0;screen.setAttribute('role','group');screen.setAttribute('aria-label','Rotate the surface with arrow keys or drag');
-    screen.onpointerdown=e=>{if(!e.isPrimary)return;stop();screen.setPointerCapture(e.pointerId);press=[e.clientX,e.clientY,yaw,+fields[0].value]};
-    screen.onpointermove=e=>{
-      if(!press||!e.isPrimary)return;
-      yaw=press[2]+(e.clientX-press[0])*5/screen.clientWidth;
-      fields[0].value=press[3]-(e.clientY-press[1])*140/screen.clientHeight;refresh();
-    };
-    screen.onlostpointercapture=()=>{press=null};
-    screen.onkeydown=e=>{
-      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
-      e.preventDefault();stop();
-      if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowRight'?.1:-.1;
-      else fields[0].value=+fields[0].value+(e.key==='ArrowUp'?4:-4);
-      refresh();
-    };
-    return {intro(p){yaw=-.72+1.08*p},reset(){yaw=.36;stop()},paint(tilt,angle,mesh,plane,heat){
-      set(r,tilt+'°',angle+'°');
-      const t=rad(tilt),v=rad(angle),u=yaw-PI/2;
-      const scale=min(149,354/(1.62+2*abs(sin(t))));
-      const project=([x,y,z])=>[560+scale*x,385-scale*(sin(t)*y+cos(t)*z),-cos(t)*y+sin(t)*z];
-      const torus=(a,w)=>[(2+.8*cos(w))*cos(a),(2+.8*cos(w))*sin(a),.8*sin(w)];
-      const local=(a,b,c)=>{
-        const radial=2+(.8+c)*cos(v)-b*sin(v);
-        return project([radial*cos(u)-a*sin(u),radial*sin(u)+a*cos(u),(.8+c)*sin(v)+b*cos(v)]);
-      };
-      ctx.clearRect(0,0,1120,770);
-      function poly(pts,fill,stroke,width){
-        ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
-        ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
-      }
-      const paint=gpu();
-      if(paint)paint([t,yaw,scale,0],[0,+mesh,+heat]);
-      else{
-        const patches=[],du=tau/80,dv=tau/40;
-        for(let i=0;i<80;i++)for(let j=0;j<40;j++){
-          const a=i*du+yaw,w=j*dv;
-          const pts=[torus(a,w),torus(a+du,w),torus(a+du,w+dv),torus(a,w+dv)].map(project);
-          const l=.5+.5*(.77*sin(w)-.47*sin(a)*cos(w)-.4*cos(a)*cos(w));
-          const fill='hsl('+(heat?(cos(w+dv/2)>0?170:26):191)+',57%,'+(14+60*l)+'%)';
-          patches.push({pts,depth:pts.reduce((a,p)=>a+p[2],0)/4,fill});
-        }
-        patches.sort((a,b)=>a.depth-b.depth);
-        for(const p of patches)poly(p.pts,p.fill,mesh?'rgba(0,24,40,.5)':p.fill,1.1);
-      }
-      const [x,y]=local(0,0,0),[ex,ey]=local(0,0,.8);
-      const behind=-cos(t)*sin(u)*cos(v)+sin(t)*sin(v)<0;
-      const ink='#ffcb83';
-      ctx.save();
-      if(behind)ctx.setLineDash([7,6]);
-      if(plane){
-        poly([local(-.65,-.54,0),local(.65,-.54,0),local(.65,.54,0),local(-.65,.54,0)],'rgba(255,196,130,.24)',ink,2.4);
-        ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();
-        const a=Math.atan2(ey-y,ex-x);
-        if(Math.hypot(ey-y,ex-x)>15)poly([[ex,ey],...[a-.4,a+.4].map(k=>[ex-18*cos(k),ey-18*sin(k)])],ink,ink,2);
-      }
-      ctx.setLineDash([]);ctx.shadowBlur=22;ctx.shadowColor=ink;ctx.strokeStyle='#8b431d';ctx.lineWidth=4;
-      ctx.fillStyle='#fff5d9';ctx.beginPath();ctx.arc(x,y,11,0,tau);ctx.fill();ctx.stroke();ctx.restore();
-      caption(r,'K = '+Number(curvature(v).toFixed(3))+'  ·  '+(heat?'Teal positive, amber negative. ':'')+'Marker visible through the surface.');
-    }};
-  });
+  studio('surfaces','Rippled torus',surface(false));
   function plot(svg,html){
     svg.innerHTML=html;
     if(!reduce.matches)for(const p of svg.querySelectorAll('path.series')){
@@ -352,9 +430,15 @@
     const svg=$(screen,'svg');
     return {paint(n,b,c){
       set(r,n);
-      const wave=list(721,i=>[28+544*i/720,102-71*sin(n*tau*i/720)]);
-      const guides=[31,102,173].map(y=>path([[28,y],[572,y]],y===102?'axis':'rule')).join('');
-      plot(svg,guides+path(wave,'wash')+path(wave,'series')+label(28,211,'0')+label(300,211,'π')+label(572,211,'2π'));
+      svg.setAttribute('viewBox','0 0 640 340');
+      const waveAt=(q)=>list(721,i=>[30+478*i/720+98*q,212-115*q-74*sin(n*tau*i/720+q*PI)]);
+      const wave=waveAt(0);
+      const family=list(40,i=>{
+        const q=(40-i)/40;
+        return '<g opacity="'+(.15+.65*(1-q))+'">'+path(waveAt(q),'wave')+'</g>';
+      }).join('');
+      const guides=path([[30,212],[508,212],[606,97]],'axis');
+      plot(svg,guides+family+path(wave,'series')+label(30,317,'0')+label(269,317,'π')+label(508,317,'2π'));
       svg.setAttribute('aria-label',n+' complete cycles of a sine wave with amplitude one.');
       caption(r,'E / π  =  1 + '+(b?n*n:0)+' + '+(c?n**4:0)+'  =  '+cost(n,b,c).toLocaleString('en-US'));
     }};
