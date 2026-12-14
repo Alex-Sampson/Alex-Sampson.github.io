@@ -82,6 +82,7 @@ body.has-motion-bg .lesson-side::before { display: none; }
 @media (max-width: 600px) {
   .demo canvas { height: 20rem; }
   .demo canvas.short { height: 17rem; }
+  .demo canvas.tall { height: 32rem; }
   .example, .quiz { grid-template-columns: minmax(0, 1fr); }
   .example > *, .quiz > *, .example h4, .quiz h4 { grid-column: 1; grid-row: auto; }
 }

@@ -51,8 +51,8 @@ extra_css: /assets/css/course.css
               <button type="button" data-f="inv2b">\(\frac1{x^2}\) on \((0, 1]\)</button>
             </div>
           </div>
-          <div class="demo-controls"><label>\(t\) <input id="imp-t" type="range" min="0" max="1" step="0.001" value="0.3"><output id="imp-t-out"></output></label></div>
-          <canvas id="demo-imp-canvas" role="img" aria-label="In three stages. Left: the graph of the chosen function with the area from the fixed endpoint to t shaded. Right: that area as t moves, levelling off to a finite limit when the integral converges and growing without bound when it diverges. The formula above writes the integral as a limit."></canvas>
+          <div class="demo-controls"><label id="imp-p-wrap">\(p\) <input id="imp-p" type="range" min="0.25" max="2.5" step="0.05" value="1"><output id="imp-p-out"></output></label><label>\(t\) <input id="imp-t" type="range" min="0" max="1" step="0.001" value="0.3"><output id="imp-t-out"></output></label></div>
+          <canvas id="demo-imp-canvas" class="tall" role="img" aria-label="Two graphs. The first shows the region under the chosen curve, cut off at t, in a fixed window. The second shows the area of that region as t moves, with one gridline for each factor of ten, so that an area with a ceiling can be told apart from one that keeps growing."></canvas>
           <figcaption><span class="legend"><span class="key" style="--k:var(--ink)">\(f\)</span><span class="key" style="--k:var(--rise)">area up to \(t\)</span><span class="key" style="--k:var(--accent)">the area as \(t\) moves</span></span><span id="imp-note"></span></figcaption>
         </figure>
 
