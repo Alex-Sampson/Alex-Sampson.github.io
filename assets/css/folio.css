@@ -1,0 +1,120 @@
+/* Shared palette and illustrated pages */
+:root { --forest:#345c50; --ink-faint:#68615b; --hair:#cfc7b9 }
+@media screen {
+  html[data-theme=dark] {
+    color-scheme:dark;
+    --paper:#1c201f; --paper-soft:#252927; --paper-sunk:#262b28; --paper-deep:#2b302d;
+    --ink:#f3ebde; --ink-soft:#d2cabe; --ink-faint:#b6b2a7; --rule:#54564f; --rule-soft:#41453f;
+    --accent:#eea5a5; --accent-ink:#ffd5cb; --accent-soft:#643f42; --accent-wash:#472e33;
+    --forest:#a6d3be; --blue:#bed5df; --blue-hl:#35414b; --paper-edge:#5b5649; --hair:#716953;
+    --gold-ink:#e0bd78;
+  }
+}
+#motion-bg { opacity:.5 }
+.topbar-inner {gap:1.4rem}
+.topnav {margin-left:auto}
+#theme,.tools select,.tools button {color:var(--ink);background:var(--paper);font:500 .88rem var(--sans);padding:.55rem .7rem;border:1px solid var(--hair);border-radius:3px}
+.tools button {cursor:pointer;color:var(--accent)}
+.tools button:hover {background:var(--accent-wash)}
+.skip {position:fixed;top:-100px;left:12px;z-index:100;background:var(--paper);padding:8px}
+.skip:focus {top:10px}
+:focus-visible {outline:3px solid var(--forest);outline-offset:4px}
+html {scroll-padding-top:8rem}
+.stamp,.folio-label,.work small {font:500 .74rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.folio {max-width:var(--container);padding:0 clamp(1.2rem,4vw,3rem) 4rem;margin:auto;position:relative;z-index:1}
+.folio figure,.experiment figure {margin:0;min-width:0}
+.folio figcaption,.experiment figcaption {font:400 .89rem/1.55 var(--sans);color:var(--ink-soft);text-align:center;margin-top:.8rem}
+.identity,.spread,.plate {display:grid;align-items:center;gap:clamp(2rem,5vw,5rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.identity,.opening {padding:clamp(3rem,6vw,6rem) 0}
+.identity {grid-template-columns:minmax(0,1fr) 26%}
+.folio h1 {font-size:clamp(3rem,7.4vw,6.8rem);letter-spacing:-.052em;line-height:1.07;margin:.7rem 0 1rem}
+.opening h1 {font-size:clamp(2.9rem,6.4vw,5.4rem)}
+.degree {font:italic clamp(1.16rem,2vw,1.55rem)/1.45 var(--serif);color:var(--accent);margin-bottom:1.15rem}
+.intro {max-width:60ch;font-size:clamp(1.15rem,1.65vw,1.38rem);line-height:1.6}
+.likeness {justify-self:center;width:min(90%,245px)}
+.likeness img {width:100%;display:block;aspect-ratio:1;object-fit:cover;border-radius:50%;outline:1px solid var(--hair);outline-offset:7px}
+.likeness figcaption {margin-top:1.35rem;font-style:italic}
+.jump {display:flex;flex-wrap:wrap;gap:1rem 1.6rem;font:500 .98rem/1.5 var(--sans);margin-top:1.55rem}
+.jump a:first-child,.after-plate a {color:var(--accent)}
+.folio h2,.experiment h2 {font:500 clamp(1.84rem,3.3vw,2.9rem)/1.12 var(--serif);letter-spacing:-.03em;margin:.7rem 0 1.25rem}
+.plate,.spread,.experiment {padding:clamp(2rem,4vw,3.7rem) 0;border-top:1px solid var(--hair)}
+.plate {grid-template-columns:minmax(0,39fr) minmax(0,61fr)}
+.plate figure,.experiment figure {background:radial-gradient(ellipse at center,var(--paper-soft),transparent 74%)}
+.plate svg,.experiment svg,.plate canvas {width:100%;display:block}
+.plate svg,.experiment svg {fill:var(--ink-soft);font:18px var(--sans);text-anchor:middle}
+.plate path,.experiment path {fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.plate circle,.experiment circle {fill:var(--paper);stroke:var(--forest);stroke-width:2.6}
+.plate rect {fill:var(--accent)}
+path.ghost,path.truth {stroke:var(--forest);stroke-dasharray:7 5;stroke-width:2}
+path.axis {stroke:var(--ink-faint);stroke-width:1}
+.tools {display:flex;align-items:center;flex-wrap:wrap;gap:.9rem 1.35rem;margin-top:1.45rem;font:500 .96rem/1.45 var(--sans)}
+.tools label {display:block;max-width:100%}
+.tools label:has(input[type=range]) {flex:1 1 14rem}
+.tools output {float:right;font:400 .92rem var(--mono);color:var(--forest)}
+.tools input {accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.tools input[type=range] {display:block;width:100%;margin:.2rem 0;height:1.6rem}
+.tools input[type=checkbox] {width:1.1rem;height:1.1rem}
+.after-plate {margin:-1rem 0 3rem;font:500 1rem var(--sans)}
+.spread {align-items:start}
+.spread h2 {font-size:clamp(1.7rem,2.5vw,2.1rem)}
+.work {display:block;border-bottom:1px solid var(--rule);padding:.9rem 0!important;font-size:1.21rem}
+.work small {color:var(--forest);letter-spacing:.06em;display:block}
+.campus img {width:100%;height:clamp(10rem,20vw,17rem);object-fit:cover;object-position:center 56%}
+.campus figcaption {text-align:right;font-size:.8rem;margin:0}
+.bio {border:0}
+.essay {max-width:735px;margin:0 auto;padding:3rem 0 4.6rem;font-size:1.2rem}
+.essay h2:not(:first-child) {margin-top:2.4rem}
+.formula {overflow-x:auto;max-width:100%;font-size:1.08rem;text-align:center;margin:1.5rem 0}
+summary {cursor:pointer;color:var(--accent);font:500 1rem var(--sans);padding:.75rem 0}
+.experiment {border-top:0;padding-top:0}
+.experiment figure {margin:1.8rem 0}
+.experiment details {margin-bottom:1.5rem}
+@media(max-width:800px){
+  .topbar-inner {flex-wrap:wrap;gap:.4rem 1rem;padding:.55rem 1rem}
+  #theme {margin-left:auto}
+  .topnav {order:4;width:100%;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap}
+  .topnav a {font-size:.87rem;padding:.4rem 0}
+  .plate,.spread {grid-template-columns:minmax(0,1fr);gap:2rem}
+  .tools label:has(input[type=range]) {flex-basis:11rem}
+  .plate figure {max-width:580px;width:100%;margin:auto}
+  .folio h1 {letter-spacing:-.035em}
+  .identity {gap:1rem}
+}
+@media(max-width:590px){
+  .identity {display:block;padding:2rem 0}
+  .likeness {display:none}
+  .intro {font-size:1.09rem}
+  .jump {gap:.8rem 1.2rem}
+  .topnav a {font-size:.82rem}
+  .topnav {gap:.2rem}
+  .tools label:has(input[type=range]) {flex-basis:100%}
+  .plate svg,.experiment svg {font-size:23px}
+  .folio h1 {font-size:clamp(2.55rem,11vw,3.7rem)}
+  .essay {font-size:1.09rem}
+}
+@media print {
+  .tools,.skip,.stamp {display:none}
+  .plate,.experiment {break-inside:avoid}
+  html.motion .section-label {color:#222!important}
+}
+html[data-theme=dark] {--blue-on:#1c201f;--blue-dry:#324444}
+.folio h1 {font-weight:500}
+.plate svg,.experiment svg,.plate canvas {height:auto}
+.formula .katex-display {width:max-content;min-width:100%}
+.plate .tools:not(.ready),.experiment .tools:not(.ready) {display:none}
+.plate:has(.tools:not(.ready)) :is(svg,canvas),.experiment:has(.tools:not(.ready)) svg {display:none}
+@media(max-width:900px){
+  .topbar-inner {flex-wrap:wrap;gap:.4rem 1rem;padding:.55rem 1rem}
+  #theme {margin-left:auto}
+  .topnav {order:4;width:100%;justify-content:space-between;flex-wrap:wrap}
+  .topnav a {min-height:2rem;display:inline-flex;align-items:center}
+  .topnav a.current::after {bottom:0}
+  .page-head h1,.folio h1,.project-list h3 {overflow-wrap:anywhere}
+  .project-list .links {white-space:normal;flex-wrap:wrap}
+}
+@media(max-width:390px){
+  .topnav {display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+  .topnav .ind {display:none}
+  html.motion .topnav a.current::after {display:block}
+  html {scroll-padding-top:10rem}
+}
