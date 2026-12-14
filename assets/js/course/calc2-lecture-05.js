@@ -417,3 +417,54 @@
     S.sync();
   })();
 })();
+
+// Gabriel's horn: lengthen it and watch the volume level off while the surface area keeps growing
+(() => {
+  const { $, C, fit, axes, line, path, dot, view, mtext } = window.Lesson;
+  const { stage } = window.Space;
+  const PI = Math.PI, MAX = 16, K = 0.3;              // K: lengths along the axis are drawn at this scale
+  const volume = b => PI * (1 - 1 / b);
+  const area = b => {                                 // Simpson's rule in u = ln x
+    const n = 80, h = Math.log(b) / n, f = u => Math.sqrt(1 + Math.exp(-4 * u));
+    let s = f(0) + f(n * h);
+    for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(i * h);
+    return 2 * PI * s * h / 3;
+  };
+  const at = (x, phi) => [Math.cos(phi) / x, (x - 1) * K - 2.25, Math.sin(phi) / x];   // the horn lies along the screen
+  const circle = x => Array.from({ length: 49 }, (_, i) => at(x, 2 * PI * i / 48));
+
+  const chart = view($("demo-horn-plot"), () => {
+    const { c, w, h } = fit($("demo-horn-plot")), b = +$("horn-b").value;
+    c.clearRect(0, 0, w, h);
+    const v = axes(c, [38, 14, w - 52, h - 44], [0, MAX, 0, 20], "b", [2, 5]);
+    const xs = Array.from({ length: 200 }, (_, i) => 1 + (MAX - 1) * i / 199);
+    const curve = (f, col) => {
+      c.strokeStyle = col; c.lineWidth = 1.4; c.globalAlpha = 0.3; path(c, v, xs.map(x => [x, f(x)])); c.globalAlpha = 1;
+      c.lineWidth = 2.6; path(c, v, [...xs.filter(x => x < b), b].map(x => [x, f(x)]));
+      dot(c, v.X(b), v.Y(f(b)), col);
+    };
+    c.strokeStyle = C.flat; c.lineWidth = 1.2; c.setLineDash([6, 5]); line(c, v.X(0), v.Y(PI), v.X(MAX), v.Y(PI)); c.setLineDash([]);
+    mtext(c, "\\pi", v.X(MAX) - 4, v.Y(PI) - 9, C.flat, "right", 15);
+    curve(volume, C.rise);
+    curve(area, C.accent);
+    mtext(c, "S(b)", v.X(12), v.Y(area(12)) - 9, C.accent, "right", 15);
+    mtext(c, "V(b)", v.X(12), v.Y(volume(12)) + 18, C.rise, "right", 15);
+  });
+
+  stage("demo-horn", {
+    inputs: ["horn-b"], az: 24, el: 16, extent: 2.3, note: "horn-note", play: { sweep: "horn-b", seconds: 10, hold: 1.5 }
+  }, (g, [b]) => {
+    // the rest of the horn, faintly, so there is always more to come
+    for (const phi of [0, PI / 2, PI, 3 * PI / 2]) {
+      g.curve(Array.from({ length: 40 }, (_, i) => at(b * Math.pow(MAX / b, i / 39), phi)), { color: "ink-faint", width: 1, dash: [3, 4] });
+    }
+    g.curve([at(1, 0).map((v, i) => (i === 1 ? v : 0)), [0, (MAX - 1) * K - 2.25 + 0.3, 0]], { color: "ink-soft", width: 1 });
+    g.surface((u, phi) => at(Math.pow(b, u), phi), [0, 1], [0, 2 * PI], { nu: 34, nv: 30, color: "rise", alpha: 0.82, mesh: [8, 8] });
+    g.curve(circle(1), { color: "ink", width: 1.6 });
+    g.curve(circle(b), { color: "accent", width: 2.4, lift: 0.05 });
+    g.label(at(1, PI / 2), "x = 1,\\; r = 1", { color: "ink", dx: 0, dy: -10, align: "center" });
+    g.label(at(b, PI / 2), `x = ${b.toFixed(1)},\\; r = ${(1 / b).toFixed(2)}`, { color: "accent", dx: 0, dy: -14, align: "center" });
+    g.note(`Cut off at \\(x = b = ${b.toFixed(1)}\\): volume \\(\\pi\\big(1 - \\tfrac1b\\big) = ${volume(b).toFixed(2)}\\), never more than \\(\\pi\\). Area \\(S(b) = ${area(b).toFixed(1)}\\), always more than \\(2\\pi\\ln b\\), so it passes every number: at \\(b = 10^7\\) it is over 100.`);
+    chart();
+  });
+})();

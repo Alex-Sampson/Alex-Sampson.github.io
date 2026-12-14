@@ -189,3 +189,6 @@ body.has-motion-bg .lesson-side::before { display: none; }
 .which-end p { margin: var(--s-3) 0; line-height: 1.7; }
 .which-end .which-test { font: 600 0.8rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
 .which-end .which-hint { color: var(--accent-ink); }
+
+/* Gabriel's horn (Calculus II, Lecture 5): the plot under the 3D picture */
+.demo canvas#demo-horn-plot { height: 15rem; }
