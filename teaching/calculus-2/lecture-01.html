@@ -107,6 +107,14 @@ extra_css: /assets/css/course.css
         <p>which, solved for the squares, give the forms we actually integrate with:</p>
         \[ \cos^2\theta = \tfrac12(1 + \cos 2\theta), \qquad \sin^2\theta = \tfrac12(1 - \cos 2\theta). \]
 
+        <figure class="demo" id="demo-square-avg">
+          <div class="demo-head">
+            <span class="demo-title">Why \(\cos^2\theta\) averages one half</span>
+          </div>
+          <canvas id="demo-square-avg-canvas" class="short" role="img" aria-label="From 0 to pi, the graph of cosine squared inside a box of height 1. The region above the curve, sine squared, is dropped and shifted by a quarter turn until it covers the region below, so each is half the box. A line at one half shows the bumps above it filling the dips below."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(\cos^2\theta\) and the area under it</span><span class="key" style="--k:var(--accent)">the rest of the box, \(\sin^2\theta\)</span></span><span id="square-avg-note"></span></figcaption>
+        </figure>
+
         <p><strong>The strategy</strong> for \(\int\sin^m\theta\cos^n\theta\,d\theta\). The idea is to save one factor to be the \(du\) of a substitution and to rewrite everything else in terms of a single function.</p>
         <ul>
           <li>If the power of <strong>cosine is odd</strong>, save one \(\cos\theta\), write the rest (an even power) in terms of sine with \(\cos^2\theta = 1 - \sin^2\theta\), and let \(u = \sin\theta\).</li>

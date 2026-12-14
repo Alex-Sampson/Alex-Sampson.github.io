@@ -118,3 +118,69 @@
     S.st = 1; S.sync();
   })();
 })();
+
+// Why cos^2 averages one half: what is above the curve is the same shape as what is below it
+(() => {
+  const { $, C, fit, axes, line, path, view, rich, steps, hot, ease, clamp, mtext } = window.Lesson;
+  const PI = Math.PI;
+  const canvas = $("demo-square-avg-canvas");
+  const cos2 = q => Math.cos(q) ** 2, sin2 = q => Math.sin(q) ** 2;
+  const S = steps($("demo-square-avg"), { names: ["Below the curve", "Above the curve", "Same shape", "So, half"], dur: [2.4, 2, 4, 3], formula: true, redraw: () => redraw() });
+
+  const redraw = view(canvas, () => {
+    const { c, w, h } = fit(canvas), { st, t } = S, e = ease(t);
+    c.clearRect(0, 0, w, h);
+    const v = axes(c, [38, 24, w - 52, h - 56], [0, PI, 0, 1.16], "θ", [PI / 4, 0.5]);
+    const xs = Array.from({ length: 241 }, (_, i) => PI * i / 240);
+    const region = (lo, hi, upTo, col, alpha) => {                   // the region between two heights
+      const some = xs.filter(q => q <= upTo + 1e-9); if (some.length < 2) return;
+      c.beginPath(); some.forEach((q, i) => (i ? c.lineTo(v.X(q), v.Y(hi(q))) : c.moveTo(v.X(q), v.Y(hi(q)))));
+      some.slice().reverse().forEach(q => c.lineTo(v.X(q), v.Y(lo(q)))); c.closePath();
+      c.globalAlpha = alpha; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
+    };
+    const curve = (f, col, width) => { c.strokeStyle = col; c.lineWidth = width; path(c, v, xs.map(q => [q, f(q)])); };
+    const zero = () => 0, one = () => 1;
+    c.strokeStyle = C.ink; c.lineWidth = 1.4; c.strokeRect(v.X(0), v.Y(1), v.X(PI) - v.X(0), v.Y(0) - v.Y(1));
+    mtext(c, "\\text{a box of area } \\pi \\times 1", v.X(PI) - 4, v.Y(1) - 8, C["ink-soft"], "right", 14);
+
+    if (st < 3) region(zero, cos2, st === 0 ? PI * e : PI, C.rise, 0.3);
+    if (st === 1) region(cos2, one, PI * e, C.accent, 0.3);
+    if (st === 2) {
+      region(cos2, one, PI, C.accent, 0.1);                           // where it came from
+      // a copy of the upper region drops to the floor, then slides a quarter turn to the right
+      const drop = ease(clamp(t / 0.4)), s = (PI / 2) * ease(clamp((t - 0.45) / 0.5));
+      const base = q => (1 - drop) * cos2(q), top = q => base(q) + sin2(q - s);
+      region(base, top, PI, C.accent, 0.34);
+      c.strokeStyle = C.accent; c.lineWidth = 2; path(c, v, xs.map(q => [q, top(q)]));
+    }
+    if (st === 3) {                                                   // the bumps above 1/2 fill the dips below
+      const half = () => 0.5;
+      region(zero, q => Math.min(cos2(q), 0.5), PI, C.rise, 0.3);
+      const excess = q => Math.max(cos2(q), 0.5);
+      const move = ease(clamp((t - 0.25) / 0.65));
+      region(half, q => 0.5 + (excess(q) - 0.5) * (1 - move), PI, C.rise, 0.55);
+      // each bump reappears upside down in the dip, a quarter turn away
+      region(q => 0.5 - Math.max(0, cos2(q - PI / 2) - 0.5) * move, half, PI, C.rise, 0.55);
+      c.strokeStyle = C.accent; c.lineWidth = 2; c.setLineDash([7, 5]); line(c, v.X(0), v.Y(0.5), v.X(PI), v.Y(0.5)); c.setLineDash([]);
+      mtext(c, "\\text{average } \\tfrac12", v.X(PI / 2), v.Y(0.5) - 9, C.accent, "center", 15);
+    }
+    curve(cos2, C.rise, 2.6);
+    mtext(c, "y = \\cos^2\\theta", v.X(0.52), v.Y(cos2(0.52)) - 6, C.rise, "left", 15);
+    if (st === 1) mtext(c, "\\sin^2\\theta", v.X(PI / 2), v.Y(0.62), C.accent, "center", 16);
+
+    rich($("square-avg-note"), [
+      "How much of the box lies under \\(\\cos^2\\theta\\)? The curve is not a shape with an area formula.",
+      "What is left above has height \\(1 - \\cos^2\\theta = \\sin^2\\theta\\). The two pieces fill the box: together, area \\(\\pi\\).",
+      "Drop the upper piece to the floor and slide it a quarter turn, wrapping around. It lands exactly on the lower piece, since \\(\\sin^2(\\theta - \\tfrac\\pi2) = \\cos^2\\theta\\).",
+      "Two equal pieces in a box of area \\(\\pi\\): each is \\(\\tfrac\\pi2\\). The curve averages \\(\\tfrac12\\), with bumps above that exactly fill the dips: \\(\\cos^2\\theta = \\tfrac12 + \\tfrac12\\cos 2\\theta\\)."
+    ][st]);
+    S.labels(["\\(\\cos^2\\theta\\)", "\\(\\sin^2\\theta\\)", "a shift by \\(\\tfrac\\pi2\\)", "\\(\\tfrac\\pi2\\)"]);
+    S.formula([
+      `\\int_0^{\\pi}\\cos^2\\theta\\,d\\theta = ${hot("\\,?")}`,
+      `\\int_0^{\\pi}\\cos^2\\theta\\,d\\theta + \\int_0^{\\pi}${hot("\\sin^2\\theta")}\\,d\\theta = \\pi`,
+      `\\int_0^{\\pi}\\sin^2\\theta\\,d\\theta = ${hot("\\int_0^{\\pi}\\cos^2\\theta\\,d\\theta")}`,
+      `\\int_0^{\\pi}\\cos^2\\theta\\,d\\theta = ${hot("\\tfrac{\\pi}{2}")}, \\qquad \\cos^2\\theta = \\tfrac12 + \\tfrac12\\cos 2\\theta`
+    ][st]);
+  });
+  S.st = 0; S.sync();
+})();
