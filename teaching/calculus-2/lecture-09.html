@@ -124,17 +124,18 @@ extra_css: /assets/css/course.css
 
         <figure class="demo" id="demo-ratio">
           <div class="demo-head">
-            <span class="demo-title">Ratios and roots settling down</span>
+            <span class="demo-title">Why the tests work: a geometric sequence takes over</span>
             <div class="pills" id="ratio-pre">
-              <button type="button" data-s="nn">\(\frac{n^n}{n!}\)</button>
               <button type="button" data-s="cube">\(\frac{n^3}{3^n}\)</button>
+              <button type="button" data-s="nn">\(\frac{n^n}{n!}\)</button>
               <button type="button" data-s="sin">\(\frac{1 + \sin n}{10^n}\)</button>
               <button type="button" data-s="p2">\(\frac1{n^2}\)</button>
               <button type="button" data-s="p1">\(\frac1n\)</button>
             </div>
           </div>
-          <canvas id="demo-ratio-canvas" role="img" aria-label="For n from 1 to 40, in three stages: the ratios of consecutive terms; the n-th roots of the terms; and both compared with the line at 1, which separates convergence below from divergence above."></canvas>
-          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">\(\big|\frac{a_{n+1}}{a_n}\big|\)</span><span class="key" style="--k:var(--fall)">\(\sqrt[n]{|a_n|}\)</span><span class="key" style="--k:var(--accent)">the line \(L = 1\)</span></span><span id="ratio-note"></span></figcaption>
+          <div class="demo-controls"><label>\(r\) <input id="ratio-r" type="range" min="0.36" max="0.95" step="0.001" value="0.67"><output id="ratio-r-out"></output></label></div>
+          <canvas id="demo-ratio-canvas" class="tall" role="img" aria-label="Left: the ratios of consecutive terms, or their n-th roots, approaching a limit L, with a chosen number r between L and 1 and the index N from which the sequence stays on one side of r. Right: the terms on a log scale with a geometric sequence drawn from N: it caps them when L is below 1, pushes them up when L is above 1, and fails to cap them when L equals 1."></canvas>
+          <figcaption><span class="legend"><span class="key" style="--k:var(--rise)">ratios or roots; terms</span><span class="key" style="--k:var(--accent)">\(r\), and the geometric sequence</span></span><span id="ratio-note"></span></figcaption>
         </figure>
 
         <div class="example">
