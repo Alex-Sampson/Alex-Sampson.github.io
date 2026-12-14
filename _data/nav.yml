@@ -6,6 +6,10 @@
   url: "/"
   section: "home"
 
+- title: "Research"
+  url: "/research/"
+  section: "research"
+
 - title: "Projects"
   url: "/projects/"
   section: "projects"
