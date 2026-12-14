@@ -58,14 +58,14 @@ description: "An illustrated introduction to my reading in shape analysis and in
     <p>For an immersed surface the geometry itself enters the metric. In the paper I’m reading, the induced metric, the volume density and the mean curvature all depend on the immersion <i>f</i>.</p>
     <p><a href="https://arxiv.org/abs/2512.01566">M. Bauer, C. Maor and B. Wirth, <i>Completeness of reparametrization-invariant Sobolev metrics on the space of surfaces</i></a> (2025).</p>
     <details><summary>Curvature-weighted metric from the paper</summary>
-      <div class="formula" id="m-metric" tabindex="0">The integral combines a zeroth-order term with curvature-weighted derivatives of orders 1, 2 and k.</div>
-      <p>Here 3 ≤ k ≤ l, where l is the Sobolev regularity of the immersion. The fields h₁ and h₂ are tangent vectors at f, H denotes mean curvature and ∇ is the induced covariant derivative.</p>
+      <div class="formula" id="m-metric" tabindex="0">The curvature weight applies to the first and second derivatives. The zeroth and highest orders are unweighted.</div>
+      <p>In equation (1), the factor |H|⁴ weights only the first and second derivatives. The highest derivative remains in the metric even where H vanishes. Here 3 ≤ k ≤ ℓ, where ℓ is the Sobolev regularity of the immersion. The fields h₁ and h₂ are tangent vectors at f, H denotes mean curvature and ∇ is the induced covariant derivative.</p>
     </details>
     <h2>Other directions</h2>
     <p>I’m also interested in Wasserstein geometry, variational methods, and PDEs arising in physics and biology. My <a href="{{ '/talks/' | relative_url }}">class presentation on signature and varifold kernels</a> explores how to compare shapes that change over time.</p>
   </section>
 </main>
 <script type="application/json" id="katex-data">
-[["phi","\\varphi_a(t)=t+a\\sin t"],["quot","\\operatorname{Imm}(S^1,\\mathbb R^2)/\\operatorname{Diff}(S^1)",true],["energy","E(h)=\\int_0^{2\\pi}\\! (h^2+b(h')^2+c(h'')^2)\\,dt",true],["m-metric","G^{k}_{f}(h_1,h_2) = \\int_{M}\\!\\Big( h_1\\!\\cdot\\! h_2 \\;+\\; |H|^{4}\\big[\\, g(\\nabla h_1,\\nabla h_2) + g(\\nabla^{2} h_1,\\nabla^{2} h_2) + g(\\nabla^{k} h_1,\\nabla^{k} h_2) \\,\\big]\\Big)\\,\\mathrm{vol}",true]]
+[["phi","\\varphi_a(t)=t+a\\sin t"],["quot","\\operatorname{Imm}(S^1,\\mathbb R^2)/\\operatorname{Diff}(S^1)",true],["energy","E(h)=\\int_0^{2\\pi}\\! (h^2+b(h')^2+c(h'')^2)\\,dt",true],["m-metric", "\\begin{aligned}\nG^k_f(h_1,h_2) &= \\int_M \\Big( h_1\\!\\cdot\\!h_2 \\\\\n&\\quad + |H|^4 \\big[ g(\\nabla h_1,\\nabla h_2) \\\\\n&\\qquad + g(\\nabla^2 h_1,\\nabla^2 h_2) \\big] \\\\\n&\\quad + g(\\nabla^k h_1,\\nabla^k h_2)\\Big)\\,\\mathrm{vol}.\n\\end{aligned}", true]]
 </script>
 <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
