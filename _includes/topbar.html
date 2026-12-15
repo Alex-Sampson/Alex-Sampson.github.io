@@ -1,14 +1,9 @@
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="{{ page.mark_href | default: '/' | relative_url }}" class="mono-mark plain" aria-label="{{ page.mark_label | default: 'Alex Sampson — home' }}">AS</a>
     {% if page.url == '/' -%}
-    <a class="plain" href="{{ '/research/desk/' | relative_url }}" aria-label="Open research desk" title="Open research desk"
-       style="display:grid;place-items:center;flex:0 0 2rem;height:2.25rem;margin-left:calc(.35rem - var(--s-5));margin-right:auto;color:var(--accent)">
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="5" y="3" width="15" height="18" rx="2"/>
-        <path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h4"/>
-      </svg>
-    </a>
+    <a href="{{ '/research/desk/' | relative_url }}" class="mono-mark plain" aria-label="AS — Open research desk">AS</a>
+    {% else -%}
+    <a href="{{ page.mark_href | default: '/' | relative_url }}" class="mono-mark plain" aria-label="{{ page.mark_label | default: 'Alex Sampson — home' }}">AS</a>
     {% endif -%}
     <nav class="topnav" aria-label="Primary">
       {%- assign cur_section = page.section -%}

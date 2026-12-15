@@ -38,7 +38,7 @@ extra_css: /research/desk/desk.css
   </script>
 </head>
 <body class="desk">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#pin">Skip to content</a>
   <header class="mast">
     <div class="wrap">
       <a class="mono-mark plain" href="{{ '/' | relative_url }}" aria-label="Alex Sampson — home">AS</a>
@@ -48,9 +48,28 @@ extra_css: /research/desk/desk.css
       <select id="theme" aria-label="Color theme">
         <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
       </select>
+      <button class="quiet" id="lock" type="button" hidden>Lock desk</button>
     </div>
   </header>
-  <div class="wrap">
+  <div class="wrap" id="gate" role="main" aria-labelledby="gate-title">
+    <div class="workspace">
+      <p class="eyebrow">Alex Sampson</p>
+      <h1 id="gate-title">Research desk</h1>
+      <p id="unlock-info">Enter your PIN to unlock the desk in this browser for seven days.</p>
+      <form id="unlock" autocomplete="off">
+        <label for="pin">PIN</label>
+        <div class="line">
+          <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                 required aria-describedby="unlock-info feedback">
+          <button type="submit" class="primary" disabled>Unlock</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </form>
+      <noscript>Enable JavaScript to unlock the desk.</noscript>
+      <a class="plain" href="{{ '/' | relative_url }}">← Back home</a>
+    </div>
+  </div>
+  <div class="wrap" id="workspace" hidden>
     <nav id="sections" aria-label="Research workspace">
       <a class="plain" href="#desk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 10h18M11 10v10"/></svg>Desk</a>
       <a class="plain" href="#reading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Reading</a>
@@ -61,14 +80,14 @@ extra_css: /research/desk/desk.css
       </button>
     </nav>
     <div id="warning" role="alert"></div>
-    <main id="main" tabindex="-1"><noscript>Enable JavaScript to use the local research desk.</noscript></main>
+    <main id="main" tabindex="-1"></main>
     <footer>
       <span id="storage"></span>
       <details><summary>About local storage</summary>
-        Edits stay in this browser on this origin, shared across its paths. They do not sync. Changing the host or port opens a separate store. Export Markdown before clearing site data.
+        The PIN hides the desk. Edits are stored unencrypted in this browser on this origin, shared across its paths. They do not sync. Changing the host or port opens a separate store. Export Markdown before clearing site data.
       </details>
     </footer>
   </div>
-  <script type="module" src="{{ '/research/desk/app.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/research/desk/access.js' | relative_url }}"></script>
 </body>
 </html>

@@ -32,6 +32,15 @@
 .desk .mono-mark { margin-right:.4rem }
 .desk .back, .desk .slash { color:var(--ink-soft) }
 .desk #theme { margin-left:auto; padding:.35rem .65rem; min-height:2.2rem; font-size:.84rem }
+.desk #lock[hidden], .desk #workspace[hidden], .desk #gate[hidden] { display:none }
+.desk #gate .workspace { max-width:28rem; margin:clamp(3rem,13vh,9rem) auto }
+.desk #gate h1 { margin:.7rem 0 1rem }
+.desk #gate .eyebrow, .desk #feedback { color:var(--accent) }
+.desk #gate a { font:var(--label); color:var(--blue) }
+.desk #unlock { max-width:22rem; margin-top:1.7rem }
+.desk #unlock label { font:var(--small); letter-spacing:.14em; margin-bottom:.45rem }
+.desk #pin { min-width:0; flex:1; font:500 1.15rem var(--mono); letter-spacing:.45em; min-height:2.8rem }
+.desk #feedback { min-height:1.5em; margin:.65rem 0 1.35rem; font:var(--label) }
 .desk nav { gap:2rem; border-bottom:var(--line) }
 .desk nav a {
   font:500 .94rem var(--sans); color:var(--ink-soft); gap:.45rem;
@@ -241,6 +250,9 @@
   .desk .line { gap:.5rem }
 }
 @media(max-width:540px) {
+  .desk .mast .wrap { gap:.5rem }
+  .desk #lock { font-size:.84rem }
+  .desk #theme { padding:.35rem .3rem }
   .desk .export span { display:none }
   .desk .export { min-width:2rem }
   .desk .mast .slash, .desk .mast strong { display:none }
