@@ -1,0 +1,74 @@
+---
+layout: null
+permalink: /research/desk/
+title: Research desk
+description: A research workspace for papers, interactive mathematical experiments and browser-local notes.
+noindex: true
+sitemap: false
+analytics: false
+extra_css: /research/desk/desk.css
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <meta name="referrer" content="no-referrer">
+  <script>
+(() => {
+  const root = document.documentElement;
+  let choice = 'system';
+  try { choice = localStorage.getItem('alex-theme') || choice; } catch {}
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function sync() {
+    root.dataset.theme = choice === 'system' ? (system.matches ? 'dark' : 'light') : choice;
+  }
+  sync();
+  system.addEventListener('change', sync);
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.querySelector('#theme');
+    if (!picker) return;
+    picker.value = choice;
+    picker.onchange = () => {
+      choice = picker.value;
+      sync();
+      try { localStorage.setItem('alex-theme', choice); } catch {}
+    };
+  });
+})();
+  </script>
+</head>
+<body class="desk">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="mono-mark plain" href="{{ '/' | relative_url }}" aria-label="Alex Sampson — home">AS</a>
+      <a class="back plain" href="{{ '/' | relative_url }}#research">Research</a>
+      <span class="slash" aria-hidden="true">/</span>
+      <strong>Research desk</strong>
+      <select id="theme" aria-label="Color theme">
+        <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+      </select>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav id="sections" aria-label="Research workspace">
+      <a class="plain" href="#desk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 10h18M11 10v10"/></svg>Desk</a>
+      <a class="plain" href="#reading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Reading</a>
+      <a class="plain" href="#lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M5 15c3 0 4-10 8-10s3 10 8 10"/></svg>Lab</a>
+      <a class="plain" href="#narrative"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 8h6M9 12h6M9 16h3"/></svg>Narrative</a>
+      <button class="quiet export" aria-label="Export Markdown">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export Markdown</span>
+      </button>
+    </nav>
+    <div id="warning" role="alert"></div>
+    <main id="main" tabindex="-1"><noscript>Enable JavaScript to use the local research desk.</noscript></main>
+    <footer>
+      <span id="storage"></span>
+      <details><summary>About local storage</summary>
+        Edits stay in this browser on this origin, shared across its paths. They do not sync. Changing the host or port opens a separate store. Export Markdown before clearing site data.
+      </details>
+    </footer>
+  </div>
+  <script type="module" src="{{ '/research/desk/app.js' | relative_url }}"></script>
+</body>
+</html>

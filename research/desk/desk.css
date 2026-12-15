@@ -1,0 +1,254 @@
+/* Use the live site's paper, ink, garnet, gold, Legacy Blue and type scales. */
+.desk {
+  --rust: var(--accent);
+  --tint: color-mix(in srgb, var(--blue) 6%, var(--paper));
+  --line: 1px solid var(--rule);
+  --muted: color-mix(in srgb, var(--ink-soft) 70%, var(--ink-faint));
+  --label: 500 .9rem/1.5 var(--sans);
+  --small: 500 .75rem/1.45 var(--mono);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media screen {
+  html[data-theme=dark] .desk {
+    color-scheme:dark;
+    --paper:#211f1d; --ink:#f3ebde; --ink-soft:#d2cabe; --ink-faint:#b6b2a7;
+    --rule:#57524c; --accent:#eea5a5; --accent-ink:#ffd5cb; --accent-soft:#643f42;
+    --blue:#bed5df; --gold-ink:#e0bd78;
+  }
+}
+.desk .wrap { max-width:var(--container); margin:auto; padding:0 clamp(1rem,4vw,2rem) }
+.desk .skip { position:fixed; top:-100px; left:12px; z-index:100; background:var(--paper); padding:8px }
+.desk .skip:focus { top:10px }
+.desk :focus-visible { outline:2px solid var(--blue); outline-offset:4px }
+.desk .mast { border-bottom:var(--line) }
+.desk .mast .wrap, .desk nav, .desk nav a, .desk .line, .desk .actions, .desk button,
+.desk .primary, .desk footer, .desk label, .desk .switches, .desk .filters, .desk .reorder {
+  display:flex; align-items:center; gap:.7rem; flex-wrap:wrap;
+}
+.desk .mast .wrap { min-height:4rem; gap:1rem }
+.desk .mast strong, .desk .back { font:500 1.09rem var(--serif); letter-spacing:-.015em }
+.desk .mono-mark { margin-right:.4rem }
+.desk .back, .desk .slash { color:var(--ink-soft) }
+.desk #theme { margin-left:auto; padding:.35rem .65rem; min-height:2.2rem; font-size:.84rem }
+.desk nav { gap:2rem; border-bottom:var(--line) }
+.desk nav a {
+  font:500 .94rem var(--sans); color:var(--ink-soft); gap:.45rem;
+  padding:.9rem 0; border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+.desk nav svg { width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.desk nav a[aria-current], .desk .switches a[aria-current] { color:var(--accent); border-color:var(--accent) }
+.desk nav a:hover, .desk .quiet:hover { color:var(--accent) }
+.desk .export { margin-left:auto }
+.desk .export[hidden] { display:none }
+.desk .line, .desk footer { justify-content:space-between }
+.desk #warning:not(:empty) { padding:1rem; margin-top:1rem; border:1px solid var(--rust); color:var(--rust); font:var(--label) }
+.desk main:focus, .desk .reader:focus { outline:none }
+.desk button, .desk select, .desk input, .desk textarea, .desk .primary {
+  font:var(--label); border:var(--line); border-radius:4px; background:transparent;
+  color:var(--ink); min-height:2.5rem; padding:.5rem .8rem; max-width:100%;
+}
+.desk button, .desk select, .desk input[type=checkbox] { cursor:pointer }
+.desk select { background:var(--paper) }
+.desk button:disabled { opacity:.35; cursor:default }
+.desk button:not(.quiet,.primary):enabled:hover { background:var(--tint) }
+.desk label { font:var(--label); gap:.55rem }
+.desk .quiet { padding:.35rem 0; color:var(--blue); border:none; font:var(--label); gap:.45rem }
+.desk .primary { display:inline-flex; background:var(--blue); color:var(--paper); border:0; padding:.7rem 1.15rem; gap:1rem }
+.desk .primary:hover { background:var(--ink) }
+.desk .primary span { font-size:1.2rem; line-height:1 }
+.desk input[type=checkbox] { margin:0; padding:0; accent-color:var(--blue); min-height:0 }
+.desk input[type=checkbox] { width:1.1rem; height:1.1rem }
+.desk textarea, .desk input[type=text], .desk input[type=search] {
+  display:block; width:100%; background:color-mix(in srgb,var(--paper) 91%,var(--ink) 3%);
+  font:400 1.05rem/1.5 var(--serif); padding:.8rem 1rem; resize:vertical;
+}
+.desk textarea { margin:.5rem 0; min-height:7rem; field-sizing:content }
+.desk input::placeholder, .desk textarea::placeholder { color:var(--muted) }
+.desk .lab figure, .desk .study { margin:0; min-width:0 }
+.desk figure svg, .desk .mini svg { display:block; width:100%; color:var(--blue); overflow:visible }
+.desk svg text { font:italic 16px var(--serif); text-anchor:middle; stroke:none; fill:var(--ink-soft) }
+.desk small, .desk #matches { color:var(--accent); font:var(--small); letter-spacing:.02em }
+.desk .reader .eyebrow { color:var(--accent); text-transform:uppercase; font:.78rem var(--sans); letter-spacing:.16em }
+.desk .workspace h1 { font-size:clamp(2.35rem,5vw,4rem); margin:0 0 1.3rem; line-height:1.05; letter-spacing:-.025em }
+.desk .workspace h2 { font-size:clamp(1.7rem,3vw,2.12rem); margin:1.1rem 0 .7rem; line-height:1.12 }
+.desk .workspace p { color:var(--ink-soft); margin-bottom:1.1rem }
+.desk .next, .desk .library, .desk .lab {
+  display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center;
+  gap:clamp(2rem,4vw,4rem);
+}
+.desk .hero, .desk .dashboard, .desk .pair {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:clamp(2rem,4vw,4rem);
+}
+.desk .hero { align-items:center; padding:clamp(1.5rem,3vw,2.6rem) 0 }
+.desk .eyebrow {
+  display:flex; align-items:center; gap:.65rem; text-transform:uppercase;
+  font:600 .75rem/1.45 var(--sans); letter-spacing:.17em; margin:0; color:var(--accent);
+}
+.desk .eyebrow::before { content:""; width:6px; height:6px; transform:rotate(45deg); background:var(--accent) }
+.desk .hero h1 {
+  font-size:clamp(2.5rem,4.65vw,3.8rem); line-height:1.03; font-weight:500;
+  letter-spacing:-.025em; margin:.85rem 0 1rem;
+}
+.desk .hero em { display:block; color:var(--accent); font-weight:400 }
+.desk .hero p { font-size:clamp(1.1rem,1.45vw,1.25rem); line-height:1.5; color:var(--ink-soft); max-width:53ch; margin:0 }
+.desk .study canvas { width:100%; height:auto; display:block }
+.desk .dashboard, .desk .checkpoint { padding:1.35rem 0 1.65rem; border-top:var(--line) }
+.desk .dashboard { gap:0 }
+.desk .dashboard section:first-child { padding-right:clamp(1.4rem,3vw,2.7rem); border-right:var(--line) }
+.desk .dashboard section+section { padding-left:clamp(1.4rem,3vw,2.7rem) }
+.desk .dashboard .line { min-height:2.5rem }
+.desk .dashboard h3 { font-size:1.65rem; margin:.7rem 0 .4rem; line-height:1.18 }
+.desk .next { gap:1rem; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+.desk .next h3 { font-size:clamp(1.8rem,2.6vw,2.1rem) }
+.desk .dashboard p, .desk .pair p { color:var(--ink-soft); margin:0 0 1rem }
+.desk .mini { background:var(--tint); padding:1rem .55rem; border-radius:3px }
+.desk .mini svg { max-height:10rem }
+.desk .mini svg text { font-size:21px }
+.desk .counter { font:var(--small); color:var(--muted) }
+.desk .paper-title { font-style:italic; line-height:1.4 }
+.desk .pair { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; margin-top:.85rem }
+.desk .pair p { margin-bottom:.5rem }
+.desk .pair h3 { font-size:1.25rem; margin:0 0 .4rem }
+.desk .pair label { display:block }
+.desk .pair a { color:var(--accent); font:var(--label) }
+.desk .transport {
+  display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; justify-content:center;
+  margin:.8rem auto 0; max-width:100%;
+}
+.desk .transport button { min-width:2.5rem; padding:.25rem; justify-content:center; border-radius:50%; font:1.6rem/1 var(--serif) }
+.desk .transport .play { border-radius:2rem; gap:.4rem; font:var(--label); min-width:5.4rem; color:var(--accent) }
+.desk .play span { font-size:.78rem }
+.desk .position { width:100%; text-align:center; font:var(--small); color:var(--muted) }
+.desk .study .transport { gap:.45rem; margin-top:.3rem }
+.desk .study .transport .position { width:6rem; font-size:.75rem }
+.desk .study .transport button { min-height:2.15rem; min-width:2.15rem }
+.desk .study .transport .play { min-width:5rem; font-size:.84rem }
+.desk footer, .desk .method { border-top:var(--line); padding:2rem 0 }
+.desk .progress { display:flex; gap:5px; margin:.45rem 0 .85rem }
+.desk .progress span { flex:1; height:4px; background:var(--rule) }
+.desk .progress .done { background:var(--blue) }
+.desk .progress .started { background:linear-gradient(90deg,var(--blue) 50%,var(--rule) 50%) }
+.desk .more, .desk .actions a:not(.primary), .desk #saved { font:var(--label); color:var(--accent) }
+.desk .pair p, .desk .notebook p { white-space:pre-wrap }
+.desk footer { align-items:center; color:var(--muted); font:400 .86rem/1.5 var(--sans); margin-top:1.4rem }
+.desk footer details { max-width:47ch }
+.desk footer summary { text-align:right; padding:0; font:inherit; color:var(--blue) }
+.desk .line.title { margin:2.5rem 0 1.5rem }
+.desk .title h1 { margin:0 }
+.desk .filters { margin-bottom:2rem; gap:1rem }
+.desk .filters input { flex:1; min-width:12rem; padding:.55rem 1rem; font:1rem var(--sans) }
+.desk .filters select { min-height:2.75rem }
+.desk .library { align-items:start; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) }
+
+.desk #papers { position:relative; overflow:auto; max-height:69vh; padding:.25rem }
+.desk #papers a { display:block; font-size:1rem; line-height:1.4; padding:1rem; border-bottom:1px solid var(--rule) }
+.desk #papers a span { display:flex; justify-content:space-between; gap:.5rem; font:var(--label); color:var(--blue); margin-bottom:.4rem }
+.desk #papers a:hover, .desk #papers [aria-current] { background:var(--tint) }
+.desk #papers [aria-current] { box-shadow:inset 3px 0 var(--blue) }
+.desk .reader { scroll-margin-top:1rem }
+.desk .reader:focus-visible { outline:2px solid var(--blue); outline-offset:6px }
+.desk #jump { font-size:.83rem }
+.desk #matches { margin:0 }
+.desk #pick { display:flex; gap:.5rem; flex-wrap:wrap }
+.desk .reader h2 { font-size:clamp(1.6rem,2.7vw,2.1rem); line-height:1.2 }
+.desk .actions { gap:1.25rem; margin:1.4rem 0 }
+.desk .actions label { margin-left:auto }
+.desk .reader h3 { border-top:var(--line); padding-top:1.5rem; margin-top:1.4rem }
+.desk .switches { padding:2rem 0; gap:.5rem 1.8rem }
+.desk .switches a { font:var(--label); color:var(--ink-soft); padding:.55rem 0; background:none; border-bottom:2px solid var(--rule) }
+.desk .switches a:hover { border-color:var(--blue) }
+.desk .lab { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); margin:1rem 0 2rem }
+.desk .lab h1 { font-size:clamp(2rem,4vw,3.2rem) }
+.desk #settings { display:grid; gap:.85rem; margin-top:1.6rem }
+.desk #settings label { min-height:1.8rem }
+.desk .lab .actions { margin:.6rem 0 0 }
+.desk #settings select { margin-left:auto }
+.desk .lab figure { background:var(--tint); padding:1.5rem; border-radius:5px }
+.desk .lab svg { max-height:310px }
+.desk .lab figcaption { margin:1rem auto 0; font:400 .92rem/1.5 var(--sans); text-align:center; max-width:52ch }
+.desk .results { border-top:var(--line); padding-top:1.4rem }
+.desk dl { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:0 0 1.2rem }
+.desk dt, .desk th { font:var(--label); color:var(--ink-soft) }
+.desk dd { margin:.4rem 0 0; font:400 clamp(1.05rem,2.1vw,1.55rem) var(--mono); color:var(--blue) }
+.desk table { width:100%; border-collapse:collapse; margin-bottom:1.2rem }
+.desk th, .desk td { padding:.5rem; text-align:right; border-bottom:1px solid var(--rule) }
+.desk th:first-child { text-align:left }
+.desk td { font:400 1rem var(--mono); color:var(--blue) }
+.desk .method { padding:1rem 0 }
+.desk .method p { max-width:70ch; margin:1rem auto }
+.desk math { margin:1.6rem auto; font-size:1.25rem }
+.desk .notebook { max-width:780px; margin:auto }
+.desk #outline section, .desk .notebook article { margin-top:1.7rem; padding-top:1.6rem; border-top:var(--line) }
+.desk .notebook h2 { margin-top:2rem }
+.desk .notebook input[type=text] { font-size:1.4rem; margin:1rem 0 .6rem; font-weight:500; line-height:1.2 }
+.desk .record { background:var(--tint); border-left:3px solid var(--blue); padding:1rem 1.2rem; margin:.8rem 0 }
+.desk .record p { margin:.65rem 0 }
+.desk .reorder { gap:.4rem }
+.desk .reorder button { min-width:2.5rem; justify-content:center }
+/* Leave the checkpoint in view on shorter laptop displays. */
+@media(min-width:941px) and (max-height:875px) {
+  .desk .mast .wrap { min-height:3.5rem }
+  .desk nav a { padding:.7rem 0 }
+  .desk .hero { padding:1.1rem 0 }
+  .desk .hero h1 { font-size:clamp(2.5rem,4vw,3.2rem); margin:.65rem 0 .75rem }
+  .desk .hero p { font-size:var(--step-1); max-width:none }
+  .desk .study canvas { max-width:21rem; margin:auto }
+  .desk .dashboard, .desk .checkpoint { padding:.65rem 0 1rem }
+  .desk .dashboard h3 { margin-top:.45rem }
+  .desk .pair { margin-top:.35rem }
+  .desk .dashboard p, .desk .pair p { margin-bottom:.65rem }
+}
+@media(max-width:940px) {
+  .desk .next { display:block }
+  .desk .mini { display:none }
+  .desk .dashboard { grid-template-columns:1fr 1fr }
+  .desk .hero { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:1rem }
+  .desk nav { gap:1.25rem }
+}
+@media(max-width:760px) {
+  .desk .hero, .desk .dashboard, .desk .pair, .desk .library, .desk .lab { grid-template-columns:minmax(0,1fr); gap:1.25rem }
+  .desk .mast .wrap { gap:.65rem; min-height:3.6rem }
+  .desk .mast .mono-mark { margin:0 }
+  .desk .mast strong, .desk .mast .back { font-size:1rem }
+  .desk nav { justify-content:space-between; gap:.3rem }
+  .desk nav a { font-size:.9rem; padding:.85rem 0 }
+  .desk nav a svg { display:none }
+  .desk .export { margin-left:0; justify-content:center }
+  .desk .hero h1 { font-size:clamp(2.1rem,9.4vw,3rem) }
+  .desk .hero p { font-size:1.08rem }
+  .desk .hero figure { width:100%; max-width:20rem; margin:auto }
+  .desk .dashboard section:first-child { padding-right:0; border:none }
+  .desk .dashboard section+section { padding:1rem 0 0; border-top:var(--line) }
+  .desk .dashboard, .desk .checkpoint { padding:1rem 0 1.25rem }
+  .desk .filters { gap:.5rem; margin-bottom:1rem }
+  .desk .filters input { min-width:100% }
+  .desk #papers { max-height:13rem }
+  .desk .reader { scroll-margin-top:0 }
+  .desk .actions label { margin-left:0 }
+  .desk .switches { gap:.2rem 1rem; padding:1rem 0 }
+  .desk .lab figure { padding:1rem .65rem }
+  .desk dl { grid-template-columns:1fr; gap:.55rem }
+  .desk dl div { display:flex; justify-content:space-between; gap:.6rem }
+  .desk dd { margin:0 }
+  .desk td, .desk th { font-size:clamp(.69rem,3.45vw,.9rem); padding:.5rem .15rem }
+  .desk footer summary { text-align:left }
+  .desk .line.title { margin-top:1.8rem }
+  .desk select { padding:.4rem; font-size:.9rem }
+  .desk .line { gap:.5rem }
+}
+@media(max-width:540px) {
+  .desk .export span { display:none }
+  .desk .export { min-width:2rem }
+  .desk .mast .slash, .desk .mast strong { display:none }
+  .desk .mast .back::before { content:"← " }
+  .desk .switches { display:grid; gap:.1rem }
+  .desk .switches a { padding:.45rem 0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .desk *, .desk *::before, .desk *::after { transition:none!important; animation:none!important }
+}
+@media print { .desk nav,.desk .actions,.desk footer,.desk button {display:none} }

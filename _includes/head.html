@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}">
 {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
 
-{% if site.umami.website_id %}
+{% if site.umami.website_id and page.analytics != false %}
 <script defer src="{{ site.umami.script }}" data-website-id="{{ site.umami.website_id }}"></script>
 {% endif %}
 
