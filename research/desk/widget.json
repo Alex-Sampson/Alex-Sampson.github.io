@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-15",
+  "project": "Varifold Signatures for Evolving Shapes",
+  "current": "Hartman et al.",
+  "checkpoint": "§§2.1–2.3: reconstruct Eq. (4), locate the supervision",
+  "blocker": "How much measured area comes from remeshing alone?",
+  "nextExperiment": "Stationary square",
+  "firstPass": { "finished": 0, "reading": 1, "total": 6 },
+  "weekly": { "target": 2, "finishedThisWeek": 0, "weekStart": "2026-12-14" },
+  "deadline": { "label": "Check-in with Bauer", "date": "2027-01-06" }
+}
