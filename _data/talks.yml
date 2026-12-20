@@ -23,3 +23,9 @@ decks:
     slides: 35
     updated: 2026-12-08
     event_tbd: true
+
+  - id: euler-lagrange-equation
+    title: "The Euler Lagrange Equation"
+    description: "Scott Payne and Alex Sampson introduce the calculus of variations and the Euler Lagrange equation, with examples in geometry and mechanics."
+    slides: 36
+    updated: 2026-12-19
