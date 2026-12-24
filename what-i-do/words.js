@@ -55,6 +55,9 @@ const MINE={0:{p:'Alex Sampson. Ph.D. student in mathematics, Florida State Univ
  1:{h:'Well, for one, I teach calculus.',who:'a'},2:{p:'In problem 2, one lost term turned a climbing curve flat. In problem 3, the units just went missing. I try to find the exact step.',who:'a'},3:{h:'Then I do that for every student, every single week.',who:'a'},
  4:{h:'And then I go to class myself.'},5:{},6:{},6.5:{},7:{},8:{},9:{who:'a'},10:{k:'Shape analysis'},11:{k:'Shape analysis'},12:{},13:{},13.5:{},14:{},14.5:{},15:{k:'My advisor'},
  20:{who:'a',secs:7.7,join:[15,15.38,19.33,.31]},21:{who:'a'},22:{who:'a'},23:{who:'a'},
- 32:{h:'So that’s what I do all day.',p:'Alex Sampson',note:'AI helped build this talk.',secs:7,join:[23,23.385,31.235,.33]}};
-// n: where each scene stands in the full talk. join: two scenes that are not neighbours there. The film runs from the first number to the second, dissolves in the open sky, and goes on from the third. The fourth is how far along that happens.
+ 24:{who:'a'},25:{who:'a'},26:{who:'a'},27:{},27.3:{},27.6:{},28:{},29:{},
+ 30:{h:'Well, I took a different one.',p:'My background isn’t traditional. I’ve explored more of the field, on a less ‘successful’ timeline. I think this new era rewards the well traveled over the hyperfixated, and that’s exciting!',who:'a',m:[['In terms of geometry',String.raw`\hspace{1.5em}\pt{\ca{L(\gamma)}}\hspace{2.2em}\ge\hspace{2.2em}\pt{\cb{d(p,q)}}\hspace{.6em}`,['my route','the straight line']]],note:'A drawing, not my exact route.'},
+ 30.3:{h:'So given AI, am I worried about jobs?'},30.6:{who:'a'},31:{who:'a'},
+ 32:{h:'So that’s what I do all day.',p:'Alex Sampson'}};
+// n: where each scene stands in the full talk. join: this scene follows one that is not its neighbour there. The film runs from the first number to the second, dissolves in the open sky, and goes on from the third. The fourth is how far along that happens.
 export const FULL=ALL.map(w=>w.f),WORDS=SOLO?ALL.map((w,n)=>MINE[w.f]&&{...w,...MINE[w.f],n}).filter(Boolean):ALL.map((w,n)=>({...w,n}));

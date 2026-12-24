@@ -1,7 +1,7 @@
 // The sound effects. The rules, and the reason for each sound, are in _design/what-i-do/sound-plan.md:
 // only the important moments sound, and most of them are a strum. woodblock is kept for the steps toward pi, the hops toward the hole, the computer, and the map pages landing on the globe.
 // every note is taken from the chord the music is playing at that moment. there is no metal and no glass.
-import {ERAS,S0,ST,PLAY,ATLAS} from './pace.js';import {clip,mix,TAU} from './instruments.js';
+import {SOLO} from './words.js';import {ERAS,S0,ST,PLAY,ATLAS} from './pace.js';import {clip,mix,TAU} from './instruments.js';
 // the meadowlark's song: five clear whistles, then a quick run down. [seconds, length, step of the chord]. the bird on screen opens its bill to the same list
 export const SONG={at:2.0,len:2.0,notes:[[0,.24,5],[.32,.15,4],[.54,.30,6],[.92,.15,3],[1.13,.22,4],[1.42,.07,6],[1.50,.07,5],[1.58,.07,4],[1.66,.07,3],[1.74,.20,2]]};
 const span=(n,f)=>[...Array(n)].map((_,i)=>f(i,n>1?i/(n-1):0)),ease=x=>x*x*(3-2*x);
@@ -82,7 +82,7 @@ const at={
    ...BITS.map(([b,u,r])=>[ERA(4,.09+.80*u),'knock',C([4,2,3,0][r],72),.46,mix(-.1,.5,u)]),                                   // the ones in the code
    ...span(5,(i,u)=>pick(ERA(5,.06+.80*u),[0,2,4,5,7][i],.52,mix(0,.5,u),57)),roll(ERA(5,1)+.15,.62,.3)]},
  // two routes that wander, cross, and end together. guitar for Alex, cello for Scott
- 30:{ev:[...span(9,(i,u)=>pick(.45+7.9*u,[0,2,4,3,5,3,4,6,5][i],.52,.35+.32*Math.sin(i*2.5),62)),...span(9,(i,u)=>bow(.62+7.6*u,C([4,3,5,2,3,1,4,3,2][i],50),.86,.42,.35-.32*Math.sin(i*2.5+.6))),strum(8.85,.78,.4,{slow:.045})]},
+ 30:{ev:[...span(9,(i,u)=>pick(.45+7.9*u,[0,2,4,3,5,3,4,6,5][i],.52,.35+.32*Math.sin(i*2.5),62)),...(SOLO?[]:span(9,(i,u)=>bow(.62+7.6*u,C([4,3,5,2,3,1,4,3,2][i],50),.86,.42,.35-.32*Math.sin(i*2.5+.6)))),strum(8.85,.78,.4,{slow:.045})]},
  // the jobs chart: the tallest bar stops growing
  30.3:{ev:[strum(2.66,.66,.45,{slow:.045})]},
  // four stories, and one sound for the moment each is about: the clue, the check mark, the picture coming clear, the lock

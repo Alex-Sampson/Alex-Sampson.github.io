@@ -1,4 +1,4 @@
-import {THREE,clip,mix,smooth,RES,torn} from './kit.js';import {stage} from './stage.js';import {WORDS,FULL,SOLO} from './words.js';import {sound,prepare} from './sound.js';import {paced as pacedAll,longer as longerAll} from './pace.js';import katex from 'katex';
+import {THREE,clip,mix,smooth,RES,torn} from './kit.js';import {stage} from './stage.js';import {WORDS,FULL} from './words.js';import {sound,prepare} from './sound.js';import {paced as pacedAll,longer as longerAll} from './pace.js';import katex from 'katex';
 const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search),LAST=WORDS.length-1,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fz=qs.has('p')?{p:+qs.get('p'),s:+(qs.get('s')??30)}:null;
 const step_=()=>{return new Promise(r=>setTimeout(r,fz?0:16))};
 let ren;try{ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!fz})}catch(e){$('load').querySelector('.say').textContent='This talk needs WebGL 2. Please try a current version of Chrome, Safari, Edge or Firefox.';throw e}
@@ -67,7 +67,7 @@ function render(p){over(p);S.update({p:film(p),t:now,tau:tauS,asp:innerWidth/inn
 let prev=0,slow=0,n=0;
 function frame(ms){const t=ms/1000,rawd=t-prev,dt=Math.min(.1,rawd);prev=t;now+=dt;once();
   if(t0>=0){rate+=(want-rate)*(1-Math.exp(-dt*5));tt+=dt*rate;const u=clip(tt/dur),c0=pos;pos=mix(from,goal,easy(u))+(v0?(v0*dur-.45*(goal-from))*u*(1-u)*(1-u):0);cur=paced(pos);if(dt>0)vel=(pos-c0)/dt;if(u>=1){cur=pos=goal;t0=-1;vel=0;arrive(goal);if(queue&&goal<LAST){const q=queue-1;go(goal+1);want=2;queue=q}}}else if(auto&&now-rest>WORDS[goal].hold){if(goal<LAST)go(goal+1);else play(false)}
-  render(cur);if(E&&heard&&E.ctx.state==='running')E.frame(E.ctx.currentTime,now,SOLO&&film(cur)>31?Math.max(31.42,film(cur)):film(cur),tauS,S.gait());
+  render(cur);if(E&&heard&&E.ctx.state==='running')E.frame(E.ctx.currentTime,now,film(cur),tauS,S.gait());
   if(document.visibilityState==='visible'&&++n>30){if(rawd>.4)slow=0;else if(rawd>.030)slow++;else slow=Math.max(0,slow-.5);if(slow>22&&scale>.56){scale*=.84;slow=0;size()}}
   requestAnimationFrame(frame)}
 /* controls */
@@ -91,6 +91,6 @@ let td=null;addEventListener('pointerdown',e=>{wake();if(!e.target.closest('#nav
 if(fz)await document.fonts.ready;relabel();
 if(fz){document.body.classList.add('still');now=fz.s;$('nav').style.display=$('talk-controls').style.display='none';render(fz.p);render(fz.p);$('load').remove();document.title='ready'}
 else{const h=parseInt(location.hash.slice(1));if(h>1&&h<=LAST+1){cur=pos=goal=h-1;arrive(cur)}arrived[0]=0;
-  await step_('Almost there');S.scene.traverse(o=>{o.vis=o.visible});for(const p of SOLO?[1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,18.2,18.7,19,20,21,22,22.3,22.8,23]:[1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,20,22,23,25,26,27,28,29,30,30.5,31,31.5,32,32.5,33,34,35.5,36,36.5,37,37.5,38]){render(p);await step_('Almost there')}shown=-1;els.forEach(e=>e.classList.remove('on'));
+  await step_('Almost there');S.scene.traverse(o=>{o.vis=o.visible});for(const q of [1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,20,22,23,25,26,27,28,29,30,30.5,31,31.5,32,32.5,33,34,35.5,36,36.5,37,37.5,38]){const k=WORDS.findIndex(w=>w.n===Math.floor(q)),p=k+q%1;if(k<0)continue;render(p);await step_('Almost there')}shown=-1;els.forEach(e=>e.classList.remove('on'));
   requestAnimationFrame(ms=>{prev=ms/1000;rest=now;frame(ms)});$('load').classList.add('done');setTimeout(()=>{$('load').remove();prepare()},1650);wake();face()}
 window.talk={get sound(){return E&&{on:heard,state:E.ctx.state}},still:(p,s=8)=>{fz.p=p;fz.s=s;now=s;shown=-2;render(p);render(p)},go,get p(){return cur},get scale(){return scale},size:()=>[W,H],S,ren};
