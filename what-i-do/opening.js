@@ -29,7 +29,7 @@ draw();addEventListener('resize',draw);
   for(let i=0;i<M;i++){const[x,y,a]=at(i/M+.25-.03);dots+=`<i style="transform:translate(${n(x)}em,${n(y)}em) rotate(${n(a)}rad)"><b style="animation-delay:${n((i/M-1)*T)}s"></b></i>`}
   const s=document.createElement('style');s.textContent=`@keyframes fly{${fly}}@keyframes shade{${shade}}.air .fly{animation:fly ${T}s linear infinite}.air .shade{animation:shade ${T}s linear infinite}.air b{animation:dash ${T}s linear infinite}`;document.head.append(s);
   const svg=p=>`<svg viewBox="-1.85 -1.45 3.7 2.9">${p}</svg>`,d=document.createElement('div');d.className='air';d.setAttribute('aria-hidden','true');
-  d.innerHTML=dots+`<div class="shade">${svg('<path fill="#3a1216" d="M1.8,0L-1.5,-1.25L-1.1,0L-1.5,1.25Z"/>')}</div><div class="fly">${svg('<path fill="#fae7b0" d="M1.8,0L-1.5,-1.3L-1.05,-.24Z"/><path fill="#ebc77c" d="M1.8,0L-1.5,1.3L-1.05,.24Z"/><path fill="#bf914a" d="M1.8,0L-1.05,-.24L-1.42,0Z"/><path fill="#9a7036" d="M1.8,0L-1.05,.24L-1.42,0Z"/>')}</div>`;box.append(d)}
+  d.innerHTML=dots+`<div class="shade">${svg('<path fill="#3a1216" d="M1.8,0L-1.5,-1.25L-1.1,0L-1.5,1.25Z"/>')}</div><div class="fly">${svg('<path fill="#fae7b0" d="M1.8,0L-1.5,-1.3L-1.05,-.24Z"/><path fill="#ebc77c" d="M1.8,0L-1.5,1.3L-1.05,.24Z"/><path fill="#bf914a" d="M1.8,0L-1.05,-.24L-1.42,0Z"/><path fill="#9a7036" d="M1.8,0L-1.05,.24L-1.42,0Z"/>')}</div><span class="wait">Loading the talk…</span>`;box.append(d)}
 // once the real cover is built, step to exactly where its hills are
 window.GROUND.settle=r=>{if(Math.abs(r-at)*unit>.3)art.style.transform=`translateY(${(r*unit).toFixed(1)}px)`;window.GROUND.off=r-at};
 })();
