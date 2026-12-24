@@ -1041,3 +1041,29 @@ figure.math-fig figcaption {
 .timeline.record > li { padding: var(--s-4) 0; }
 .timeline.record h3 { font-size: var(--step-1); }
 .page-head .provenance { margin: var(--s-3) 0 0; font: 0.8rem/1.5 var(--mono); color: var(--ink-soft); }
+
+/* Home: the card that opens the talk for non-mathematicians (/what-i-do/) */
+a.book-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.1rem, 3vw, 2rem);
+  margin: 0 0 2.75rem;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  background: var(--paper-deep);
+  border: 1px solid var(--paper-edge);
+  color: var(--ink);
+  text-decoration: none;
+}
+a.book-card img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 1px 2px rgb(60 30 20 / .22), 0 10px 22px -10px rgb(60 30 20 / .45); transition: transform .35s ease; }
+a.book-card:hover img { transform: translateY(-3px); }
+a.book-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.book-card-text { display: flex; flex-direction: column; gap: .5rem; }
+.book-card-label { font: 600 .72rem/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.book-card-title { font: 500 clamp(1.35rem, 2.6vw, 1.75rem)/1.2 var(--serif); }
+.book-card-desc { font: 400 1rem/1.5 var(--serif); color: var(--ink-soft); }
+.book-card-go { font: 500 .95rem/1.4 var(--sans); color: var(--accent); }
+a.book-card:hover .book-card-go { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 42em) { a.book-card { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { a.book-card img { transition: none; } a.book-card:hover img { transform: none; } }
+@media print { a.book-card { display: none; } }

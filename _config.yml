@@ -22,6 +22,9 @@ defaults:
   - scope: { path: "talks/*/preview.html" }
     values:
       sitemap: false        # deck title-slide previews (shown in the Talks cards)
+  - scope: { path: "what-i-do" }
+    values:
+      sitemap: false        # talk for family and friends: linked from the home page, not in search
 
 # =====================================================================
 # Analytics
