@@ -9,7 +9,7 @@ const{hills,trace,width}=window.GROUND,contours=(x,w,h,flip,lw)=>{trace(w/h,flip
 // where the outermost line is, at each place across the cover
 const skyline=(A,flip)=>{const f=hills(A);return u=>{let v=.42;while(v<1&&f(flip?A-u:u,v)<.14)v+=.002;return v}};
 // the meadowlark again, stamped: x and y as fractions of its length
-const BIRD=[[[1,.13],[.845,.105],[.80,.06],[.70,.02],[.60,.045],[.555,.11],[.55,.17],[.36,.40],[.14,.70],[0,.88],[.045,.90],[.16,.80],[.30,.79],[.46,.765],[.62,.68],[.73,.52],[.775,.34],[.765,.225],[.835,.165]],[[.47,.76],[.50,.93],[.44,.95],[.60,.95],[.525,.93],[.50,.76]]],CUTS=[[[.735,.285],[.69,.255],[.645,.47],[.665,.60],[.70,.50]],[[.50,.30],[.36,.46],[.14,.75],[.30,.66],[.47,.52],[.545,.36]]];
+export const BIRD=[[[1,.13],[.845,.105],[.80,.06],[.70,.02],[.60,.045],[.555,.11],[.55,.17],[.36,.40],[.14,.70],[0,.88],[.045,.90],[.16,.80],[.30,.79],[.46,.765],[.62,.68],[.73,.52],[.775,.34],[.765,.225],[.835,.165]],[[.47,.76],[.50,.93],[.44,.95],[.60,.95],[.525,.93],[.50,.76]]],CUTS=[[[.735,.285],[.69,.255],[.645,.47],[.665,.60],[.70,.50]],[[.50,.30],[.36,.46],[.14,.75],[.30,.66],[.47,.52],[.545,.36]]];
 const bird=(x,X,Y,s,flip)=>{const D=L=>{x.beginPath();L.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](X+(flip?1-a:a)*s,Y+b*s));x.closePath()};x.save();x.globalCompositeOperation='destination-out';x.lineWidth=.11*s;x.lineJoin='round';D(BIRD[0]);x.stroke();x.restore();x.fillStyle='#fff';BIRD.forEach(L=>{D(L);x.fill()});x.save();x.globalCompositeOperation='destination-out';CUTS.forEach(L=>{D(L);x.fill()});x.beginPath();x.arc(X+(flip?1-.735:.735)*s,Y+.085*s,.016*s,0,7);x.fill();x.restore()};
 /* How the stamp sits in the cloth. A hot die presses the foil down, so its edge is a short slope, and the cloth around it sinks a little toward it.
    Worked out once from the drawing. in each pixel: the slope of the cloth across and up, and how far it has sunk. the crisp edge itself is worked out in the shader. */
@@ -39,7 +39,7 @@ export function book({side,asp,wide,tall,foot=[],env}){
         gd=smoothstep(.14,.86,m0);dip=q.b;vec2 g=vec2(l-r,b-t);slope=((q.rg*255.-128.)/127.*.45+g*.25*step(0.,dot(-g,vec2(-.64,.77))))*(1.-gd)+g*.16*gd;
         // sunk below the cloth: the upper left wall throws its shadow onto the foil, and the cloth at the lower right catches the light
         vec2 toL=vec2(-.64,.77);float th=mix(.30,1.,smoothstep(.22,.62,q.b));shade=0.;for(int i=1;i<=5;i++)shade+=clamp(m0-texture2D(mk,vUv+toL*(.0046*float(i))*th/sz).r,0.,1.)*.2;
-        soft=clamp(1.6*(q.b-texture2D(pr,vUv+toL*.030*th/sz).b),0.,1.);lit=dot(-(q.rg*255.-128.)/127.,toL);rim=dot(-g,toL);sheen=.5+.5*sin(cq.x*1.25-cq.y*1.05+2.6*vn(vec3(cq*vec2(.8,.6),2.))+5.*dot(normalize(vViewPosition),normalize(LX)));}`:''}
+        soft=clamp(1.6*(q.b-texture2D(pr,vUv+toL*.030*th/sz).b),0.,1.);lit=dot(-(q.rg*255.-128.)/127.,toL);rim=dot(-g,toL);if(gd>.001)sheen=.5+.5*sin(cq.x*1.25-cq.y*1.05+2.6*vn(vec3(cq*vec2(.8,.6),2.))+5.*dot(normalize(vViewPosition),normalize(LX)));}`:''}
       float wv=(.5+.25*sin(cq.x*620.)*cos(cq.y*310.)+.25*sin(cq.y*620.)*cos(cq.x*310.))*far+.5*(1.-far),sl=vn(vec3(cq*vec2(26.,240.),1.))*.5+vn(vec3(cq*vec2(240.,26.),2.))*.5,gv=exp(-pow((jx-.20)/.030,2.));
       float hgt=.0016*wv*(1.-.86*gd)-.016*gv;diffuseColor.rgb*=.80+.20*wv+.26*(sl-.5)+.10*fb3(vec3(cq*1.3,4.));diffuseColor.rgb*=1.-.42*gv;
       diffuseColor.rgb*=mix(clamp(1.+.45*max(lit,0.)+1.1*max(rim,0.),1.,1.75),1.,gd);
@@ -48,7 +48,7 @@ export function book({side,asp,wide,tall,foot=[],env}){
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.36+.10*sl,gd);').replace('#include <metalnessmap_fragment>','float metalnessFactor=.80*gd;')
      .replace('#include <normal_fragment_maps>',`{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(hgt)*r1+dFdy(hgt)*r2));
       // the pressed edge, and foil that is never perfectly flat, so its shine drifts across the cover
-      vec2 wa=gd*vec2(vn(vec3(cq*vec2(1.5,1.1),5.))-.5,vn(vec3(cq*vec2(1.1,1.7),8.))-.5)*.20;normal=normalize(normal-(slope.x+wa.x)*normalize(LX)-(slope.y+wa.y)*normalize(LY));}`)};bin.push(m);return m};
+      vec2 wa=vec2(0.);if(gd>.001)wa=gd*vec2(vn(vec3(cq*vec2(1.5,1.1),5.))-.5,vn(vec3(cq*vec2(1.1,1.7),8.))-.5)*.20;normal=normalize(normal-(slope.x+wa.x)*normalize(LX)-(slope.y+wa.y)*normalize(LY));}`)};bin.push(m);return m};
   const face=cloth(1),plain=cloth(0),keep=m=>{bin.push(m);if(m.map)bin.push(m.map);return m};
   // endpaper: pale blue with the same hills
   const blue=flip=>keep(paper({map:tex(canvas(Math.round(900*A),900,(x,w,h)=>{x.fillStyle='#cddde2';x.fillRect(0,0,w,h);x.strokeStyle='#9bb9c5';contours(x,w,h,flip,2.4)}),true),color:0xffffff}));

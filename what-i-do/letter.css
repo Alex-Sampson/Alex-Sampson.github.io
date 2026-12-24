@@ -1,0 +1,14 @@
+/* the words over the paper letter (letter.js). They are laid out in the units of the sheet, 960 by 640, and pinned to it */
+#letter{position:fixed;inset:0;z-index:20;pointer-events:none;color:#1e2b2a}#letter .face{position:absolute;left:0;top:0;width:960px;height:640px;margin:0;transform-origin:0 0;opacity:0;visibility:hidden;cursor:default}
+#letter .hold{position:absolute;left:0;top:0;width:960px;height:640px;transform-origin:0 0;pointer-events:auto;cursor:default}
+#letter .face.on{opacity:1;visibility:visible;transition:opacity .32s}#letter .b{visibility:visible}#letter.live .face.on,#letter.live .a{visibility:visible;pointer-events:auto}#letter.live .a[inert]:not(.on){visibility:hidden}#letter.off{display:none}
+#letter .face svg{position:absolute;inset:0;overflow:visible}#letter :is(h2,label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#letter button{all:unset;box-sizing:border-box;position:absolute;cursor:pointer}#letter :is(.yes,.no){width:236px;height:136px}#letter :is(.yes,.no) span{position:absolute;opacity:0}
+/* the box fills with a light pencil wash under the pointer */
+#letter :is(.yes,.no)::before{content:'';position:absolute;left:29px;top:41px;width:54px;height:54px;background:#8f2f35;opacity:0;transition:opacity .2s}#letter :is(.yes,.no):hover::before{opacity:.14}#letter :is(button,input):focus-visible{outline:3px solid #8f2f35;outline-offset:-10px;border-radius:14px}
+#letter .tick{stroke-dasharray:1;animation:lt-draw .38s cubic-bezier(.4,0,.3,1) both}@keyframes lt-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#letter input{all:unset;box-sizing:border-box;position:absolute;width:440px;height:96px;padding-left:11.4px;font:400 72px/96px 'IBM Plex Mono',ui-monospace,monospace;font-family:'Source Serif 4',Georgia,serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:calc(98px - 1ch);caret-color:#8f2f35;user-select:text;-webkit-user-select:text;clip-path:inset(0 50px 0 0)}#letter input:focus-visible{outline:none}#letter input::selection{background:#ebc77c77}
+#letter p{position:absolute;left:92px;top:528px;margin:0;font:400 34px/1.2 'Source Serif 4',Georgia,serif;color:#8f2f35}#letter p.hint{color:#5a5650}
+#letter .mind{right:74px;top:512px;padding:22px 10px;margin:-22px 0 0;font:400 32px/1.3 'Source Serif 4',Georgia,serif;color:#5a5650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:#5a565066}#letter .mind:hover{color:#8f2f35}
+#letter .wrong input{animation:lt-no .5s ease}@keyframes lt-no{20%{transform:translateX(-11px)}45%{transform:translateX(9px)}72%{transform:translateX(-5px)}}
+#letter .post{transform-origin:690px 196px;animation:lt-post .26s cubic-bezier(.5,0,.9,.6) both}@keyframes lt-post{from{opacity:0;transform:scale(1.7) rotate(-14deg)}to{opacity:1;transform:rotate(-8deg)}}
