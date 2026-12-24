@@ -4,8 +4,12 @@
 // A list of formulas in one entry makes a row: one strip of paper each.
 // k: small label. h: headline. p: small line. who: a = Alex's ink, s = Scott's paint, b = both.
 // at: where the words sit (l left, r right, t top, b bottom). u: words that get a brush stroke. secs: travel time. hold: autoplay wait.
-export const PRINT=['So, what do you','do all day?'],PRINT_END=['So that’s what','we do all day.'],PRINT_TALL=['So, what','do you do','all day?'],PRINT_END_TALL=['So that’s','what we do','all day.'];
-export const WORDS=[
+// There are two cuts of this talk, from one set of files. The full one is by Alex and Scott. Alex's own (SOLO, chosen by the page: window.CUT='alex')
+// keeps the scenes listed in MINE, by film place, with the words changed as shown there.
+export const SOLO=globalThis.CUT==='alex';
+export const PRINT=['So, what do you','do all day?'],PRINT_TALL=['So, what','do you do','all day?'],PRINT_END=['So that’s what',SOLO?'I do all day.':'we do all day.'],PRINT_END_TALL=['So that’s',SOLO?'what I do':'what we do','all day.'];
+export const BY=SOLO?'Alex Sampson':'Alex Sampson and Scott Payne',ROLE=SOLO?'Ph.D. student in mathematics':'Ph.D. students in mathematics';
+const ALL=[
 {h:'So, what do you do all day?',printed:1,p:'Alex Sampson and Scott Payne. Ph.D. students in mathematics, Florida State University.',at:'b',hold:5.5,f:0},
 {k:'Teaching',h:'Well, for one, we teach calculus.',u:'teach',p:'Let’s look at one page of homework. There are three problems, and two mistakes.',at:'l',who:'b',secs:9,hold:5,note:'An invented page, not a real student’s work.',m:[['The derivative',String.raw`\ca{f'(1)}=\lim_{h\to 0}\frac{\pt{f(1+h)-f(1)}}{\pt{h}}`,['run','^rise']]],f:1},
 {k:'Teaching',slim:1,h:'So where did a good idea go wrong?',u:'go wrong',p:'In problem 2, one lost term turned a climbing curve flat. In problem 3, the units just went missing. We try to find the exact step.',at:'l',who:'b',secs:3.4,hold:15.5,m:[['The missing term',String.raw`(1+h)^2=1+\pt{\ca{2h}}+h^2`,['lost']],['So the slope is',String.raw`\lim_{h\to 0}\frac{\ca{2h}+h^2}{h}=\lim_{h\to 0}\,(\ca2+h)=\ca2`]],f:2},
@@ -47,3 +51,10 @@ export const WORDS=[
 {k:'What we bring',veil:.6,deep:1,big:1,h:'One equation is behind all four of these!',u:'One equation',p:'Heat, photos, money, and ink look like four different problems. Spotting that they’re the same one is what we’re trained to do.',at:'l',who:'b',secs:5.4,hold:12.5,m:[['',String.raw`\hspace{.62em}\pt{\ca{\frac{\partial u}{\partial t}}}\hspace{.95em}=\hspace{.95em}\pt{\cb{\Delta u}}\hspace{.2em}`,['how fast it changes','how uneven it is']]],note:'Each picture is computed from this equation. The option price needs a change of variables first.',f:31},
 {h:'So that’s what we do all day.',printed:1,p:'Alex Sampson and Scott Payne',at:'b',secs:6,hold:12,f:32}
 ];
+const MINE={0:{p:'Alex Sampson. Ph.D. student in mathematics, Florida State University.'},
+ 1:{h:'Well, for one, I teach calculus.',who:'a'},2:{p:'In problem 2, one lost term turned a climbing curve flat. In problem 3, the units just went missing. I try to find the exact step.',who:'a'},3:{h:'Then I do that for every student, every single week.',who:'a'},
+ 4:{h:'And then I go to class myself.'},5:{},6:{},6.5:{},7:{},8:{},9:{who:'a'},10:{k:'Shape analysis'},11:{k:'Shape analysis'},12:{},13:{},13.5:{},14:{},14.5:{},15:{k:'My advisor'},
+ 20:{who:'a',secs:7.7,join:[15,15.38,19.33,.31]},21:{who:'a'},22:{who:'a'},23:{who:'a'},
+ 32:{h:'So that’s what I do all day.',p:'Alex Sampson',note:'AI helped build this talk.',secs:7,join:[23,23.385,31.235,.33]}};
+// n: where each scene stands in the full talk. join: two scenes that are not neighbours there. The film runs from the first number to the second, dissolves in the open sky, and goes on from the third. The fourth is how far along that happens.
+export const FULL=ALL.map(w=>w.f),WORDS=SOLO?ALL.map((w,n)=>MINE[w.f]&&{...w,...MINE[w.f],n}).filter(Boolean):ALL.map((w,n)=>({...w,n}));

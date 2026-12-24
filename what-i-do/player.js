@@ -1,4 +1,4 @@
-import {THREE,clip,mix,smooth,RES,torn} from './kit.js';import {stage} from './stage.js';import {WORDS} from './words.js';import {sound,prepare} from './sound.js';import {paced,longer} from './pace.js';import katex from 'katex';
+import {THREE,clip,mix,smooth,RES,torn} from './kit.js';import {stage} from './stage.js';import {WORDS,FULL,SOLO} from './words.js';import {sound,prepare} from './sound.js';import {paced as pacedAll,longer as longerAll} from './pace.js';import katex from 'katex';
 const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search),LAST=WORDS.length-1,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fz=qs.has('p')?{p:+qs.get('p'),s:+(qs.get('s')??30)}:null;
 const step_=()=>{return new Promise(r=>setTimeout(r,fz?0:16))};
 let ren;try{ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!fz})}catch(e){$('load').querySelector('.say').textContent='This talk needs WebGL 2. Please try a current version of Chrome, Safari, Edge or Firefox.';throw e}
@@ -41,7 +41,12 @@ const rise=(k,x,y)=>{const n=$('note');if(innerWidth/innerHeight>.9||!(+n.style.
 const label=p=>{for(const k of tags){const t=p<=k.b+.04?tau(k.b)-(k.w||0):0,o=p>k.b-.02&&p<k.b+.06?clip(t/.7)*(1-clip((p-k.b-.01)/.05)):0;if(o<.01){if(k.o){k.e.style.opacity=0;k.o=0}continue}pv.set(...k.at(innerWidth/innerHeight<.9)).project(S.cam);k.o=o;k.e.style.opacity=o;k.e.style.transform=`translate(${((pv.x+1)/2*innerWidth).toFixed(1)}px,${rise(k,(pv.x+1)/2*innerWidth,(1-pv.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-50%) rotate(${((tags.indexOf(k)*37)%23-11)*.13}deg)`}};
 /* time */
 let want=1,rate=1,queue=0,tt=0,v0=0,vel=0,left=WORDS.map(()=>0),cur=0,from=0,goal=0,t0=-1,dur=0,now=0,arrived=WORDS.map(()=>-1e9),auto=false,rest=0,shown=-1,wasBack=false,pos=0;   // pos walks evenly; cur is where that puts the film
-const FILM=WORDS.map(w=>w.f),film=c=>{const i=Math.min(LAST,Math.floor(c));return i>=LAST?FILM[LAST]:mix(FILM[i],FILM[i+1],c-i)},tauS=f=>tau(FILM.indexOf(f));
+// where the film is, for a place in the full talk
+const FILM=WORDS.map(w=>w.f),reel=c=>{const i=Math.floor(c);return i>=FULL.length-1?FULL[FULL.length-1]:mix(FULL[i],FULL[i+1],c-i)};
+// a scene can follow one that is not its neighbour in the full talk (join, in words.js). half of one move and half of another, each at its own pace
+const back_=(k,f)=>{let a=0,b=1;for(let i=0;i<30;i++){const m=(a+b)/2;reel(pacedAll(k+m))<f?a=m:b=m}return a},JOIN=WORDS.map((w,k)=>{if(!w.join)return;const[,a1,b0,m]=w.join,A=WORDS[k-1].n,B=w.n-1;return{m,A,B,a:back_(A,a1),b:back_(B,b0)}});
+const longer=k=>JOIN[k]?1:longerAll(WORDS[k]?.n??k),paced=x=>{const k=Math.floor(x),f=x-k;return f<=0||k>=LAST||JOIN[k+1]?x:k+pacedAll(WORDS[k].n+f)-WORDS[k].n};
+const film=c=>{const i=Math.min(LAST,Math.floor(c)),u=c-i,J=JOIN[i+1];return i>=LAST?FILM[LAST]:!J||u<=0?mix(FILM[i],FILM[Math.min(LAST,i+1)],u):u<J.m?reel(pacedAll(J.A+J.a*u/J.m)):reel(pacedAll(J.B+mix(J.b,1,(u-J.m)/(1-J.m))))},tauS=f=>tau(FILM.indexOf(f));
 // what was drawn at a stop is undrawn on the way back, rather than cleared
 const LOOP={6.5:[4.9,9.6],14:[.8,12],14.5:[.9,15.32],17:[.8,19],18:[1,14]},hold=(k,T)=>{const l=LOOP[FILM[k]];return l?T>l[0]?l[0]+(T-l[0])%l[1]:T:Math.min(43,Math.max(0,T))};
 // while the talk plays itself, nothing is shown twice: a scene that repeats stops its clock here, when the first pass is complete and at rest, until the next scene has come. paused, it goes round and round, from the same place
@@ -54,13 +59,15 @@ function go(n,instant=false){n=Math.max(0,Math.min(LAST,n));if(n===goal&&t0>=0)r
 const arrive=g=>{if(wasBack&&arrived[g]<=now){rest=now;return}for(let k=0;k<=g;k++)if(arrived[k]<0&&arrived[k]>-1e8||k===g||arrived[k]>now)arrived[k]=k===g?now:-1e6;rest=now};
 function step(d){if(t0>=0&&d>0&&!wasBack){if(want===1)want=2;else queue=Math.min(2,queue+1);return}go(d>0?Math.floor(cur+.001)+1:Math.ceil(cur-.001)-1)}
 const easy=u=>mix(u*u*(3-2*u),u,.45);
-function render(p){S.update({p:film(p),t:now,tau:tauS,asp:innerWidth/innerHeight,still:!!fz});ren.render(S.scene,S.cam);label(p);
+// at a join, what was on screen stays a moment and clears over what comes next
+let seam=null;const over=p=>{const i=Math.floor(p),J=JOIN[i+1],s=i+(J&&p-i>=J.m?.5:0),o=seam;seam=s;if(o===null||fz||t0<0||Math.floor(o)!==i||o===s)return;const c=$('was'),g=ren.domElement,q=i+J.m+(s>o?-1e-4:0);S.update({p:film(q),t:now,tau:tauS,asp:innerWidth/innerHeight,still:false});ren.render(S.scene,S.cam);c.width=g.width;c.height=g.height;c.getContext('2d').drawImage(g,0,0);c.style.transition='none';c.style.opacity=1;c.offsetWidth;c.style.transition='opacity 1.1s ease-in-out';c.style.opacity=0};
+function render(p){over(p);S.update({p:film(p),t:now,tau:tauS,asp:innerWidth/innerHeight,still:!!fz});ren.render(S.scene,S.cam);label(p);
   let on=-1;WORDS.forEach((w,k)=>{if(p>k-(k?.16:9)&&p<k+.10)on=k});if(on!==shown){shown=on;els.forEach((e,k)=>e.classList.toggle('on',k===on));const n=on<0?'':WORDS[on].note||'';if(n){$('note').textContent=n;$('note').box=null;$('note').className=WORDS[on].night?'night':''}$('note').style.transition='opacity .6s';$('note').style.opacity=n?.86:0}
   const mid=p%1,V_=k=>{const w=WORDS[k];return w?.veil||0},k0=Math.floor(p),f=mid<.12?0:mid>.84?1:-1,vk=f<0?-1:k0+f;const v=vk<0?0:V_(vk);if(v)$('veil').className=WORDS[vk]?.night?'night':['','deep','deep tall','low'][WORDS[vk]?.deep||0];$('veil').style.opacity=v;$('bar').style.transform=`scaleX(${p/LAST})`}
 let prev=0,slow=0,n=0;
 function frame(ms){const t=ms/1000,rawd=t-prev,dt=Math.min(.1,rawd);prev=t;now+=dt;once();
   if(t0>=0){rate+=(want-rate)*(1-Math.exp(-dt*5));tt+=dt*rate;const u=clip(tt/dur),c0=pos;pos=mix(from,goal,easy(u))+(v0?(v0*dur-.45*(goal-from))*u*(1-u)*(1-u):0);cur=paced(pos);if(dt>0)vel=(pos-c0)/dt;if(u>=1){cur=pos=goal;t0=-1;vel=0;arrive(goal);if(queue&&goal<LAST){const q=queue-1;go(goal+1);want=2;queue=q}}}else if(auto&&now-rest>WORDS[goal].hold){if(goal<LAST)go(goal+1);else play(false)}
-  render(cur);if(E&&heard&&E.ctx.state==='running')E.frame(E.ctx.currentTime,now,film(cur),tauS,S.gait());
+  render(cur);if(E&&heard&&E.ctx.state==='running')E.frame(E.ctx.currentTime,now,SOLO&&film(cur)>31?Math.max(31.42,film(cur)):film(cur),tauS,S.gait());
   if(document.visibilityState==='visible'&&++n>30){if(rawd>.4)slow=0;else if(rawd>.030)slow++;else slow=Math.max(0,slow-.5);if(slow>22&&scale>.56){scale*=.84;slow=0;size()}}
   requestAnimationFrame(frame)}
 /* controls */
@@ -84,6 +91,6 @@ let td=null;addEventListener('pointerdown',e=>{wake();if(!e.target.closest('#nav
 if(fz)await document.fonts.ready;relabel();
 if(fz){document.body.classList.add('still');now=fz.s;$('nav').style.display=$('talk-controls').style.display='none';render(fz.p);render(fz.p);$('load').remove();document.title='ready'}
 else{const h=parseInt(location.hash.slice(1));if(h>1&&h<=LAST+1){cur=pos=goal=h-1;arrive(cur)}arrived[0]=0;
-  await step_('Almost there');S.scene.traverse(o=>{o.vis=o.visible});for(const p of [1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,20,22,23,25,26,27,28,29,30,30.5,31,31.5,32,32.5,33,34,35.5,36,36.5,37,37.5,38]){render(p);await step_('Almost there')}shown=-1;els.forEach(e=>e.classList.remove('on'));
+  await step_('Almost there');S.scene.traverse(o=>{o.vis=o.visible});for(const p of SOLO?[1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,18.2,18.7,19,20,21,22,22.3,22.8,23]:[1,3,4.5,5,6,7,8,9,10,11,13,14,15,16,17,18,20,22,23,25,26,27,28,29,30,30.5,31,31.5,32,32.5,33,34,35.5,36,36.5,37,37.5,38]){render(p);await step_('Almost there')}shown=-1;els.forEach(e=>e.classList.remove('on'));
   requestAnimationFrame(ms=>{prev=ms/1000;rest=now;frame(ms)});$('load').classList.add('done');setTimeout(()=>{$('load').remove();prepare()},1650);wake();face()}
 window.talk={get sound(){return E&&{on:heard,state:E.ctx.state}},still:(p,s=8)=>{fz.p=p;fz.s=s;now=s;shown=-2;render(p);render(p)},go,get p(){return cur},get scale(){return scale},size:()=>[W,H],S,ren};

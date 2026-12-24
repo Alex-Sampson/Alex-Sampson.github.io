@@ -12,7 +12,7 @@
 <style>
 :root{--ink:#1e2b2a;--soft:#4a4a47;--garnet:#8f2f35;--blue:#2f6f9c;--paper:#faf5ec}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 16px/1.5 'IBM Plex Sans',system-ui,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#was{opacity:0;pointer-events:none}
 .beat{position:fixed;left:5.4vw;top:50%;transform:translateY(-52%);width:min(34vw,680px);pointer-events:none;visibility:hidden;opacity:0;transition:opacity .55s ease,visibility 0s .55s}
 .beat.on{visibility:visible;opacity:1;transition:opacity .2s}
 .beat.night{color:#fdf3e2;--soft:#e4dccf;--garnet:#ffc38a;--blue:#a9d6f2}
@@ -56,16 +56,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* on a touch screen nothing slides down from the top edge, so the corner buttons stay put */
 @media(pointer:coarse){#talk-controls[data-fullscreen]{top:calc(env(safe-area-inset-top,0px) + 4px)}}
 </style><link rel="stylesheet" href="talk-controls.css"></head><body>
-<canvas id="gl" role="img" aria-label="An animated sheet of paper. The words for each scene are read as text."></canvas><div id="cut"></div><div id="veil"></div><div id="tags" aria-hidden="true"></div><div id="beats" aria-live="polite"></div><div id="note"></div><div id="bar"></div>
+<canvas id="gl" role="img" aria-label="An animated sheet of paper. The words for each scene are read as text."></canvas><canvas id="was" width="2" height="2" aria-hidden="true"></canvas><div id="cut"></div><div id="veil"></div><div id="tags" aria-hidden="true"></div><div id="beats" aria-live="polite"></div><div id="note"></div><div id="bar"></div>
 <nav id="nav" aria-label="Presentation"><button id="again" aria-label="Start over" title="Start over (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 7.4a8 8 0 1 1-2 6.6M5.6 3.2v4.9h4.9"/></svg></button><button id="prev" aria-label="Back">←</button><button id="auto">Play</button><button id="next" aria-label="Next">→</button><button id="snd" class="off" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4z"/><path class="s" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.4 9.4l5.2 5.2m0-5.2l-5.2 5.2"/></svg></button></nav>
 <div id="load" role="status" aria-label="Loading"><div class="say"></div></div>
 <nav id="talk-controls" aria-label="Talk controls"><button type="button" aria-label="Enter fullscreen" title="Enter fullscreen" hidden><span class="talk-control-icon" aria-hidden="true"><span class="talk-fullscreen-glyph"><span></span><span></span><span></span><span></span></span></span></button><a href="https://alex-sampson.github.io/" aria-label="Back to Alex’s website" title="Back to Alex’s website"><span class="talk-control-icon" aria-hidden="true"><span class="talk-back-glyph">←</span></span></a><span class="talk-control-status" role="status"></span></nav>
-<script src="opening.js"></script><script src="talk-controls.js"></script>
+<script>window.CUT=window.CUT||new URLSearchParams(location.search).get('cut')</script><script src="opening.js"></script><script src="talk-controls.js"></script>
 <script>
 // Two libraries come from a public host. If it is slow, ask a second host and use whichever answers first.
 (()=>{const hosts=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'],get=async f=>{const one=async(h,wait)=>{await new Promise(r=>setTimeout(r,wait));if(got)return'';const r=await fetch(h+f);if(!r.ok)throw Error(f);return r.text()};let got=false;
   const src=await Promise.any([one(hosts[0],0),one(hosts[1],2000),one(hosts[0],6000)].map(p=>p.then(t=>{if(!t)throw 0;got=true;return t})));return URL.createObjectURL(new Blob([src],{type:'text/javascript'}))};
- Promise.all([get('three@0.170.0/build/three.module.js'),get('katex@0.16.11/dist/katex.mjs')]).then(([three,katex])=>{const m=document.createElement('script');m.type='importmap';m.textContent=JSON.stringify({imports:{three,katex}});document.body.append(m);const s=document.createElement('script');s.type='module';s.src='player.js';document.body.append(s)})
+ Promise.all([get('three@0.170.0/build/three.module.js'),get('katex@0.16.11/dist/katex.mjs')]).then(([three,katex])=>{const m=document.createElement('script');m.type='importmap';m.textContent=JSON.stringify({imports:{three,katex}});document.body.append(m);const s=document.createElement('script');s.type='module';s.src=(window.ROOT||'')+'player.js';document.body.append(s)})
  .catch(()=>{document.getElementById('load').querySelector('.say').innerHTML="Something did not load. Please check the connection.<br><a href='' style='font-size:18px'>Try again</a>"})})()
 </script>
 <script>setTimeout(()=>{const l=document.getElementById("load");if(l&&!window.talk)l.querySelector('.say').innerHTML="This is taking longer than usual.<br><a href='' style='font-size:18px'>Try again</a>"},25000)</script>

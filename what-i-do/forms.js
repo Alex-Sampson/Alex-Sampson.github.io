@@ -3,7 +3,7 @@ import {THREE,clip,mix,smooth,again,tex,canvas} from './kit.js';
 // The heart, the hand and the greyhound are three locations. Everything else is filled in continuously, so neighbors always look alike.
 const NR=28,NA=192,RHO=[...Array(NR)].map((_,i)=>1-Math.pow(1-i/(NR-1),1.55));
 export async function forms(heartPic,handPic,{heart:HP,hand:NP,dog:DP}){
-  const raw=await again(async q=>{const r=await fetch('media/forms.bin'+q);if(!r.ok)throw 0;return new Int16Array(await r.arrayBuffer())}),AW=900,AH=660;
+  const raw=await again(async q=>{const r=await fetch((window.ROOT||'')+'media/forms.bin'+q);if(!r.ok)throw 0;return new Int16Array(await r.arrayBuffer())}),AW=900,AH=660;
   const atlas=tex(canvas(AW,AH,x=>{x.fillStyle='#f3e9da';x.fillRect(0,0,AW,AH);x.drawImage(heartPic,0,0,440,660);x.globalCompositeOperation='multiply';x.drawImage(handPic,450,0,450,606)}),true);
   // a coarser or finer copy of the surface: ring by ring, front then back, with a shared rim
   const lod=(dr,da)=>{const rings=[];for(let r=NR-1;r>0;r-=dr)rings.unshift(r);const n=NA/da,m=rings.length,V=[[0,0,1]];for(const r of rings)for(let k=0;k<n;k++)V.push([r,k*da,1]);const b0=V.length;V.push([0,0,-1]);for(const r of rings.slice(0,-1))for(let k=0;k<n;k++)V.push([r,k*da,-1]);

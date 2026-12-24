@@ -49,7 +49,7 @@ export function ink(pts,{color=0x1e2b2a,width=.02,min=1.1,opacity=1,closed=false
   const mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;mesh.renderOrder=order;mesh.u=m.uniforms;mesh.set=p=>{fill(p);for(const k of ['position','nxt','prv','along'])g.attributes[k].needsUpdate=true};return mesh}
 // One dropped request should not stop the film: try each file up to four times.
 export const again=async f=>{for(let i=0;;i++)try{return await f(i?'?'+i:'')}catch(e){if(i>2)throw Error('(a picture is missing)');await new Promise(r=>setTimeout(r,400*(i+1)))}};
-export const picture=u=>again(async q=>{const i=new Image();i.src='media/'+u+q;await i.decode();return i});
+export const picture=u=>again(async q=>{const i=new Image();i.src=(window.ROOT||'')+'media/'+u+q;await i.decode();return i});
 export const tex=(img,srgb=false)=>{const t=new THREE.Texture(img);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;t.needsUpdate=true;return t};
 export const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f(x,w,h);return c};
 // Fold a sheet the way a hand does: each fold cuts the paper along a line and turns one side over.

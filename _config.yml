@@ -25,6 +25,9 @@ defaults:
   - scope: { path: "what-i-do" }
     values:
       sitemap: false        # talk for family and friends: linked from the home page, not in search
+  - scope: { path: "my-work" }
+    values:
+      sitemap: false        # the solo version of that talk: same
 
 # =====================================================================
 # Analytics
