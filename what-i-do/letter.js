@@ -4,7 +4,7 @@
 // KEY: made from the month and day by mark(), below. To change it, run familyMark('mmdd') in the browser's console and put the result here.
 import {THREE,V,D,clip,mix,smooth,rng,paper,tex,canvas,dart} from './kit.js';import {BIRD,CUTS} from './book.js';
 const KEY=window.FAMILY_KEY||'1j38qtk1eovm5l',mark=s=>{let a=0x9e3779b9,b=0x5bd1e995;for(let n=0;n<4000;n++)for(const c of 'sheet of paper '+s){a=Math.imul(a^c.charCodeAt(0),2654435761);b=Math.imul(b^(a>>>15),1597334677);a^=b>>>13}return(a>>>0).toString(36)+(b>>>0).toString(36)};window.familyMark=mark;
-const HOME=window.FAMILY||'index.html',SAID='talk-family-asked',GARNET='#8f2f35',INK='#1e2b2a',SOFT='#5a5650',BLUE='#2f6590',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOME=window.FAMILY||'index.html',GARNET='#8f2f35',INK='#1e2b2a',SOFT='#5a5650',BLUE='#2f6590',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- what is printed. One list of marks, in units of a 960 by 640 sheet, drawn twice: on the paper itself, and, once the paper is still, as sharp text over it ---- */
 if(!document.querySelector('link[href$="letter.css"]'))document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('letter.css',import.meta.url)}));
 const W=960,H=640,SW=1.6,SH=2.4,SERIF='"Source Serif 4",Georgia,serif',MONO='"IBM Plex Mono",ui-monospace,monospace';
@@ -40,8 +40,8 @@ const flight=Q=>{const C=[1,4,6,4,1],n=4,d1=Q.slice(1).map((q,i)=>q.clone().sub(
 
 /* ---- the sheet, and where it is ---- */
 export default function letter({scene,cam}){
-  let asked=false;try{asked=sessionStorage.getItem(SAID)==='no'}catch{}   // asked once a visit
-  if(asked||(location.hash&&location.hash!=='#1'))return null;
+  // it asks every time the talk is opened, and remembers nothing
+  if(location.hash&&location.hash!=='#1')return null;
   const g=dart(SW,SH),F=paint(front()),B=paint(back(false),true),tF=tex(F),tB=tex(B);for(const t of[tF,tB]){t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=16}
   const redo=(c,t,list,flip)=>{const x=c.getContext('2d');x.setTransform(1.6,0,0,1.6,0,0);draw(x,list,flip);t.needsUpdate=true};
   const m=paper({color:0xfff9ec,slots:{tF:{value:tF},tB:{value:tB}},glow:.22,bump:1.2,body:`vec3 qf=texture2D(tF,vec2(1.-z.y,z.x)).rgb,qb=texture2D(tB,z.yx).rgb;ink*=gl_FrontFacing?qf:qb;`}),sheet=new THREE.Mesh(g,m),G=Object.assign(new THREE.Group(),{name:'letter'}),make=m.onBeforeCompile,key=m.customProgramCacheKey();
@@ -72,18 +72,19 @@ export default function letter({scene,cam}){
   const opening=T=>[mix(0,FLAT[0],seg(T,1.4,2.4)),mix(1,FLAT[1],seg(T,1.58,2.52)),mix(1,FLAT[2],seg(T,.80,1.64)),1-seg(T,-.05,1.12),mix(1,FLAT[4],seg(T,-.65,.62))];
   const pose=(c,q,f,s=K.s)=>{G.position.copy(c);G.quaternion.copy(q);G.scale.setScalar(s);g.fold(f)};
   const LIFT=.05,rest=(c,flip)=>{q1.copy(REST);if(flip)q1.multiply(FLIP);pose(P2.copy(c).setZ(Z0+.008+(flip?.062*K.s:0)),q1,FLAT)},P2=V();
-  const leave=(keep,then)=>{if(st!=='rest')return;if(keep)try{sessionStorage.setItem(SAID,'no')}catch{}next=then;el.inert=true;setTimeout(()=>{redo(F,tF,front(A.dataset.ans));if(side)redo(B,tB,back(true,Bk.classList.contains('right'),y.value),true);say(A,false);say(Bk,false);to('fold')},calm?500:520)};
+  const leave=then=>{if(st!=='rest')return;next=then;el.inert=true;setTimeout(()=>{redo(F,tF,front(A.dataset.ans));if(side)redo(B,tB,back(true,Bk.classList.contains('right'),y.value),true);say(A,false);say(Bk,false);to('fold')},calm?500:520)};
   const check=w=>{A.dataset.ans=w;const p=document.createElementNS('http://www.w3.org/2000/svg','path');for(const[k,v]of Object.entries({class:'tick',pathLength:1,d:tick(...(w==='yes'?YES:NO)),fill:'none',stroke:GARNET,'stroke-width':8,'stroke-linecap':'round'}))p.setAttribute(k,v);A.querySelector('svg').append(p)};
-  A.querySelector('.no').onclick=soon(()=>{check('no');leave(true)});
+  A.querySelector('.no').onclick=soon(()=>{check('no');leave()});
   A.querySelector('.yes').onclick=soon(()=>{check('yes');A.inert=true;Bk.inert=false;pin(Bk,true,K.c2,K.s);el.setAttribute('aria-labelledby','');el.setAttribute('aria-label',Q2.join(' '));y.focus({preventScroll:true});redo(B,tB,back(true),true);setTimeout(()=>{if(st==='rest'){redo(F,tF,front('yes'));say(A,false);to('turn')}},calm?100:480)});
-  el.querySelector('.mind').onclick=()=>leave(false);
+  el.querySelector('.mind').onclick=()=>leave();
   const answer=()=>{const v=y.value;if(!/^\d{4}$/.test(v)){tell('Month and day, like 07/04');return}
-    if(mark(v)===KEY||mark(v.slice(2)+v.slice(0,2))===KEY){tell('That’s right!');Bk.classList.add('right');Bk.inert=true;const s=Bk.querySelector('svg'),t=document.createElement('div');t.innerHTML=svg(postmark());const k=document.createElementNS('http://www.w3.org/2000/svg','g');k.setAttribute('class','post');k.append(...t.querySelectorAll('path'));s.append(k);setTimeout(()=>leave(false,()=>{location.href=HOME}),calm?500:1000)}
+    if(mark(v)===KEY||mark(v.slice(2)+v.slice(0,2))===KEY){tell('That’s right!');Bk.classList.add('right');Bk.inert=true;const s=Bk.querySelector('svg'),t=document.createElement('div');t.innerHTML=svg(postmark());const k=document.createElementNS('http://www.w3.org/2000/svg','g');k.setAttribute('class','post');k.append(...t.querySelectorAll('path'));s.append(k);setTimeout(()=>leave(()=>{location.href=HOME}),calm?500:1000)}
     else{tell('Not quite. Try again?');Bk.classList.remove('wrong');Bk.offsetWidth;Bk.classList.add('wrong');y.select()}};
   y.oninput=()=>{y.value=y.value.replace(/\D/g,'').slice(0,4);tell('Month and day',1);Bk.classList.remove('wrong');if(y.value.length===4)setTimeout(()=>{if(y.value.length===4&&!Bk.inert)answer()},260)};Bk.onsubmit=e=>{e.preventDefault();answer()};
   // what happens on the letter stays on the letter: typing or tapping here should not turn the page
-  for(const e of['pointerdown','pointerup','keydown','wheel','click'])el.addEventListener(e,v=>{if(!(e==='keydown'&&v.key==='Tab'))v.stopPropagation();if(e==='keydown'&&v.key==='Escape'&&!el.inert)leave(false)});
-  addEventListener('resize',()=>{K=null});addEventListener('pageshow',e=>{if(e.persisted)over()});
+  for(const e of['pointerdown','pointerup','keydown','wheel','click'])el.addEventListener(e,v=>{if(!(e==='keydown'&&v.key==='Tab'))v.stopPropagation();if(e==='keydown'&&v.key==='Escape'&&!el.inert)leave()});
+  addEventListener('resize',()=>{K=null});// the Back button can bring back an old copy of the page, with the letter gone. on the cover, open it fresh
+  addEventListener('pageshow',e=>{if(e.persisted&&(!location.hash||location.hash==='#1'))location.reload()});
   const over=()=>{G.visible=false;st='gone';el.remove();scene.remove(G);g.dispose();tF.dispose();tB.dispose()};
   G.visible=true;g.fold([0,1,1,1,1]);G.position.set(0,2.2,.4);G.scale.setScalar(.2);   // seen once while loading, so that it is ready
   const seg=(T,a,b)=>{const u=clip((T-a)/(b-a));return u*u*u*(u*(6*u-15)+10)};
