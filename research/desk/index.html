@@ -82,9 +82,24 @@ extra_css: /research/desk/desk.css
     <div id="warning" role="alert"></div>
     <main id="main" tabindex="-1"></main>
     <footer>
-      <span id="storage"></span>
+      <span id="storage" role="status"></span>
       <details><summary>About local storage</summary>
-        The PIN hides the desk. Edits are stored unencrypted in this browser on this origin, shared across its paths. They do not sync. Changing the host or port opens a separate store. Export Markdown before clearing site data.
+        The PIN hides the desk. Edits are stored unencrypted in this browser on this origin, shared across its paths. They do not sync. Changing the host or port opens a separate store.
+        <p>Markdown is for reading. It leaves out excluded notes, reading progress and lab settings, and cannot restore the desk. Download a full backup before clearing site data.</p>
+        <p>A backup is an unencrypted file with everything on the desk, including notes excluded from Markdown. Keep it private.</p>
+        <div class="actions"><button type="button" id="backup">Download full backup</button>
+          <button type="button" class="quiet" id="raw" hidden>Download unreadable saved data</button></div>
+        <label for="restore-file">Restore from a backup</label>
+        <input type="file" id="restore-file" accept=".json,application/json">
+        <div class="actions"><button type="button" id="restore" disabled>Replace this desk with the backup</button>
+          <button type="button" class="quiet" id="unrestore" hidden>Undo last restore</button>
+</div>
+        <div id="bare" hidden><label for="confirm-file">Confirm the backup of the current desk</label>
+          <input type="file" id="confirm-file" accept=".json,application/json">
+          <button type="button" id="replace-bare" disabled>Replace without an undo copy</button></div>
+        <div id="aside" hidden><p>Edits from tabs that could not save are set aside in this browser. Download a copy, then restore that file or copy from it.</p>
+          <ul id="aside-list"></ul></div>
+        <p id="backup-status" role="status"></p>
       </details>
     </footer>
   </div>

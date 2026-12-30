@@ -196,6 +196,40 @@
 .desk .notebook input[type=text] { font-size:1.4rem; margin:1rem 0 .6rem; font-weight:500; line-height:1.2 }
 .desk .record { background:var(--tint); border-left:3px solid var(--blue); padding:1rem 1.2rem; margin:.8rem 0 }
 .desk .record p { margin:.65rem 0 }
+/* Optional threads, sources and meetings. */
+.desk [hidden] { display:none!important }
+.desk summary { cursor:pointer; font:var(--label); color:var(--blue) }
+.desk :is(.thread,.source) { margin:1rem 0 }
+.desk :is(.thread,.source,.meetings,#meeting-form) label { display:block; margin-top:.7rem }
+.desk :is(.thread,.meetings) textarea { min-height:2.8rem; margin:.3rem 0 }
+.desk .source select { display:block; width:100%; margin-top:.3rem }
+.desk .notebook .source input[type=text] { font:400 1.05rem/1.5 var(--serif); margin:.3rem 0 .7rem }
+.desk .source-link, .desk .related a, .desk #threads a, .desk #linked a, .desk .notebook article a { font:var(--label); color:var(--accent) }
+.desk .workspace .hint, .desk .workspace .related { font:400 .88rem/1.5 var(--sans); color:var(--muted) }
+.desk #extracted, .desk #backup-status { font:var(--label); color:var(--accent) }
+.desk :is(#threads,#linked) ul { list-style:none; padding:0; margin:.6rem 0 0 }
+.desk #threads ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:0 clamp(1.5rem,3vw,2.7rem) }
+.desk :is(#threads,#linked) li { border-top:var(--line); padding:.8rem 0 }
+.desk #linked li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem 1rem }
+.desk #threads p { margin:.25rem 0; color:var(--ink-soft); white-space:pre-wrap }
+.desk .meetings { margin-top:2.4rem; padding-top:.6rem; border-top:var(--line) }
+.desk .meetings h3 { font-size:1.25rem; margin:1.1rem 0 .2rem }
+.desk .meetings .line label { margin:0 }
+.desk fieldset { border:var(--line); border-radius:4px; margin:1rem 0 .5rem; padding:.3rem 1rem 1rem; min-width:0 }
+.desk legend { font:var(--label); padding:0 .4rem }
+.desk #meeting-form fieldset label { display:flex; flex-wrap:nowrap; align-items:flex-start }
+.desk fieldset input { flex:none }
+.desk .badge:empty { display:none }
+.desk td.shared { text-align:center }
+.desk .flag { flex-basis:100%; order:1; color:var(--muted) }
+.desk #warning p { margin:0 0 .6rem }
+.desk p.hint:empty { display:none }
+.desk footer details { min-width:0; max-width:min(47ch,100%) }
+.desk footer details p { margin:.6rem 0 }
+.desk #aside-list { list-style:none; padding:0 }
+.desk #aside-list button { margin:.3rem .5rem .3rem 0 }
+.desk input[type=file] { width:100%; min-width:0 }
+.desk :is(.meetings,#meeting-form) input[type=date] { margin-left:.4rem }
 .desk .reorder { gap:.4rem }
 .desk .reorder button { min-width:2.5rem; justify-content:center }
 /* Leave the checkpoint in view on shorter laptop displays. */

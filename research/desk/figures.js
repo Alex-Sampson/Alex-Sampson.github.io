@@ -107,12 +107,15 @@ export function phasePlot(points, animate = false) {
     (animate ? trace(p) : '') + dot(...p[0],6,'var(--rust)') + label(324,136,'x') + label(195,12,'y'));
 }
 
-export function delayPlot(rows, animate = false) {
-  return svg(440,248,'Positive delay on left and negative delay on right. Dashed circles show the reference.',
+export function delayPlot(rows, animate = false, cross = false) {
+  return svg(440,248,'Positive delay on left and negative delay on right. ' +
+    (cross ? (rows[0].delay%180 === 0 ? 'The two lags give the same path, and height against height is a single line. ' :
+      'The reference and delayed heights trace closed curves in opposite directions. ') + 'Dashed diagonals show zero delay.' : 'Dashed circles show the reference.'),
     rows.map(({points,delay},i)=>{
       const x = 110+220*i;
       const p = points.map(([u,v])=>[x+83*u,111-83*v]);
-      return axes(x,111,97) + `<circle cx="${x}" cy="111" r="83" stroke-dasharray="4 4" stroke="var(--ink-faint)"/>` +
+      return axes(x,111,97) + (cross ? `<path d="M${x-83} 194L${x+83} 28" stroke-dasharray="4 4" stroke="var(--ink-faint)"/>` :
+        `<circle cx="${x}" cy="111" r="83" stroke-dasharray="4 4" stroke="var(--ink-faint)"/>`) +
         curve(p,'stroke-width="2.6"') + arrow(p[6],p[7]) + (animate ? trace(p) : '') + dot(...p[0],4,'var(--rust)') +
         label(x,231,(i?'−':'+')+Math.abs(delay)+'°');
     }).join(''));

@@ -1,0 +1,87 @@
+{
+ "current": "gram-hankel",
+ "reading": {
+  "varishape": {
+   "stage": "Finished",
+   "text": "## Notation\n- $\\mathcal{V}$ varifold space\n\nSynthetic note with <tags> & \"quotes\".\n",
+   "kind": "Assumption",
+   "include": true
+  },
+  "gram-hankel": {
+   "stage": "Reading",
+   "text": "Synthetic excluded note ∂Ω",
+   "kind": "Personal proof",
+   "include": false
+  },
+  "elastic": {
+   "stage": "Unread",
+   "text": "",
+   "kind": "Assumption",
+   "include": true
+  }
+ },
+ "lastLab": "delay",
+ "next": "phase",
+ "blocker": "Synthetic blocker",
+ "checkpoint": "Synthetic checkpoint\nsecond line",
+ "activity": "narrative",
+ "settings": {
+  "square": {
+   "n": 32,
+   "step": 3,
+   "reverse": true,
+   "repeat": false,
+   "exact": false
+  },
+  "phase": {
+   "phase": 17,
+   "reverse": true,
+   "eight": true
+  },
+  "delay": {
+   "degrees": 130
+  }
+ },
+ "outline": [
+  {
+   "id": "claim",
+   "title": "Synthetic claim",
+   "kind": "Conjecture",
+   "text": "Edited text"
+  },
+  {
+   "id": "3f0c0c5e-0000-4000-8000-000000000001",
+   "kind": "Numerical evidence",
+   "title": "Stationary square",
+   "text": "",
+   "run": {
+    "lab": "square",
+    "settings": {
+     "n": 16,
+     "step": 2,
+     "reverse": true,
+     "repeat": true,
+     "exact": false
+    },
+    "parameters": "n = 16 · Reverse",
+    "result": "Total signed area = -0.03391106.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "3f0c0c5e-0000-4000-8000-000000000002",
+   "kind": "Refutation",
+   "title": "",
+   "text": "Untitled",
+   "run": {
+    "lab": "delay",
+    "settings": {
+     "degrees": 90
+    },
+    "parameters": "δ = ±90°",
+    "result": "Tie.",
+    "date": "2026-12-17"
+   }
+  }
+ ]
+}
